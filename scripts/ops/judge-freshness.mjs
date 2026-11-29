@@ -12,7 +12,10 @@ export const STALE_AFTER_MS = 75 * 60_000;
 export function judgeFreshness(probe, now = new Date()) {
   if (!probe.ok || probe.body === null || typeof probe.body !== "object") {
     const why = probe.error ? probe.error : `HTTP ${probe.status}`;
-    return { state: "down", reason: `/status.json did not answer with a report (${why}).`, lastCompleteAt: null };
+    // A 503 from the site still carries a JSON summary (for example the database error). Keep it,
+    // so the alert says why the site is down.
+    const said = probe.body && typeof probe.body === "object" && typeof probe.body.summary === "string" ? ` The site said: ${probe.body.summary}` : "";
+    return { state: "down", reason: `/status.json did not answer with a report (${why}).${said}`, lastCompleteAt: null };
   }
   const body = /** @type {Record<string, unknown>} */ (probe.body);
   const lastCompleteAt = typeof body.lastCompleteAt === "string" ? body.lastCompleteAt : null;
