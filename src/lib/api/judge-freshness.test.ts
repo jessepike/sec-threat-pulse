@@ -20,4 +20,9 @@ describe("judgeFreshness", () => {
     expect(judgeFreshness({ ok: false, status: 0, body: null, error: "fetch failed" }, now).reason).toContain("fetch failed");
     expect(judgeFreshness({ ok: true, status: 200, body: { state: "down", summary: "No data." } }, now)).toMatchObject({ state: "down", reason: "No data." });
   });
+  it("keeps the site's own summary on a 503", () => {
+    const r = judgeFreshness({ ok: false, status: 503, body: { state: "down", summary: "The health check failed: connection refused" } }, now);
+    expect(r.reason).toContain("HTTP 503");
+    expect(r.reason).toContain("connection refused");
+  });
 });
