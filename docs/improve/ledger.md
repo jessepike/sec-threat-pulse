@@ -5,6 +5,7 @@ Reviewers: C = Codex, S = Claude on sonnet, O = Claude on opus (adversarial), G 
 
 | Date | Item | Target metric | Before | After | Result | Reviewers | PR |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-30 | None: stopped at step 1, alert issues #77 and #78 open (site down since Nov 28) | none | | | stopped | not run (no change) | |
 | 2026-11-27 | None: nothing in the coverage lane scored above 0.5. Recheck of #60 (`cisa-ics`): gain holds | live.sourcesOk (recheck) | 30 | 30 | none | not run (no change) | |
 | 2026-11-25 | None: nothing in the coverage lane scored above 0.5 | none | | | none | not run (no change) | |
 | 2026-11-23 | None: nothing in the coverage lane scored above 0.5 | none | | | none | not run (no change) | |
@@ -80,3 +81,7 @@ snapshot and `live.sourcesOk` holds at 30, so the gain stands and nothing is rev
 shipped. The seven parked hosts (ENISA, Palo Alto Networks, Fortinet, Cisco, cisa.gov, MSRC, Ivanti)
 are still refused by the build container. GHSA through OSV still scores about 0.4. This is the third
 `none` in a row: the coverage lane is blocked until the owner allows those hosts or changes the lane.
+
+Nov 30, run 5. Stopped at step 1: alert issues #78 (site down since Nov 28, every database read
+fails) and #77 (agent test set, 29 of 33 failing as a result) are open. No scorecard, no recheck, no
+build. The daily routine owns the outage (PR #85). The next run proceeds once both alerts close.
