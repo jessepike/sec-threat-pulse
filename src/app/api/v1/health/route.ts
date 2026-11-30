@@ -1,4 +1,4 @@
-import { HEALTH_HEADERS } from "@/lib/api/health";
+import { describeHealthError, HEALTH_HEADERS } from "@/lib/api/health";
 import { loadHealth } from "@/lib/api/health-db";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +13,6 @@ export async function GET() {
     const report = await loadHealth();
     return Response.json(report, { status: report.state === "down" ? 503 : 200, headers: HEALTH_HEADERS });
   } catch (e) {
-    const message = e instanceof Error ? e.message : String(e);
-    return Response.json({ state: "down", summary: `The health check failed: ${message.slice(0, 200)}`, generatedAt: new Date().toISOString() }, { status: 503, headers: HEALTH_HEADERS });
+    return Response.json({ state: "down", summary: `The health check failed: ${describeHealthError(e)}`, generatedAt: new Date().toISOString() }, { status: 503, headers: HEALTH_HEADERS });
   }
 }

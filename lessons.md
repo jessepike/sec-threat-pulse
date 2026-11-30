@@ -11,6 +11,11 @@ into AGENTS.md or docs and drop them from here. Read at session start.
 
 - A green routine pull request can be left open when the session ends before the merge (#62, Nov 21). Check for an open `routine/*` pull request at the start of each run and carry it forward.
 
+## 2026-11-30
+
+- Drizzle wraps every driver error as "Failed query: <sql>" and keeps the real reason in `error.cause`. Report the cause chain in any public error summary, or an outage reads as "select 1 failed" and says nothing.
+- The production build runs migrations first, so a database outage also blocks every deploy, including the fix meant to diagnose it. Check the commit's `Vercel` status after a merge, not only the smoke test, which never runs on a failed build.
+
 ## 2026-11-20
 
 - An adapter that loops over many documents must catch per document: one bad file otherwise fails every run and freezes the cursor. And `onConflictDoNothing` on the dedupe key drops revisions, so key multi-CVE documents per CVE. Both were caught by the improve panel, not by tests.

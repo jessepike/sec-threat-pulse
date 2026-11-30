@@ -141,3 +141,23 @@ export const HEALTH_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
   "X-Robots-Tag": "noindex",
 };
+
+/**
+ * One line for a failed health check. Drizzle wraps the driver error as "Failed query: select 1",
+ * which hides the reason (a suspended database, a spent compute quota, a refused connection), so
+ * walk the cause chain and keep the deepest distinct message. Connection strings and database
+ * host names are masked because this text is public.
+ */
+export function describeHealthError(e: unknown, max = 300): string {
+  const parts: string[] = [];
+  let cur: unknown = e;
+  for (let depth = 0; cur != null && depth < 5; depth++) {
+    const msg = (cur instanceof Error ? cur.message : String(cur)).replace(/\s+/g, " ").replace(/ params: ?$/, "").trim();
+    if (msg && !parts.includes(msg)) parts.push(msg);
+    cur = cur instanceof Error ? (cur as Error & { cause?: unknown }).cause : null;
+  }
+  const text = parts.join(" Cause: ")
+    .replace(/postgres(?:ql)?:\/\/\S+/gi, "[connection string]")
+    .replace(/\b[\w.-]+\.neon\.tech\b/gi, "[database host]");
+  return text.length > max ? `${text.slice(0, max - 3)}...` : text;
+}

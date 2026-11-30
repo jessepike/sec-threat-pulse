@@ -98,3 +98,48 @@ jobs:
           else
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --label alert --body-file body.md
           fi
+
+  # A production build that fails never reaches the smoke test above, so nothing said that the Nov 29
+  # merges never went live (the build's migration step could not reach the database). Keep one alert
+  # open while production deploys of main fail, and close it on the next successful deploy.
+  deploy:
+    if: >-
+      github.event_name == 'status' && github.event.context == 'Vercel' &&
+      contains(fromJSON('["success","failure","error"]'), github.event.state) &&
+      contains(github.event.branches.*.name, 'main')
+    concurrency:
+      group: deploy-alert
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Sync the deploy alert issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATE: ${{ github.event.state }}
+          SHA: ${{ github.event.sha }}
+          TARGET: ${{ github.event.target_url }}
+          DESCRIPTION: ${{ github.event.description }}
+        run: |
+          set -eu
+          title="[alert] Production deploy failed"
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label alert --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ "$STATE" = "success" ]; then
+            if [ -n "$open" ]; then
+              gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "Recovered: production deployed $SHA. Closing."
+            fi
+            exit 0
+          fi
+          {
+            echo "The production build of $SHA failed on Vercel, so the live site still runs the previous deployment."
+            echo
+            echo "Vercel said: $DESCRIPTION"
+            echo "Deployment: $TARGET"
+            echo
+            echo "Agents: read the build log (\`npx vercel inspect <deployment> --logs\`, or ask the owner when this session has no Vercel access). A failed \`db-migrate\` step means the database refused the build. This issue closes itself on the next successful production deploy."
+          } > body.md
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --repo "$GITHUB_REPOSITORY" --body-file body.md
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --label alert --body-file body.md
+          fi
