@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SourceHealth } from "@/lib/ingest/health";
-import { buildHealth, downReport, type HealthInput } from "./health";
+import { buildHealth, describeHealthError, downReport, type HealthInput } from "./health";
 
 const now = new Date("2026-11-08T12:00:00Z");
 const ago = (min: number) => new Date(now.getTime() - min * 60_000).toISOString();
@@ -53,5 +53,24 @@ describe("buildHealth", () => {
   });
   it("never writes an em dash", () => {
     expect(JSON.stringify(buildHealth(input(), now))).not.toMatch(/—/);
+  });
+});
+
+describe("describeHealthError", () => {
+  it("keeps the driver's reason under Drizzle's wrapper", () => {
+    const e = new Error("Failed query: select 1\nparams: ", { cause: new Error("Your project has exceeded the compute time quota.") });
+    expect(describeHealthError(e)).toBe("Failed query: select 1 Cause: Your project has exceeded the compute time quota.");
+  });
+
+  it("masks connection strings and database hosts", () => {
+    const e = new Error("connect failed", { cause: new Error("getaddrinfo ENOTFOUND ep-cool-1.us-east-2.aws.neon.tech via postgresql://u:p@x/db") });
+    const out = describeHealthError(e);
+    expect(out).not.toMatch(/neon\.tech|u:p@/);
+    expect(out).toContain("[database host]");
+  });
+
+  it("handles a plain string and caps the length", () => {
+    expect(describeHealthError("down")).toBe("down");
+    expect(describeHealthError(new Error("x".repeat(500))).length).toBe(300);
   });
 });
