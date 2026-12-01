@@ -1,0 +1,170 @@
+{
+  "id": "kev-2026-11-25-vates-xen-orchestra",
+  "url": "https://securitythreatpulse.com/events/kev-2026-11-25-vates-xen-orchestra",
+  "title": "Vates Xen Orchestra: attackers can get in without a password",
+  "verdict": "act_now",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 7 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.8).",
+  "tier": "today",
+  "rankScore": 7,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "Ready-made attack tools are public.",
+    "The confirmation is 6 days old.",
+    "3 products are affected."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "confirmed",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2026-133469"
+  ],
+  "vendor": "Vates",
+  "product": "Xen Orchestra",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "vates/xenorchestra",
+      "vendor": "Vates",
+      "product": "Xen Orchestra",
+      "evidence": [
+        "kev"
+      ],
+      "vendorKey": "vates",
+      "productKey": "xenorchestra"
+    },
+    {
+      "kind": "direct",
+      "slug": "vatesfr/xenorchestra",
+      "vendor": "Vatesfr",
+      "product": "Xen-orchestra",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "vatesfr",
+      "productKey": "xenorchestra"
+    },
+    {
+      "kind": "direct",
+      "slug": "xenorchestra/xoserver",
+      "vendor": "Xen-orchestra",
+      "product": "Xo-server",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "xenorchestra",
+      "productKey": "xoserver"
+    }
+  ],
+  "category": {
+    "id": "other",
+    "label": "Other software",
+    "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
+    "doThis": "Find out if you use it. If you do, apply the vendor's fix."
+  },
+  "summary": "Vates Xen Orchestra contains an improper validation of specified type of input vulnerability that could allow an unauthenticated attacker to bypass authentication and perform actions with administrative privileges via a specially crafted authentication token containing an empty JSON object.",
+  "cvss": 9.8,
+  "epss": 0.33324,
+  "exploitMaturity": "weaponized",
+  "kevListed": true,
+  "kevDateAdded": "2026-11-25",
+  "kevDueDate": "2026-11-28",
+  "firstSeenAt": "2026-11-25T00:00:00.000Z",
+  "updatedAt": "2026-12-01T00:01:22.347Z",
+  "newestEvidenceAt": "2026-11-28T11:28:42.357Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Nov 28, 2026, has passed. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "disclosed": {
+      "date": "2026-11-23",
+      "label": "CVE-2026-133469 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-133469"
+    },
+    "exploitCode": {
+      "date": "2026-11-28",
+      "label": "a source withheld from the API"
+    },
+    "firstReport": {
+      "date": "2026-11-25",
+      "label": "CISA Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133469"
+    },
+    "kevListed": {
+      "date": "2026-11-25",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133469"
+    },
+    "kevDue": {
+      "date": "2026-11-28",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133469"
+    },
+    "daysToFirstReport": 2,
+    "daysToKev": 2
+  },
+  "ladderSources": {
+    "talk": 1,
+    "exposure": 0,
+    "attempts": 2,
+    "exploited": 2,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "exploit_available",
+      "strength": "confirmed",
+      "title": "Nuclei scan template: XO (Xen Orchestra) - Authentication Bypass",
+      "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-133469.yaml",
+      "publishedAt": null,
+      "source": {
+        "id": "nuclei",
+        "name": "nuclei-templates",
+        "attribution": "nuclei-templates (MIT, ProjectDiscovery)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133469",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2026-133469 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-133469",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "exploit_available",
+      "strength": "claimed",
+      "title": "1 public GitHub repository claims a proof of concept for CVE-2026-133469",
+      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-133469.json",
+      "publishedAt": "2026-11-23T19:32:05.000Z",
+      "source": {
+        "id": "poc-github",
+        "name": "PoC-in-GitHub",
+        "attribution": "PoC-in-GitHub (CC0, nomi-sec)"
+      }
+    }
+  ],
+  "evidenceWithheld": 3
+}

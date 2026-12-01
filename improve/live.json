@@ -1,12 +1,12 @@
 {
-  "at": "2026-11-27T15:21:33.028Z",
+  "at": "2026-12-01T03:59:13.188Z",
   "base": "https://securitythreatpulse.com",
   "metrics": {
     "live.sourcesOk": 30,
     "live.actNowRate": 1,
-    "live.kevCalledBeforeShare": 0.05,
+    "live.kevCalledBeforeShare": 0.037,
     "live.earlyActNowShare": 0,
-    "live.agentTestsPassRate": 1
+    "live.agentTestsPassRate": 0.9697
   },
   "detail": {
     "sources": [
@@ -135,8 +135,14 @@
         "state": "ok"
       }
     ],
-    "actNowEvents": 101,
-    "agentTestsFailed": []
+    "actNowEvents": 108,
+    "agentTestsFailed": [
+      {
+        "n": 21,
+        "question": "Is the clock dated and ordered (disclosure before first report before KEV listing)?",
+        "detail": "4 points, KEV before disclosure"
+      }
+    ]
   },
   "errors": []
 }

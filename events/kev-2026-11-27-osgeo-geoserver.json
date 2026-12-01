@@ -1,0 +1,216 @@
+{
+  "id": "kev-2026-11-27-osgeo-geoserver",
+  "url": "https://securitythreatpulse.com/events/kev-2026-11-27-osgeo-geoserver",
+  "title": "OSGeo GeoServer: 2 flaws used in attacks; attackers can run their own code",
+  "verdict": "act_now",
+  "verdictReason": "Attacks are confirmed. The vulnerability is new today, so almost nothing is patched yet. Ready-made attack tools are public.",
+  "tier": "today",
+  "rankScore": 7,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "Ready-made attack tools are public.",
+    "The confirmation is 4 days old.",
+    "3 products are affected."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "confirmed",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2026-120705",
+    "CVE-2026-129243"
+  ],
+  "vendor": "OSGeo",
+  "product": "GeoServer",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "osgeo/geoserver",
+      "vendor": "OSGeo",
+      "product": "GeoServer",
+      "evidence": [
+        "kev",
+        "cpe"
+      ],
+      "vendorKey": "osgeo",
+      "productKey": "geoserver"
+    },
+    {
+      "kind": "direct",
+      "slug": "geoserver/geoserver",
+      "vendor": "Geoserver",
+      "product": "Geoserver",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "geoserver",
+      "productKey": "geoserver"
+    },
+    {
+      "kind": "direct",
+      "slug": "osgeo/geotools",
+      "vendor": "Osgeo",
+      "product": "Geotools",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "osgeo",
+      "productKey": "geotools"
+    }
+  ],
+  "category": {
+    "id": "other",
+    "label": "Other software",
+    "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
+    "doThis": "Find out if you use it. If you do, apply the vendor's fix."
+  },
+  "summary": "OsGeo GeoServer contains an XML injection vulnerability that allows an unauthenticated remote attacker to cause the server to read local text files accessible to the GeoServer process or fetch attacker-specified HTTP or HTTPS URLs via a crafted ID parameter in the WFS 2.0 GetFeatureById stored query.",
+  "cvss": 8.8,
+  "epss": null,
+  "exploitMaturity": "weaponized",
+  "kevListed": true,
+  "kevDateAdded": "2026-11-27",
+  "kevDueDate": "2026-11-30",
+  "firstSeenAt": "2026-11-27T00:00:00.000Z",
+  "updatedAt": "2026-12-01T02:00:46.902Z",
+  "newestEvidenceAt": "2026-11-30T23:38:18.647Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Nov 30, 2026, has passed. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "disclosed": {
+      "date": "2026-11-30",
+      "label": "CVE-2026-120705 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-120705"
+    },
+    "firstReport": {
+      "date": "2026-11-27",
+      "label": "CISA Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-120705"
+    },
+    "kevListed": {
+      "date": "2026-11-27",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-120705"
+    },
+    "kevDue": {
+      "date": "2026-11-30",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-120705"
+    },
+    "daysToFirstReport": -3,
+    "daysToKev": -3
+  },
+  "ladderSources": {
+    "talk": 4,
+    "exposure": 0,
+    "attempts": 2,
+    "exploited": 2,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "exploit_available",
+      "strength": "confirmed",
+      "title": "Nuclei scan template: GeoServer Service Security Bypass via Prefixed Service Name (x/WFS)",
+      "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-129243.yaml",
+      "publishedAt": null,
+      "source": {
+        "id": "nuclei",
+        "name": "nuclei-templates",
+        "attribution": "nuclei-templates (MIT, ProjectDiscovery)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2026-129243 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-129243",
+      "publishedAt": "2026-11-30T17:50:59.702Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2026-120705 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-120705",
+      "publishedAt": "2026-11-30T17:49:46.325Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "U.S. CISA adds Drupal Core and GeoServer flaws to its Known Exploited Vulnerabilities catalog",
+      "url": "https://securityaffairs.com/204185/hacking/u-s-cisa-adds-drupal-core-and-geoserver-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
+      "publishedAt": "2026-11-28T18:44:38.000Z",
+      "source": {
+        "id": "news-securityaffairs",
+        "name": "Security Affairs",
+        "attribution": "Headlines and links from Security Affairs"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "OSGeo GeoServer XML Injection Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-120705",
+      "publishedAt": "2026-11-27T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "OSGeo GeoServer Incorrect Authorization Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-129243",
+      "publishedAt": "2026-11-27T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    },
+    {
+      "rung": "advisory",
+      "strength": "reported",
+      "title": "GeoServer security advisory (AV26-1207)",
+      "url": "https://cyber.gc.ca/en/alerts-advisories/geoserver-security-advisory-av26-1207",
+      "publishedAt": "2026-11-25T15:29:23.000Z",
+      "source": {
+        "id": "advisory-cccs",
+        "name": "Canadian Centre for Cyber Security",
+        "attribution": "Advisory headlines and links from Canadian Centre for Cyber Security"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Hackers Exploit Two GeoServer Flaws as Researchers Warn of Unauthenticated RCE Chains",
+      "url": "https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html",
+      "publishedAt": "2026-11-25T12:48:54.000Z",
+      "source": {
+        "id": "news-thehackernews",
+        "name": "The Hacker News",
+        "attribution": "Headlines and links from The Hacker News"
+      }
+    }
+  ],
+  "evidenceWithheld": 36
+}
