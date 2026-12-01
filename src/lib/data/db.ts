@@ -125,6 +125,11 @@ export function clockView(c: Clock): ClockView | undefined {
     );
   }
   if (c.daysToKev !== undefined && c.daysToKev > 0) parts.push(`CISA listed it ${c.daysToKev} day${c.daysToKev === 1 ? "" : "s"} after disclosure.`);
+  // CISA can list a flaw before its CVE record is published. Say so, or the dates look out of order.
+  if (c.daysToKev !== undefined && c.daysToKev < 0) {
+    const n = -c.daysToKev;
+    parts.push(`CISA listed it ${n} day${n === 1 ? "" : "s"} before the CVE record was published.`);
+  }
   return { points, note: parts.length ? parts.join(" ") : undefined };
 }
 

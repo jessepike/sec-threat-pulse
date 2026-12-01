@@ -3,6 +3,10 @@
 Hot buffer. One line per insight, newest first. Keep the last 15 or so; promote lasting patterns
 into AGENTS.md or docs and drop them from here. Read at session start.
 
+## 2026-12-01
+
+- CISA can list a flaw on KEV before its CVE record is published (GeoServer: KEV Nov 27, CVE record Nov 30). A check that assumes disclosure comes first fails on true data; check the clock's arithmetic, not the order, and say the gap in words on the page.
+
 ## 2026-11-26
 
 - Input filters copied from one regex (`[\w .&/+-]`) quietly refuse real vendor names from KEV such as "Hewlett Packard Enterprise (HPE)". When a filter takes names the site itself prints, test it against the names in the data.

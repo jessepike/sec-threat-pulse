@@ -246,13 +246,17 @@ await run(20, "Does the ladder match the evidence shown (no confirmed rung witho
   const covered = confirmedRungs.filter((r) => items(r).some((x) => x.strength === "confirmed") || (["attempts", "talk"].includes(r) && new Set(items(r).filter((x) => x.strength !== "claimed").map((x) => x.source.id)).size >= 2));
   return { pass: covered.length === confirmedRungs.length || withheld > 0, detail: `${covered.length}/${confirmedRungs.length} confirmed rungs backed${withheld ? `, ${withheld} items withheld` : ""}` };
 });
-await run(21, "Is the clock dated and ordered (disclosure before first report before KEV listing)?", () => {
+await run(21, "Is the clock dated, with the gap from disclosure to KEV listing stated correctly?", () => {
   if (!ev) return { pass: false, detail: "no event" };
   const c = ev.clock;
   const pts = ["disclosed", "exploitCode", "firstReport", "kevListed", "kevDue"].filter((k) => c[k]);
   const badDate = pts.filter((k) => !DATE_RE.test(c[k].date) || typeof c[k].label !== "string");
-  const order = c.disclosed && c.kevListed ? c.disclosed.date <= c.kevListed.date : true;
-  return { pass: pts.length > 0 && badDate.length === 0 && order, detail: `${pts.length} points${badDate.length ? `, ${badDate.length} malformed` : ""}${order ? "" : ", KEV before disclosure"}` };
+  // CISA sometimes lists a flaw before its CVE record is published (GeoServer, Nov 27 vs Nov 30, 2026).
+  // That is real, so the check is that daysToKev states the gap honestly, sign included.
+  const gap = c.disclosed && c.kevListed ? Math.round((Date.parse(c.kevListed.date) - Date.parse(c.disclosed.date)) / 86_400_000) : null;
+  const order = gap === null || c.daysToKev === gap;
+  const early = gap !== null && gap < 0 ? `, KEV ${-gap}d before CVE record` : "";
+  return { pass: pts.length > 0 && badDate.length === 0 && order, detail: `${pts.length} points${badDate.length ? `, ${badDate.length} malformed` : ""}${order ? early : ", daysToKev does not match the dates"}` };
 });
 await run(22, "Which products are affected, with embedded components linked to their reference?", () => {
   if (!ev) return { pass: false, detail: "no event" };
