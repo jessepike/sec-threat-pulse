@@ -45,7 +45,7 @@
   },
   "summary": "BerriAI LiteLLM contains an improper authentication vulnerability in the MCP Streamable HTTP endpoint that could allow an unauthenticated attacker to establish an authenticated MCP session using an arbitrary Bearer token.",
   "cvss": 8.8,
-  "epss": 0.00836,
+  "epss": 0.0109,
   "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-09-02",

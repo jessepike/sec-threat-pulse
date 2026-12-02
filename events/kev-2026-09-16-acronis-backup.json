@@ -81,7 +81,7 @@
   },
   "summary": "Acronis Backup plugin for cPanel & WHM and extension for Plesk contains an incorrect default permissions vulnerability that could allow for privilege escalation.",
   "cvss": 7.8,
-  "epss": 0.00233,
+  "epss": 0.00295,
   "exploitMaturity": "none",
   "kevListed": true,
   "kevDateAdded": "2026-09-16",

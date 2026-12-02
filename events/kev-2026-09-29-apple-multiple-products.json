@@ -70,7 +70,7 @@
   },
   "summary": "Apple iOS, macOS, and iPadOS contain an out-of-bounds write vulnerability in CoreGraphics that may lead to arbitrary code execution.",
   "cvss": 8.8,
-  "epss": 0.00953,
+  "epss": 0.27372,
   "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-09-29",

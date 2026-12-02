@@ -71,7 +71,7 @@
   },
   "summary": "Citrix NetScaler ADC (formerly Citrix ADC) and Citrix NetScaler Gateway (formerly Citrix Gateway) contain an improper restriction of operations within the bounds of a memory buffer vulnerability that could allow for a denial of service.",
   "cvss": 8.7,
-  "epss": 0.01199,
+  "epss": 0.11406,
   "exploitMaturity": "none",
   "kevListed": true,
   "kevDateAdded": "2026-10-04",

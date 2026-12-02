@@ -103,7 +103,7 @@
   },
   "summary": "Apple iOS, iPadOS, macOS, Safari, tvOS and watchOS 10.5 contain an improper authentication vulnerability which could allow an attacker with arbitrary read and write capability to bypass pointer authentication.",
   "cvss": 5.5,
-  "epss": 0.00789,
+  "epss": 0.01032,
   "exploitMaturity": "none",
   "kevListed": true,
   "kevDateAdded": "2026-11-04",

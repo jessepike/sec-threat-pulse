@@ -59,7 +59,7 @@
   },
   "summary": "Cisco Catalyst SD-WAN Manager contains a hex encoding vulnerability that could allow an unauthenticated, remote attacker to access an affected system with privileges of the admin user due to improper handling of URI encoding in an HTTP request.",
   "cvss": 9.8,
-  "epss": 0.01279,
+  "epss": 0.44067,
   "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-09-30",

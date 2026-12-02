@@ -45,7 +45,7 @@
   },
   "summary": "Sangoma Switchvox contains a SQL injection vulnerability which allows an unauthenticated remote attacker to execute arbitrary SQL statements against the backend PostgreSQL database using a single crafted request, including database operations and remote code execution.",
   "cvss": 9.3,
-  "epss": 0.18979,
+  "epss": 0.43607,
   "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-09-02",

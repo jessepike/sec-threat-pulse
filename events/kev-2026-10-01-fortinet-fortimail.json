@@ -50,7 +50,7 @@
   },
   "summary": "Fortinet FortiMail contains a path traversal and an improper neutralization of NULL byte or NULL character vulnerability that may allow an unauthenticated attacker to write arbitrary files on the underlying system via crafted HTTP or HTTPS requests.",
   "cvss": 9.8,
-  "epss": 0.15652,
+  "epss": 0.48443,
   "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-10-01",

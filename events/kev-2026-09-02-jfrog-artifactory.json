@@ -45,7 +45,7 @@
   },
   "summary": "JFrog Artifactory contains an improper authentication vulnerability that under default configuration can allow an unauthenticated attacker with network access to obtain administrative privileges.",
   "cvss": 9.8,
-  "epss": 0.14372,
+  "epss": 0.89947,
   "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-09-02",

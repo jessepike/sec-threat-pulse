@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-01T03:59:13.188Z",
+  "at": "2026-12-02T00:03:04.168Z",
   "base": "https://securitythreatpulse.com",
   "metrics": {
     "live.sourcesOk": 30,
@@ -138,9 +138,9 @@
     "actNowEvents": 108,
     "agentTestsFailed": [
       {
-        "n": 21,
-        "question": "Is the clock dated and ordered (disclosure before first report before KEV listing)?",
-        "detail": "4 points, KEV before disclosure"
+        "n": 27,
+        "question": "Does list_events over MCP return the same Act now events as the API?",
+        "detail": "api 50, mcp 50"
       }
     ]
   },
