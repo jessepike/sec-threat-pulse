@@ -8,10 +8,15 @@
 //
 // Migrations must stay additive (add columns and tables, never drop or rename in the same release):
 // the previous deployment keeps serving until the new build goes live.
+//
+// When the database cannot be reached at all, the build goes on with a warning (see
+// db-unreachable.mjs): the cron routes apply any pending migration through ensureMigrated on their
+// first run after the database answers again. A migration that runs and fails still fails the build.
 import path from "node:path";
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import { migrate } from "drizzle-orm/neon-http/migrator";
+import { errorChain, isUnreachable } from "./db-unreachable.mjs";
 
 const url = process.env.DATABASE_URL;
 const force = process.argv.includes("--force");
@@ -28,6 +33,12 @@ try {
   await migrate(drizzle(neon(url)), { migrationsFolder: path.join(process.cwd(), "drizzle") });
   console.log(`db-migrate: migrations up to date (${Date.now() - started} ms)`);
 } catch (e) {
-  console.error(`db-migrate: failed: ${e instanceof Error ? e.message : String(e)}`);
+  const reason = errorChain(e).join(" Cause: ").replace(/postgres(?:ql)?:\/\/\S+/gi, "[connection string]");
+  if (isUnreachable(e)) {
+    console.warn(`db-migrate: WARNING: the database did not answer, building without migrating: ${reason}`);
+    console.warn("db-migrate: the next cron run applies any pending migration once the database is back");
+    process.exit(0);
+  }
+  console.error(`db-migrate: failed: ${reason}`);
   process.exit(1);
 }
