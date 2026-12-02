@@ -5,7 +5,7 @@ Status: live. Last revised Nov 9, 2026 (one scheduled run, probe-owned alerts).
 ## Data flow
 
 ```
-Vercel build: scripts/db-migrate.mjs applies pending Drizzle migrations (production only), then next build
+Vercel build: scripts/db-migrate.mjs applies pending Drizzle migrations (production only; skipped with a warning when the database does not answer, so a deploy can ship during an outage), then next build
 Vercel Cron (every 30 min) -> /api/cron/ingest  (CRON_SECRET), one invocation for the whole run
    picks sources whose interval has elapsed
    v

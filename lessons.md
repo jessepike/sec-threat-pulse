@@ -3,6 +3,10 @@
 Hot buffer. One line per insight, newest first. Keep the last 15 or so; promote lasting patterns
 into AGENTS.md or docs and drop them from here. Read at session start.
 
+## 2026-12-02
+
+- A Next build with an unreachable database still passes here because the public pages render on demand; only the pre-build migrate step needed the database. Test the build against a dead host before assuming an outage blocks deploys for a deep reason.
+
 ## 2026-12-01
 
 - CISA can list a flaw on KEV before its CVE record is published (GeoServer: KEV Nov 27, CVE record Nov 30). A check that assumes disclosure comes first fails on true data; check the clock's arithmetic, not the order, and say the gap in words on the page.
