@@ -5,6 +5,7 @@ Reviewers: C = Codex, S = Claude on sonnet, O = Claude on opus (adversarial), G 
 
 | Date | Item | Target metric | Before | After | Result | Reviewers | PR |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-02 | None: nothing in the coverage lane scored above 0.5; the seven source hosts are still refused | none | | | none | not run (no change) | |
 | 2026-11-30 | None: stopped at step 1, alert issues #77 and #78 open (site down since Nov 28) | none | | | stopped | not run (no change) | |
 | 2026-11-27 | None: nothing in the coverage lane scored above 0.5. Recheck of #60 (`cisa-ics`): gain holds | live.sourcesOk (recheck) | 30 | 30 | none | not run (no change) | |
 | 2026-11-25 | None: nothing in the coverage lane scored above 0.5 | none | | | none | not run (no change) | |
@@ -85,3 +86,12 @@ are still refused by the build container. GHSA through OSV still scores about 0.
 Nov 30, run 5. Stopped at step 1: alert issues #78 (site down since Nov 28, every database read
 fails) and #77 (agent test set, 29 of 33 failing as a result) are open. No scorecard, no recheck, no
 build. The daily routine owns the outage (PR #85). The next run proceeds once both alerts close.
+
+Dec 2, run 6. Gates clear: no PAUSE, no open improve pull request, and the only alert issue of the
+day (#89, a staged site-down drill) closed itself at 16:45 UTC. Live scorecard from the Dec 2 00:03
+UTC snapshot: `live.sourcesOk` 30, `repo.keylessSources` 30, `live.earlyActNowShare` 0,
+`live.agentTestsPassRate` 0.9697; backtest figures unchanged from the baseline. No kept row is due
+a recheck (none from Nov 24 to Nov 26). Nothing shipped. The owner chose on Dec 1 to allow the seven
+source hosts (ENISA, Palo Alto Networks, Fortinet, Cisco, cisa.gov, MSRC, Ivanti), but the build
+container still cannot reach any of them at 17:48 UTC, so the project's cloud environment does not
+list them yet. GHSA through OSV still scores about 0.4. Fourth `none` in the coverage lane.
