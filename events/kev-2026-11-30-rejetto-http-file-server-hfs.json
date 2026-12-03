@@ -3,12 +3,13 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-11-30-rejetto-http-file-server-hfs",
   "title": "Rejetto HTTP File Server (HFS): attackers can run their own code",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 141 days old, so many systems are likely still unpatched. The severity score is critical (9.3).",
-  "tier": "now",
-  "rankScore": 6,
+  "verdictReason": "Attacks are confirmed. The vulnerability is 142 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.3).",
+  "tier": "today",
+  "rankScore": 7,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 2 days old.",
+    "Ready-made attack tools are public.",
+    "The confirmation is 3 days old.",
     "3 products are affected."
   ],
   "rulesVersion": "v3",
@@ -71,14 +72,14 @@
   },
   "summary": "Rejetto HTTP File Server (HFS) contains a use of cryptographically weak pseudo-random number generator vulnerability that allows an unauthenticated remote attacker to recover the session-cookie signing key from predictable values in login responses, forge an administrator session cookie, and execute arbitrary code via the server_code configuration feature.",
   "cvss": 9.3,
-  "epss": 0.05981,
-  "exploitMaturity": "poc",
+  "epss": 0.06452,
+  "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-11-30",
   "kevDueDate": "2026-12-03",
   "firstSeenAt": "2026-11-30T00:00:00.000Z",
-  "updatedAt": "2026-12-02T00:00:54.796Z",
-  "newestEvidenceAt": "2026-12-01T23:30:51.897Z",
+  "updatedAt": "2026-12-03T00:00:53.871Z",
+  "newestEvidenceAt": "2026-12-03T01:07:12.875Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 3, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
     "disclosed": {
@@ -112,6 +113,18 @@
     "damage": 0
   },
   "evidence": [
+    {
+      "rung": "exploit_available",
+      "strength": "confirmed",
+      "title": "Nuclei scan template: Rejetto HFS 3.0.0 - 3.2.0 - Session Forgery via Predictable Signing Key",
+      "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-61500.yaml",
+      "publishedAt": null,
+      "source": {
+        "id": "nuclei",
+        "name": "nuclei-templates",
+        "attribution": "nuclei-templates (MIT, ProjectDiscovery)"
+      }
+    },
     {
       "rung": "talk",
       "strength": "reported",
@@ -173,5 +186,5 @@
       }
     }
   ],
-  "evidenceWithheld": 48
+  "evidenceWithheld": 78
 }

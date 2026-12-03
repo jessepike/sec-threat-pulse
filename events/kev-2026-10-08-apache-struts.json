@@ -12,7 +12,7 @@
   ],
   "rulesVersion": "v3",
   "ladder": {
-    "talk": "none",
+    "talk": "reported",
     "damage": "none",
     "attempts": "confirmed",
     "exposure": "none",
@@ -54,8 +54,8 @@
   "kevDateAdded": "2026-10-08",
   "kevDueDate": "2026-10-11",
   "firstSeenAt": "2026-10-08T00:00:00.000Z",
-  "updatedAt": "2026-11-08T16:37:40.566Z",
-  "newestEvidenceAt": "2026-10-24T23:23:07.941Z",
+  "updatedAt": "2026-12-02T07:00:20.138Z",
+  "newestEvidenceAt": "2026-12-02T06:30:20.387Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Oct 11, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
     "disclosed": {
@@ -87,7 +87,7 @@
     "daysToKev": 3817
   },
   "ladderSources": {
-    "talk": 0,
+    "talk": 1,
     "exposure": 0,
     "attempts": 2,
     "exploited": 2,
@@ -155,5 +155,5 @@
       }
     }
   ],
-  "evidenceWithheld": 0
+  "evidenceWithheld": 1
 }

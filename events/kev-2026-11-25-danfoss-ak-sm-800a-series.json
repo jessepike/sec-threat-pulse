@@ -5,10 +5,10 @@
   "verdict": "act_now",
   "verdictReason": "Attacks are confirmed. The severity score is critical (9.9).",
   "tier": "now",
-  "rankScore": 6,
+  "rankScore": 5,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 7 days old.",
+    "The confirmation is 8 days old.",
     "3 products are affected."
   ],
   "rulesVersion": "v3",
@@ -79,7 +79,7 @@
   "kevDateAdded": "2026-11-25",
   "kevDueDate": "2026-11-28",
   "firstSeenAt": "2026-11-25T00:00:00.000Z",
-  "updatedAt": "2026-12-02T00:00:54.796Z",
+  "updatedAt": "2026-12-03T00:00:53.871Z",
   "newestEvidenceAt": "2026-12-01T23:42:28.062Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Nov 28, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {

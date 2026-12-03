@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-02T00:03:04.168Z",
+  "at": "2026-12-03T05:19:59.212Z",
   "base": "https://securitythreatpulse.com",
   "metrics": {
     "live.sourcesOk": 30,
     "live.actNowRate": 1,
     "live.kevCalledBeforeShare": 0.037,
     "live.earlyActNowShare": 0,
-    "live.agentTestsPassRate": 0.9697
+    "live.agentTestsPassRate": 1
   },
   "detail": {
     "sources": [
@@ -136,13 +136,7 @@
       }
     ],
     "actNowEvents": 108,
-    "agentTestsFailed": [
-      {
-        "n": 27,
-        "question": "Does list_events over MCP return the same Act now events as the API?",
-        "detail": "api 50, mcp 50"
-      }
-    ]
+    "agentTestsFailed": []
   },
   "errors": []
 }

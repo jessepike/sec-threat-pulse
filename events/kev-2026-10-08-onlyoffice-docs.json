@@ -48,7 +48,7 @@
   },
   "summary": "ONLYOFFICE Docs contains a path traversal vulnerability that can occur when JWT is used, via a /.. sequence in an image upload parameter and could allow for remote code execution.",
   "cvss": 9.8,
-  "epss": 0.88598,
+  "epss": 0.88708,
   "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-10-08",

@@ -3,7 +3,7 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-11-03-wordpress-wordpress-core",
   "title": "WordPress Core: attackers can run their own code",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 31 days old, so many systems are likely still unpatched. Ready-made attack tools are public.",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 32 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The exploit prediction score is 57%.",
   "tier": "now",
   "rankScore": 4,
   "rankWhy": [
@@ -59,14 +59,14 @@
   },
   "summary": "WordPress WordPress Core contains a time-of-check time-of-use (TOCTOU) race condition vulnerability that could allow unauthenticated attackers to execute code on the server during the upgrade window. This is due to predictable, web-accessible staging paths used during full-package core upgrades.",
   "cvss": 8.1,
-  "epss": 0.08054,
+  "epss": 0.57072,
   "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-11-03",
   "kevDueDate": "2026-11-06",
   "firstSeenAt": "2026-11-03T00:00:00.000Z",
-  "updatedAt": "2026-12-02T00:00:54.796Z",
-  "newestEvidenceAt": "2026-12-02T00:00:38.672Z",
+  "updatedAt": "2026-12-03T00:00:53.871Z",
+  "newestEvidenceAt": "2026-12-02T15:30:55.101Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Nov 6, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
     "disclosed": {
@@ -189,5 +189,5 @@
       }
     }
   ],
-  "evidenceWithheld": 113
+  "evidenceWithheld": 114
 }
