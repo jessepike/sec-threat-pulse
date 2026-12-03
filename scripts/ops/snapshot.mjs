@@ -28,6 +28,9 @@ async function getJson(p) {
 
 const started = new Date();
 const status = await getJson("/status.json");
+// While the database is down the site serves the last snapshot. Copying that back would stamp old
+// data with a new date, so keep the last real snapshot instead.
+if (status.fallback) throw new Error(`The site is serving the snapshot from ${status.fallback.snapshotAt}; not taking a new one.`);
 const events = [];
 let apiVersion = null;
 let page = 1;

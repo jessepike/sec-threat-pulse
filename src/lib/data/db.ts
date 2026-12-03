@@ -39,7 +39,7 @@ function isoOrNull(d: Date | null | undefined): string | null {
   return d ? d.toISOString() : null;
 }
 
-function idsLabel(cves: string[]): string {
+export function idsLabel(cves: string[]): string {
   if (cves.length === 0) return "No CVE yet";
   if (cves.length === 1) return cves[0];
   if (cves.length === 2) return `${cves[0]} / -${cves[1].split("-").slice(2).join("-")}`;

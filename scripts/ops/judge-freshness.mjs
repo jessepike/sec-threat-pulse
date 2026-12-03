@@ -26,7 +26,9 @@ export function judgeFreshness(probe, now = new Date()) {
   if (!Number.isFinite(age) || age > STALE_AFTER_MS) {
     const mins = Number.isFinite(age) ? Math.round(age / 60_000) : null;
     const attempt = typeof body.lastAttemptAt === "string" ? ` The last attempt was ${body.lastAttemptAt}.` : "";
-    return { state: "stale", reason: `The last complete run was ${mins === null ? "at an unreadable time" : `${mins} minutes ago`} (${lastCompleteAt}); runs are due every 30 minutes.${attempt}`, lastCompleteAt };
+    // While the database is down the site serves its nightly snapshot and says why in the summary.
+    const said = body.fallback && typeof body.summary === "string" ? ` The site said: ${body.summary}` : "";
+    return { state: "stale", reason: `The last complete run was ${mins === null ? "at an unreadable time" : `${mins} minutes ago`} (${lastCompleteAt}); runs are due every 30 minutes.${attempt}${said}`, lastCompleteAt };
   }
   return { state: "ok", reason: "", lastCompleteAt };
 }

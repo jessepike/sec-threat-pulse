@@ -13,6 +13,8 @@ import { untrackedRungs } from "@/lib/ladder/coverage";
 import { EMPTY_LADDER, type Ladder } from "@/lib/ladder/types";
 import { computeClock, sourceCounts, type Clock } from "@/lib/ladder/clock";
 import { resolveAffectedProducts, type AffectedProduct } from "@/lib/products";
+import { loadSnapshot, loadSnapshotEvent, withFallback } from "@/lib/fallback/snapshot";
+import { snapshotApiBrief, snapshotApiEvents, snapshotCheckStack } from "@/lib/fallback/views";
 
 export const API_VERSION = "1";
 export const API_PAGE_SIZE = 50;
@@ -198,8 +200,47 @@ export function parseApiFilters(sp: URLSearchParams): { filters: ApiListFilters 
   return { filters: { verdict: parseApiVerdict(verdictRaw), page, product, cve, since } };
 }
 
-/** Events in display order (verdict, then newest evidence), narrowed by the filters. */
-export async function apiEvents(opts: ApiListFilters): Promise<{ total: number; page: number; pages: number; events: ApiEventSummary[] } | null> {
+export interface ApiEventList {
+  total: number;
+  page: number;
+  pages: number;
+  events: ApiEventSummary[];
+  /** Set when the database did not answer and the list comes from the nightly snapshot taken at this time. */
+  snapshotAt?: string;
+}
+
+/** Events in display order (verdict, then newest evidence), narrowed by the filters. Falls back to the nightly snapshot. */
+export function apiEvents(opts: ApiListFilters): Promise<ApiEventList | null> {
+  return withFallback("api events", () => liveApiEvents(opts), async () => {
+    const snap = await loadSnapshot();
+    return { ...snapshotApiEvents(snap.events, opts, API_PAGE_SIZE), snapshotAt: snap.snapshotAt };
+  });
+}
+
+/** Every visible event as a summary, in display order, for the bulk export. */
+export function apiAllEvents(): Promise<ApiEventSummary[] | null> {
+  return withFallback("api export", liveApiAllEvents, async () => (await loadSnapshot()).events);
+}
+
+/** The week's short list: the same top five and sentence the home page shows. */
+export function apiBrief(now: Date = new Date()): Promise<ApiBrief | null> {
+  return withFallback("api brief", () => liveApiBrief(now), async () => {
+    const snap = await loadSnapshot();
+    return { ...snapshotApiBrief(snap.events, { week: weekStartIso(now), weekOf: weekOfLabel(now), rulesVersion: snap.rulesVersion ?? CURRENT_RULES_VERSION }), snapshotAt: snap.snapshotAt };
+  });
+}
+
+/** For each vendor or product in a stack, the Act now and Watch events that name it. */
+export function apiCheckStack(products: string[]): Promise<{ results: ApiStackHit[]; actNowTotal: number } | null> {
+  return withFallback("api check stack", () => liveApiCheckStack(products), async () => snapshotCheckStack((await loadSnapshot()).events, products, STACK_MAX_MATCHES));
+}
+
+/** One event with its evidence. False when no visible event has the id. */
+export function apiEvent(id: string): Promise<ApiEventDetail | null | false> {
+  return withFallback("api event", () => liveApiEvent(id), async () => (await loadSnapshotEvent(id)) ?? false);
+}
+
+async function liveApiEvents(opts: ApiListFilters): Promise<ApiEventList | null> {
   const db = getDb();
   if (!db) return null;
   let recs = (await loadRecords(db)).filter((r) => !opts.verdict || r.verdict === opts.verdict);
@@ -220,8 +261,7 @@ export async function apiEvents(opts: ApiListFilters): Promise<{ total: number; 
   return { total: recs.length, page, pages, events: slice.map((r) => toSummary(r, facts.get(r.e.id)!)) };
 }
 
-/** Every visible event as a summary, in display order, for the bulk export. */
-export async function apiAllEvents(): Promise<ApiEventSummary[] | null> {
+async function liveApiAllEvents(): Promise<ApiEventSummary[] | null> {
   const db = getDb();
   if (!db) return null;
   const recs = await loadRecords(db);
@@ -246,10 +286,11 @@ export interface ApiBrief {
   actNowRecent: number;
   /** Up to five, in rank order (verdict, tier, score, newest evidence). Never padded with Watch. */
   top: ApiBriefItem[];
+  /** Set when the database did not answer and the brief comes from the nightly snapshot taken at this time. */
+  snapshotAt?: string;
 }
 
-/** The week's short list: the same top five and sentence the home page shows. */
-export async function apiBrief(now: Date = new Date()): Promise<ApiBrief | null> {
+async function liveApiBrief(now: Date): Promise<ApiBrief | null> {
   const db = getDb();
   if (!db) return null;
   const all = await loadRecords(db);
@@ -292,8 +333,7 @@ export function parseStack(raw: string | null): string[] | null {
   return [...new Set(items.map((x) => x.toLowerCase()))];
 }
 
-/** For each vendor or product in a stack, the Act now and Watch events that name it. */
-export async function apiCheckStack(products: string[]): Promise<{ results: ApiStackHit[]; actNowTotal: number } | null> {
+async function liveApiCheckStack(products: string[]): Promise<{ results: ApiStackHit[]; actNowTotal: number } | null> {
   const db = getDb();
   if (!db) return null;
   const recs = (await loadRecords(db)).filter((r) => r.verdict === "act_now" || r.verdict === "watch");
@@ -316,7 +356,7 @@ export async function apiCheckStack(products: string[]): Promise<{ results: ApiS
 }
 
 /** One event with its evidence, minus sources we may not re-serve. */
-export async function apiEvent(id: string): Promise<ApiEventDetail | null | false> {
+async function liveApiEvent(id: string): Promise<ApiEventDetail | null | false> {
   const db = getDb();
   if (!db) return null;
   const rec = (await loadRecords(db)).find((r) => r.e.id === id);
