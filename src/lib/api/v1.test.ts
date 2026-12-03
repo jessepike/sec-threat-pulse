@@ -48,7 +48,7 @@ describe("OpenAPI document", () => {
     const sample: Record<keyof ApiEventSummary, true> = {
       id: true, url: true, title: true, verdict: true, verdictReason: true, tier: true, rankScore: true, rankWhy: true, rulesVersion: true, ladder: true, untrackedRungs: true, cves: true, vendor: true, product: true,
       affectedProducts: true, category: true, summary: true, cvss: true, epss: true, exploitMaturity: true, kevListed: true, kevDateAdded: true, kevDueDate: true,
-      firstSeenAt: true, updatedAt: true, newestEvidenceAt: true,
+      firstSeenAt: true, updatedAt: true, newestEvidenceAt: true, lastSignalAt: true,
     };
     expect([...EVENT_REQUIRED_FIELDS].sort()).toEqual(Object.keys(sample).sort());
     const doc = openApiDocument();

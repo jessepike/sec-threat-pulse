@@ -47,6 +47,16 @@ describe("snapshot views", () => {
     expect(h.weekLine).toMatch(/need action now|needs action now/);
   });
 
+  it("uses the attack-signal time for the 30-day Act now window when the snapshot has it", () => {
+    const old = { ...events[0], lastSignalAt: "2026-09-01T00:00:00Z" };
+    const recent = { ...events[1], lastSignalAt: "2026-11-30T00:00:00Z" };
+    const none = { ...events[2], lastSignalAt: null };
+    const ids = snapshotHome([old, recent, none], NOW).top.map((t) => t.row.id);
+    expect(ids).toEqual([recent.id]);
+    // Older snapshots without the field fall back to the newest evidence.
+    expect(snapshotHome(events.slice(0, 3), NOW).top).toHaveLength(3);
+  });
+
   it("pages and filters the events index", () => {
     const p = snapshotEventsPage(events, "watch", 1);
     expect(p.total).toBe(3);

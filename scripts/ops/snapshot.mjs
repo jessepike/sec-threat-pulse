@@ -48,6 +48,7 @@ if (events.length === 0) throw new Error("The API listed no events; not publishi
 const details = [];
 for (const e of events) {
   const d = await getJson(`/api/v1/events/${encodeURIComponent(e.id)}`);
+  if (d.snapshotAt || d.event?.snapshotAt) throw new Error(`The API served event ${e.id} from the snapshot; not taking a new one.`);
   details.push(d.event ?? d);
 }
 

@@ -6,6 +6,7 @@ import { untrackedNote } from "@/lib/ladder/coverage";
 import { normKey, productLabel, vendorName } from "@/lib/products";
 import { asDisplayDate, clockView, collapseTimeline, countVerdicts, defaultQuestion, exploitCodeLabel, firstSentence, idsLabel, recMatchesProduct, starterQuestions } from "@/lib/data/db";
 import { homeSelection, paginateListed, type Listable } from "@/lib/data/listing";
+import { isoDayPT } from "@/lib/data/format";
 import { RUNG_SHORT, topConfirmed } from "@/lib/data/sample";
 import { topFive, weekLine } from "@/lib/data/top";
 import type { VendorItem } from "@/lib/data/vendors";
@@ -31,7 +32,18 @@ const productFields = (s: ApiEventSummary) => ({ vendor: s.vendor, product: s.pr
 /** The ordering facts the list helpers sort and select by. The snapshot has no report counts, so early events count as reported twice. */
 export function listableOf(s: ApiEventSummary): Listable & { s: ApiEventSummary } {
   const at = Date.parse(s.newestEvidenceAt);
-  return { s, id: s.id, verdict: s.verdict, evidenceAt: Number.isFinite(at) ? at : Date.parse(s.updatedAt), reports: 2, tier: asTier(s) ?? null, rankScore: s.rankScore };
+  // Snapshots from Dec 3, 2026 on carry the attack-signal time; older ones fall back to the newest evidence.
+  const signal = s.lastSignalAt ? Date.parse(s.lastSignalAt) : NaN;
+  return {
+    s,
+    id: s.id,
+    verdict: s.verdict,
+    evidenceAt: Number.isFinite(at) ? at : Date.parse(s.updatedAt),
+    ...(s.lastSignalAt !== undefined ? { signalAt: Number.isFinite(signal) ? signal : 0 } : {}),
+    reports: 2,
+    tier: asTier(s) ?? null,
+    rankScore: s.rankScore,
+  };
 }
 
 /** A list row, as the live lists build it, minus the NEW and CHANGED marks the snapshot cannot know. */
@@ -52,6 +64,7 @@ export function summaryToRow(s: ApiEventSummary): EventRow {
     tier: asTier(s),
     ladder,
     topConfirmed: topConfirmed(ladder),
+    ...(s.lastSignalAt ? { lastSignal: isoDayPT(new Date(s.lastSignalAt)) } : {}),
   };
 }
 

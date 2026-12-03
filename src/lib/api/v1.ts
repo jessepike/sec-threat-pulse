@@ -66,6 +66,8 @@ export interface ApiEventSummary {
   firstSeenAt: string;
   updatedAt: string;
   newestEvidenceAt: string;
+  /** Newest dated report of attacks, exploitation or damage, when there is one. The home list and brief use it for "under attack in the last 30 days". */
+  lastSignalAt: string | null;
 }
 
 /** Facts per event that the summary needs beyond the events row. */
@@ -94,6 +96,8 @@ export interface ApiEventDetail extends ApiEventSummary {
   ladderSources: Record<string, number>;
   evidence: ApiEvidence[];
   evidenceWithheld: number;
+  /** Set when the database did not answer and the event comes from the nightly snapshot taken at this time. */
+  snapshotAt?: string;
 }
 
 const asLadder = (l: Record<string, string>): Ladder => ({ ...EMPTY_LADDER, ...(l as Partial<Ladder>) });
@@ -127,6 +131,7 @@ function toSummary(r: Rec, f: SummaryFacts): ApiEventSummary {
     firstSeenAt: e.firstSeenAt.toISOString(),
     updatedAt: e.updatedAt.toISOString(),
     newestEvidenceAt: new Date(r.evidenceAt).toISOString(),
+    lastSignalAt: r.signalAt !== undefined ? new Date(r.signalAt).toISOString() : null,
   };
 }
 
@@ -237,7 +242,10 @@ export function apiCheckStack(products: string[]): Promise<{ results: ApiStackHi
 
 /** One event with its evidence. False when no visible event has the id. */
 export function apiEvent(id: string): Promise<ApiEventDetail | null | false> {
-  return withFallback("api event", () => liveApiEvent(id), async () => (await loadSnapshotEvent(id)) ?? false);
+  return withFallback("api event", () => liveApiEvent(id), async () => {
+    const [detail, snap] = await Promise.all([loadSnapshotEvent(id), loadSnapshot()]);
+    return detail ? { ...detail, snapshotAt: snap.snapshotAt } : false;
+  });
 }
 
 async function liveApiEvents(opts: ApiListFilters): Promise<ApiEventList | null> {
