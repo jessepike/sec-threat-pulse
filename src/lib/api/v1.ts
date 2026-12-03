@@ -239,8 +239,12 @@ export function apiBrief(now: Date = new Date()): Promise<ApiBrief | null> {
 }
 
 /** For each vendor or product in a stack, the Act now and Watch events that name it. */
-export function apiCheckStack(products: string[]): Promise<{ results: ApiStackHit[]; actNowTotal: number } | null> {
-  return withFallback("api check stack", () => liveApiCheckStack(products), async () => snapshotCheckStack((await loadSnapshot()).events, products, STACK_MAX_MATCHES));
+export function apiCheckStack(products: string[]): Promise<{ results: ApiStackHit[]; actNowTotal: number; snapshotAt?: string } | null> {
+  return withFallback("api check stack", () => liveApiCheckStack(products), async () => {
+    const snap = await loadSnapshot();
+    // snapshotAt says the answer comes from the nightly snapshot, so an old empty result is not read as current.
+    return { ...snapshotCheckStack(snap.events, products, STACK_MAX_MATCHES), snapshotAt: snap.snapshotAt };
+  });
 }
 
 /** One event with its evidence. False when no visible event has the id. */
