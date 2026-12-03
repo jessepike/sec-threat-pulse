@@ -30,7 +30,16 @@ export async function GET(_req: Request, ctx: { params: Promise<{ file: string }
       { status: 404, headers: API_HEADERS },
     );
   }
-  const events = await cached();
+  const events = await cached().catch((e) => {
+    console.error("[stp] export: the database read failed.", e);
+    return undefined;
+  });
+  if (events === undefined) {
+    return Response.json(
+      { error: `Today's export is not available while the database is not answering. The last nightly snapshot is on the data branch: ${SNAPSHOT_URL}`, snapshot: SNAPSHOT_URL },
+      { status: 503, headers: { ...API_HEADERS, "Retry-After": "1800" } },
+    );
+  }
   if (!events) return Response.json({ error: "Data is not available right now." }, { status: 503, headers: API_HEADERS });
   const common = { "Cache-Control": API_HEADERS["Cache-Control"], "Access-Control-Allow-Origin": "*", "X-Robots-Tag": "noindex", Link: LICENSE_LINK_HEADER, "Content-Disposition": `attachment; filename="${file}"` };
   if (name.format === "csv") {

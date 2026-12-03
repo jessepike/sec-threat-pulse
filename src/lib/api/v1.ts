@@ -222,9 +222,12 @@ export function apiEvents(opts: ApiListFilters): Promise<ApiEventList | null> {
   });
 }
 
-/** Every visible event as a summary, in display order, for the bulk export. */
+/**
+ * Every visible event as a summary, in display order, for the bulk export. No snapshot fallback:
+ * a dated export must be that day's data, so during an outage the route points to the snapshot itself.
+ */
 export function apiAllEvents(): Promise<ApiEventSummary[] | null> {
-  return withFallback("api export", liveApiAllEvents, async () => (await loadSnapshot()).events);
+  return liveApiAllEvents();
 }
 
 /** The week's short list: the same top five and sentence the home page shows. */
