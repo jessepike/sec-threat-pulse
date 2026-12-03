@@ -33,6 +33,13 @@ describe("snapshot views", () => {
     expect(v.roles).toEqual([]);
   });
 
+  it("keeps the claimed-only label for exploit code", () => {
+    const claimed = { ...event, exploitMaturity: "poc" as const, clock: { ...event.clock, exploitCode: undefined }, evidence: [...event.evidence.filter((x) => x.rung !== "exploit_available"), { rung: "exploit_available", strength: "claimed", title: "PoC repo", url: "https://github.com/x/y", publishedAt: null, source: { id: "github-poc", name: "GitHub", attribution: null } }] };
+    const v = detailToView(claimed as ApiEventDetail);
+    expect(v.facts.find((f) => f.label === "EXPLOIT CODE")?.value).toMatch(/CLAIMED/);
+    expect(v.clock?.points.find((p) => p.key === "exploitCode")?.pending).toBe("CLAIMED");
+  });
+
   it("selects the home list and ranks Act now first", () => {
     const h = snapshotHome(events, NOW);
     expect(h.counts).toEqual({ act_now: 3, watch: 3, low: 0, total: 6 });

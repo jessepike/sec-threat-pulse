@@ -107,7 +107,10 @@ export function detailToView(d: ApiEventDetail): EventView {
   const top = topConfirmed(row.ladder);
   const clock = d.clock ? clockView(d.clock) : undefined;
   const exploitPoint = clock?.points.find((p) => p.key === "exploitCode");
-  if (exploitPoint && !exploitPoint.date && d.exploitMaturity && d.exploitMaturity !== "none") exploitPoint.pending = "DATE UNKNOWN";
+  // Exploit code known only from an unverified claim has no date; say so in both places, as the live page does.
+  const exploitObs = evidence.filter((x) => x.rung === "exploit_available");
+  const claimedOnly = exploitObs.length > 0 && exploitObs.every((x) => x.strength === "claimed");
+  if (exploitPoint && !exploitPoint.date && d.exploitMaturity && d.exploitMaturity !== "none") exploitPoint.pending = claimedOnly ? "CLAIMED" : "DATE UNKNOWN";
   return {
     ...row,
     cves: d.cves ?? [],
@@ -119,7 +122,7 @@ export function detailToView(d: ApiEventDetail): EventView {
     facts: [
       { label: "HIGHEST CONFIRMED RUNG", value: top ? RUNG_SHORT[top] : "NOTHING YET" },
       { label: "CISA KEV", value: d.kevListed ? "LISTED" : "NOT YET" },
-      { label: "EXPLOIT CODE", value: exploitCodeLabel(d.exploitMaturity, false) },
+      { label: "EXPLOIT CODE", value: exploitCodeLabel(d.exploitMaturity, claimedOnly) },
     ],
     rungs,
     clock,

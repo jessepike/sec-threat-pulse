@@ -37,6 +37,7 @@ let page = 1;
 let pages = 1;
 do {
   const d = await getJson(`/api/v1/events?page=${page}`);
+  if (d.snapshotAt) throw new Error(`The API is serving the snapshot from ${d.snapshotAt}; not taking a new one.`);
   apiVersion = d.apiVersion ?? apiVersion;
   pages = d.pages ?? 1;
   events.push(...(d.events ?? []));
