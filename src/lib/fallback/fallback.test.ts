@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ApiEventDetail, ApiEventSummary } from "@/lib/api/v1";
 import { snapshotHealth } from "@/lib/api/health";
@@ -111,14 +112,19 @@ describe("snapshot health", () => {
 describe("snapshot loader", () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  const serve = (files: Record<string, unknown>) =>
+  /** Serves the files as GitHub would, with a manifest of their hashes unless `manifestOf` says otherwise. */
+  const serve = (files: Record<string, unknown>, manifestOf: Record<string, unknown> = files) => {
+    const text = (v: unknown) => `${JSON.stringify(v, null, 2)}\n`;
+    const manifest = { files: Object.fromEntries(Object.entries(manifestOf).map(([k, v]) => [k, { sha256: createHash("sha256").update(text(v)).digest("hex") }])) };
+    const all: Record<string, unknown> = { ...files, "manifest.json": manifest };
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string) => {
-        const key = Object.keys(files).find((k) => url.endsWith(`/${k}`));
-        return key ? new Response(JSON.stringify(files[key])) : new Response("missing", { status: 404 });
+        const key = Object.keys(all).find((k) => url.endsWith(`/${k}`));
+        return key ? new Response(text(all[key])) : new Response("missing", { status: 404 });
       }),
     );
+  };
 
   it("reads the list, the status and one event", async () => {
     serve({ "events.json": list, "status.json": status, [`events/${event.id}.json`]: event });
@@ -126,9 +132,21 @@ describe("snapshot loader", () => {
     expect(s.snapshotAt).toBe(list.snapshotAt);
     expect(s.events).toHaveLength(6);
     expect(s.status?.lastCompleteAt).toBe(status.lastCompleteAt);
-    expect((await loadSnapshotEvent(event.id))?.id).toBe(event.id);
-    expect(await loadSnapshotEvent("no-such-event")).toBeNull();
-    expect(await loadSnapshotEvent("../events")).toBeNull();
+    expect((await loadSnapshotEvent(event.id, s))?.id).toBe(event.id);
+    expect(await loadSnapshotEvent("no-such-event", s)).toBeNull();
+    expect(await loadSnapshotEvent("../events", s)).toBeNull();
+  });
+
+  it("never pairs an event file from another night with the list", async () => {
+    const tonight = { "events.json": list, "status.json": status, [`events/${event.id}.json`]: event };
+    serve({ ...tonight, [`events/${event.id}.json`]: { ...event, verdict: "watch" } }, tonight);
+    const s = await loadSnapshot();
+    expect(await loadSnapshotEvent(event.id, s)).toBeNull();
+  });
+
+  it("refuses a list that does not match its manifest", async () => {
+    serve({ "events.json": list }, { "events.json": { ...list, snapshotAt: "2026-11-01T00:00:00Z" } });
+    await expect(loadSnapshot()).rejects.toThrow(/manifest/);
   });
 
   it("refuses an empty snapshot", async () => {

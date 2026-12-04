@@ -250,7 +250,8 @@ export function apiCheckStack(products: string[]): Promise<{ results: ApiStackHi
 /** One event with its evidence. False when no visible event has the id. */
 export function apiEvent(id: string): Promise<ApiEventDetail | null | false> {
   return withFallback("api event", () => liveApiEvent(id), async () => {
-    const [detail, snap] = await Promise.all([loadSnapshotEvent(id), loadSnapshot()]);
+    const snap = await loadSnapshot();
+    const detail = await loadSnapshotEvent(id, snap);
     return detail ? { ...detail, snapshotAt: snap.snapshotAt } : false;
   });
 }

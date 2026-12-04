@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import type { ApiEventDetail, ApiEventSummary } from "@/lib/api/v1";
 
 /**
@@ -25,32 +26,71 @@ export interface Snapshot {
   rulesVersion: string | null;
   events: ApiEventSummary[];
   status: SnapshotStatus | null;
+  /** SHA-256 of every file in this snapshot, from its manifest, so each event file can be checked against the same night. */
+  hashes: Record<string, string>;
 }
 
-async function getJson<T>(path: string): Promise<T | null> {
+interface Manifest {
+  snapshotAt?: string;
+  files?: Record<string, { sha256?: string }>;
+}
+
+const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
+
+async function getText(path: string, fresh = false): Promise<string | null> {
   const res = await fetch(`${SNAPSHOT_BASE}/${path}`, {
     headers: { "user-agent": UA, accept: "application/json" },
-    next: { revalidate: SNAPSHOT_REVALIDATE, tags: ["stp-snapshot"] },
+    ...(fresh ? { cache: "no-store" as const } : { next: { revalidate: SNAPSHOT_REVALIDATE, tags: ["stp-snapshot"] } }),
   });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`The snapshot file ${path} answered ${res.status}`);
-  return (await res.json()) as T;
+  return res.text();
 }
 
-/** Every event in the last nightly snapshot, in the API's display order. */
+/**
+ * Files are cached one by one, so a cached copy can be from an earlier night than its neighbours.
+ * Each file is checked against the manifest's SHA-256; a mismatch is read again uncached.
+ */
+async function readChecked(path: string, hashes: Record<string, string>): Promise<string | null> {
+  const want = hashes[path];
+  if (!want) return null;
+  for (const fresh of [false, true]) {
+    const text = await getText(path, fresh);
+    if (text !== null && sha256(text) === want) return text;
+  }
+  return null;
+}
+
+async function readManifest(fresh: boolean): Promise<Record<string, string>> {
+  const text = await getText("manifest.json", fresh);
+  const m = text ? (JSON.parse(text) as Manifest) : null;
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(m?.files ?? {})) if (typeof v?.sha256 === "string") out[k] = v.sha256;
+  return out;
+}
+
+/** Every event in the last nightly snapshot, in the API's display order. The list matches its manifest. */
 export async function loadSnapshot(): Promise<Snapshot> {
-  const [list, status] = await Promise.all([
-    getJson<{ snapshotAt?: string; rulesVersion?: string | null; events?: ApiEventSummary[] }>("events.json"),
-    getJson<SnapshotStatus>("status.json").catch(() => null),
-  ]);
-  if (!list?.snapshotAt || !Array.isArray(list.events) || list.events.length === 0) throw new Error("The snapshot has no events.");
-  return { snapshotAt: list.snapshotAt, rulesVersion: list.rulesVersion ?? null, events: list.events, status };
+  let hashes = await readManifest(false);
+  let listText = await readChecked("events.json", hashes);
+  if (listText === null) {
+    // The cached manifest can be the older one: read it again uncached and check once more.
+    hashes = await readManifest(true);
+    listText = await readChecked("events.json", hashes);
+  }
+  if (listText === null) throw new Error("The snapshot list does not match its manifest.");
+  const list = JSON.parse(listText) as { snapshotAt?: string; rulesVersion?: string | null; events?: ApiEventSummary[] };
+  if (!list.snapshotAt || !Array.isArray(list.events) || list.events.length === 0) throw new Error("The snapshot has no events.");
+  const statusText = await readChecked("status.json", hashes).catch(() => null);
+  const status = statusText ? (JSON.parse(statusText) as SnapshotStatus) : null;
+  return { snapshotAt: list.snapshotAt, rulesVersion: list.rulesVersion ?? null, events: list.events, status, hashes };
 }
 
-/** One event with its evidence from the snapshot, or null when the snapshot does not have it. */
-export async function loadSnapshotEvent(id: string): Promise<ApiEventDetail | null> {
+/** One event with its evidence from the same snapshot as `snap`, or null when that snapshot does not have it. */
+export async function loadSnapshotEvent(id: string, snap: Snapshot): Promise<ApiEventDetail | null> {
   if (!EVENT_ID_RE.test(id)) return null;
-  return getJson<ApiEventDetail>(`events/${encodeURIComponent(id)}.json`);
+  const text = await readChecked(`events/${id}.json`, snap.hashes);
+  return text ? (JSON.parse(text) as ApiEventDetail) : null;
 }
 
 /**

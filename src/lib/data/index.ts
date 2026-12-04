@@ -209,7 +209,8 @@ export async function getEvent(id: string): Promise<{ event: EventView; status: 
       return event ? { event, status } : null;
     },
     async () => {
-      const [detail, snap] = await Promise.all([loadSnapshotEvent(id), loadSnapshot()]);
+      const snap = await loadSnapshot();
+      const detail = await loadSnapshotEvent(id, snap);
       return detail ? { event: detailToView(detail), status: snapshotStatus(snap) } : null;
     },
   );
