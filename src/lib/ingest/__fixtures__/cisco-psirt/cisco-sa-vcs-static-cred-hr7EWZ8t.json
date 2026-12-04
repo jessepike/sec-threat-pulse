@@ -1,0 +1,66 @@
+{
+ "document": {
+  "title": "Cisco Expressway Series Remote Code Execution Vulnerability",
+  "category": "csaf_security_advisory",
+  "notes": [
+   {
+    "category": "summary",
+    "title": "Summary",
+    "text": "A vulnerability in the database service feature of Cisco Expressway Series could allow an unauthenticated, remote attacker with network access to a Cisco Expressway device to execute arbitrary operating system commands as root.\r\n\r\nThis vulnerability is due to the use of persistent cookies. Additionally, there is insufficient validation of client certificates when the TLS Verify Mode is set to Enab"
+   },
+   {
+    "category": "general",
+    "title": "Exploitation and Public Announcements",
+    "text": "In November 2026, this vulnerability was added to the Known Exploited Vulnerability (KEV) database of the U.S. Cybersecurity and Infrastructure Security Agency (CISA). Cisco continues to strongly recommend that customers upgrade to a fixed software release to remediate this vulnerability."
+   }
+  ],
+  "references": [
+   {
+    "category": "self",
+    "summary": "Cisco Expressway Series Remote Code Execution Vulnerability",
+    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-vcs-static-cred-hr7EWZ8t"
+   }
+  ],
+  "tracking": {
+   "id": "cisco-sa-vcs-static-cred-hr7EWZ8t",
+   "initial_release_date": "2026-10-21T16:00:00+00:00",
+   "current_release_date": "2026-11-23T15:51:28+00:00",
+   "revision_history": [
+    {
+     "date": "2026-10-21T16:00:00+00:00",
+     "number": "1.0.0",
+     "summary": "Initial public release."
+    },
+    {
+     "date": "2026-11-23T15:51:28+00:00",
+     "number": "1.1.0",
+     "summary": "Updated to state that this vulnerability was added to the CISA KEV. Cisco does not have direct evidence of active exploitation."
+    }
+   ]
+  }
+ },
+ "product_tree": {
+  "branches": [
+   {
+    "category": "vendor",
+    "name": "Cisco",
+    "branches": [
+     {
+      "category": "product_family",
+      "name": "Cisco TelePresence Video Communication Server (VCS) Expressway"
+     },
+     {
+      "category": "product_name",
+      "name": "Cisco Expressway Series"
+     }
+    ]
+   }
+  ]
+ },
+ "vulnerabilities": [
+  {
+   "cve": "CVE-2026-76466",
+   "title": "Cisco Expressway Series Remote Code Execution Vulnerability"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "document": {
+  "title": "Cisco Secure Firewall Adaptive Security Appliance Software and Secure Firewall Threat Defense Software VPN Web Server Remote Code Execution Vulnerability",
+  "category": "csaf_security_advisory",
+  "notes": [
+   {
+    "category": "summary",
+    "title": "Summary",
+    "text": "Update: On November 5, 2025, Cisco became aware of a new attack variant against devices running Cisco Secure ASA Software or Cisco Secure FTD Software releases that are affected by CVE-2025-20333 and CVE-2025-20362. This attack can cause unpatched devices to unexpectedly reload, leading to denial of service (DoS) conditions. Cisco strongly recommends that all customers upgrade to the fixed softwar"
+   },
+   {
+    "category": "general",
+    "title": "Exploitation and Public Announcements",
+    "text": "The Cisco Product Security Incident Response Team (PSIRT) is aware of attempted exploitation of this vulnerability. Cisco continues to strongly recommend that customers upgrade to a fixed software release to remediate this vulnerability."
+   }
+  ],
+  "references": [
+   {
+    "category": "self",
+    "summary": "Cisco Secure Firewall Adaptive Security Appliance Software and Secure Firewall Threat Defense Software VPN Web Server Remote Code Execution Vulnerability",
+    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-webvpn-z5xP8EUB"
+   }
+  ],
+  "tracking": {
+   "id": "cisco-sa-asaftd-webvpn-z5xP8EUB",
+   "initial_release_date": "2025-09-25T16:00:00+00:00",
+   "current_release_date": "2025-11-06T15:50:54+00:00",
+   "revision_history": [
+    {
+     "date": "2025-09-25T16:00:00+00:00",
+     "number": "1.0.0",
+     "summary": "Initial public release."
+    },
+    {
+     "date": "2025-11-05T20:56:03+00:00",
+     "number": "2.0.0",
+     "summary": "Added information about a new attack variant."
+    },
+    {
+     "date": "2025-11-06T15:50:54+00:00",
+     "number": "2.1.0",
+     "summary": "Fixed the Cisco Software Checker template. Added information on first fixed releases for Cisco Secure Firewall ASA Software releases 9.12 and 9.14."
+    }
+   ]
+  }
+ },
+ "product_tree": {
+  "branches": [
+   {
+    "category": "vendor",
+    "name": "Cisco",
+    "branches": [
+     {
+      "category": "product_family",
+      "name": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software"
+     },
+     {
+      "category": "product_family",
+      "name": "Cisco Secure Firewall Threat Defense (FTD) Software"
+     }
+    ]
+   }
+  ]
+ },
+ "vulnerabilities": [
+  {
+   "cve": "CVE-2025-20333",
+   "title": "Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software WebVPN Vulnerability"
+  }
+ ]
+}

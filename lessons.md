@@ -33,6 +33,10 @@ into AGENTS.md or docs and drop them from here. Read at session start.
 
 - The cloud container's proxy refuses cisa.gov and ENISA, but raw.githubusercontent.com and partial git clones of public repos work. Prefer sources that publish to GitHub (CISA's CSAF repo) when the fixture has to be recorded from the container.
 
+## 2026-12-04
+
+- A vendor's machine-readable feed can be off limits while its HTML is not: Palo Alto Networks' robots.txt disallows `/json`, the only place its exploitation text lives. Read robots.txt before building on an endpoint, and in a vendor's note, check "attempts" before "exploitation": "aware of exploitation attempts" also matches "aware of exploitation".
+
 ## 2026-11-14
 
 - A loop that grades its own work needs an instrument it cannot change in the same run. The improve loop's scorecard, keep rule and tier check are tier 2 files, and model reviewers are only independent when they see different inputs: nine same-style judges are worth about two votes.

@@ -2,11 +2,13 @@
 
 Updated Dec 4, 2026, 12:35 UTC. The site is healthy. The Nov 28 outage was the Neon free plan's monthly compute hours running out; it ended at the Dec 1 reset.
 
-**Now.** Rules v3 is live. Waves 0 to 3 are built and Wave 4 prep is merged; the repo is public and indexing is on. One scheduled run every 30 minutes ingests and then rebuilds events. The outside probe owns every alert issue. A smoke test runs after each production deployment. 30 of 31 sources are current; VulnCheck KEV has no key and is skipped. 166 events (110 Act now, 56 Watch, 0 Low) at the Dec 4 06:09 UTC snapshot.
+**Now.** Rules v3 is live. Waves 0 to 3 are built and Wave 4 prep is merged; the repo is public and indexing is on. One scheduled run every 30 minutes ingests and then rebuilds events. The outside probe owns every alert issue. A smoke test runs after each production deployment. 31 of 32 sources are current with Cisco PSIRT added Dec 4; VulnCheck KEV has no key and is skipped. 166 events (110 Act now, 56 Watch, 0 Low) at the Dec 4 06:09 UTC snapshot.
 
 **Waiting on the owner.** Merging #91, the read-only fallback that serves the nightly snapshot when Neon does not answer (the owner chose it over a paid Neon plan on Dec 2; green, the merge needs the owner). The first local backup (`npm run backup:local` needs `DATABASE_URL` in `.env.local`; the address has to come from the Vercel Storage page). Turning off Vercel Agent review. MCP registry publish, the CIRCL email, and the ransomware.live and Shadowserver forms.
 
 **Next.** BACKLOG "Survive a database outage": #91 covers the read-only fallback; watching Neon compute hours before they run out is still open. A scheduled backup once the owner picks a place for it. Routine-drafted write-ups and the blind scorer review from Wave 3. More keyless sources and the next rules version from Wave 2.
+
+**Dec 4 improve loop.** Shipped `cisco-psirt` (#94): Cisco's own statements that a flaw is exploited (rung 4) or that it saw attempts (rung 3), from its advisory CSAF files. Keyless sources 30 to 31. A live read found 4 vendor-confirmed exploitations. Recheck of `live.sourcesOk` and `live.earlyActNowShare` on Dec 11.
 
 **Dec 4 daily routine.** No feedback or alert issues open. Merged yesterday's routine pull request (#92); its production deploy passed the smoke test (`6a95866`). `/status.json` at the 06:09 UTC snapshot: ok, 30 of 31 sources ok (VulnCheck unconfigured), 166 events (110 Act now, 56 Watch, 0 Low). The agent test set passed at 06:00 and 10:38 UTC. The nightly snapshot wrote to the `data` branch at 06:09 UTC. The freshness probe ran at 18:46 UTC on Dec 3 and 09:54 UTC today. Open pull requests: #91 (outage fallback, green, waiting on the owner) and the two held majors (ESLint 10 #54, `@types/node` 26 #83). Improve loop: last row Dec 2, not stalled; `improve/live.json` written Dec 4 06:09 UTC. No code change today. Nov 28 entry moved to the archive.
 
