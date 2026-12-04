@@ -8,6 +8,8 @@ Updated Dec 3, 2026, 12:30 UTC. The site is healthy. The Nov 28 outage was the N
 
 **Next.** BACKLOG "Survive a database outage": #91 covers the read-only fallback; watching Neon compute hours before they run out is still open. A scheduled backup once the owner picks a place for it. Routine-drafted write-ups and the blind scorer review from Wave 3. More keyless sources and the next rules version from Wave 2.
 
+**Dec 4 improve loop.** Shipped `cisco-psirt` (#94): Cisco's own statements that a flaw is exploited (rung 4) or that it saw attempts (rung 3), from its advisory CSAF files. Keyless sources 30 to 31. A live read found 4 vendor-confirmed exploitations. Recheck of `live.sourcesOk` and `live.earlyActNowShare` on Dec 11.
+
 **Dec 3 daily routine.** No feedback or alert issues open. `/status.json` at the 05:19 UTC snapshot: ok, 30 of 31 sources ok (VulnCheck unconfigured), 164 events (108 Act now, 56 Watch, 0 Low). The agent test set passed at 16:47 and 05:08 UTC. The smoke test passed on the last production deployment (`5fa928a`). The nightly snapshot wrote to the `data` branch at 05:19 UTC. The freshness probe last ran at 16:45 UTC on Dec 2, about 20 hours ago, the same GitHub scheduler gap as before. Open pull requests: #91 (outage fallback, green, waiting on the owner) and the two held majors (ESLint 10 #54, `@types/node` 26 #83). Improve loop: last row Dec 2, not stalled; `improve/live.json` written Dec 3 05:19 UTC. No code change today. Nov 27 entries moved to the archive.
 
 **Dec 2 improve loop.** Nothing shipped: no coverage candidate scored above 0.5, the fourth run in a row. The seven vendor and ENISA hosts are still refused by the build container, so the lane stays blocked until the cloud environment lists them.

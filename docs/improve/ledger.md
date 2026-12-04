@@ -5,6 +5,7 @@ Reviewers: C = Codex, S = Claude on sonnet, O = Claude on opus (adversarial), G 
 
 | Date | Item | Target metric | Before | After | Result | Reviewers | PR |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-04 | Cisco PSIRT exploitation notes as a keyless source (`cisco-psirt`), tier 2 | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 11) | 30 | 31 | kept | C a (after a P1 and a P2 fix), S r then a, O r then a | #94 |
 | 2026-12-02 | None: nothing in the coverage lane scored above 0.5; the seven source hosts are still refused | none | | | none | not run (no change) | |
 | 2026-11-30 | None: stopped at step 1, alert issues #77 and #78 open (site down since Nov 28) | none | | | stopped | not run (no change) | |
 | 2026-11-27 | None: nothing in the coverage lane scored above 0.5. Recheck of #60 (`cisa-ics`): gain holds | live.sourcesOk (recheck) | 30 | 30 | none | not run (no change) | |
@@ -95,3 +96,18 @@ a recheck (none from Nov 24 to Nov 26). Nothing shipped. The owner chose on Dec 
 source hosts (ENISA, Palo Alto Networks, Fortinet, Cisco, cisa.gov, MSRC, Ivanti), but the build
 container still cannot reach any of them at 17:48 UTC, so the project's cloud environment does not
 list them yet. GHSA through OSV still scores about 0.4. Fourth `none` in the coverage lane.
+
+Dec 4, run 7. Gates clear: no PAUSE, no alert issue, no open improve pull request. The seven vendor
+and ENISA hosts answer from the new "external sources" cloud environment. Live scorecard from the Dec 4
+06:09 UTC snapshot: `live.sourcesOk` 30, `live.earlyActNowShare` 0.0091, `live.agentTestsPassRate` 1.
+No kept row is due a recheck. Pick: a vendor PSIRT feed (ideas list). Palo Alto Networks was checked
+first and dropped: the JSON that carries its exploitation text is disallowed by its robots.txt, and its
+CSAF files carry no exploitation status. Built `cisco-psirt`: Cisco's advisory RSS, then each revised
+advisory's CSAF file, read through its "Exploitation and Public Announcements" note. KEEP,
+`repo.keylessSources` 30 to 31, nothing regressed. A live run from the build container read all 50
+advisories and found 4 vendor-confirmed exploitations (Secure Email Gateway twice, Catalyst SD-WAN,
+ASA/FTD SSL VPN), matching a manual read of every note. Both Claude reviewers rejected the first cut
+("aware of exploitation attempts" read as confirmed exploitation; a note about some of several CVEs
+credited all of them; a date that could precede Cisco's statement) and approved after one fix round;
+Codex's P1 (no time bound inside the shared cron) was fixed too. Merged as #94.
+
