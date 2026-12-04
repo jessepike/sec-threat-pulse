@@ -3,7 +3,7 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-11-03-wordpress-wordpress-core",
   "title": "WordPress Core: attackers can run their own code",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 32 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The exploit prediction score is 57%.",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 34 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The exploit prediction score is 57%.",
   "tier": "now",
   "rankScore": 4,
   "rankWhy": [
@@ -65,8 +65,8 @@
   "kevDateAdded": "2026-11-03",
   "kevDueDate": "2026-11-06",
   "firstSeenAt": "2026-11-03T00:00:00.000Z",
-  "updatedAt": "2026-12-03T00:00:53.871Z",
-  "newestEvidenceAt": "2026-12-02T15:30:55.101Z",
+  "updatedAt": "2026-12-04T06:00:38.578Z",
+  "newestEvidenceAt": "2026-12-03T12:43:52.369Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Nov 6, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
     "disclosed": {
@@ -189,5 +189,5 @@
       }
     }
   ],
-  "evidenceWithheld": 114
+  "evidenceWithheld": 119
 }
