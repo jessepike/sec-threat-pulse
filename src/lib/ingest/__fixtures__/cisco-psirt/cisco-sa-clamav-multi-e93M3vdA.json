@@ -1,0 +1,107 @@
+{
+ "document": {
+  "title": "ClamAV Vulnerabilities Affecting Cisco Products: November 2026",
+  "category": "csaf_security_advisory",
+  "notes": [
+   {
+    "category": "summary",
+    "title": "Summary",
+    "text": "Multiple vulnerabilities in ClamAV could allow a remote attacker to bypass configured file and scan time limits and cause a denial of service (DoS) condition, interrupting scanning operations.\r\n\r\nFor more information about these vulnerabilities, see the Details [\"#details\"] section of this advisory.\r\n\r\nFor additional information on these vulnerabilities in ClamAV, see the ClamAV blog [\"https://blo"
+   },
+   {
+    "category": "general",
+    "title": "Exploitation and Public Announcements",
+    "text": "The Cisco PSIRT is not aware of any public announcements or malicious use of the vulnerabilities that are described in this advisory."
+   }
+  ],
+  "references": [
+   {
+    "category": "self",
+    "summary": "ClamAV Vulnerabilities Affecting Cisco Products: November 2026",
+    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-clamav-multi-e93M3vdA"
+   }
+  ],
+  "tracking": {
+   "id": "cisco-sa-clamav-multi-e93M3vdA",
+   "initial_release_date": "2026-11-18T16:00:00+00:00",
+   "current_release_date": "2026-12-04T17:26:50+00:00",
+   "revision_history": [
+    {
+     "date": "2026-11-18T16:00:00+00:00",
+     "number": "1.0.0",
+     "summary": "Initial public release."
+    },
+    {
+     "date": "2026-11-24T13:44:57+00:00",
+     "number": "1.1.0",
+     "summary": "Updated the source for CVE-2026-76430."
+    },
+    {
+     "date": "2026-12-04T17:26:50+00:00",
+     "number": "1.2.0",
+     "summary": "Updated the source for CVE-2026-76430."
+    }
+   ]
+  }
+ },
+ "product_tree": {
+  "branches": [
+   {
+    "category": "vendor",
+    "name": "Cisco",
+    "branches": [
+     {
+      "category": "product_family",
+      "name": "Cisco Secure Endpoint"
+     },
+     {
+      "category": "product_name",
+      "name": "Apple macOS"
+     }
+    ]
+   }
+  ]
+ },
+ "vulnerabilities": [
+  {
+   "cve": "CVE-2026-76422",
+   "title": "ClamAV Debug Logging Feature Denial of Service Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-76411",
+   "title": "ClamAV PhishCheck Feature Denial of Service Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-76414",
+   "title": "ClamAV Microsoft Compiled HTML Help File Infinite Loop Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-76415",
+   "title": "ClamAV Yoda's Crypter Portable Executable Unpacker Memory Read Underflow Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-76416",
+   "title": "ClamAV InstallShield File Parser Infinite Worker Loop Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-76417",
+   "title": "ClamAV Object Linking and Embedding, 2nd Generation Memory Exhaustion Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-76421",
+   "title": "ClamAV LZX Microsoft Compiled HTML Help Decoder Heap Buffer Overflow Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-76430",
+   "title": "ClamAV Ultimate Packer for eXecutables Heap Out-of-Bounds read Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-76515",
+   "title": "ClamAV Object Linking and Embedding, 2nd Generation Scan Time Bypass and Denial of Service Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-76516",
+   "title": "ClamAV XAR GZIP File Size Bypass and Denial of Service Vulnerability"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+  <!-- I2R 9899 -->
+    <title>Cisco Security Advisory</title>
+    <link>http://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml</link>
+    <description>
+    </description>
+    <language>en-us</language>
+    <copyright>
+         1992-2010 Cisco Systems, Inc. All rights reserved.
+    </copyright>
+    <category>Cisco Security Advisory</category> 
+    <generator>
+    	Cisco Systems, Inc.
+    </generator>
+    <atom:link href="http://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml" rel="self" type="application/rss+xml" ></atom:link>
+    <ttl>15</ttl>
+	  <item>
+	  <!-- I2R 9899 -->
+          <title>ClamAV Vulnerabilities Affecting Cisco Products: November 2026</title>
+          <link>https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-clamav-multi-e93M3vdA?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=ClamAV%20Vulnerabilities%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1</link>
+          <description>&lt;p&gt;Trimmed for the test fixture.&lt;/p&gt;</description>
+		  <pubDate>2026-12-04 17:26:50.0</pubDate>                   
+          <guid>https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-clamav-multi-e93M3vdA</guid>
+      </item>
+<item>
+	  <!-- I2R 9899 -->
+          <title>Cisco Expressway Series Remote Code Execution Vulnerability</title>
+          <link>https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-vcs-static-cred-hr7EWZ8t?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Expressway%20Series%20Remote%20Code%20Execution%20Vulnerability%26vs_k=1</link>
+          <description>&lt;p&gt;Trimmed for the test fixture.&lt;/p&gt;</description>
+		  <pubDate>2026-11-23 15:51:28.0</pubDate>                   
+          <guid>https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-vcs-static-cred-hr7EWZ8t</guid>
+      </item>
+<item>
+	  <!-- I2R 9899 -->
+          <title>Cisco Catalyst SD-WAN Controller Authentication Bypass Vulnerability</title>
+          <link>https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sdwan-rpa-EHchtZk?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Catalyst%20SD-WAN%20Controller%20Authentication%20Bypass%20Vulnerability%26vs_k=1</link>
+          <description>&lt;p&gt;Trimmed for the test fixture.&lt;/p&gt;</description>
+		  <pubDate>2026-10-28 21:54:35.0</pubDate>                   
+          <guid>https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sdwan-rpa-EHchtZk</guid>
+      </item>
+<item>
+	  <!-- I2R 9899 -->
+          <title>Cisco Secure Email Gateway Arbitrary File Write Vulnerability</title>
+          <link>https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-afw-zqYJkjxp?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Secure%20Email%20Gateway%20Arbitrary%20File%20Write%20Vulnerability%26vs_k=1</link>
+          <description>&lt;p&gt;Trimmed for the test fixture.&lt;/p&gt;</description>
+		  <pubDate>2026-10-14 16:00:00.0</pubDate>                   
+          <guid>https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-afw-zqYJkjxp</guid>
+      </item>
+</channel>
+</rss>

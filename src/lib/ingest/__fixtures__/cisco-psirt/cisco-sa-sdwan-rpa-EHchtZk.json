@@ -1,0 +1,81 @@
+{
+ "document": {
+  "title": "Cisco Catalyst SD-WAN Controller Authentication Bypass Vulnerability",
+  "category": "csaf_security_advisory",
+  "notes": [
+   {
+    "category": "summary",
+    "title": "Summary",
+    "text": "A vulnerability in the peering authentication in Cisco Catalyst SD-WAN Controller, formerly SD-WAN vSmart, Cisco Catalyst SD-WAN Manager, formerly SD-WAN vManage, and Cisco Catalyst SD-WAN Validator, formerly SD-WAN vBond, could allow an unauthenticated, remote attacker to bypass authentication and obtain administrative privileges on an affected system.\r\n\r\nThis vulnerability exists because the pee"
+   },
+   {
+    "category": "general",
+    "title": "Exploitation and Public Announcements",
+    "text": "The Cisco PSIRT is aware of limited exploitation of this vulnerability. Cisco continues to strongly recommend that customers upgrade to a fixed software release to remediate this vulnerability.\r\n\r\nCustomers can review additional information in the following Talos Intelligence Blog post: https://blog.talosintelligence.com/uat-11473-keydrift/. [\"https://blog.talosintelligence.com/uat-11473-keydrift/\"]"
+   }
+  ],
+  "references": [
+   {
+    "category": "self",
+    "summary": "Cisco Catalyst SD-WAN Controller Authentication Bypass Vulnerability",
+    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sdwan-rpa-EHchtZk"
+   }
+  ],
+  "tracking": {
+   "id": "cisco-sa-sdwan-rpa-EHchtZk",
+   "initial_release_date": "2026-02-25T16:00:00+00:00",
+   "current_release_date": "2026-10-28T21:54:35+00:00",
+   "revision_history": [
+    {
+     "date": "2026-02-25T16:00:00+00:00",
+     "number": "1.0.0",
+     "summary": "Initial public release."
+    },
+    {
+     "date": "2026-02-27T00:41:24+00:00",
+     "number": "1.1.0",
+     "summary": "Updated the fixed releases table. Added the link to a public remediation document."
+    },
+    {
+     "date": "2026-03-03T00:38:56+00:00",
+     "number": "1.2.0",
+     "summary": "Updated mitigation information."
+    },
+    {
+     "date": "2026-06-16T17:39:47+00:00",
+     "number": "2.0.0",
+     "summary": "Added Cisco Catalyst SD-WAN Validator."
+    },
+    {
+     "date": "2026-10-28T21:54:35+00:00",
+     "number": "2.1.0",
+     "summary": "Added URL for Talos blog."
+    }
+   ]
+  }
+ },
+ "product_tree": {
+  "branches": [
+   {
+    "category": "vendor",
+    "name": "Cisco",
+    "branches": [
+     {
+      "category": "product_family",
+      "name": "Cisco Catalyst SD-WAN Manager"
+     },
+     {
+      "category": "product_name",
+      "name": "Cisco Catalyst SD-WAN"
+     }
+    ]
+   }
+  ]
+ },
+ "vulnerabilities": [
+  {
+   "cve": "CVE-2026-20127",
+   "title": "Cisco Catalyst SD-WAN Controller Authentication Bypass Vulnerability"
+  }
+ ]
+}
