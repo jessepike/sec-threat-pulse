@@ -21,6 +21,12 @@ export const CISCO_PAGE_URL = (id: string) => `https://sec.cloudapps.cisco.com/s
 export const CISCO_LOOKBACK_DAYS = 90;
 /** At most this many CSAF files per run (some are 1 MB); the rest wait for the next run. */
 export const CISCO_MAX_DOCS = 15;
+/**
+ * No new CSAF file is started after this many ms, and each file gets one retry of at most 30 s.
+ * The cron shares one invocation across every source and only checks its budget between them, so
+ * a slow Cisco must hand control back: at worst about 60 s + 2 x 30 s here.
+ */
+export const CISCO_RUN_BUDGET_MS = 60_000;
 
 interface CsafBranch {
   category?: string;
@@ -154,7 +160,8 @@ export const ciscoPsirtAdapter: SourceAdapter = {
   intervalMinutes: 180,
   async run(ctx): Promise<AdapterResult> {
     const seen = readCursor(ctx.cursor);
-    const res = await httpGet(ctx.fetch, CISCO_RSS_URL, { sleep: ctx.sleep, headers: { Accept: "application/rss+xml, application/xml;q=0.9, */*;q=0.5" } });
+    const started = Date.now();
+    const res = await httpGet(ctx.fetch, CISCO_RSS_URL, { sleep: ctx.sleep, retries: 1, headers: { Accept: "application/rss+xml, application/xml;q=0.9, */*;q=0.5" } });
     const items = parseCiscoRss(res.body);
     if (items.length === 0) throw new Error("Cisco advisory RSS has no items");
     const since = ctx.now.getTime() - CISCO_LOOKBACK_DAYS * 86_400_000;
@@ -164,12 +171,17 @@ export const ciscoPsirtAdapter: SourceAdapter = {
     const next: Record<string, string> = {};
     for (const i of recent) if (seen[i.id] === i.revisedAt) next[i.id] = i.revisedAt;
     const out: AdapterResult = { observations: [], vulnerabilities: [] };
-    const stats = { documents: batch.length, waiting: todo.length - batch.length, exploited: 0, attempts: 0, gone: 0, failed: 0 };
+    const stats = { documents: 0, waiting: todo.length - batch.length, exploited: 0, attempts: 0, gone: 0, failed: 0 };
     let lastError: unknown;
     for (const i of batch) {
+      if (Date.now() - started > CISCO_RUN_BUDGET_MS) {
+        stats.waiting++;
+        continue;
+      }
+      stats.documents++;
       // One bad file must not stop the others: a failed one stays out of the cursor and is retried next run.
       try {
-        const d = await httpGet(ctx.fetch, CISCO_CSAF_URL(i.id), { sleep: ctx.sleep, timeoutMs: 60_000, allowStatus: [404], headers: { Accept: "application/json" } });
+        const d = await httpGet(ctx.fetch, CISCO_CSAF_URL(i.id), { sleep: ctx.sleep, timeoutMs: 30_000, retries: 1, allowStatus: [404], headers: { Accept: "application/json" } });
         if (d.status === 404) {
           // Not cursored: a 404 from Cisco's site may be passing, so the advisory is asked for again next run.
           stats.gone++;
@@ -184,7 +196,7 @@ export const ciscoPsirtAdapter: SourceAdapter = {
         lastError = e;
       }
     }
-    if (batch.length > 0 && stats.failed + stats.gone === batch.length && stats.failed > 0) {
+    if (stats.documents > 0 && stats.failed + stats.gone === stats.documents && stats.failed > 0) {
       throw new Error(`Cisco PSIRT: every CSAF fetch failed (${stats.failed}): ${lastError instanceof Error ? lastError.message : String(lastError)}`);
     }
     return { ...out, cursor: JSON.stringify(next), stats };

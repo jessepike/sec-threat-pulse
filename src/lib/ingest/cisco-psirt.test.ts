@@ -1,8 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { AdapterContext } from "@/lib/ladder/types";
 import { fakeFetch, fixture, noSleep } from "./testing";
 import {
   CISCO_MAX_DOCS,
+  CISCO_RUN_BUDGET_MS,
   ciscoPsirtAdapter,
   ciscoStatedAt,
   classifyCiscoNote,
@@ -82,6 +83,26 @@ describe("cisco-psirt", () => {
     const r = await ciscoPsirtAdapter.run(ctx(ff.fetch));
     expect(ff.calls).toHaveLength(1 + CISCO_MAX_DOCS);
     expect(r.stats).toMatchObject({ waiting: 3 });
+  });
+
+  it("starts no new file once the run's time budget is spent", async () => {
+    let t = 0;
+    const spy = vi.spyOn(Date, "now").mockImplementation(() => t);
+    try {
+      const ff = fakeFetch([
+        ["psirtrss20", fixture("cisco-psirt/rss.xml")],
+        ["/csaf/", (u) => {
+          t += CISCO_RUN_BUDGET_MS; // each file takes the whole budget
+          return fixture(`cisco-psirt/${u.split("/").pop()}`);
+        }],
+      ]);
+      const r = await ciscoPsirtAdapter.run(ctx(ff.fetch));
+      expect(ff.calls).toHaveLength(3);
+      expect(r.stats).toMatchObject({ documents: 2, waiting: 2 });
+      expect(Object.keys(JSON.parse(r.cursor!))).toHaveLength(2);
+    } finally {
+      spy.mockRestore();
+    }
   });
 
   it("reads attempted exploitation as the attempts rung", () => {
