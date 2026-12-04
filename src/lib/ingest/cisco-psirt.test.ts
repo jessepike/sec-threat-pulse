@@ -99,7 +99,34 @@ describe("cisco-psirt", () => {
     expect(classifyCiscoNote("In September 2026, the Cisco PSIRT became aware of active exploitation of this vulnerability.").status).toBe("exploited");
     expect(classifyCiscoNote("The Cisco PSIRT is aware of limited exploitation of this vulnerability.").status).toBe("exploited");
     expect(classifyCiscoNote("The Cisco PSIRT is aware of attempted exploitation of this vulnerability.").status).toBe("attempts");
-    expect(classifyCiscoNote("The Cisco PSIRT is aware of attempted exploitation of CVE-2025-20333 and CVE-2025-20362.")).toEqual({ status: "attempts", cves: ["CVE-2025-20333", "CVE-2025-20362"] });
+    expect(classifyCiscoNote("The Cisco PSIRT is aware of attempted exploitation of CVE-2025-20333 and CVE-2025-20362.")).toEqual({ status: "attempts", cves: ["CVE-2025-20333", "CVE-2025-20362"], partial: false });
+    // Attempts are never read as confirmed exploitation.
+    expect(classifyCiscoNote("The Cisco PSIRT is aware of exploitation attempts targeting CVE-2025-20111.").status).toBe("attempts");
+    expect(classifyCiscoNote("Cisco PSIRT is aware of malicious use attempts of this vulnerability.").status).toBe("attempts");
+    // Negations and sentences that are not Cisco's awareness add nothing.
+    expect(classifyCiscoNote("No exploitation attempts have been observed.").status).toBe("none");
+    expect(classifyCiscoNote("Cisco has no evidence of attempted exploitation.").status).toBe("none");
+    expect(classifyCiscoNote("The Cisco PSIRT has not observed attempted exploitation of this vulnerability.").status).toBe("none");
+    expect(classifyCiscoNote("The Cisco PSIRT is aware of active exploitation of CVE-2026-1 and not aware of exploitation of CVE-2026-2.").status).toBe("none");
+    expect(classifyCiscoNote("In July 2025, the Cisco PSIRT became aware of attempted exploitation of some of these vulnerabilities in the wild.").partial).toBe(true);
+  });
+
+  it("credits no CVE when Cisco says only some of an advisory's CVEs were hit without naming them", () => {
+    const multi = (text: string): CiscoCsaf => ({
+      document: { title: "Cisco ISE", notes: [{ title: "Exploitation and Public Announcements", text }], tracking: { initial_release_date: "2026-07-01T00:00:00Z", revision_history: [{ date: "2026-07-01T00:00:00Z" }] } },
+      vulnerabilities: [{ cve: "CVE-2026-10001" }, { cve: "CVE-2026-10002" }, { cve: "CVE-2026-10003" }],
+    });
+    expect(parseCiscoCsaf(multi("The Cisco PSIRT became aware of attempted exploitation of some of these vulnerabilities."), "x")).toEqual([]);
+    expect(parseCiscoCsaf(multi("The Cisco PSIRT is aware of exploitation attempts of one of these vulnerabilities."), "x")).toEqual([]);
+    expect(parseCiscoCsaf(multi("The Cisco PSIRT is aware of active exploitation of CVE-2026-10002."), "x").map((o) => [o.cveIds[0], o.kind])).toEqual([["CVE-2026-10002", "exploited"]]);
+    expect(parseCiscoCsaf(multi("The Cisco PSIRT is aware of active exploitation of these vulnerabilities."), "x")).toHaveLength(3);
+  });
+
+  it("asks again for a file that answered 404", async () => {
+    const ff = fakeFetch([["psirtrss20", fixture("cisco-psirt/rss.xml")], ["esa-afw", { status: 404 }], ["/csaf/", (u) => fixture(`cisco-psirt/${u.split("/").pop()}`)]]);
+    const r = await ciscoPsirtAdapter.run(ctx(ff.fetch));
+    expect(r.stats).toMatchObject({ gone: 1, failed: 0 });
+    expect(JSON.parse(r.cursor!)).not.toHaveProperty("cisco-sa-esa-afw-zqYJkjxp");
   });
 
   it("dates the statement no earlier than Cisco made it", () => {
@@ -109,5 +136,10 @@ describe("cisco-psirt", () => {
     expect(
       ciscoStatedAt({ document: { tracking: { revision_history: [{ date: "2026-01-01T00:00:00Z", summary: "Initial public release." }, { date: "2026-02-01T00:00:00Z", summary: "Updated exploitation status." }, { date: "2026-03-01T00:00:00Z", summary: "Fixed releases." }] } } }),
     ).toBe("2026-02-01T00:00:00.000Z");
+    // Summaries that deny exploitation, or mention proof-of-concept code or KEV, are not the statement.
+    const revs = (summaries: string[]) => ({ document: { tracking: { revision_history: summaries.map((summary, i) => ({ date: `2026-0${i + 1}-01T00:00:00Z`, summary })) } } });
+    expect(ciscoStatedAt(revs(["Initial public release.", "Cisco does not have direct evidence of active exploitation.", "Fixed releases."]))).toBe("2026-03-01T00:00:00.000Z");
+    expect(ciscoStatedAt(revs(["Initial public release.", "Updated the Exploitation and Public Announcements section.", "Updated the Exploitation and Public Announcements section.", "Fixed releases."]))).toBe("2026-03-01T00:00:00.000Z");
+    expect(ciscoStatedAt(revs(["Initial public release.", "Added proof-of-concept exploit information.", "Fixed releases."]))).toBe("2026-03-01T00:00:00.000Z");
   });
 });

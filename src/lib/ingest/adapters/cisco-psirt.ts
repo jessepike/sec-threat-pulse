@@ -45,16 +45,24 @@ export interface CiscoCsaf {
 
 export type CiscoStatus = "exploited" | "attempts" | "none";
 
-/** Cisco's exploitation note to a status. Sentences that deny malicious use are dropped first. */
-export function classifyCiscoNote(text: string | undefined): { status: CiscoStatus; cves: string[] } {
-  const sentences = (text ?? "").split(/(?<=\.)\s+/).filter((s) => !/\bnot aware\b/i.test(s));
-  const attempts = sentences.filter((s) => /\battempted exploitation\b|\bexploitation attempts?\b/i.test(s));
-  const exploited = sentences.filter(
-    (s) => !/attempted exploitation/i.test(s) && /\baware of (?:the )?(?:active |limited |ongoing |malicious )*(?:exploitation|malicious use)\b/i.test(s),
-  );
-  if (exploited.length) return { status: "exploited", cves: extractCves(exploited) };
-  if (attempts.length) return { status: "attempts", cves: extractCves(attempts) };
-  return { status: "none", cves: [] };
+const NEGATION = /\b(?:not|no|never|without|nor)\b/i;
+const ATTEMPTS = /\battempted (?:exploitation|malicious use)\b|\b(?:exploitation|exploit|malicious use) attempts?\b|\battempts? to exploit\b/i;
+const EXPLOITED = /\baware of (?:the )?(?:active |limited |ongoing |malicious )*(?:exploitation|malicious use)\b/i;
+/** "some of these vulnerabilities": Cisco did not say which, so no CVE can be credited. */
+const PARTIAL = /\b(?:some|one|two|several|certain|a subset|any) of (?:these|the)\b/i;
+
+/**
+ * Cisco's exploitation note to a status. Only sentences that say Cisco is aware of something
+ * count, and any sentence with a negation is dropped. Attempts are read before exploitation, so
+ * "aware of exploitation attempts" is never taken for confirmed exploitation.
+ */
+export function classifyCiscoNote(text: string | undefined): { status: CiscoStatus; cves: string[]; partial: boolean } {
+  const sentences = (text ?? "").split(/(?<=\.)\s+/).filter((s) => /\baware\b/i.test(s) && !NEGATION.test(s));
+  const attempts = sentences.filter((s) => ATTEMPTS.test(s));
+  const exploited = sentences.filter((s) => !ATTEMPTS.test(s) && EXPLOITED.test(s));
+  const hit = exploited.length ? exploited : attempts;
+  if (!hit.length) return { status: "none", cves: [], partial: false };
+  return { status: exploited.length ? "exploited" : "attempts", cves: extractCves(hit), partial: hit.some((s) => PARTIAL.test(s)) };
 }
 
 const iso = (d: string | undefined) => {
@@ -72,13 +80,15 @@ function firstBranch(branches: CsafBranch[] | undefined, category: string): Csaf
 }
 
 /**
- * When Cisco said it: the first revision whose summary mentions exploitation, else the first
- * release if there is only one, else the newest revision. Never earlier than Cisco said it.
+ * When Cisco said it: the last revision whose summary mentions exploitation without a negation,
+ * proof-of-concept code or KEV, else the first release if there is only one, else the newest
+ * revision. The last such revision is when the note took its current form, so the date is never
+ * earlier than Cisco said it.
  */
 export function ciscoStatedAt(doc: CiscoCsaf): string | undefined {
   const t = doc.document?.tracking;
   const revs = (t?.revision_history ?? []).filter((r) => iso(r.date)).sort((a, b) => Date.parse(a.date!) - Date.parse(b.date!));
-  const flagged = revs.find((r) => /exploit/i.test(r.summary ?? ""));
+  const flagged = revs.filter((r) => /exploit/i.test(r.summary ?? "") && !/\b(?:not|no|without)\b|proof.of.concept|\bpoc\b|\bKEV\b|Known Exploited/i.test(r.summary ?? "")).at(-1);
   if (flagged) return iso(flagged.date);
   if (revs.length <= 1) return iso(t?.initial_release_date) ?? iso(revs[0]?.date);
   return iso(revs.at(-1)?.date) ?? iso(t?.current_release_date);
@@ -87,10 +97,13 @@ export function ciscoStatedAt(doc: CiscoCsaf): string | undefined {
 /** One CSAF file to observations. Pure: no network. */
 export function parseCiscoCsaf(doc: CiscoCsaf, id: string): ObservationInput[] {
   const note = doc.document?.notes?.find((n) => /^exploitation and public announcements$/i.test(n.title?.trim() ?? ""));
-  const { status, cves: named } = classifyCiscoNote(note?.text);
+  const { status, cves: named, partial } = classifyCiscoNote(note?.text);
   if (status === "none") return [];
   const all = [...new Set((doc.vulnerabilities ?? []).map((v) => v.cve?.trim().toUpperCase() ?? "").filter(isCveId))];
-  // A note that names CVEs applies to those only; otherwise to every CVE in the advisory.
+  // A note that names CVEs applies to those only. One that names none applies to the advisory's
+  // CVEs, unless it says only some of them ("some of these vulnerabilities"): then Cisco did not
+  // say which, and nothing is credited.
+  if (!named.length && partial && all.length > 1) return [];
   const cves = named.length ? all.filter((c) => named.includes(c)) : all;
   const product =
     firstBranch(doc.product_tree?.branches, "product_family")?.name?.trim() ||
@@ -157,21 +170,21 @@ export const ciscoPsirtAdapter: SourceAdapter = {
       // One bad file must not stop the others: a failed one stays out of the cursor and is retried next run.
       try {
         const d = await httpGet(ctx.fetch, CISCO_CSAF_URL(i.id), { sleep: ctx.sleep, timeoutMs: 60_000, allowStatus: [404], headers: { Accept: "application/json" } });
-        next[i.id] = i.revisedAt;
         if (d.status === 404) {
+          // Not cursored: a 404 from Cisco's site may be passing, so the advisory is asked for again next run.
           stats.gone++;
           continue;
         }
         const obs = parseCiscoCsaf(JSON.parse(d.body) as CiscoCsaf, i.id);
+        next[i.id] = i.revisedAt;
         for (const o of obs) stats[o.kind === "exploited" ? "exploited" : "attempts"]++;
         out.observations.push(...obs);
       } catch (e) {
-        delete next[i.id];
         stats.failed++;
         lastError = e;
       }
     }
-    if (batch.length > 0 && stats.failed === batch.length) {
+    if (batch.length > 0 && stats.failed + stats.gone === batch.length && stats.failed > 0) {
       throw new Error(`Cisco PSIRT: every CSAF fetch failed (${stats.failed}): ${lastError instanceof Error ? lastError.message : String(lastError)}`);
     }
     return { ...out, cursor: JSON.stringify(next), stats };
