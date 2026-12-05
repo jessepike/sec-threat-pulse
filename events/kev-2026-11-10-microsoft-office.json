@@ -3,7 +3,7 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-11-10-microsoft-office",
   "title": "Microsoft Office: security flaw used in attacks",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 23 days old, so many systems are likely still unpatched.",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 24 days old, so many systems are likely still unpatched.",
   "tier": "now",
   "rankScore": 4,
   "rankWhy": [
@@ -120,8 +120,8 @@
   "kevDateAdded": "2026-11-10",
   "kevDueDate": "2026-11-24",
   "firstSeenAt": "2026-11-10T00:00:00.000Z",
-  "updatedAt": "2026-12-03T18:30:07.015Z",
-  "newestEvidenceAt": "2026-11-24T14:41:26.451Z",
+  "updatedAt": "2026-12-04T18:30:07.092Z",
+  "newestEvidenceAt": "2026-12-04T17:31:20.070Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Nov 24, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
     "disclosed": {
@@ -152,13 +152,25 @@
     "daysToKev": 0
   },
   "ladderSources": {
-    "talk": 8,
+    "talk": 9,
     "exposure": 0,
     "attempts": 4,
     "exploited": 4,
     "damage": 0
   },
   "evidence": [
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "December 2026 Patch Tuesday forecast: Patch without unexpected downtime",
+      "url": "https://www.helpnetsecurity.com/2026/12/04/december-2026-patch-tuesday-forecast/",
+      "publishedAt": "2026-12-04T07:37:09.000Z",
+      "source": {
+        "id": "news-helpnetsecurity",
+        "name": "Help Net Security",
+        "attribution": "Headlines and links from Help Net Security"
+      }
+    },
     {
       "rung": "advisory",
       "strength": "reported",
@@ -304,5 +316,5 @@
       }
     }
   ],
-  "evidenceWithheld": 155
+  "evidenceWithheld": 156
 }

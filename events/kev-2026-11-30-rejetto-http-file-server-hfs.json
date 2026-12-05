@@ -3,13 +3,13 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-11-30-rejetto-http-file-server-hfs",
   "title": "Rejetto HTTP File Server (HFS): attackers can run their own code",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 143 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.3). The exploit prediction score is 55%.",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 144 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.3). The exploit prediction score is 55%.",
   "tier": "today",
   "rankScore": 7,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "Ready-made attack tools are public.",
-    "The confirmation is 4 days old.",
+    "The confirmation is 5 days old.",
     "3 products are affected."
   ],
   "rulesVersion": "v3",
@@ -78,8 +78,8 @@
   "kevDateAdded": "2026-11-30",
   "kevDueDate": "2026-12-03",
   "firstSeenAt": "2026-11-30T00:00:00.000Z",
-  "updatedAt": "2026-12-04T00:00:55.347Z",
-  "newestEvidenceAt": "2026-12-04T02:30:32.456Z",
+  "updatedAt": "2026-12-05T00:00:49.096Z",
+  "newestEvidenceAt": "2026-12-05T00:30:51.496Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Dec 3, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
     "disclosed": {
@@ -186,5 +186,5 @@
       }
     }
   ],
-  "evidenceWithheld": 90
+  "evidenceWithheld": 92
 }

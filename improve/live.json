@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-04T06:09:38.296Z",
+  "at": "2026-12-05T02:57:41.033Z",
   "base": "https://securitythreatpulse.com",
   "metrics": {
-    "live.sourcesOk": 30,
+    "live.sourcesOk": 31,
     "live.actNowRate": 1,
-    "live.kevCalledBeforeShare": 0.0364,
-    "live.earlyActNowShare": 0.0091,
+    "live.kevCalledBeforeShare": 0.0345,
+    "live.earlyActNowShare": 0,
     "live.agentTestsPassRate": 1
   },
   "detail": {
@@ -36,6 +36,10 @@
       },
       {
         "id": "cisa-kev",
+        "state": "ok"
+      },
+      {
+        "id": "cisco-psirt",
         "state": "ok"
       },
       {
@@ -135,7 +139,7 @@
         "state": "ok"
       }
     ],
-    "actNowEvents": 110,
+    "actNowEvents": 111,
     "agentTestsFailed": []
   },
   "errors": []

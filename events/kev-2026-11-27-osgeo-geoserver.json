@@ -3,13 +3,13 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-11-27-osgeo-geoserver",
   "title": "OSGeo GeoServer: 2 flaws used in attacks; attackers can run their own code",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 3 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The exploit prediction score is 71%.",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 4 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The exploit prediction score is 71%.",
   "tier": "today",
-  "rankScore": 7,
+  "rankScore": 6,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "Ready-made attack tools are public.",
-    "The confirmation is 7 days old.",
+    "The confirmation is 8 days old.",
     "3 products are affected."
   ],
   "rulesVersion": "v3",
@@ -80,7 +80,7 @@
   "kevDateAdded": "2026-11-27",
   "kevDueDate": "2026-11-30",
   "firstSeenAt": "2026-11-27T00:00:00.000Z",
-  "updatedAt": "2026-12-04T00:00:55.347Z",
+  "updatedAt": "2026-12-05T00:00:49.096Z",
   "newestEvidenceAt": "2026-12-03T13:00:19.212Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Nov 30, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -221,6 +221,18 @@
         "id": "news-thehackernews",
         "name": "The Hacker News",
         "attribution": "Headlines and links from The Hacker News"
+      }
+    },
+    {
+      "rung": "exploit_available",
+      "strength": "confirmed",
+      "title": "Metasploit exploit module: GeoServer WFS and HSQLDB Unauthenticated Remote Code Execution",
+      "url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/geoserver_wfs_hsqldb_unauth_rce.rb",
+      "publishedAt": "2026-11-23T00:00:00.000Z",
+      "source": {
+        "id": "metasploit",
+        "name": "Metasploit module metadata",
+        "attribution": "Metasploit Framework module metadata (BSD-3-Clause, Rapid7)"
       }
     }
   ],
