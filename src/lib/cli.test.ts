@@ -36,4 +36,13 @@ describe("stp CLI", () => {
     expect(errs.at(-1)).toContain("invalid_parameter");
     expect(format("health", { state: "ok", lastCompleteAt: "t" })).toContain("State: ok");
   });
+  it("warns when the answer is the snapshot, and labels untracked rungs", () => {
+    expect(format("brief", { weekOf: "Dec 1", top: [], snapshotAt: "2026-12-04T06:09:00Z" })).toMatch(/^WARNING: .*2026-12-04T06:09:00Z/);
+    expect(format("brief", { weekOf: "Dec 1", top: [] })).not.toContain("WARNING");
+    const ev = { verdict: "watch", title: "T", url: "u", ladder: { talk: "confirmed", exposure: "none", attempts: "none", exploited: "none", damage: "none" }, untrackedRungs: ["exposure", "damage"], snapshotAt: "s" };
+    const out = format("event", { event: ev });
+    expect(out).toContain("WARNING");
+    expect(out).toMatch(/exposure\s+not tracked yet/);
+    expect(out).toMatch(/attempts\s+none/);
+  });
 });

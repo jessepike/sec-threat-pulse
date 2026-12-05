@@ -76,8 +76,14 @@ export function requestPath(cmd, args, flags) {
 const VERDICT = { act_now: "ACT NOW", watch: "WATCH", low: "LOW" };
 const line = (e) => `${(VERDICT[e.verdict] ?? e.verdict).padEnd(8)} ${e.title}\n         ${e.url}`;
 
-/** Plain text for a successful response. */
+/** Plain text for a successful response, with a stale-data warning when the API served the snapshot. */
 export function format(cmd, data) {
+  const snapshotAt = data?.snapshotAt ?? data?.event?.snapshotAt;
+  const body = formatBody(cmd, data);
+  return snapshotAt ? `WARNING: the live database did not answer. This is the nightly snapshot from ${snapshotAt} and may be out of date.\n\n${body}` : body;
+}
+
+function formatBody(cmd, data) {
   switch (cmd) {
     case "brief":
       return [`Week of ${data.weekOf ?? data.week}. ${data.weekLine ?? ""}`.trim(), "", ...(data.top ?? []).map((t) => `${t.rank}. ${line(t)}\n         First step: ${t.doThis}`)].join("\n");
@@ -85,7 +91,9 @@ export function format(cmd, data) {
       return [`${data.total} event(s), page ${data.page} of ${data.pages}`, "", ...(data.events ?? []).map(line)].join("\n");
     case "event": {
       const e = data.event;
-      const ladder = Object.entries(e.ladder).map(([k, v]) => `  ${k.padEnd(10)} ${v}`).join("\n");
+      // A rung no source can fill reads "not tracked yet": its none means unknown, not absent.
+      const untracked = new Set(e.untrackedRungs ?? []);
+      const ladder = Object.entries(e.ladder).map(([k, v]) => `  ${k.padEnd(10)} ${untracked.has(k) ? "not tracked yet" : v}`).join("\n");
       return [line(e), "", e.verdictReason ? `Why: ${e.verdictReason}` : "", e.fix ? `Fix: ${e.fix}` : "", "Ladder:", ladder].filter(Boolean).join("\n");
     }
     case "check":
