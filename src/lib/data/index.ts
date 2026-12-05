@@ -21,6 +21,8 @@ import { SAMPLE_EVENTS } from "./sample";
 import { changedThisWeek, topFive, weekLine } from "./top";
 import { groupVendors, VENDOR_KEY_RE, type VendorItem, type VendorSummary } from "./vendors";
 import { normKey } from "@/lib/products";
+import { loadSnapshot, loadSnapshotEvent, withFallback, type Snapshot } from "@/lib/fallback/snapshot";
+import { detailToView, snapshotEventsPage, snapshotHome, snapshotVendorItems, summaryToRow } from "@/lib/fallback/views";
 import type { BriefData, CorrectionView, DataMode, EventRow, EventsIndexData, EventView, HomeData, KpiView, StatusView, TrendsData, VerdictFilter } from "./types";
 
 export * from "./types";
@@ -78,7 +80,21 @@ export async function getStatus(): Promise<StatusView> {
   if (getMode() === "sample") return SAMPLE_STATUS;
   return liveStatus();
 }
-const liveStatus = unstable_cache(() => dbStatus(), ["stp-status"], { revalidate: REVALIDATE, tags: ["stp"] });
+const cachedStatus = unstable_cache(() => dbStatus(), ["stp-status"], { revalidate: REVALIDATE, tags: ["stp"] });
+const liveStatus = () => withFallback("status", cachedStatus, async () => snapshotStatus(await loadSnapshot()));
+
+/** The status strip while pages show the snapshot: the snapshot's own last complete run, no next run. */
+function snapshotStatus(snap: Snapshot): StatusView {
+  return {
+    mode: "live",
+    lastRunAt: snap.status?.lastCompleteAt ?? snap.snapshotAt,
+    nextRunAt: null,
+    progress: null,
+    runsPerDay: "4+ RUNS / DAY",
+    sourceCount: snap.status?.sources?.total ?? null,
+    snapshotAt: snap.snapshotAt,
+  };
+}
 
 /** Sample events in the same shape the live lists use, so both modes share one ordering. */
 const SAMPLE_LISTED: (Listable & { view: EventView })[] = SAMPLE_EVENTS.map((view) => {
@@ -143,8 +159,26 @@ async function liveHome(): Promise<HomeData> {
 }
 const cachedLiveHome = unstable_cache(liveHome, ["stp-home"], { revalidate: REVALIDATE, tags: ["stp"] });
 
+/** The home page from the snapshot. KEV counts cover every flaw CISA lists, which the snapshot does not hold, so the chart and tile stay off. */
+async function snapshotHomeData(): Promise<HomeData> {
+  const snap = await loadSnapshot();
+  const h = snapshotHome(snap.events);
+  return {
+    status: snapshotStatus(snap),
+    weekOf: weekOfLabel(new Date()),
+    top: h.top,
+    weekLine: h.weekLine,
+    kevWeeks: [],
+    counts: h.counts,
+    countsNote: "Counts are from the nightly snapshot.",
+    kpis: [],
+    changed: [],
+    actions: HOME_STEPS,
+  };
+}
+
 export async function getHomeData(): Promise<HomeData> {
-  return getMode() === "sample" ? sampleHome() : cachedLiveHome();
+  return getMode() === "sample" ? sampleHome() : withFallback("home", cachedLiveHome, snapshotHomeData);
 }
 
 /** Report figures and context: the /trends page. Nothing here comes from the database. */
@@ -168,8 +202,18 @@ export async function getEvent(id: string): Promise<{ event: EventView; status: 
     const event = SAMPLE_EVENTS.find((e) => e.id === id);
     return event ? { event, status: SAMPLE_STATUS } : null;
   }
-  const [event, status] = await Promise.all([cachedLiveEvent(id), liveStatus()]);
-  return event ? { event, status } : null;
+  return withFallback(
+    "event",
+    async () => {
+      const [event, status] = await Promise.all([cachedLiveEvent(id), cachedStatus()]);
+      return event ? { event, status } : null;
+    },
+    async () => {
+      const snap = await loadSnapshot();
+      const detail = await loadSnapshotEvent(id, snap);
+      return detail ? { event: detailToView(detail), status: snapshotStatus(snap) } : null;
+    },
+  );
 }
 
 function sampleBrief(): BriefData {
@@ -215,9 +259,28 @@ async function liveBrief(): Promise<BriefData> {
 }
 const cachedLiveBrief = unstable_cache(liveBrief, ["stp-brief"], { revalidate: REVALIDATE, tags: ["stp"] });
 
+/** The board brief from the snapshot. The KEV sentence needs every CISA listing, so the fixed line stands in. */
+async function snapshotBrief(): Promise<BriefData> {
+  const snap = await loadSnapshot();
+  const week = Date.now() - 7 * 86_400_000;
+  const recent = snap.events.filter((s) => Date.parse(s.updatedAt) >= week).slice(0, 3).map(summaryToRow);
+  const first = snap.events[0] ? summaryToRow(snap.events[0]) : null;
+  return {
+    weekOf: weekOfLabel(new Date()),
+    bottomLine: `${LIVE_BOTTOM_LINE} The database is not answering, so this brief uses the nightly snapshot from ${snap.snapshotAt.slice(0, 10)}.`,
+    counts: countVerdicts(snap.events),
+    changes: recent.map((row) => ({ lead: `${row.title}.`, text: briefChangeText(row) })),
+    flagship: first ? { title: first.title, ladder: first.ladder } : null,
+    position: LIVE_BRIEF_STATIC.position,
+    notConcern: BRIEF_STATIC.notConcern,
+    questions: BRIEF_STATIC.questions,
+    sourcesLine: LIVE_BRIEF_STATIC.sourcesLine,
+  };
+}
+
 export async function getBriefData(): Promise<{ brief: BriefData; mode: DataMode }> {
   const mode = getMode();
-  return { brief: mode === "sample" ? sampleBrief() : await cachedLiveBrief(), mode };
+  return { brief: mode === "sample" ? sampleBrief() : await withFallback("brief", cachedLiveBrief, snapshotBrief), mode };
 }
 
 const cachedLiveEventsPage = unstable_cache(async (filter: VerdictFilter, page: number, product: string) => dbEventsPage(filter, page, product || undefined), ["stp-events-page"], { revalidate: REVALIDATE, tags: ["stp"] });
@@ -249,7 +312,14 @@ export async function getEventsIndex(filter: VerdictFilter, page: number, produc
       pageSize: EVENTS_PAGE_SIZE,
     };
   }
-  const [r, status] = await Promise.all([cachedLiveEventsPage(filter, page, product ?? ""), liveStatus()]);
+  const [r, status] = await withFallback(
+    "events index",
+    () => Promise.all([cachedLiveEventsPage(filter, page, product ?? ""), cachedStatus()]),
+    async () => {
+      const snap = await loadSnapshot();
+      return [snapshotEventsPage(snap.events, filter, page, product), snapshotStatus(snap)] as const;
+    },
+  );
   return { status, mode, filter, product, counts: r.counts, rows: r.rows, total: r.total, page: r.page, pages: r.pages, pageSize: EVENTS_PAGE_SIZE };
 }
 
@@ -284,7 +354,14 @@ function sampleVendorItems(): VendorItem[] {
 export async function getVendors(): Promise<{ mode: DataMode; status: StatusView; vendors: VendorSummary[] }> {
   const mode = getMode();
   if (mode === "sample") return { mode, status: SAMPLE_STATUS, vendors: groupVendors(sampleVendorItems()) };
-  const [vendors, status] = await Promise.all([cachedLiveVendors(), liveStatus()]);
+  const [vendors, status] = await withFallback(
+    "vendors",
+    () => Promise.all([cachedLiveVendors(), cachedStatus()]),
+    async () => {
+      const snap = await loadSnapshot();
+      return [groupVendors(snapshotVendorItems(snap.events)), snapshotStatus(snap)] as const;
+    },
+  );
   return { mode, status, vendors };
 }
 
@@ -298,16 +375,28 @@ export async function getVendor(key: string): Promise<{ mode: DataMode; status: 
     const ids = new Set(vendor.eventIds);
     return { mode, status: SAMPLE_STATUS, vendor, rows: sortListed(SAMPLE_LISTED).filter((x) => ids.has(x.view.id)).map((x) => toRow(x.view)) };
   }
-  const [r, status] = await Promise.all([cachedLiveVendor(key), liveStatus()]);
+  const [r, status] = await withFallback(
+    "vendor",
+    () => Promise.all([cachedLiveVendor(key), cachedStatus()]),
+    async () => {
+      const snap = await loadSnapshot();
+      const vendor = groupVendors(snapshotVendorItems(snap.events)).find((v) => v.key === key);
+      if (!vendor) return [null, snapshotStatus(snap)] as const;
+      const ids = new Set(vendor.eventIds.slice(0, 100));
+      return [{ vendor, rows: snap.events.filter((s) => ids.has(s.id)).map(summaryToRow) }, snapshotStatus(snap)] as const;
+    },
+  );
   return r ? { mode, status, ...r } : null;
 }
 
 const cachedLiveCorrections = unstable_cache(async () => dbCorrections(), ["stp-corrections"], { revalidate: REVALIDATE, tags: ["stp"] });
 
 /** The public corrections log, newest first. Sample mode has none. */
-export async function getCorrections(): Promise<{ mode: DataMode; rows: CorrectionView[] }> {
+export async function getCorrections(): Promise<{ mode: DataMode; rows: CorrectionView[]; unavailable?: boolean }> {
   const mode = getMode();
-  return { mode, rows: mode === "sample" ? [] : await cachedLiveCorrections() };
+  if (mode === "sample") return { mode, rows: [] };
+  // The snapshot does not carry the log, so a database outage says the log is unavailable rather than empty.
+  return withFallback("corrections", async () => ({ mode, rows: await cachedLiveCorrections() }), async () => ({ mode, rows: [], unavailable: true }));
 }
 
 const cachedLiveEventEntries = unstable_cache(async () => dbEventEntries(), ["stp-event-entries"], { revalidate: 3600, tags: ["stp"] });
@@ -316,7 +405,7 @@ const cachedLiveEventEntries = unstable_cache(async () => dbEventEntries(), ["st
 export async function getEventEntries(): Promise<{ id: string; updatedAt: string }[]> {
   if (getMode() === "sample") return SAMPLE_EVENTS.map((e) => ({ id: e.id, updatedAt: e.updatedAt }));
   try {
-    return await cachedLiveEventEntries();
+    return await withFallback("sitemap", cachedLiveEventEntries, async () => (await loadSnapshot()).events.map((s) => ({ id: s.id, updatedAt: s.updatedAt })));
   } catch {
     return [];
   }

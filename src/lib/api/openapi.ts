@@ -98,8 +98,9 @@ export const SCHEMAS = {
       firstSeenAt: { type: "string", format: "date-time" },
       updatedAt: { type: "string", format: "date-time" },
       newestEvidenceAt: { type: "string", format: "date-time" },
+      lastSignalAt: { type: ["string", "null"], format: "date-time", description: "Newest dated report of attacks, exploitation or damage, or null." },
     },
-    required: ["id", "url", "title", "verdict", "verdictReason", "tier", "rankScore", "rankWhy", "rulesVersion", "ladder", "untrackedRungs", "cves", "vendor", "product", "affectedProducts", "category", "summary", "cvss", "epss", "exploitMaturity", "kevListed", "kevDateAdded", "kevDueDate", "firstSeenAt", "updatedAt", "newestEvidenceAt"],
+    required: ["id", "url", "title", "verdict", "verdictReason", "tier", "rankScore", "rankWhy", "rulesVersion", "ladder", "untrackedRungs", "cves", "vendor", "product", "affectedProducts", "category", "summary", "cvss", "epss", "exploitMaturity", "kevListed", "kevDateAdded", "kevDueDate", "firstSeenAt", "updatedAt", "newestEvidenceAt", "lastSignalAt"],
   },
   EventDetail: {
     allOf: [

@@ -1,0 +1,506 @@
+{
+  "snapshotAt": "2026-12-02T00:02:36.237Z",
+  "apiVersion": "1",
+  "rulesVersion": "v3",
+  "total": 6,
+  "events": [
+    {
+      "id": "kev-2026-11-27-osgeo-geoserver",
+      "url": "https://securitythreatpulse.com/events/kev-2026-11-27-osgeo-geoserver",
+      "title": "OSGeo GeoServer: 2 flaws used in attacks; attackers can run their own code",
+      "verdict": "act_now",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 1 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The exploit prediction score is 71%.",
+      "tier": "today",
+      "rankScore": 7,
+      "rankWhy": [
+        "Exploitation is confirmed by an authoritative source.",
+        "Ready-made attack tools are public.",
+        "The confirmation is 5 days old.",
+        "3 products are affected."
+      ],
+      "rulesVersion": "v3",
+      "ladder": {
+        "talk": "confirmed",
+        "damage": "none",
+        "attempts": "confirmed",
+        "exposure": "none",
+        "exploited": "confirmed"
+      },
+      "untrackedRungs": [
+        "exposure",
+        "damage"
+      ],
+      "cves": [
+        "CVE-2026-120705",
+        "CVE-2026-129243"
+      ],
+      "vendor": "OSGeo",
+      "product": "GeoServer",
+      "affectedProducts": [
+        {
+          "kind": "direct",
+          "slug": "osgeo/geoserver",
+          "vendor": "OSGeo",
+          "product": "GeoServer",
+          "evidence": [
+            "kev",
+            "cpe"
+          ],
+          "vendorKey": "osgeo",
+          "productKey": "geoserver"
+        },
+        {
+          "kind": "direct",
+          "slug": "geoserver/geoserver",
+          "vendor": "Geoserver",
+          "product": "Geoserver",
+          "evidence": [
+            "cpe"
+          ],
+          "vendorKey": "geoserver",
+          "productKey": "geoserver"
+        },
+        {
+          "kind": "direct",
+          "slug": "osgeo/geotools",
+          "vendor": "Osgeo",
+          "product": "Geotools",
+          "evidence": [
+            "cpe"
+          ],
+          "vendorKey": "osgeo",
+          "productKey": "geotools"
+        }
+      ],
+      "category": {
+        "id": "other",
+        "label": "Other software",
+        "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
+        "doThis": "Find out if you use it. If you do, apply the vendor's fix."
+      },
+      "summary": "OsGeo GeoServer contains an XML injection vulnerability that allows an unauthenticated remote attacker to cause the server to read local text files accessible to the GeoServer process or fetch attacker-specified HTTP or HTTPS URLs via a crafted ID parameter in the WFS 2.0 GetFeatureById stored query.",
+      "cvss": 8.8,
+      "epss": 0.71195,
+      "exploitMaturity": "weaponized",
+      "kevListed": true,
+      "kevDateAdded": "2026-11-27",
+      "kevDueDate": "2026-11-30",
+      "firstSeenAt": "2026-11-27T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:54.796Z",
+      "newestEvidenceAt": "2026-12-01T23:44:17.798Z"
+    },
+    {
+      "id": "kev-2026-11-25-hewlett-packard-ente-juniper-session-smart-conducto",
+      "url": "https://securitythreatpulse.com/events/kev-2026-11-25-hewlett-packard-ente-juniper-session-smart-conducto",
+      "title": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router: attackers can run commands on it",
+      "verdict": "act_now",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 34 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access. The severity score is critical (9.8).",
+      "tier": "today",
+      "rankScore": 7,
+      "rankWhy": [
+        "Exploitation is confirmed by an authoritative source.",
+        "The product faces the internet or gives remote access.",
+        "The confirmation is 7 days old."
+      ],
+      "rulesVersion": "v3",
+      "ladder": {
+        "talk": "confirmed",
+        "damage": "none",
+        "attempts": "confirmed",
+        "exposure": "none",
+        "exploited": "confirmed"
+      },
+      "untrackedRungs": [
+        "exposure",
+        "damage"
+      ],
+      "cves": [
+        "CVE-2026-103406"
+      ],
+      "vendor": "Hewlett Packard Enterprise (HPE)",
+      "product": "Juniper Session Smart Conductor and Session Smart Router",
+      "affectedProducts": [
+        {
+          "kind": "direct",
+          "slug": "hewlettpackardenterprisehpe/junipersessionsmartconductorandsessionsmartrouter",
+          "vendor": "Hewlett Packard Enterprise (HPE)",
+          "product": "Juniper Session Smart Conductor and Session Smart Router",
+          "evidence": [
+            "kev"
+          ],
+          "vendorKey": "hewlettpackardenterprisehpe",
+          "productKey": "junipersessionsmartconductorandsessionsmartrouter"
+        },
+        {
+          "kind": "direct",
+          "slug": "juniper/sessionsmartconductor",
+          "vendor": "Juniper",
+          "product": "Session Smart Conductor",
+          "evidence": [
+            "cpe"
+          ],
+          "vendorKey": "juniper",
+          "productKey": "sessionsmartconductor"
+        }
+      ],
+      "category": {
+        "id": "network-device",
+        "label": "Routers, cameras and devices",
+        "why": "Routers, cameras and recorders are often forgotten and rarely updated.",
+        "doThis": "Update it or replace it. Never leave its admin page open to the internet."
+      },
+      "summary": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router contain an OS command injection vulnerability that could allow a remote attacker to execute arbitrary commands as root via a specially crafted salt minion ID.",
+      "cvss": 9.8,
+      "epss": 0.01752,
+      "exploitMaturity": "poc",
+      "kevListed": true,
+      "kevDateAdded": "2026-11-25",
+      "kevDueDate": "2026-11-28",
+      "firstSeenAt": "2026-11-25T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:54.796Z",
+      "newestEvidenceAt": "2026-12-01T10:15:07.110Z"
+    },
+    {
+      "id": "kev-2026-11-25-vates-xen-orchestra",
+      "url": "https://securitythreatpulse.com/events/kev-2026-11-25-vates-xen-orchestra",
+      "title": "Vates Xen Orchestra: attackers can get in without a password",
+      "verdict": "act_now",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 8 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.8).",
+      "tier": "today",
+      "rankScore": 7,
+      "rankWhy": [
+        "Exploitation is confirmed by an authoritative source.",
+        "Ready-made attack tools are public.",
+        "The confirmation is 7 days old.",
+        "5 products are affected."
+      ],
+      "rulesVersion": "v3",
+      "ladder": {
+        "talk": "confirmed",
+        "damage": "none",
+        "attempts": "confirmed",
+        "exposure": "none",
+        "exploited": "confirmed"
+      },
+      "untrackedRungs": [
+        "exposure",
+        "damage"
+      ],
+      "cves": [
+        "CVE-2026-133469"
+      ],
+      "vendor": "Vates",
+      "product": "Xen Orchestra",
+      "affectedProducts": [
+        {
+          "kind": "direct",
+          "slug": "vates/xenorchestra",
+          "vendor": "Vates",
+          "product": "Xen Orchestra",
+          "evidence": [
+            "kev"
+          ],
+          "vendorKey": "vates",
+          "productKey": "xenorchestra"
+        },
+        {
+          "kind": "direct",
+          "slug": "vatesfr/xenorchestra",
+          "vendor": "Vatesfr",
+          "product": "Xen-orchestra",
+          "evidence": [
+            "cpe"
+          ],
+          "vendorKey": "vatesfr",
+          "productKey": "xenorchestra"
+        },
+        {
+          "kind": "direct",
+          "slug": "xenorchestra/xoserver",
+          "vendor": "Xen-orchestra",
+          "product": "Xo-server",
+          "evidence": [
+            "cpe"
+          ],
+          "vendorKey": "xenorchestra",
+          "productKey": "xoserver"
+        },
+        {
+          "kind": "direct",
+          "slug": "xenorchestra/xenorchestraserver",
+          "vendor": "Xen-orchestra",
+          "product": "Xen Orchestra Server",
+          "evidence": [
+            "cpe"
+          ],
+          "vendorKey": "xenorchestra",
+          "productKey": "xenorchestraserver"
+        },
+        {
+          "kind": "direct",
+          "slug": "xenorchestra/xenorchestra",
+          "vendor": "Xen-orchestra",
+          "product": "Xen-orchestra",
+          "evidence": [
+            "cpe"
+          ],
+          "vendorKey": "xenorchestra",
+          "productKey": "xenorchestra"
+        }
+      ],
+      "category": {
+        "id": "other",
+        "label": "Other software",
+        "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
+        "doThis": "Find out if you use it. If you do, apply the vendor's fix."
+      },
+      "summary": "Vates Xen Orchestra contains an improper validation of specified type of input vulnerability that could allow an unauthenticated attacker to bypass authentication and perform actions with administrative privileges via a specially crafted authentication token containing an empty JSON object.",
+      "cvss": 9.8,
+      "epss": 0.33324,
+      "exploitMaturity": "weaponized",
+      "kevListed": true,
+      "kevDateAdded": "2026-11-25",
+      "kevDueDate": "2026-11-28",
+      "firstSeenAt": "2026-11-25T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:54.796Z",
+      "newestEvidenceAt": "2026-12-01T08:15:17.866Z"
+    },
+    {
+      "id": "kev-2026-11-20-sap-netweaver",
+      "url": "https://securitythreatpulse.com/events/kev-2026-11-20-sap-netweaver",
+      "title": "SAP NetWeaver: attackers can read data they should not see",
+      "verdict": "watch",
+      "verdictReason": "Attacks are confirmed, but the vulnerability is more than a year old and we see no ransomware use, public attack tools, internet-facing product, critical severity or high prediction score. Check whether it applies to you.",
+      "tier": null,
+      "rankScore": 5,
+      "rankWhy": [
+        "Exploitation is confirmed by an authoritative source.",
+        "The confirmation is 11 days old.",
+        "3 products are affected."
+      ],
+      "rulesVersion": "v3",
+      "ladder": {
+        "talk": "confirmed",
+        "damage": "none",
+        "attempts": "confirmed",
+        "exposure": "none",
+        "exploited": "confirmed"
+      },
+      "untrackedRungs": [
+        "exposure",
+        "damage"
+      ],
+      "cves": [
+        "CVE-2025-42884"
+      ],
+      "vendor": "SAP",
+      "product": "NetWeaver",
+      "affectedProducts": [
+        {
+          "kind": "direct",
+          "slug": "sap/netweaver",
+          "vendor": "SAP",
+          "product": "NetWeaver",
+          "evidence": [
+            "kev"
+          ],
+          "vendorKey": "sap",
+          "productKey": "netweaver"
+        },
+        {
+          "kind": "direct",
+          "slug": "sapse/sapnetweaverenterpriseportal",
+          "vendor": "Sap Se",
+          "product": "Sap Netweaver Enterprise Portal",
+          "evidence": [
+            "cpe"
+          ],
+          "vendorKey": "sapse",
+          "productKey": "sapnetweaverenterpriseportal"
+        },
+        {
+          "kind": "direct",
+          "slug": "sap/netweaverenterpriseportal",
+          "vendor": "SAP",
+          "product": "Netweaver Enterprise Portal",
+          "evidence": [
+            "cpe"
+          ],
+          "vendorKey": "sap",
+          "productKey": "netweaverenterpriseportal"
+        }
+      ],
+      "category": {
+        "id": "business-app",
+        "label": "Business software",
+        "why": "It runs day-to-day business work such as finance, printing, phones or manufacturing.",
+        "doThis": "Ask the vendor or the team that owns it whether the fix is in."
+      },
+      "summary": "SAP NetWeaver Enterprise Portal contains an improper neutralization of special elements in data query logic vulnerability that allows an unauthenticated attacker to disclose or modify server information via injected JNDI environment properties or a URL used during JNDI lookup operations.",
+      "cvss": 6.5,
+      "epss": 0.01102,
+      "exploitMaturity": "poc",
+      "kevListed": true,
+      "kevDateAdded": "2026-11-20",
+      "kevDueDate": "2026-11-23",
+      "firstSeenAt": "2026-11-20T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:01:22.347Z",
+      "newestEvidenceAt": "2026-11-28T07:35:00.000Z"
+    },
+    {
+      "id": "early-cve-2026-99362",
+      "url": "https://securitythreatpulse.com/events/early-cve-2026-99362",
+      "title": "Linux: security flaw reported in attacks",
+      "verdict": "watch",
+      "verdictReason": "One source reports attacks and the vulnerability is 12 days old. In our backtest a single early report was confirmed within 30 days about one time in twenty, so we wait for a second report or for attack attempts to be seen.",
+      "tier": null,
+      "rankScore": 4,
+      "rankWhy": [
+        "Exploitation is reported.",
+        "Ready-made attack tools are public.",
+        "The first report is 1 day old."
+      ],
+      "rulesVersion": "v3",
+      "ladder": {
+        "talk": "confirmed",
+        "damage": "none",
+        "attempts": "reported",
+        "exposure": "none",
+        "exploited": "reported"
+      },
+      "untrackedRungs": [
+        "exposure",
+        "damage"
+      ],
+      "cves": [
+        "CVE-2026-99362"
+      ],
+      "vendor": "Linux",
+      "product": "Linux",
+      "affectedProducts": [
+        {
+          "kind": "direct",
+          "slug": "linux/linux",
+          "vendor": "Linux",
+          "product": "Linux",
+          "evidence": [
+            "cna",
+            "cpe"
+          ],
+          "vendorKey": "linux",
+          "productKey": "linux"
+        }
+      ],
+      "category": {
+        "id": "other",
+        "label": "Other software",
+        "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
+        "doThis": "Find out if you use it. If you do, apply the vendor's fix."
+      },
+      "summary": "In the Linux kernel, the following vulnerability has been resolved: nfsd: preflight SEQUENCE replies before accepting a slot nfsd4_sequence() narrows the reply buffer to the session's cached reply limit before it accepts the slot seqid. A client may negotiate ca_maxresponsesize_cached down to NFSD_MIN_HDR_SEQ_SZ, and nfsd4_alloc_slot() then gives every slot a zero-length sl_data[].",
+      "cvss": 9.8,
+      "epss": null,
+      "exploitMaturity": "weaponized",
+      "kevListed": false,
+      "kevDateAdded": null,
+      "kevDueDate": null,
+      "firstSeenAt": "2026-11-30T07:29:58.000Z",
+      "updatedAt": "2026-12-01T15:30:07.457Z",
+      "newestEvidenceAt": "2026-12-01T19:38:02.789Z"
+    },
+    {
+      "id": "early-cve-2024-10914",
+      "url": "https://securitythreatpulse.com/events/early-cve-2024-10914",
+      "title": "D-Link DNS-320: attackers can run commands on it",
+      "verdict": "watch",
+      "verdictReason": "Attack attempts are confirmed, with no confirmed exploitation yet.",
+      "tier": null,
+      "rankScore": 4,
+      "rankWhy": [
+        "Ready-made attack tools are public.",
+        "The first report is 2 days old.",
+        "4 products are affected."
+      ],
+      "rulesVersion": "v3",
+      "ladder": {
+        "talk": "none",
+        "damage": "none",
+        "attempts": "confirmed",
+        "exposure": "none",
+        "exploited": "none"
+      },
+      "untrackedRungs": [
+        "exposure",
+        "damage"
+      ],
+      "cves": [
+        "CVE-2024-10914"
+      ],
+      "vendor": "D-Link",
+      "product": "DNS-320",
+      "affectedProducts": [
+        {
+          "kind": "direct",
+          "slug": "dlink/dns320",
+          "vendor": "D-Link",
+          "product": "DNS-320",
+          "evidence": [
+            "cna",
+            "cpe"
+          ],
+          "vendorKey": "dlink",
+          "productKey": "dns320"
+        },
+        {
+          "kind": "direct",
+          "slug": "dlink/dns320lw",
+          "vendor": "D-Link",
+          "product": "Dns-320lw",
+          "evidence": [
+            "cpe"
+          ],
+          "vendorKey": "dlink",
+          "productKey": "dns320lw"
+        },
+        {
+          "kind": "direct",
+          "slug": "dlink/dns325",
+          "vendor": "D-Link",
+          "product": "Dns-325",
+          "evidence": [
+            "cpe"
+          ],
+          "vendorKey": "dlink",
+          "productKey": "dns325"
+        },
+        {
+          "kind": "direct",
+          "slug": "dlink/dns340l",
+          "vendor": "D-Link",
+          "product": "Dns-340l",
+          "evidence": [
+            "cpe"
+          ],
+          "vendorKey": "dlink",
+          "productKey": "dns340l"
+        }
+      ],
+      "category": {
+        "id": "network-device",
+        "label": "Routers, cameras and devices",
+        "why": "Routers, cameras and recorders are often forgotten and rarely updated.",
+        "doThis": "Update it or replace it. Never leave its admin page open to the internet."
+      },
+      "summary": "A vulnerability was found in D-Link DNS-320, DNS-320LW, DNS-325 and DNS-340L up to 20241028. It has been declared as critical. Affected by this vulnerability is the function cgi_user_add of the file /cgi-bin/account_mgr.cgi?cmd=cgi_user_add. The manipulation of the argument name leads to os command injection. The attack can be launched remotely. The complexity of an attack is rather high.",
+      "cvss": 9.2,
+      "epss": null,
+      "exploitMaturity": "weaponized",
+      "kevListed": false,
+      "kevDateAdded": null,
+      "kevDueDate": null,
+      "firstSeenAt": "2026-11-29T00:00:00.000Z",
+      "updatedAt": "2026-12-01T01:00:37.468Z",
+      "newestEvidenceAt": "2026-12-01T00:01:11.933Z"
+    }
+  ]
+}

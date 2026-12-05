@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default async function CorrectionsPage() {
-  const { rows } = await getCorrections();
+  const { rows, unavailable } = await getCorrections();
   return (
     <ProsePage
       title="Corrections"
@@ -27,7 +27,9 @@ export default async function CorrectionsPage() {
         See something wrong? Write to <a href="mailto:jp@jessepike.dev">jp@jessepike.dev</a>. You can also follow this log as an{" "}
         <a href="/corrections/feed.xml">RSS feed</a>. How verdicts are set is in the <Link href="/methodology">methodology</Link>.
       </p>
-      {rows.length === 0 ? (
+      {unavailable ? (
+        <p className="rounded-sm border border-line bg-surface px-4 py-5 text-fg">The corrections log is not available right now because the database is not answering. Please check back later.</p>
+      ) : rows.length === 0 ? (
         <p className="rounded-sm border border-line bg-surface px-4 py-5 text-fg">No corrections yet.</p>
       ) : (
         <ol aria-label="Corrections, newest first" className="!m-0 !flex !list-none !flex-col !gap-0 !p-0">

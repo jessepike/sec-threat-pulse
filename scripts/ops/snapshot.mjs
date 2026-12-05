@@ -28,12 +28,16 @@ async function getJson(p) {
 
 const started = new Date();
 const status = await getJson("/status.json");
+// While the database is down the site serves the last snapshot. Copying that back would stamp old
+// data with a new date, so keep the last real snapshot instead.
+if (status.fallback) throw new Error(`The site is serving the snapshot from ${status.fallback.snapshotAt}; not taking a new one.`);
 const events = [];
 let apiVersion = null;
 let page = 1;
 let pages = 1;
 do {
   const d = await getJson(`/api/v1/events?page=${page}`);
+  if (d.snapshotAt) throw new Error(`The API is serving the snapshot from ${d.snapshotAt}; not taking a new one.`);
   apiVersion = d.apiVersion ?? apiVersion;
   pages = d.pages ?? 1;
   events.push(...(d.events ?? []));
@@ -44,6 +48,7 @@ if (events.length === 0) throw new Error("The API listed no events; not publishi
 const details = [];
 for (const e of events) {
   const d = await getJson(`/api/v1/events/${encodeURIComponent(e.id)}`);
+  if (d.snapshotAt || d.event?.snapshotAt) throw new Error(`The API served event ${e.id} from the snapshot; not taking a new one.`);
   details.push(d.event ?? d);
 }
 

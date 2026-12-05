@@ -25,10 +25,15 @@ export function isDelayed(status: StatusView, now: number = Date.now()): boolean
   return now - Date.parse(status.lastRunAt) > DELAYED_AFTER_MS;
 }
 
-function Live({ mode, delayed = false }: { mode: DataMode; delayed?: boolean }) {
+function Live({ mode, delayed = false, snapshotAt }: { mode: DataMode; delayed?: boolean; snapshotAt?: string }) {
   return (
     <>
-      {delayed ? (
+      {snapshotAt ? (
+        <div className="flex items-center gap-2 text-warn-text" title="The database is not answering. Pages show the nightly snapshot until it is back.">
+          <span className="inline-block size-2 rounded-full bg-warn" aria-hidden="true" />
+          SNAPSHOT FROM <time dateTime={snapshotAt}>{fmtStamp(snapshotAt)}</time>
+        </div>
+      ) : delayed ? (
         <div className="flex items-center gap-2 text-warn-text" title="No source has updated in the last hour. Pages show the last good data.">
           <span className="inline-block size-2 rounded-full bg-warn" aria-hidden="true" />
           DELAYED
@@ -47,7 +52,7 @@ function Live({ mode, delayed = false }: { mode: DataMode; delayed?: boolean }) 
 export function HomeStrip({ status }: { status: StatusView }) {
   return (
     <Strip>
-      <Live mode={status.mode} delayed={isDelayed(status)} />
+      <Live mode={status.mode} delayed={isDelayed(status)} snapshotAt={status.snapshotAt} />
       <div>LAST RUN {fmtStamp(status.lastRunAt)}</div>
       {status.nextRunAt && <div>NEXT {fmtClock(status.nextRunAt)}</div>}
       <div>{status.runsPerDay}</div>
@@ -64,7 +69,7 @@ export function HomeStrip({ status }: { status: StatusView }) {
 export function EventStrip({ status, updatedAt, trackingSince, sourceCount }: { status: StatusView; updatedAt: string; trackingSince: string; sourceCount: number }) {
   return (
     <Strip>
-      <Live mode={status.mode} delayed={isDelayed(status)} />
+      <Live mode={status.mode} delayed={isDelayed(status)} snapshotAt={status.snapshotAt} />
       <div>
         LAST UPDATED <time dateTime={updatedAt}>{fmtStamp(updatedAt)}</time>
       </div>

@@ -73,7 +73,9 @@ export function Hero({ data }: { data: HomeData }) {
         </ul>
         <div className="flex flex-col gap-3 border-t border-line-soft pt-5">
           <h2 className="m-0 font-mono text-xs font-bold tracking-[0.1em] text-muted">NEW OR CHANGED IN THE LAST 7 DAYS</h2>
-          {data.changed.length === 0 ? (
+          {data.status.snapshotAt ? (
+            <p className="m-0 text-[15px] leading-normal text-muted">Not shown while the site serves the nightly snapshot. The database that records changes is not answering.</p>
+          ) : data.changed.length === 0 ? (
             <p className="m-0 text-[15px] leading-normal text-muted">Nothing outside the list on this page was added or changed its verdict this week.</p>
           ) : (
             <ul className="m-0 flex list-none flex-col p-0">

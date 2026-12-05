@@ -69,16 +69,19 @@ const handler = createMcpHandler(
       async ({ query }) => {
         const q = query.trim().toLowerCase();
         const matches = [];
+        let snapshotAt: string | undefined;
         for (let page = 1; page <= 20 && matches.length < 20; page++) {
           const data = await listCached("", page, "", "");
           if (!data) return fail("Data is not available right now.");
+          snapshotAt ??= data.snapshotAt;
           for (const e of data.events) {
             const hay = [e.title, e.vendor, e.product, ...e.cves, ...e.affectedProducts.map((p) => `${p.vendor} ${p.product} ${p.slug}`)].filter(Boolean).join(" ").toLowerCase();
             if (hay.includes(q)) matches.push(e);
           }
           if (page >= data.pages) break;
         }
-        return json({ notice: API_NOTICE, query, matches: matches.slice(0, 20) });
+        // During a database outage the pages come from the nightly snapshot: say so, so an empty result is not read as current.
+        return json({ notice: API_NOTICE, ...(snapshotAt ? { snapshotAt } : {}), query, matches: matches.slice(0, 20) });
       },
     );
 
