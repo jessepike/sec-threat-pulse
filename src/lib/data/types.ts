@@ -150,6 +150,8 @@ export interface StatusView {
   progress: number | null;
   runsPerDay: string;
   sourceCount: number | null;
+  /** Set when the database did not answer and the page shows the nightly snapshot taken at this time. */
+  snapshotAt?: string;
 }
 
 export interface KpiView {

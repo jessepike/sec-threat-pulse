@@ -59,6 +59,8 @@ export interface HealthReport {
   };
   eventsSync: { state: SourceHealth["state"]; lastSuccessAt: string | null; reason: string };
   database: { state: SourceHealth["state"]; reason: string } | null;
+  /** Set when the database did not answer and pages and the API serve the nightly snapshot. */
+  fallback?: { snapshotAt: string; reason: string };
   links: { site: string; api: string; methodology: string; alerts: string };
 }
 
@@ -131,6 +133,35 @@ export function downReport(now: Date = new Date()): HealthReport {
     },
     now,
   );
+}
+
+/**
+ * The report while the database does not answer but the nightly snapshot loaded. The site is up with
+ * old data, so the state is delayed, never ok. Per-source health is unknown, so the source list is
+ * empty: the probe neither opens nor closes a source alert from it.
+ */
+export function snapshotHealth(
+  snap: { snapshotAt: string; events: { verdict: "act_now" | "watch" | "low"; newestEvidenceAt: string }[]; status: { lastCompleteAt?: string | null } | null },
+  reason: string,
+  now: Date = new Date(),
+): HealthReport {
+  const base = downReport(now);
+  const lastCompleteAt = snap.status?.lastCompleteAt ?? null;
+  const counts = { act_now: 0, watch: 0, low: 0, total: snap.events.length };
+  for (const e of snap.events) counts[e.verdict] += 1;
+  const newest = snap.events.map((e) => Date.parse(e.newestEvidenceAt)).filter(Number.isFinite);
+  return {
+    ...base,
+    state: "delayed",
+    summary: `Delayed. The database is not answering (${reason}). Pages and the API show the nightly snapshot from ${snap.snapshotAt}.`,
+    lastCompleteAt,
+    lastAttemptAt: null,
+    nextRunDueAt: null,
+    counts,
+    newestEvidenceAt: newest.length ? new Date(Math.max(...newest)).toISOString() : null,
+    eventsSync: { state: "failing", lastSuccessAt: lastCompleteAt, reason },
+    fallback: { snapshotAt: snap.snapshotAt, reason },
+  };
 }
 
 export const HEALTH_HEADERS: Record<string, string> = {
