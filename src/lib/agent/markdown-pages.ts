@@ -1,4 +1,4 @@
-import type { EventView, HomeData } from "@/lib/data/types";
+import type { EventView, HomeData, StatusView } from "@/lib/data/types";
 import { RUNGS, VERDICT_LABELS } from "@/lib/ladder/types";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
@@ -64,9 +64,10 @@ export function homeMarkdown(d: HomeData, now: Date = new Date()): string {
   return lines.join("\n");
 }
 
-export function eventMarkdown(e: EventView): string {
+export function eventMarkdown(e: EventView, status?: Pick<StatusView, "snapshotAt">): string {
   const url = abs(e.href);
   const lines: string[] = [`# ${mdText(e.title)}`, ""];
+  if (status?.snapshotAt) lines.push(`> Snapshot from ${status.snapshotAt}. The live database did not answer, so this may be out of date.`, "");
   lines.push(`- Verdict: **${VERDICT_LABELS[e.verdict]}**${e.tier === "today" ? " (today)" : ""}`);
   if (e.verdictReason) lines.push(`- Why: ${mdText(e.verdictReason)}`);
   if (e.cves.length) lines.push(`- CVE: ${e.cves.map(mdText).join(", ")}`);

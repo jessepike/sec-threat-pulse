@@ -5,6 +5,8 @@ import { pathToFileURL } from "node:url";
 
 export const DEFAULT_BASE = "https://securitythreatpulse.com";
 export const VERSION = "0.1.0";
+// The project identifier from AGENTS.md (product token and site URL), plus the CLI version. The contact address stays out: the CLI runs on other people's machines.
+export const USER_AGENT = `SecurityThreatPulse/0.1 (+https://securitythreatpulse.com) stp-cli/${VERSION}`;
 
 const USAGE = `stp ${VERSION}: Security Threat Pulse from the command line. Free, read only, no key.
 
@@ -114,7 +116,7 @@ export async function run(argv, { fetchImpl = globalThis.fetch, out = console.lo
   const base = String(flags.base ?? env.STP_BASE_URL ?? DEFAULT_BASE).replace(/\/$/, "");
   let res;
   try {
-    res = await fetchImpl(base + path, { headers: { accept: "application/json", "user-agent": `stp-cli/${VERSION}` } });
+    res = await fetchImpl(base + path, { headers: { accept: "application/json", "user-agent": USER_AGENT } });
   } catch (e) {
     err(`Could not reach ${base}: ${e.message}`);
     return 1;

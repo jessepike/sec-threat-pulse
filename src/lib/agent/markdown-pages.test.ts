@@ -26,6 +26,11 @@ describe("Markdown views", () => {
     expect(md).toContain("## Evidence ladder");
     expect(md.indexOf("1. **")).toBeLessThan(md.indexOf("5. **"));
   });
+  it("event page: says when it is served from the snapshot", () => {
+    const e = SAMPLE_EVENTS[0];
+    expect(eventMarkdown(e, { snapshotAt: "2026-12-04T06:09:00Z" })).toContain("> Snapshot from 2026-12-04T06:09:00Z.");
+    expect(eventMarkdown(e, {})).not.toContain("Snapshot from");
+  });
   it("404: explains the error and links the docs, llms.txt and the sitemap", () => {
     const md = notFoundMarkdown("/__probe");
     expect(md.length).toBeGreaterThan(20);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { format, parseArgs, requestPath, run } from "../../cli/stp.mjs";
+import { USER_AGENT, format, parseArgs, requestPath, run } from "../../cli/stp.mjs";
 
 describe("stp CLI", () => {
   it("maps commands to API paths", () => {
@@ -14,6 +14,16 @@ describe("stp CLI", () => {
     expect(p(["help"])).toBeNull();
     expect(() => p(["event"])).toThrow(/event id/);
     expect(() => p(["nope"])).toThrow(/Unknown command/);
+  });
+  it("sends the project User-Agent", async () => {
+    let ua = "";
+    const f = async (_u: unknown, init?: RequestInit) => {
+      ua = (init?.headers as Record<string, string>)["user-agent"];
+      return new Response(JSON.stringify({ state: "ok" }));
+    };
+    await run(["health"], { fetchImpl: f, out: () => {}, err: () => {}, env: {} as NodeJS.ProcessEnv });
+    expect(ua).toBe(USER_AGENT);
+    expect(ua.startsWith("SecurityThreatPulse/0.1 (+https://securitythreatpulse.com)")).toBe(true);
   });
   it("prints the brief as text, and problem details on an error", async () => {
     const outs: string[] = [];
