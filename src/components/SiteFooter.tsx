@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ExternalLink } from "./ui";
 import { isConfigured } from "@/lib/ingest/registry";
+import { GITHUB_URL } from "@/lib/content/agent-docs";
 
 export function SiteFooter() {
   // VulnCheck KEV needs a key. While none is set the site reads no VulnCheck data, so it must not credit any.
@@ -45,6 +46,14 @@ export function SiteFooter() {
             <Link href="/about" className="py-2">ABOUT</Link>
             <Link href="/terms" className="py-2">TERMS</Link>
             <Link href="/privacy" className="py-2">PRIVACY</Link>
+            <Link href="/contact" className="py-2">CONTACT</Link>
+          </nav>
+          <nav aria-label="For developers and agents" className="flex flex-wrap gap-x-5 gap-y-1">
+            <Link href="/developers" className="py-2">DEVELOPERS</Link>
+            <Link href="/docs/api" className="py-2">API DOCS</Link>
+            <Link href="/mcp" className="py-2">MCP SERVER</Link>
+            <a href="/llms.txt" className="py-2">LLMS.TXT</a>
+            <a href={GITHUB_URL} className="py-2">GITHUB</a>
           </nav>
           <div>SECURITYTHREATPULSE.COM · PRE-LAUNCH PREVIEW</div>
         </div>

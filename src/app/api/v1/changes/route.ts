@@ -1,7 +1,7 @@
 import { unstable_cache } from "next/cache";
 import { getDb } from "@/lib/db/client";
 import type { Db } from "@/lib/ingest/db";
-import { API_HEADERS, API_NOTICE, API_VERSION } from "@/lib/api/v1";
+import { API_HEADERS, v1Error, API_NOTICE, API_VERSION } from "@/lib/api/v1";
 import { apiChanges, parseChangesSince } from "@/lib/api/changes";
 
 export const dynamic = "force-dynamic";
@@ -19,11 +19,11 @@ const cached = unstable_cache(
 export async function GET(req: Request) {
   const sp = new URL(req.url).searchParams;
   const parsed = parseChangesSince(sp.get("since"));
-  if ("error" in parsed) return Response.json({ error: parsed.error }, { status: 400, headers: API_HEADERS });
+  if ("error" in parsed) return v1Error("invalid_parameter", parsed.error, { instance: "/api/v1/changes" });
   const page = Math.max(1, Number.parseInt(sp.get("page") ?? "1", 10) || 1);
   // Round to the minute so the cache key is stable across a burst of requests.
   const since = new Date(Math.floor(parsed.since.getTime() / 60_000) * 60_000).toISOString();
   const data = await cached(since, page);
-  if (!data) return Response.json({ error: "Data is not available right now." }, { status: 503, headers: API_HEADERS });
+  if (!data) return v1Error("data_unavailable", "Data is not available right now.", { instance: "/api/v1/changes" });
   return Response.json({ apiVersion: API_VERSION, notice: API_NOTICE, generatedAt: new Date().toISOString(), since, ...data }, { headers: API_HEADERS });
 }

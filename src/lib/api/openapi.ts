@@ -1,5 +1,6 @@
 import { SITE_URL } from "@/lib/site";
-import { API_VERSION } from "./v1";
+import { API_VERSION, DEPRECATION_POLICY_URL, RATE_LIMIT } from "./v1";
+import { API_ERROR_CODES, API_DOCS_URL } from "./errors";
 
 /**
  * OpenAPI 3.1 for the public API. One Event schema is shared by the list, the detail and the MCP
@@ -169,6 +170,29 @@ export const SCHEMAS = {
   },
 } as const;
 
+/** RFC 9457 problem details, the body of every 4xx and 5xx answer from /api/v1. */
+export const PROBLEM_SCHEMA = {
+  type: "object",
+  description: `RFC 9457 problem details, served as application/problem+json. Branch on code. Each code has a section at ${API_DOCS_URL}#errors.`,
+  properties: {
+    type: { type: "string", format: "uri", description: "The problem type: the code's section of the API docs." },
+    title: { type: "string", description: "Short summary of the problem type." },
+    status: { type: "integer", description: "The HTTP status code." },
+    detail: { type: "string", description: "What went wrong with this request." },
+    instance: { type: "string", description: "The path that was requested." },
+    code: { type: "string", enum: Object.keys(API_ERROR_CODES), description: "Stable machine-readable error code." },
+    hint: { type: "string", description: "How to fix the request or when to retry." },
+    docs: { type: "string", format: "uri" },
+    error: { type: "string", description: "Same text as detail. Kept for clients written against the first error shape." },
+  },
+  required: ["type", "title", "status", "detail", "code", "hint", "error"],
+} as const;
+
+const problemResponse = (description: string) => ({
+  description,
+  content: { "application/problem+json": { schema: { $ref: "#/components/schemas/Problem" } } },
+});
+
 /** Fields the Event schema requires. v1.test.ts checks every one is produced by the API. */
 export const EVENT_REQUIRED_FIELDS: readonly string[] = SCHEMAS.Event.required;
 
@@ -194,11 +218,16 @@ export function openApiDocument() {
         "Every event sits on a five-rung evidence ladder. Verdicts (act_now, watch, low) come from versioned rules at " +
         `${SITE_URL}/methodology. Security Threat Pulse's own fields are CC BY 4.0 (attribute as "Security Threat Pulse, ${SITE_URL}"); ` +
         "evidence keeps each source's terms, and sources whose terms do not allow re-serving are withheld and counted. " +
-        `Check ${SITE_URL}/status.json before trusting a reading. Responses are cached for five minutes.`,
+        `Check ${SITE_URL}/status.json before trusting a reading. Responses are cached for five minutes. ` +
+        `Errors are RFC 9457 problem details (application/problem+json) with a stable code; see the Problem schema. ` +
+        `Fair use: about ${RATE_LIMIT.quota} requests per ${RATE_LIMIT.windowSeconds} seconds per client, published in the RateLimit-Policy header; a 503 carries Retry-After. ` +
+        `Versioning: the major version is in the path (/api/v1). Fields may be added within v1; a field is never removed or renamed within v1. ` +
+        `A deprecated endpoint answers with Deprecation and Sunset headers (RFC 9745, RFC 8594) at least 90 days before it is removed. Policy: ${DEPRECATION_POLICY_URL}.`,
       contact: { name: "Security Threat Pulse", url: `${SITE_URL}/about` },
       license: { name: "CC BY 4.0 (STP fields)", url: "https://creativecommons.org/licenses/by/4.0/" },
     },
     servers: [{ url: SITE_URL }],
+    externalDocs: { description: "Security Threat Pulse API docs", url: API_DOCS_URL },
     paths: {
       "/api/v1/events": {
         get: {
@@ -229,8 +258,8 @@ export function openApiDocument() {
                 },
               },
             },
-            "400": { description: "A filter value is malformed. The body says which." },
-            "503": { description: "Data is not available right now." },
+            "400": problemResponse("A filter value is malformed. The body says which."),
+            "503": problemResponse("Data is not available right now."),
           },
         },
       },
@@ -241,8 +270,8 @@ export function openApiDocument() {
           parameters: [{ name: "id", in: "path", required: true, schema: { type: "string", pattern: "^[a-z0-9-]{3,120}$" } }],
           responses: {
             "200": { description: "The event.", content: { "application/json": { schema: envelope({ event: { $ref: "#/components/schemas/EventDetail" } }, ["event"]) } } },
-            "404": { description: "Unknown event id." },
-            "503": { description: "Data is not available right now." },
+            "404": problemResponse("Unknown event id."),
+            "503": problemResponse("Data is not available right now."),
           },
         },
       },
@@ -272,8 +301,8 @@ export function openApiDocument() {
                 },
               },
             },
-            "400": { description: "since is malformed." },
-            "503": { description: "Data is not available right now." },
+            "400": problemResponse("since is malformed."),
+            "503": problemResponse("Data is not available right now."),
           },
         },
       },
@@ -294,8 +323,8 @@ export function openApiDocument() {
               },
             },
             "302": { description: "events-latest.* redirects to today's dated file." },
-            "404": { description: "Not today's date, or a name that is not events-YYYY-MM-DD.csv|json. The body points at the data branch." },
-            "503": { description: "Data is not available right now." },
+            "404": problemResponse("Not today's date, or a name that is not events-YYYY-MM-DD.csv|json. The body points at the data branch."),
+            "503": problemResponse("Data is not available right now."),
           },
         },
       },
@@ -328,7 +357,7 @@ export function openApiDocument() {
                 },
               },
             },
-            "503": { description: "Data is not available right now." },
+            "503": problemResponse("Data is not available right now."),
           },
         },
       },
@@ -360,8 +389,8 @@ export function openApiDocument() {
                 },
               },
             },
-            "400": { description: "Missing or malformed products list." },
-            "503": { description: "Data is not available right now." },
+            "400": problemResponse("Missing or malformed products list."),
+            "503": problemResponse("Data is not available right now."),
           },
         },
       },
@@ -405,7 +434,7 @@ export function openApiDocument() {
                 },
               },
             },
-            "503": { description: "Data is not available right now." },
+            "503": problemResponse("Data is not available right now."),
           },
         },
       },
@@ -417,6 +446,14 @@ export function openApiDocument() {
         },
       },
     },
-    components: { schemas: SCHEMAS },
+    components: {
+      schemas: { ...SCHEMAS, Problem: PROBLEM_SCHEMA },
+      headers: {
+        "RateLimit-Policy": { description: "The fair-use request budget (IETF draft-ietf-httpapi-ratelimit-headers).", schema: { type: "string", example: `"${RATE_LIMIT.policy}";q=${RATE_LIMIT.quota};w=${RATE_LIMIT.windowSeconds}` } },
+        "Retry-After": { description: "Seconds to wait before retrying a 503.", schema: { type: "integer" } },
+        Deprecation: { description: "Present only on a deprecated endpoint (RFC 9745): when it was deprecated.", schema: { type: "string" } },
+        Sunset: { description: "Present only on a deprecated endpoint (RFC 8594): when it will stop answering.", schema: { type: "string" } },
+      },
+    },
   };
 }

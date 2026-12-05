@@ -1,4 +1,4 @@
-import { API_HEADERS, API_NOTICE, API_VERSION } from "@/lib/api/v1";
+import { API_HEADERS, v1Error, API_NOTICE, API_VERSION } from "@/lib/api/v1";
 import { ACT_NOW_HORIZON_DAYS, WATCH_HORIZON_DAYS } from "@/lib/track-record";
 import { cachedTrackRecord } from "@/lib/track-record/cached";
 import { SITE_URL } from "@/lib/site";
@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 /** How the published verdicts held up: the live record since history began, and the backtest per rules version. */
 export async function GET() {
   const data = await cachedTrackRecord();
-  if (!data) return Response.json({ error: "Data is not available right now." }, { status: 503, headers: API_HEADERS });
+  if (!data) return v1Error("data_unavailable", "Data is not available right now.", { instance: "/api/v1/track-record" });
   return Response.json(
     {
       apiVersion: API_VERSION,

@@ -1,10 +1,19 @@
+import type { Metadata } from "next";
 import { Hero, MainShell, Mission, MoreLinks, Steps } from "@/components/home";
 import { SiteHeader } from "@/components/SiteHeader";
 import { HomeStrip } from "@/components/StatusStrip";
 import { KevWeeks } from "@/components/KevWeeks";
 import { getHomeData } from "@/lib/data";
+import { HOME_KEYWORDS, homeJsonLd, jsonLdScript } from "@/lib/agent/jsonld";
+import { SITE_NAME } from "@/lib/site";
 
 export const revalidate = 1800;
+
+export const metadata: Metadata = {
+  title: { absolute: `${SITE_NAME}: security flaws under attack this week` },
+  keywords: HOME_KEYWORDS,
+  alternates: { canonical: "/" },
+};
 
 /**
  * The home page answers one question: what do I do first. The top list, the counts, what changed
@@ -14,6 +23,7 @@ export default async function HomePage() {
   const data = await getHomeData();
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(homeJsonLd()) }} />
       <SiteHeader active="week" strip={<HomeStrip status={data.status} />} />
       <MainShell>
         <Mission />
