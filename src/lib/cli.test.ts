@@ -1,0 +1,29 @@
+import { describe, expect, it } from "vitest";
+import { format, parseArgs, requestPath, run } from "../../cli/stp.mjs";
+
+describe("stp CLI", () => {
+  it("maps commands to API paths", () => {
+    const p = (argv: string[]) => {
+      const { cmd, args, flags } = parseArgs(argv);
+      return requestPath(cmd, args, flags);
+    };
+    expect(p(["brief"])).toBe("/api/v1/brief");
+    expect(p(["events", "--verdict", "act_now", "--page=2"])).toBe("/api/v1/events?verdict=act_now&page=2");
+    expect(p(["check", "Fortinet", "PAN-OS"])).toBe("/api/v1/check-stack?products=Fortinet%2CPAN-OS");
+    expect(p(["event", "kev-x"])).toBe("/api/v1/events/kev-x");
+    expect(p(["help"])).toBeNull();
+    expect(() => p(["event"])).toThrow(/event id/);
+    expect(() => p(["nope"])).toThrow(/Unknown command/);
+  });
+  it("prints the brief as text, and problem details on an error", async () => {
+    const outs: string[] = [];
+    const errs: string[] = [];
+    const ok = async () => new Response(JSON.stringify({ weekOf: "Dec 1", weekLine: "One line.", top: [{ rank: 1, verdict: "act_now", title: "T", url: "u", doThis: "Patch." }] }));
+    expect(await run(["brief"], { fetchImpl: ok, out: (s: string) => outs.push(s), err: (s: string) => errs.push(s), env: {} as NodeJS.ProcessEnv })).toBe(0);
+    expect(outs[0]).toContain("1. ACT NOW");
+    const bad = async () => new Response(JSON.stringify({ code: "invalid_parameter", detail: "verdict must be act_now, watch or low", hint: "Fix it." }), { status: 400 });
+    expect(await run(["events", "--verdict", "x"], { fetchImpl: bad, out: () => {}, err: (s: string) => errs.push(s), env: {} as NodeJS.ProcessEnv })).toBe(1);
+    expect(errs.at(-1)).toContain("invalid_parameter");
+    expect(format("health", { state: "ok", lastCompleteAt: "t" })).toContain("State: ok");
+  });
+});

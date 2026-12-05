@@ -102,6 +102,25 @@ not). A site that keeps attempting and never completes is `delayed`, and says so
 | Nightly snapshot | `.github/workflows/snapshot.yml`, `scripts/ops/snapshot.mjs` | Copies the public API to the `data` branch every night: `events.json`, one file per event, `status.json`, `manifest.json` with SHA-256 per file. STP fields CC BY 4.0; source data keeps its terms; withheld sources stay out |
 | Daily routine | `docs/routine.md`, a scheduled Claude Code session | Feedback issues, alerts, Dependabot, status.md; opens and merges its own pull requests on green |
 
+## Agent access (Dec 5, 2026)
+
+- **Markdown negotiation.** `src/proxy.ts` runs only for requests whose Accept header names
+  `text/markdown` (matcher `has` condition), so browsers never invoke it. `lib/agent/negotiate.ts`
+  honours q-values (q=0 refuses; a tie goes to Markdown; neither acceptable is 406).
+  `lib/agent/routes.ts` decides per path: the home page, `/developers`, `/docs/api`, `/mcp`,
+  `/contact` and event pages rewrite to `src/app/md/[[...path]]`; other pages and files keep their
+  normal answer; any other address gets a Markdown 404. The Markdown route sends `Vary: Accept` and
+  `Cache-Control: private` so the CDN never hands Markdown to a browser. A test fails if a new
+  top-level folder in `src/app` is not listed.
+- **Developer pages** are one Markdown source each in `lib/content/agent-docs.ts`, rendered to HTML
+  by `lib/content/markdown.tsx` and served verbatim as Markdown.
+- **API errors** are RFC 9457 problem details (`lib/api/errors.ts`, `application/problem+json`) with a
+  stable `code`, a `hint` and the old `error` string. Unknown `/api` addresses hit
+  `src/app/api/[...path]`. Every API answer carries `RateLimit-Policy` (published fair use, not
+  enforced), `API-Version` and a `Link` to the deprecation policy, OpenAPI and docs.
+- **Home page** carries Organization, WebSite and WebAPI JSON-LD (`lib/agent/jsonld.ts`) and a canonical link.
+- **CLI**: `cli/stp.mjs`, zero dependencies, not yet on npm.
+
 ## Failure handling
 
 A failing source records `status=error` and `last_error`, keeps its last good data, and raises an

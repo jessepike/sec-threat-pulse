@@ -46,6 +46,26 @@ try {
 ok((await get("/api/v1/events?since=not-a-date")).res.status === 400, "api bad since is 400");
 ok((await get("/api/v1/events?verdict=bad")).res.status === 400, "api bad verdict is 400");
 
+// Agent readiness: Markdown negotiation, Markdown 404s, JSON problem errors, developer pages.
+{
+  const md = await get("/", { headers: { accept: "text/markdown" } });
+  ok(md.res.status === 200 && (md.res.headers.get("content-type") ?? "").startsWith("text/markdown") && /accept/i.test(md.res.headers.get("vary") ?? "") && md.text.startsWith("# Security Threat Pulse"), "home page answers Markdown with Vary: Accept for Accept: text/markdown");
+  const html = await get("/", { headers: { accept: "text/html" } });
+  ok(html.res.status === 200 && (html.res.headers.get("content-type") ?? "").startsWith("text/html") && html.text.includes("application/ld+json") && html.text.includes('rel="canonical"'), "home page still answers HTML, with JSON-LD and a canonical link");
+  const miss = await get("/no-such-page-smoke", { headers: { accept: "text/markdown" } });
+  ok(miss.res.status === 404 && (miss.res.headers.get("content-type") ?? "").startsWith("text/markdown") && miss.text.includes("/llms.txt"), "unknown page answers a Markdown 404 for agents");
+  const api = await get("/api/no-such-endpoint");
+  let body = null;
+  try { body = JSON.parse(api.text); } catch { /* checked below */ }
+  ok(api.res.status === 404 && (api.res.headers.get("content-type") ?? "").includes("json") && body?.code === "unknown_endpoint", "unknown API address answers a JSON problem");
+  const bad = await get("/api/v1/events?verdict=bad");
+  ok((bad.res.headers.get("content-type") ?? "").startsWith("application/problem+json") && !!bad.res.headers.get("ratelimit-policy"), "API errors are problem+json and carry RateLimit-Policy");
+  for (const path of ["/developers", "/docs/api", "/mcp", "/contact"]) {
+    const { res, text } = await get(path);
+    ok(res.status === 200 && text.includes("SECURITY_THREAT_PULSE"), `page ${path} renders`);
+  }
+}
+
 for (const feed of ["/events/feed.xml", "/events/changes.xml", "/corrections/feed.xml"]) {
   const { res, text } = await get(feed);
   ok(res.status === 200 && text.startsWith("<?xml") && text.includes("<rss"), `feed ${feed} is RSS`);

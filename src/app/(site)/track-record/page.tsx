@@ -253,6 +253,8 @@ export default async function TrackRecordPage() {
       <section id="for-agents">
         <h2>For agents</h2>
         <p>
+          {/* A JSON endpoint, not a page. The lint rule reads the /api catch-all route as a page. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           The same numbers, with every call, are JSON at <a href="/api/v1/track-record">/api/v1/track-record</a>. The rules and their history are on the <Link href="/methodology#rules-changelog">methodology page</Link>.
         </p>
       </section>

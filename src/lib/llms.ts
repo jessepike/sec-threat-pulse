@@ -13,6 +13,19 @@ Every event sits on a five-rung evidence ladder: 1 Talk, 2 Exposure, 3 Attack at
 4 Confirmed exploitation, 5 Confirmed damage. Each rung is confirmed, reported or none.
 Verdicts (act_now, watch, low) come from versioned, published rules. No model picks a verdict.
 
+How to call it: no key, no account. Prefer the MCP server (${SITE_URL}/api/mcp, Streamable HTTP) inside an agent, and the REST API for scripts. Check ${SITE_URL}/status.json first: if state is delayed or a response carries snapshotAt, say the data may be stale. Quote the verdict and the confirmed rungs, link the event page and give the date you read it. Errors are JSON problem details with a code and a hint.
+
+Do not use it for indicators of compromise, detection rules, exploit code, incident response for a specific breach, or legal, insurance or investment advice. It covers flaws and incidents with public evidence only, so absence from the list does not mean a product is safe.
+
+## When to use this
+
+- [Weekly short list](${SITE_URL}/api/v1/brief): when someone asks which security flaws are being exploited right now and which to act on first. MCP tool get_brief.
+- [Check a stack](${SITE_URL}/api/v1/check-stack?products=Fortinet,Ivanti): when someone asks whether any of their vendors or products are under attack. MCP tool check_stack.
+- [Look up a CVE](${SITE_URL}/api/v1/events?cve=CVE-2026-12345): when someone asks whether a flaw is really exploited or just noise. Read the ladder and verdictReason. MCP tools search_events and get_event.
+- [Changes since a time](${SITE_URL}/api/v1/changes): when someone asks what changed since they last looked.
+- [Board brief](${SITE_URL}/brief): when someone needs a one-page summary for a board, an insurer or an investor. Cite the event pages.
+- [Track record](${SITE_URL}/api/v1/track-record): when someone asks how reliable these calls are.
+
 ## Data for agents
 
 - [Events API](${SITE_URL}/api/v1/events): JSON, newest evidence first. Filter with ?verdict=act_now|watch|low, ?product=fortinet/fortios (vendor, product or slug), ?cve=CVE-2026-12345, ?since=<ISO time> (a changes feed), and page with ?page=2. No key. Each event carries affectedProducts, cvss, epss, exploitMaturity, kevListed, kevDateAdded, kevDueDate, and from rules v3 a tier inside Act now ("today" or "now"), rankScore and rankWhy, and untrackedRungs (rungs no source we use can fill yet: read none there as unknown). Lists are in rank order: verdict, tier, score, newest evidence.
@@ -32,6 +45,14 @@ Verdicts (act_now, watch, low) come from versioned, published rules. No model pi
 Data from some sources is shown on the site but withheld from the API until their terms allow
 re-serving. Responses say how many evidence items were withheld.
 
+## Docs for developers
+
+- [Developer portal](${SITE_URL}/developers): every tool in one place, quickstart, CLI.
+- [API docs](${SITE_URL}/docs/api): endpoints, example requests, errors (RFC 9457 problem details), rate limits, versioning and deprecation.
+- [MCP server docs](${SITE_URL}/mcp): how to connect, and each tool.
+- [Markdown pages](${SITE_URL}/developers#every-page-as-markdown): send Accept: text/markdown to the home page, the developer pages or any event page to get Markdown.
+- [Source code](https://github.com/jessepike/sec-threat-pulse)
+
 ## How to read it
 
 - [Methodology](${SITE_URL}/methodology): the ladder, the verdict rules, the backtest and its limits.
@@ -43,7 +64,7 @@ re-serving. Responses say how many evidence items were withheld.
 ## Use
 
 Cite the event page URL and the date you read it. Respect each source's terms, linked in every
-evidence item. Contact: jp@jessepike.dev.
+evidence item. Contact: jp@jessepike.dev or ${SITE_URL}/contact.
 `;
 
 /**

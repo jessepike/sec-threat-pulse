@@ -14,6 +14,7 @@ import { EMPTY_LADDER, type Ladder } from "@/lib/ladder/types";
 import { computeClock, sourceCounts, type Clock } from "@/lib/ladder/clock";
 import { resolveAffectedProducts, type AffectedProduct } from "@/lib/products";
 import { loadSnapshot, loadSnapshotEvent, withFallback } from "@/lib/fallback/snapshot";
+import { apiError, type ApiErrorCode } from "./errors";
 import { snapshotApiBrief, snapshotApiEvents, snapshotCheckStack } from "@/lib/fallback/views";
 
 export const API_VERSION = "1";
@@ -412,12 +413,29 @@ async function liveApiEvent(id: string): Promise<ApiEventDetail | null | false> 
   };
 }
 
+/** Fair-use request budget per client, published as RateLimit-Policy. See /docs/api#rate-limits. */
+export const RATE_LIMIT = { policy: "fair-use", quota: 60, windowSeconds: 60 } as const;
+
+/** Where the API says how versions change and how a deprecation is announced (RFC 9745 link relation). */
+export const DEPRECATION_POLICY_URL = `${SITE_URL}/docs/api#versioning-and-deprecation`;
+
 export const API_HEADERS: Record<string, string> = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600",
   "Access-Control-Allow-Origin": "*",
+  "Access-Control-Expose-Headers": "RateLimit-Policy, RateLimit-Limit, Retry-After, Link, API-Version",
   "X-Robots-Tag": "noindex",
+  "API-Version": API_VERSION,
+  // IETF RateLimit header fields (draft-ietf-httpapi-ratelimit-headers): the published fair-use budget.
+  "RateLimit-Policy": `"${RATE_LIMIT.policy}";q=${RATE_LIMIT.quota};w=${RATE_LIMIT.windowSeconds}`,
+  "RateLimit-Limit": String(RATE_LIMIT.quota),
+  Link: `<${DEPRECATION_POLICY_URL}>; rel="deprecation"; type="text/html", <${SITE_URL}/api/v1/openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json", <${SITE_URL}/docs/api>; rel="service-doc"; type="text/html"`,
 };
+
+/** A problem details error with the API's usual headers. See lib/api/errors.ts. */
+export function v1Error(code: ApiErrorCode, detail: string, opts: Omit<Parameters<typeof apiError>[2] & object, "base"> = {}): Response {
+  return apiError(code, detail, { ...opts, base: API_HEADERS });
+}
 
 export const API_NOTICE =
   "Security Threat Pulse API v1. Free, no key. Facts with sources; verdicts follow the published rules at " +

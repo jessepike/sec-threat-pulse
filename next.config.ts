@@ -44,6 +44,9 @@ const nextConfig: NextConfig = {
     "/api/v1/track-record": ["./reports/backtest/*.json"],
     "/api/mcp": ["./reports/backtest/*.json"],
   },
+  async redirects() {
+    return [{ source: "/docs", destination: "/docs/api", permanent: false }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

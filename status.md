@@ -1,6 +1,6 @@
 # Status
 
-Updated Dec 4, 2026, 12:35 UTC. The site is healthy. The Nov 28 outage was the Neon free plan's monthly compute hours running out; it ended at the Dec 1 reset.
+Updated Dec 5, 2026, 05:45 UTC. The site is healthy. The Nov 28 outage was the Neon free plan's monthly compute hours running out; it ended at the Dec 1 reset.
 
 **Now.** Rules v3 is live. Waves 0 to 3 are built and Wave 4 prep is merged; the repo is public and indexing is on. One scheduled run every 30 minutes ingests and then rebuilds events. The outside probe owns every alert issue. A smoke test runs after each production deployment. 31 of 32 sources are current with Cisco PSIRT added Dec 4; VulnCheck KEV has no key and is skipped. 166 events (110 Act now, 56 Watch, 0 Low) at the Dec 4 06:09 UTC snapshot.
 
@@ -9,6 +9,8 @@ Updated Dec 4, 2026, 12:35 UTC. The site is healthy. The Nov 28 outage was the N
 **Next.** Watch Neon compute hours before they run out (the read-only snapshot fallback landed Dec 3). A scheduled backup once the owner picks a place for it. Routine-drafted write-ups and the blind scorer review from Wave 3. More keyless sources and the next rules version from Wave 2.
 
 **Dec 3 outage fallback.** When the database does not answer, the home page, events index, event pages, vendor pages, the board brief, the API (list, detail, brief, check_stack), MCP and the events feed now serve the nightly snapshot from the public `data` branch on GitHub. A yellow SNAPSHOT FROM strip marks every page that uses it. `/status.json` answers 200 with state `delayed`, the database's own error and a `fallback` field, so the probe opens a stale alert that names the cause and never opens source alerts from it. The snapshot workflow refuses to copy the snapshot back. The bulk export answers 503 with a link to the snapshot, so a dated export is never old data. Not covered: corrections (shows "not available"; its feed answers 503), track record API and the changes feed and API (still fail). Written narratives are not in the snapshot, so event pages lose those sections during an outage.
+
+**Dec 5 agent readiness.** From an Is Agentic audit (69/100): Markdown answers for Accept: text/markdown on the home page, developer pages and event pages, with Vary: Accept, q-values and a Markdown 404 for unknown addresses; RFC 9457 problem details on every API error and a JSON 404 for unknown /api addresses; RateLimit-Policy, API-Version and a deprecation-policy Link on API answers; new pages /developers, /docs/api, /mcp and /contact; a "When to use this" section in llms.txt; Organization, WebSite and WebAPI JSON-LD and a canonical link on the home page; footer links to the developer pages and GitHub; a zero-dependency CLI in `cli/` (not on npm). Waiting on the owner: npm publish, a postal address for the Organization schema, whether to enforce the published rate limit.
 
 **Dec 4 improve loop.** Shipped `cisco-psirt` (#94): Cisco's own statements that a flaw is exploited (rung 4) or that it saw attempts (rung 3), from its advisory CSAF files. Keyless sources 30 to 31. A live read found 4 vendor-confirmed exploitations. Recheck of `live.sourcesOk` and `live.earlyActNowShare` on Dec 11.
 

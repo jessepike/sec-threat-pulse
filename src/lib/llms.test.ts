@@ -25,3 +25,22 @@ describe("llms-full.txt", () => {
     expect(full).not.toContain("—");
   });
 });
+
+describe("llms.txt", () => {
+  it("tells agents when to use the site and links the developer docs", () => {
+    expect(LLMS_TXT).toContain("## When to use this");
+    expect(LLMS_TXT).toContain("/docs/api");
+    expect(LLMS_TXT).toContain("/developers");
+    expect(LLMS_TXT).toContain("/mcp)");
+  });
+  it("follows the llms.txt format: an H1, a summary quote, and H2 sections whose items are links", () => {
+    const lines = LLMS_TXT.split("\n");
+    expect(lines[0]).toMatch(/^# \S/);
+    expect(lines[2]).toMatch(/^> /);
+    let section = "";
+    for (const line of lines) {
+      if (line.startsWith("## ")) section = line;
+      else if (section && section !== "## Use" && line.startsWith("- ")) expect(line, `${section}: ${line}`).toMatch(/^- \[[^\]]+\]\([^)]+\)/);
+    }
+  });
+});
