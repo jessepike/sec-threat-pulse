@@ -10,6 +10,10 @@ updates:
       # Lift this once typescript-eslint supports the next major.
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
+      # @types/node tracks the Node runtime (24.x in package.json engines and CI). Lift this when
+      # the runtime moves to a newer major.
+      - dependency-name: "@types/node"
+        versions: [">=25"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
