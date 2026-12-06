@@ -218,7 +218,7 @@ curl -s "${SITE_URL}/api/v1/check-stack?products=Fortinet,Microsoft"
 | REST API | [${SITE_URL}/api/v1](${SITE_URL}/docs/api) |
 | OpenAPI | [${SITE_URL}/api/v1/openapi.json](${SITE_URL}/api/v1/openapi.json) |
 | MCP server | [${SITE_URL}/api/mcp](${SITE_URL}/mcp) |
-| Command line | \`stp\` in [cli/ on GitHub](${GITHUB_URL}/tree/main/cli). Run it with Node 20 or later: \`node cli/stp.mjs brief\` |
+| Command line | [security-threat-pulse on npm](https://www.npmjs.com/package/security-threat-pulse): \`npx security-threat-pulse brief\`, or install it and run \`stp\`. Node 20 or later. Source in [cli/](${GITHUB_URL}/tree/main/cli) |
 | llms.txt | [${SITE_URL}/llms.txt](${SITE_URL}/llms.txt) and [llms-full.txt](${SITE_URL}/llms-full.txt) |
 | RSS | [Act now](${SITE_URL}/events/feed.xml), [changes](${SITE_URL}/events/changes.xml), [weekly brief](${SITE_URL}/brief/feed.xml), [corrections](${SITE_URL}/corrections/feed.xml) |
 | Bulk data | [data branch on GitHub](${GITHUB_URL}/tree/data), nightly JSON |
