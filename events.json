@@ -1,5 +1,5 @@
 {
-  "snapshotAt": "2026-12-05T02:57:25.627Z",
+  "snapshotAt": "2026-12-06T02:29:00.492Z",
   "apiVersion": "1",
   "rulesVersion": "v3",
   "total": 167,
@@ -28,17 +28,17 @@
       "url": "https://securitythreatpulse.com/events/kev-2026-12-04-ping-identity-pingidm",
       "title": "Ping Identity PingIDM: 2 flaws used in attacks",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 2 days old, so many systems are likely still unpatched. The severity score is critical (9.3).",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 3 days old, so many systems are likely still unpatched. The severity score is critical (9.3).",
       "tier": "today",
       "rankScore": 7,
       "rankWhy": [
         "Exploitation is confirmed by an authoritative source.",
         "The product faces the internet or gives remote access.",
-        "The confirmation is 1 day old."
+        "The confirmation is 2 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
-        "talk": "reported",
+        "talk": "confirmed",
         "damage": "none",
         "attempts": "confirmed",
         "exposure": "none",
@@ -82,21 +82,22 @@
       "kevDateAdded": "2026-12-04",
       "kevDueDate": "2026-12-07",
       "firstSeenAt": "2026-12-04T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-05T01:02:03.957Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-05T22:15:36.140Z",
+      "lastSignalAt": "2026-12-04T19:42:15.736Z"
     },
     {
       "id": "kev-2026-11-30-rejetto-http-file-server-hfs",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-30-rejetto-http-file-server-hfs",
       "title": "Rejetto HTTP File Server (HFS): attackers can run their own code",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 144 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.3). The exploit prediction score is 55%.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 145 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.3). The exploit prediction score is 55%.",
       "tier": "today",
       "rankScore": 7,
       "rankWhy": [
         "Exploitation is confirmed by an authoritative source.",
         "Ready-made attack tools are public.",
-        "The confirmation is 5 days old.",
+        "The confirmation is 6 days old.",
         "3 products are affected."
       ],
       "rulesVersion": "v3",
@@ -165,21 +166,180 @@
       "kevDateAdded": "2026-11-30",
       "kevDueDate": "2026-12-03",
       "firstSeenAt": "2026-11-30T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-05T00:30:51.496Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-05T15:00:06.000Z",
+      "lastSignalAt": "2026-11-30T20:42:11.188Z"
+    },
+    {
+      "id": "kev-2026-11-27-osgeo-geoserver",
+      "url": "https://securitythreatpulse.com/events/kev-2026-11-27-osgeo-geoserver",
+      "title": "OSGeo GeoServer: 2 flaws used in attacks; attackers can run their own code",
+      "verdict": "act_now",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 5 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The exploit prediction score is 71%.",
+      "tier": "today",
+      "rankScore": 6,
+      "rankWhy": [
+        "Exploitation is confirmed by an authoritative source.",
+        "Ready-made attack tools are public.",
+        "The confirmation is 9 days old.",
+        "3 products are affected."
+      ],
+      "rulesVersion": "v3",
+      "ladder": {
+        "talk": "confirmed",
+        "damage": "none",
+        "attempts": "confirmed",
+        "exposure": "none",
+        "exploited": "confirmed"
+      },
+      "untrackedRungs": [
+        "exposure",
+        "damage"
+      ],
+      "cves": [
+        "CVE-2026-120705",
+        "CVE-2026-129243"
+      ],
+      "vendor": "OSGeo",
+      "product": "GeoServer",
+      "affectedProducts": [
+        {
+          "kind": "direct",
+          "slug": "osgeo/geoserver",
+          "vendor": "OSGeo",
+          "product": "GeoServer",
+          "evidence": [
+            "kev",
+            "cpe"
+          ],
+          "vendorKey": "osgeo",
+          "productKey": "geoserver"
+        },
+        {
+          "kind": "direct",
+          "slug": "geoserver/geoserver",
+          "vendor": "Geoserver",
+          "product": "Geoserver",
+          "evidence": [
+            "cpe"
+          ],
+          "vendorKey": "geoserver",
+          "productKey": "geoserver"
+        },
+        {
+          "kind": "direct",
+          "slug": "osgeo/geotools",
+          "vendor": "Osgeo",
+          "product": "Geotools",
+          "evidence": [
+            "cpe"
+          ],
+          "vendorKey": "osgeo",
+          "productKey": "geotools"
+        }
+      ],
+      "category": {
+        "id": "other",
+        "label": "Other software",
+        "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
+        "doThis": "Find out if you use it. If you do, apply the vendor's fix."
+      },
+      "summary": "OsGeo GeoServer contains an XML injection vulnerability that allows an unauthenticated remote attacker to cause the server to read local text files accessible to the GeoServer process or fetch attacker-specified HTTP or HTTPS URLs via a crafted ID parameter in the WFS 2.0 GetFeatureById stored query.",
+      "cvss": 8.8,
+      "epss": 0.71195,
+      "exploitMaturity": "weaponized",
+      "kevListed": true,
+      "kevDateAdded": "2026-11-27",
+      "kevDueDate": "2026-11-30",
+      "firstSeenAt": "2026-11-27T00:00:00.000Z",
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-05T15:30:47.621Z",
+      "lastSignalAt": "2026-11-30T17:50:59.702Z"
+    },
+    {
+      "id": "kev-2026-11-25-hewlett-packard-ente-juniper-session-smart-conducto",
+      "url": "https://securitythreatpulse.com/events/kev-2026-11-25-hewlett-packard-ente-juniper-session-smart-conducto",
+      "title": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router: attackers can run commands on it",
+      "verdict": "act_now",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 38 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access. The severity score is critical (9.8).",
+      "tier": "today",
+      "rankScore": 6,
+      "rankWhy": [
+        "Exploitation is confirmed by an authoritative source.",
+        "The product faces the internet or gives remote access.",
+        "The confirmation is 11 days old."
+      ],
+      "rulesVersion": "v3",
+      "ladder": {
+        "talk": "confirmed",
+        "damage": "none",
+        "attempts": "confirmed",
+        "exposure": "none",
+        "exploited": "confirmed"
+      },
+      "untrackedRungs": [
+        "exposure",
+        "damage"
+      ],
+      "cves": [
+        "CVE-2026-103406"
+      ],
+      "vendor": "Hewlett Packard Enterprise (HPE)",
+      "product": "Juniper Session Smart Conductor and Session Smart Router",
+      "affectedProducts": [
+        {
+          "kind": "direct",
+          "slug": "hewlettpackardenterprisehpe/junipersessionsmartconductorandsessionsmartrouter",
+          "vendor": "Hewlett Packard Enterprise (HPE)",
+          "product": "Juniper Session Smart Conductor and Session Smart Router",
+          "evidence": [
+            "kev"
+          ],
+          "vendorKey": "hewlettpackardenterprisehpe",
+          "productKey": "junipersessionsmartconductorandsessionsmartrouter"
+        },
+        {
+          "kind": "direct",
+          "slug": "juniper/sessionsmartconductor",
+          "vendor": "Juniper",
+          "product": "Session Smart Conductor",
+          "evidence": [
+            "cpe"
+          ],
+          "vendorKey": "juniper",
+          "productKey": "sessionsmartconductor"
+        }
+      ],
+      "category": {
+        "id": "network-device",
+        "label": "Routers, cameras and devices",
+        "why": "Routers, cameras and recorders are often forgotten and rarely updated.",
+        "doThis": "Update it or replace it. Never leave its admin page open to the internet."
+      },
+      "summary": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router contain an OS command injection vulnerability that could allow a remote attacker to execute arbitrary commands as root via a specially crafted salt minion ID.",
+      "cvss": 9.8,
+      "epss": 0.01822,
+      "exploitMaturity": "poc",
+      "kevListed": true,
+      "kevDateAdded": "2026-11-25",
+      "kevDueDate": "2026-11-28",
+      "firstSeenAt": "2026-11-25T00:00:00.000Z",
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-05T07:18:18.097Z",
+      "lastSignalAt": "2026-11-25T15:15:11.579Z"
     },
     {
       "id": "kev-2026-11-25-vates-xen-orchestra",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-25-vates-xen-orchestra",
       "title": "Vates Xen Orchestra: attackers can get in without a password",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 11 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.8).",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 12 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.8).",
       "tier": "today",
       "rankScore": 6,
       "rankWhy": [
         "Exploitation is confirmed by an authoritative source.",
         "Ready-made attack tools are public.",
-        "The confirmation is 10 days old.",
+        "The confirmation is 11 days old.",
         "5 products are affected."
       ],
       "rulesVersion": "v3",
@@ -270,177 +430,22 @@
       "kevDateAdded": "2026-11-25",
       "kevDueDate": "2026-11-28",
       "firstSeenAt": "2026-11-25T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-04T10:05:54.000Z"
-    },
-    {
-      "id": "kev-2026-11-27-osgeo-geoserver",
-      "url": "https://securitythreatpulse.com/events/kev-2026-11-27-osgeo-geoserver",
-      "title": "OSGeo GeoServer: 2 flaws used in attacks; attackers can run their own code",
-      "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 4 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The exploit prediction score is 71%.",
-      "tier": "today",
-      "rankScore": 6,
-      "rankWhy": [
-        "Exploitation is confirmed by an authoritative source.",
-        "Ready-made attack tools are public.",
-        "The confirmation is 8 days old.",
-        "3 products are affected."
-      ],
-      "rulesVersion": "v3",
-      "ladder": {
-        "talk": "confirmed",
-        "damage": "none",
-        "attempts": "confirmed",
-        "exposure": "none",
-        "exploited": "confirmed"
-      },
-      "untrackedRungs": [
-        "exposure",
-        "damage"
-      ],
-      "cves": [
-        "CVE-2026-120705",
-        "CVE-2026-129243"
-      ],
-      "vendor": "OSGeo",
-      "product": "GeoServer",
-      "affectedProducts": [
-        {
-          "kind": "direct",
-          "slug": "osgeo/geoserver",
-          "vendor": "OSGeo",
-          "product": "GeoServer",
-          "evidence": [
-            "kev",
-            "cpe"
-          ],
-          "vendorKey": "osgeo",
-          "productKey": "geoserver"
-        },
-        {
-          "kind": "direct",
-          "slug": "geoserver/geoserver",
-          "vendor": "Geoserver",
-          "product": "Geoserver",
-          "evidence": [
-            "cpe"
-          ],
-          "vendorKey": "geoserver",
-          "productKey": "geoserver"
-        },
-        {
-          "kind": "direct",
-          "slug": "osgeo/geotools",
-          "vendor": "Osgeo",
-          "product": "Geotools",
-          "evidence": [
-            "cpe"
-          ],
-          "vendorKey": "osgeo",
-          "productKey": "geotools"
-        }
-      ],
-      "category": {
-        "id": "other",
-        "label": "Other software",
-        "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
-        "doThis": "Find out if you use it. If you do, apply the vendor's fix."
-      },
-      "summary": "OsGeo GeoServer contains an XML injection vulnerability that allows an unauthenticated remote attacker to cause the server to read local text files accessible to the GeoServer process or fetch attacker-specified HTTP or HTTPS URLs via a crafted ID parameter in the WFS 2.0 GetFeatureById stored query.",
-      "cvss": 8.8,
-      "epss": 0.71195,
-      "exploitMaturity": "weaponized",
-      "kevListed": true,
-      "kevDateAdded": "2026-11-27",
-      "kevDueDate": "2026-11-30",
-      "firstSeenAt": "2026-11-27T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-03T13:00:19.212Z"
-    },
-    {
-      "id": "kev-2026-11-25-hewlett-packard-ente-juniper-session-smart-conducto",
-      "url": "https://securitythreatpulse.com/events/kev-2026-11-25-hewlett-packard-ente-juniper-session-smart-conducto",
-      "title": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router: attackers can run commands on it",
-      "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 37 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access. The severity score is critical (9.8).",
-      "tier": "today",
-      "rankScore": 6,
-      "rankWhy": [
-        "Exploitation is confirmed by an authoritative source.",
-        "The product faces the internet or gives remote access.",
-        "The confirmation is 10 days old."
-      ],
-      "rulesVersion": "v3",
-      "ladder": {
-        "talk": "confirmed",
-        "damage": "none",
-        "attempts": "confirmed",
-        "exposure": "none",
-        "exploited": "confirmed"
-      },
-      "untrackedRungs": [
-        "exposure",
-        "damage"
-      ],
-      "cves": [
-        "CVE-2026-103406"
-      ],
-      "vendor": "Hewlett Packard Enterprise (HPE)",
-      "product": "Juniper Session Smart Conductor and Session Smart Router",
-      "affectedProducts": [
-        {
-          "kind": "direct",
-          "slug": "hewlettpackardenterprisehpe/junipersessionsmartconductorandsessionsmartrouter",
-          "vendor": "Hewlett Packard Enterprise (HPE)",
-          "product": "Juniper Session Smart Conductor and Session Smart Router",
-          "evidence": [
-            "kev"
-          ],
-          "vendorKey": "hewlettpackardenterprisehpe",
-          "productKey": "junipersessionsmartconductorandsessionsmartrouter"
-        },
-        {
-          "kind": "direct",
-          "slug": "juniper/sessionsmartconductor",
-          "vendor": "Juniper",
-          "product": "Session Smart Conductor",
-          "evidence": [
-            "cpe"
-          ],
-          "vendorKey": "juniper",
-          "productKey": "sessionsmartconductor"
-        }
-      ],
-      "category": {
-        "id": "network-device",
-        "label": "Routers, cameras and devices",
-        "why": "Routers, cameras and recorders are often forgotten and rarely updated.",
-        "doThis": "Update it or replace it. Never leave its admin page open to the internet."
-      },
-      "summary": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router contain an OS command injection vulnerability that could allow a remote attacker to execute arbitrary commands as root via a specially crafted salt minion ID.",
-      "cvss": 9.8,
-      "epss": 0.01822,
-      "exploitMaturity": "poc",
-      "kevListed": true,
-      "kevDateAdded": "2026-11-25",
-      "kevDueDate": "2026-11-28",
-      "firstSeenAt": "2026-11-25T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-01T10:15:07.110Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-04T10:05:54.000Z",
+      "lastSignalAt": "2026-11-25T00:00:00.000Z"
     },
     {
       "id": "kev-2026-11-23-n-able-mailassure",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-23-n-able-mailassure",
       "title": "N-able MailAssure: attackers can reach systems behind it",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 12 days old, so many systems are likely still unpatched. The severity score is critical (9.3).",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 13 days old, so many systems are likely still unpatched. The severity score is critical (9.3).",
       "tier": "today",
       "rankScore": 6,
       "rankWhy": [
         "Exploitation is confirmed by an authoritative source.",
         "The product faces the internet or gives remote access.",
-        "The confirmation is 12 days old."
+        "The confirmation is 13 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -487,21 +492,22 @@
       "kevDateAdded": "2026-11-23",
       "kevDueDate": "2026-11-26",
       "firstSeenAt": "2026-11-23T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-11-28T04:36:10.363Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-11-28T04:36:10.363Z",
+      "lastSignalAt": "2026-11-24T04:55:22.187Z"
     },
     {
       "id": "kev-2026-11-23-project-monai-monai-label",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-23-project-monai-monai-label",
       "title": "Project MONAI MONAI Label: attackers can read or change files",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 14 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.8). The exploit prediction score is 63%.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 15 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.8). The exploit prediction score is 63%.",
       "tier": "today",
       "rankScore": 5,
       "rankWhy": [
         "Exploitation is confirmed by an authoritative source.",
         "Ready-made attack tools are public.",
-        "The confirmation is 12 days old."
+        "The confirmation is 13 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -558,15 +564,16 @@
       "kevDateAdded": "2026-11-23",
       "kevDueDate": "2026-11-26",
       "firstSeenAt": "2026-11-23T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-01T16:30:21.660Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-01T16:30:21.660Z",
+      "lastSignalAt": "2026-11-24T04:55:23.445Z"
     },
     {
       "id": "kev-2026-11-10-barracuda-networks-barracuda-email-security-gatew",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-10-barracuda-networks-barracuda-email-security-gatew",
       "title": "Barracuda Networks Barracuda Email Security Gateway (ESG): attackers can get in without a password",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 32 days old, so many systems are likely still unpatched. Ready-made attack tools are public. It affects a product that faces the internet or gives remote access. The severity score is critical (9.3). The exploit prediction score is 77%.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 33 days old, so many systems are likely still unpatched. Ready-made attack tools are public. It affects a product that faces the internet or gives remote access. The severity score is critical (9.3). The exploit prediction score is 77%.",
       "tier": "now",
       "rankScore": 7,
       "rankWhy": [
@@ -675,8 +682,9 @@
       "kevDateAdded": "2026-11-10",
       "kevDueDate": "2026-11-13",
       "firstSeenAt": "2026-11-10T00:00:00.000Z",
-      "updatedAt": "2026-12-04T13:00:22.514Z",
-      "newestEvidenceAt": "2026-12-04T22:50:19.663Z"
+      "updatedAt": "2026-12-05T13:00:46.121Z",
+      "newestEvidenceAt": "2026-12-04T22:50:19.663Z",
+      "lastSignalAt": "2026-11-11T00:00:47.000Z"
     },
     {
       "id": "kev-2026-11-18-synology-diskstation-manager-dsm",
@@ -689,7 +697,7 @@
       "rankWhy": [
         "Exploitation is confirmed by an authoritative source.",
         "Ransomware groups are known to use it.",
-        "The confirmation is 17 days old.",
+        "The confirmation is 18 days old.",
         "4 products are affected."
       ],
       "rulesVersion": "v3",
@@ -770,8 +778,9 @@
       "kevDateAdded": "2026-11-18",
       "kevDueDate": "2026-11-21",
       "firstSeenAt": "2026-11-18T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-03T15:28:06.880Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-03T15:28:06.880Z",
+      "lastSignalAt": "2026-11-18T20:42:05.214Z"
     },
     {
       "id": "kev-2026-09-27-citrix-netscaler",
@@ -855,7 +864,8 @@
       "kevDueDate": "2026-09-30",
       "firstSeenAt": "2026-09-27T00:00:00.000Z",
       "updatedAt": "2026-11-26T16:30:33.227Z",
-      "newestEvidenceAt": "2026-11-25T21:49:24.000Z"
+      "newestEvidenceAt": "2026-11-25T21:49:24.000Z",
+      "lastSignalAt": "2026-09-27T16:09:56.033Z"
     },
     {
       "id": "kev-2026-09-22-check-point-multiple-products",
@@ -939,7 +949,8 @@
       "kevDueDate": "2026-09-25",
       "firstSeenAt": "2026-09-22T00:00:00.000Z",
       "updatedAt": "2026-11-21T13:00:05.137Z",
-      "newestEvidenceAt": "2026-11-16T13:30:47.600Z"
+      "newestEvidenceAt": "2026-11-16T13:30:47.600Z",
+      "lastSignalAt": "2026-09-22T12:59:01.057Z"
     },
     {
       "id": "kev-2026-09-16-cisco-identity-services-engine",
@@ -1022,19 +1033,20 @@
       "kevDueDate": "2026-09-19",
       "firstSeenAt": "2026-09-16T00:00:00.000Z",
       "updatedAt": "2026-11-15T20:30:19.566Z",
-      "newestEvidenceAt": "2026-11-02T14:03:09.701Z"
+      "newestEvidenceAt": "2026-11-02T14:03:09.701Z",
+      "lastSignalAt": "2026-09-16T20:12:02.131Z"
     },
     {
       "id": "kev-2026-12-03-acronis-acronis-backup",
       "url": "https://securitythreatpulse.com/events/kev-2026-12-03-acronis-acronis-backup",
       "title": "Acronis Backup: attackers can gain admin rights",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 1 days old, so many systems are likely still unpatched.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 2 days old, so many systems are likely still unpatched.",
       "tier": "now",
       "rankScore": 6,
       "rankWhy": [
         "Exploitation is confirmed by an authoritative source.",
-        "The confirmation is 2 days old.",
+        "The confirmation is 3 days old.",
         "3 products are affected."
       ],
       "rulesVersion": "v3",
@@ -1104,21 +1116,22 @@
       "kevDateAdded": "2026-12-03",
       "kevDueDate": "2026-12-17",
       "firstSeenAt": "2026-12-03T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-05T00:55:28.871Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-05T18:47:30.033Z",
+      "lastSignalAt": "2026-12-04T04:52:52.000Z"
     },
     {
       "id": "early-cve-2026-40217",
       "url": "https://securitythreatpulse.com/events/early-cve-2026-40217",
       "title": "BerriAI LiteLLM: attackers can run their own code",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 238 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The exploit prediction score is 83%.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 239 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The exploit prediction score is 83%.",
       "tier": "now",
       "rankScore": 6,
       "rankWhy": [
         "Exploitation is confirmed by an authoritative source.",
         "Ready-made attack tools are public.",
-        "The confirmation is 17 days old.",
+        "The confirmation is 18 days old.",
         "5 products are affected."
       ],
       "rulesVersion": "v3",
@@ -1210,15 +1223,16 @@
       "kevDateAdded": "2026-11-18",
       "kevDueDate": "2026-12-02",
       "firstSeenAt": "2026-11-06T05:13:29.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-04T16:28:13.207Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-04T16:28:13.207Z",
+      "lastSignalAt": "2026-11-18T20:42:12.717Z"
     },
     {
       "id": "kev-2026-10-13-ivanti-connect-secure",
       "url": "https://securitythreatpulse.com/events/kev-2026-10-13-ivanti-connect-secure",
       "title": "Ivanti Connect Secure: attackers can get in without a password",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 52 days old, so many systems are likely still unpatched. Ready-made attack tools are public. It affects a product that faces the internet or gives remote access. The exploit prediction score is 93%.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 53 days old, so many systems are likely still unpatched. Ready-made attack tools are public. It affects a product that faces the internet or gives remote access. The exploit prediction score is 93%.",
       "tier": "now",
       "rankScore": 6,
       "rankWhy": [
@@ -1271,8 +1285,9 @@
       "kevDateAdded": "2026-10-13",
       "kevDueDate": "2026-10-16",
       "firstSeenAt": "2026-10-13T00:00:00.000Z",
-      "updatedAt": "2026-12-04T16:00:22.891Z",
-      "newestEvidenceAt": "2026-12-02T13:07:50.180Z"
+      "updatedAt": "2026-12-05T16:00:36.999Z",
+      "newestEvidenceAt": "2026-12-02T13:07:50.180Z",
+      "lastSignalAt": "2026-11-02T11:51:23.000Z"
     },
     {
       "id": "kev-2026-10-08-proftpd-proftpd",
@@ -1332,14 +1347,15 @@
       "kevDueDate": "2026-10-11",
       "firstSeenAt": "2026-10-08T00:00:00.000Z",
       "updatedAt": "2026-11-08T16:37:40.566Z",
-      "newestEvidenceAt": "2026-12-01T11:24:30.087Z"
+      "newestEvidenceAt": "2026-12-01T11:24:30.087Z",
+      "lastSignalAt": "2026-10-08T00:00:00.000Z"
     },
     {
       "id": "kev-2026-11-13-check-point-multiple-products",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-13-check-point-multiple-products",
       "title": "Several Check Point products: attackers can gain admin rights",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 22 days old, so many systems are likely still unpatched.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 23 days old, so many systems are likely still unpatched.",
       "tier": "now",
       "rankScore": 6,
       "rankWhy": [
@@ -1435,8 +1451,9 @@
       "kevDateAdded": "2026-11-13",
       "kevDueDate": "2026-11-16",
       "firstSeenAt": "2026-11-13T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-11-28T01:26:26.000Z"
+      "updatedAt": "2026-12-05T14:30:05.603Z",
+      "newestEvidenceAt": "2026-11-28T01:26:26.000Z",
+      "lastSignalAt": "2026-11-13T19:16:35.345Z"
     },
     {
       "id": "kev-2026-10-01-fortinet-fortimail",
@@ -1497,14 +1514,15 @@
       "kevDueDate": "2026-10-04",
       "firstSeenAt": "2026-10-01T00:00:00.000Z",
       "updatedAt": "2026-11-27T19:30:53.367Z",
-      "newestEvidenceAt": "2026-11-27T17:30:17.896Z"
+      "newestEvidenceAt": "2026-11-27T17:30:17.896Z",
+      "lastSignalAt": "2026-10-01T19:17:38.938Z"
     },
     {
       "id": "kev-2026-10-16-beyondtrust-remote-support",
       "url": "https://securitythreatpulse.com/events/kev-2026-10-16-beyondtrust-remote-support",
       "title": "BeyondTrust Remote Support: attackers can get in without a password",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 50 days old, so many systems are likely still unpatched. Ready-made attack tools are public. It affects a product that faces the internet or gives remote access. The severity score is critical (9.3). The exploit prediction score is 61%.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 51 days old, so many systems are likely still unpatched. Ready-made attack tools are public. It affects a product that faces the internet or gives remote access. The severity score is critical (9.3). The exploit prediction score is 61%.",
       "tier": "now",
       "rankScore": 6,
       "rankWhy": [
@@ -1557,21 +1575,22 @@
       "kevDateAdded": "2026-10-16",
       "kevDueDate": "2026-10-19",
       "firstSeenAt": "2026-10-16T00:00:00.000Z",
-      "updatedAt": "2026-12-04T21:00:40.621Z",
-      "newestEvidenceAt": "2026-11-26T22:20:20.006Z"
+      "updatedAt": "2026-12-05T21:02:23.282Z",
+      "newestEvidenceAt": "2026-11-26T22:20:20.006Z",
+      "lastSignalAt": "2026-11-16T06:10:38.000Z"
     },
     {
       "id": "kev-2026-11-18-vanderbilt-universit-research-electronic-data-captu",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-18-vanderbilt-universit-research-electronic-data-captu",
       "title": "Vanderbilt University Research Electronic Data Capture (REDCap): attackers can run their own code",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 75 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.8).",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 76 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.8).",
       "tier": "now",
       "rankScore": 6,
       "rankWhy": [
         "Exploitation is confirmed by an authoritative source.",
         "Ready-made attack tools are public.",
-        "The confirmation is 17 days old.",
+        "The confirmation is 18 days old.",
         "3 products are affected."
       ],
       "rulesVersion": "v3",
@@ -1640,15 +1659,16 @@
       "kevDateAdded": "2026-11-18",
       "kevDueDate": "2026-11-21",
       "firstSeenAt": "2026-11-18T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-11-20T20:40:33.282Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-11-20T20:40:33.282Z",
+      "lastSignalAt": "2026-11-18T20:42:19.220Z"
     },
     {
       "id": "kev-2026-10-16-fortinet-multiple-products",
       "url": "https://securitythreatpulse.com/events/kev-2026-10-16-fortinet-multiple-products",
       "title": "Several Fortinet products: attackers can read or change files",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 234 days old, so many systems are likely still unpatched.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 235 days old, so many systems are likely still unpatched.",
       "tier": "now",
       "rankScore": 6,
       "rankWhy": [
@@ -1744,15 +1764,16 @@
       "kevDateAdded": "2026-10-16",
       "kevDueDate": "2026-10-19",
       "firstSeenAt": "2026-10-16T00:00:00.000Z",
-      "updatedAt": "2026-12-04T16:00:22.891Z",
-      "newestEvidenceAt": "2026-11-18T12:56:48.085Z"
+      "updatedAt": "2026-12-05T16:00:36.999Z",
+      "newestEvidenceAt": "2026-11-18T12:56:48.085Z",
+      "lastSignalAt": "2026-10-16T00:00:00.000Z"
     },
     {
       "id": "kev-2026-10-14-cisco-secure-email-gateway",
       "url": "https://securitythreatpulse.com/events/kev-2026-10-14-cisco-secure-email-gateway",
       "title": "Cisco Secure Email Gateway: attackers can read or change files",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 51 days old, so many systems are likely still unpatched. Ready-made attack tools are public. It affects a product that faces the internet or gives remote access. The severity score is critical (9.8).",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 52 days old, so many systems are likely still unpatched. Ready-made attack tools are public. It affects a product that faces the internet or gives remote access. The severity score is critical (9.8).",
       "tier": "now",
       "rankScore": 6,
       "rankWhy": [
@@ -1815,15 +1836,16 @@
       "kevDateAdded": "2026-10-14",
       "kevDueDate": "2026-10-17",
       "firstSeenAt": "2026-10-14T00:00:00.000Z",
-      "updatedAt": "2026-12-04T16:30:05.709Z",
-      "newestEvidenceAt": "2026-11-15T08:43:24.195Z"
+      "updatedAt": "2026-12-05T16:30:07.322Z",
+      "newestEvidenceAt": "2026-11-15T08:43:24.195Z",
+      "lastSignalAt": "2026-10-14T16:07:51.466Z"
     },
     {
       "id": "kev-2026-10-14-palo-alto-networks-pan-os",
       "url": "https://securitythreatpulse.com/events/kev-2026-10-14-palo-alto-networks-pan-os",
       "title": "Palo Alto Networks PAN-OS: attackers can run their own code",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 51 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 52 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access.",
       "tier": "now",
       "rankScore": 6,
       "rankWhy": [
@@ -1909,8 +1931,9 @@
       "kevDateAdded": "2026-10-14",
       "kevDueDate": "2026-10-17",
       "firstSeenAt": "2026-10-14T00:00:00.000Z",
-      "updatedAt": "2026-12-04T17:30:05.994Z",
-      "newestEvidenceAt": "2026-11-15T04:45:40.715Z"
+      "updatedAt": "2026-12-05T17:30:06.163Z",
+      "newestEvidenceAt": "2026-11-15T04:45:40.715Z",
+      "lastSignalAt": "2026-10-14T17:26:52.448Z"
     },
     {
       "id": "kev-2026-09-14-cisco-secure-email-gateway",
@@ -1981,7 +2004,8 @@
       "kevDueDate": "2026-09-17",
       "firstSeenAt": "2026-09-14T00:00:00.000Z",
       "updatedAt": "2026-11-13T16:30:25.463Z",
-      "newestEvidenceAt": "2026-11-06T15:30:56.822Z"
+      "newestEvidenceAt": "2026-11-06T15:30:56.822Z",
+      "lastSignalAt": "2026-09-14T16:09:07.839Z"
     },
     {
       "id": "kev-2026-10-04-citrix-netscaler",
@@ -2063,7 +2087,8 @@
       "kevDueDate": "2026-10-07",
       "firstSeenAt": "2026-10-04T00:00:00.000Z",
       "updatedAt": "2026-12-03T03:00:27.348Z",
-      "newestEvidenceAt": "2026-11-04T12:39:55.363Z"
+      "newestEvidenceAt": "2026-11-04T12:39:55.363Z",
+      "lastSignalAt": "2026-10-04T02:35:35.525Z"
     },
     {
       "id": "kev-2026-09-09-cisco-secure-firewall-management-cen",
@@ -2123,19 +2148,20 @@
       "kevDueDate": "2026-09-12",
       "firstSeenAt": "2026-09-09T00:00:00.000Z",
       "updatedAt": "2026-11-08T17:22:40.179Z",
-      "newestEvidenceAt": "2026-10-24T23:23:07.997Z"
+      "newestEvidenceAt": "2026-10-24T23:23:07.997Z",
+      "lastSignalAt": "2026-09-09T00:00:00.000Z"
     },
     {
       "id": "early-cve-2026-139934",
       "url": "https://securitythreatpulse.com/events/early-cve-2026-139934",
       "title": "Microsoft Azure API Management: attackers can gain admin rights",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 1 days old, so many systems are likely still unpatched. The severity score is critical (9.8).",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 2 days old, so many systems are likely still unpatched. The severity score is critical (9.8).",
       "tier": "now",
       "rankScore": 5,
       "rankWhy": [
         "Exploitation is confirmed by an authoritative source.",
-        "The confirmation is 2 days old."
+        "The confirmation is 3 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -2193,176 +2219,21 @@
       "kevDateAdded": "2026-12-04",
       "kevDueDate": "2026-12-07",
       "firstSeenAt": "2026-12-03T08:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-05T01:01:19.893Z"
-    },
-    {
-      "id": "kev-2026-11-25-danfoss-ak-sm-800a-series",
-      "url": "https://securitythreatpulse.com/events/kev-2026-11-25-danfoss-ak-sm-800a-series",
-      "title": "Danfoss AK-SM 800A Series: 3 flaws used in attacks; attackers can read or change files",
-      "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The severity score is critical (9.9).",
-      "tier": "now",
-      "rankScore": 5,
-      "rankWhy": [
-        "Exploitation is confirmed by an authoritative source.",
-        "The confirmation is 10 days old.",
-        "3 products are affected."
-      ],
-      "rulesVersion": "v3",
-      "ladder": {
-        "talk": "confirmed",
-        "damage": "none",
-        "attempts": "confirmed",
-        "exposure": "none",
-        "exploited": "confirmed"
-      },
-      "untrackedRungs": [
-        "exposure",
-        "damage"
-      ],
-      "cves": [
-        "CVE-2023-25914",
-        "CVE-2023-25915",
-        "CVE-2025-41450"
-      ],
-      "vendor": "Danfoss",
-      "product": "AK-SM 800A Series",
-      "affectedProducts": [
-        {
-          "kind": "direct",
-          "slug": "danfoss/aksm800aseries",
-          "vendor": "Danfoss",
-          "product": "AK-SM 800A Series",
-          "evidence": [
-            "kev"
-          ],
-          "vendorKey": "danfoss",
-          "productKey": "aksm800aseries"
-        },
-        {
-          "kind": "direct",
-          "slug": "danfoss/aksm800a",
-          "vendor": "Danfoss",
-          "product": "Ak-sm800a",
-          "evidence": [
-            "cpe"
-          ],
-          "vendorKey": "danfoss",
-          "productKey": "aksm800a"
-        },
-        {
-          "kind": "direct",
-          "slug": "danfoss/aksm8xxaseries",
-          "vendor": "Danfoss",
-          "product": "Ak-sm 8xxa Series",
-          "evidence": [
-            "cpe"
-          ],
-          "vendorKey": "danfoss",
-          "productKey": "aksm8xxaseries"
-        }
-      ],
-      "category": {
-        "id": "other",
-        "label": "Other software",
-        "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
-        "doThis": "Find out if you use it. If you do, apply the vendor's fix."
-      },
-      "summary": "Danfoss AK-SM 800A Series contains a path traversal vulnerability that could allow an attacker to access and read underlying server system files via the XML interface.",
-      "cvss": 9.9,
-      "epss": 0.05092,
-      "exploitMaturity": "poc",
-      "kevListed": true,
-      "kevDateAdded": "2026-11-25",
-      "kevDueDate": "2026-11-28",
-      "firstSeenAt": "2026-11-25T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-05T00:30:39.710Z"
-    },
-    {
-      "id": "kev-2026-11-18-apache-axis",
-      "url": "https://securitythreatpulse.com/events/kev-2026-11-18-apache-axis",
-      "title": "Apache Axis: attackers can run their own code",
-      "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 28 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.8). The exploit prediction score is 67%.",
-      "tier": "now",
-      "rankScore": 5,
-      "rankWhy": [
-        "Exploitation is confirmed by an authoritative source.",
-        "Ready-made attack tools are public.",
-        "The confirmation is 17 days old."
-      ],
-      "rulesVersion": "v3",
-      "ladder": {
-        "talk": "confirmed",
-        "damage": "none",
-        "attempts": "confirmed",
-        "exposure": "none",
-        "exploited": "confirmed"
-      },
-      "untrackedRungs": [
-        "exposure",
-        "damage"
-      ],
-      "cves": [
-        "CVE-2026-90436"
-      ],
-      "vendor": "Apache",
-      "product": "Axis",
-      "affectedProducts": [
-        {
-          "kind": "direct",
-          "slug": "apache/axis",
-          "vendor": "Apache",
-          "product": "Axis",
-          "evidence": [
-            "kev",
-            "cpe"
-          ],
-          "vendorKey": "apache",
-          "productKey": "axis"
-        },
-        {
-          "kind": "direct",
-          "slug": "apachesoftwarefoundation/apacheaxis1xeol",
-          "vendor": "Apache Software Foundation",
-          "product": "Apache Axis 1.x (eol)",
-          "evidence": [
-            "cpe"
-          ],
-          "vendorKey": "apachesoftwarefoundation",
-          "productKey": "apacheaxis1xeol"
-        }
-      ],
-      "category": {
-        "id": "other",
-        "label": "Other software",
-        "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
-        "doThis": "Find out if you use it. If you do, apply the vendor's fix."
-      },
-      "summary": "Apache Axis contains an unsafe reflection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary code via a crafted SOAP fault message that causes Axis to load and instantiate an attacker-specified class when a suitable class is available on the application classpath. The impacted product(s) could be end-of-life (EoL) and/or end-of-service (EoS).",
-      "cvss": 9.8,
-      "epss": 0.66633,
-      "exploitMaturity": "weaponized",
-      "kevListed": true,
-      "kevDateAdded": "2026-11-18",
-      "kevDueDate": "2026-11-21",
-      "firstSeenAt": "2026-11-18T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-04T23:30:39.550Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-05T22:15:35.121Z",
+      "lastSignalAt": "2026-12-04T19:42:04.549Z"
     },
     {
       "id": "kev-2026-11-24-drupal-core",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-24-drupal-core",
       "title": "Drupal Core: attackers can run their own code",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 9 days old, so many systems are likely still unpatched.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 10 days old, so many systems are likely still unpatched.",
       "tier": "now",
       "rankScore": 5,
       "rankWhy": [
         "Exploitation is confirmed by an authoritative source.",
-        "The confirmation is 11 days old.",
+        "The confirmation is 12 days old.",
         "3 products are affected."
       ],
       "rulesVersion": "v3",
@@ -2431,20 +2302,22 @@
       "kevDateAdded": "2026-11-24",
       "kevDueDate": "2026-11-27",
       "firstSeenAt": "2026-11-24T00:00:00.000Z",
-      "updatedAt": "2026-12-05T01:00:57.408Z",
-      "newestEvidenceAt": "2026-12-04T23:00:06.079Z"
+      "updatedAt": "2026-12-06T01:00:23.515Z",
+      "newestEvidenceAt": "2026-12-05T10:15:06.822Z",
+      "lastSignalAt": "2026-11-30T07:29:58.000Z"
     },
     {
-      "id": "kev-2026-11-30-typo3-typo3-cms",
-      "url": "https://securitythreatpulse.com/events/kev-2026-11-30-typo3-typo3-cms",
-      "title": "TYPO3 CMS: attackers can read data they should not see",
+      "id": "kev-2026-11-18-apache-axis",
+      "url": "https://securitythreatpulse.com/events/kev-2026-11-18-apache-axis",
+      "title": "Apache Axis: attackers can run their own code",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 17 days old, so many systems are likely still unpatched.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 29 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.8). The exploit prediction score is 67%.",
       "tier": "now",
       "rankScore": 5,
       "rankWhy": [
         "Exploitation is confirmed by an authoritative source.",
-        "The confirmation is 5 days old."
+        "Ready-made attack tools are public.",
+        "The confirmation is 18 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -2459,58 +2332,59 @@
         "damage"
       ],
       "cves": [
-        "CVE-2026-125160"
+        "CVE-2026-90436"
       ],
-      "vendor": "TYPO3",
-      "product": "TYPO3 CMS",
+      "vendor": "Apache",
+      "product": "Axis",
       "affectedProducts": [
         {
           "kind": "direct",
-          "slug": "typo3/typo3cms",
-          "vendor": "TYPO3",
-          "product": "TYPO3 CMS",
+          "slug": "apache/axis",
+          "vendor": "Apache",
+          "product": "Axis",
           "evidence": [
             "kev",
             "cpe"
           ],
-          "vendorKey": "typo3",
-          "productKey": "typo3cms"
+          "vendorKey": "apache",
+          "productKey": "axis"
         },
         {
           "kind": "direct",
-          "slug": "typo3/typo3",
-          "vendor": "Typo3",
-          "product": "Typo3",
+          "slug": "apachesoftwarefoundation/apacheaxis1xeol",
+          "vendor": "Apache Software Foundation",
+          "product": "Apache Axis 1.x (eol)",
           "evidence": [
             "cpe"
           ],
-          "vendorKey": "typo3",
-          "productKey": "typo3"
+          "vendorKey": "apachesoftwarefoundation",
+          "productKey": "apacheaxis1xeol"
         }
       ],
       "category": {
-        "id": "website",
-        "label": "Website or online store",
-        "why": "It runs public websites, online stores or the software behind them.",
-        "doThis": "Ask whoever runs your website or store to update it."
+        "id": "other",
+        "label": "Other software",
+        "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
+        "doThis": "Find out if you use it. If you do, apply the vendor's fix."
       },
-      "summary": "TYPO3 CMS contains a generation of error message containing sensitive information vulnerability that could allow an unauthenticated remote attacker to disclose upload storage paths and determine the public URL of attacker-uploaded files, potentially enabling cross-site scripting under affected configurations.",
-      "cvss": 6.3,
-      "epss": 0.00857,
-      "exploitMaturity": "none",
+      "summary": "Apache Axis contains an unsafe reflection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary code via a crafted SOAP fault message that causes Axis to load and instantiate an attacker-specified class when a suitable class is available on the application classpath. The impacted product(s) could be end-of-life (EoL) and/or end-of-service (EoS).",
+      "cvss": 9.8,
+      "epss": 0.66633,
+      "exploitMaturity": "weaponized",
       "kevListed": true,
-      "kevDateAdded": "2026-11-30",
-      "kevDueDate": "2026-12-14",
-      "firstSeenAt": "2026-11-30T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-04T18:25:35.300Z"
+      "kevDateAdded": "2026-11-18",
+      "kevDueDate": "2026-11-21",
+      "firstSeenAt": "2026-11-18T00:00:00.000Z",
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-05T10:10:44.150Z",
+      "lastSignalAt": "2026-11-18T20:42:26.674Z"
     },
     {
       "id": "early-cve-2026-109618",
       "url": "https://securitythreatpulse.com/events/early-cve-2026-109618",
       "title": "PHP: 2 flaws used in attacks; attackers can run their own code",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 44 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.2). The exploit prediction score is 100%.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 45 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.2). The exploit prediction score is 100%.",
       "tier": "now",
       "rankScore": 5,
       "rankWhy": [
@@ -2685,20 +2559,178 @@
       "kevDateAdded": "2026-10-26",
       "kevDueDate": "2026-10-29",
       "firstSeenAt": "2026-10-21T23:00:53.000Z",
-      "updatedAt": "2026-12-04T14:00:38.037Z",
-      "newestEvidenceAt": "2026-12-04T15:38:08.512Z"
+      "updatedAt": "2026-12-05T14:00:20.837Z",
+      "newestEvidenceAt": "2026-12-05T08:00:07.000Z",
+      "lastSignalAt": "2026-12-03T21:00:00.000Z"
+    },
+    {
+      "id": "kev-2026-11-25-danfoss-ak-sm-800a-series",
+      "url": "https://securitythreatpulse.com/events/kev-2026-11-25-danfoss-ak-sm-800a-series",
+      "title": "Danfoss AK-SM 800A Series: 3 flaws used in attacks; attackers can read or change files",
+      "verdict": "act_now",
+      "verdictReason": "Attacks are confirmed. The severity score is critical (9.9).",
+      "tier": "now",
+      "rankScore": 5,
+      "rankWhy": [
+        "Exploitation is confirmed by an authoritative source.",
+        "The confirmation is 11 days old.",
+        "3 products are affected."
+      ],
+      "rulesVersion": "v3",
+      "ladder": {
+        "talk": "confirmed",
+        "damage": "none",
+        "attempts": "confirmed",
+        "exposure": "none",
+        "exploited": "confirmed"
+      },
+      "untrackedRungs": [
+        "exposure",
+        "damage"
+      ],
+      "cves": [
+        "CVE-2023-25914",
+        "CVE-2023-25915",
+        "CVE-2025-41450"
+      ],
+      "vendor": "Danfoss",
+      "product": "AK-SM 800A Series",
+      "affectedProducts": [
+        {
+          "kind": "direct",
+          "slug": "danfoss/aksm800aseries",
+          "vendor": "Danfoss",
+          "product": "AK-SM 800A Series",
+          "evidence": [
+            "kev"
+          ],
+          "vendorKey": "danfoss",
+          "productKey": "aksm800aseries"
+        },
+        {
+          "kind": "direct",
+          "slug": "danfoss/aksm800a",
+          "vendor": "Danfoss",
+          "product": "Ak-sm800a",
+          "evidence": [
+            "cpe"
+          ],
+          "vendorKey": "danfoss",
+          "productKey": "aksm800a"
+        },
+        {
+          "kind": "direct",
+          "slug": "danfoss/aksm8xxaseries",
+          "vendor": "Danfoss",
+          "product": "Ak-sm 8xxa Series",
+          "evidence": [
+            "cpe"
+          ],
+          "vendorKey": "danfoss",
+          "productKey": "aksm8xxaseries"
+        }
+      ],
+      "category": {
+        "id": "other",
+        "label": "Other software",
+        "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
+        "doThis": "Find out if you use it. If you do, apply the vendor's fix."
+      },
+      "summary": "Danfoss AK-SM 800A Series contains a path traversal vulnerability that could allow an attacker to access and read underlying server system files via the XML interface.",
+      "cvss": 9.9,
+      "epss": 0.05092,
+      "exploitMaturity": "poc",
+      "kevListed": true,
+      "kevDateAdded": "2026-11-25",
+      "kevDueDate": "2026-11-28",
+      "firstSeenAt": "2026-11-25T00:00:00.000Z",
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-05T00:30:39.710Z",
+      "lastSignalAt": "2026-11-25T00:00:00.000Z"
+    },
+    {
+      "id": "kev-2026-11-30-typo3-typo3-cms",
+      "url": "https://securitythreatpulse.com/events/kev-2026-11-30-typo3-typo3-cms",
+      "title": "TYPO3 CMS: attackers can read data they should not see",
+      "verdict": "act_now",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 18 days old, so many systems are likely still unpatched.",
+      "tier": "now",
+      "rankScore": 5,
+      "rankWhy": [
+        "Exploitation is confirmed by an authoritative source.",
+        "The confirmation is 6 days old."
+      ],
+      "rulesVersion": "v3",
+      "ladder": {
+        "talk": "confirmed",
+        "damage": "none",
+        "attempts": "confirmed",
+        "exposure": "none",
+        "exploited": "confirmed"
+      },
+      "untrackedRungs": [
+        "exposure",
+        "damage"
+      ],
+      "cves": [
+        "CVE-2026-125160"
+      ],
+      "vendor": "TYPO3",
+      "product": "TYPO3 CMS",
+      "affectedProducts": [
+        {
+          "kind": "direct",
+          "slug": "typo3/typo3cms",
+          "vendor": "TYPO3",
+          "product": "TYPO3 CMS",
+          "evidence": [
+            "kev",
+            "cpe"
+          ],
+          "vendorKey": "typo3",
+          "productKey": "typo3cms"
+        },
+        {
+          "kind": "direct",
+          "slug": "typo3/typo3",
+          "vendor": "Typo3",
+          "product": "Typo3",
+          "evidence": [
+            "cpe"
+          ],
+          "vendorKey": "typo3",
+          "productKey": "typo3"
+        }
+      ],
+      "category": {
+        "id": "website",
+        "label": "Website or online store",
+        "why": "It runs public websites, online stores or the software behind them.",
+        "doThis": "Ask whoever runs your website or store to update it."
+      },
+      "summary": "TYPO3 CMS contains a generation of error message containing sensitive information vulnerability that could allow an unauthenticated remote attacker to disclose upload storage paths and determine the public URL of attacker-uploaded files, potentially enabling cross-site scripting under affected configurations.",
+      "cvss": 6.3,
+      "epss": 0.00857,
+      "exploitMaturity": "none",
+      "kevListed": true,
+      "kevDateAdded": "2026-11-30",
+      "kevDueDate": "2026-12-14",
+      "firstSeenAt": "2026-11-30T00:00:00.000Z",
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-04T18:25:35.300Z",
+      "lastSignalAt": "2026-11-30T20:42:05.754Z"
     },
     {
       "id": "kev-2026-11-20-broadcom-vmware-vcenter",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-20-broadcom-vmware-vcenter",
       "title": "Broadcom VMware vCenter: attackers can get in without a password",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 15 days old, so many systems are likely still unpatched. The severity score is critical (9.8).",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 16 days old, so many systems are likely still unpatched. The severity score is critical (9.8).",
       "tier": "now",
       "rankScore": 5,
       "rankWhy": [
         "Exploitation is confirmed by an authoritative source.",
-        "The confirmation is 15 days old.",
+        "The confirmation is 16 days old.",
         "6 products are affected."
       ],
       "rulesVersion": "v3",
@@ -2800,15 +2832,16 @@
       "kevDateAdded": "2026-11-20",
       "kevDueDate": "2026-11-23",
       "firstSeenAt": "2026-11-20T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-03T07:35:46.948Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-03T07:35:46.948Z",
+      "lastSignalAt": "2026-11-25T05:59:51.000Z"
     },
     {
       "id": "kev-2026-10-30-ivanti-connect-secure",
       "url": "https://securitythreatpulse.com/events/kev-2026-10-30-ivanti-connect-secure",
       "title": "Ivanti Connect Secure: 2 flaws used in attacks; attackers can get in without a password",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 31 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 32 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access.",
       "tier": "now",
       "rankScore": 5,
       "rankWhy": [
@@ -2861,20 +2894,21 @@
       "kevDateAdded": "2026-10-30",
       "kevDueDate": "2026-11-02",
       "firstSeenAt": "2026-10-30T00:00:00.000Z",
-      "updatedAt": "2026-12-04T15:00:53.721Z",
-      "newestEvidenceAt": "2026-12-02T13:07:50.126Z"
+      "updatedAt": "2026-12-05T15:00:26.185Z",
+      "newestEvidenceAt": "2026-12-02T13:07:50.126Z",
+      "lastSignalAt": "2026-11-03T14:53:28.232Z"
     },
     {
       "id": "kev-2026-11-17-perforce-puppet-enterprise",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-17-perforce-puppet-enterprise",
       "title": "Perforce Puppet Enterprise: attackers can run their own code",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 31 days old, so many systems are likely still unpatched. The severity score is critical (9.4).",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 32 days old, so many systems are likely still unpatched. The severity score is critical (9.4).",
       "tier": "now",
       "rankScore": 5,
       "rankWhy": [
         "Exploitation is confirmed by an authoritative source.",
-        "The confirmation is 18 days old.",
+        "The confirmation is 19 days old.",
         "3 products are affected."
       ],
       "rulesVersion": "v3",
@@ -2944,15 +2978,16 @@
       "kevDateAdded": "2026-11-17",
       "kevDueDate": "2026-12-01",
       "firstSeenAt": "2026-11-17T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-01T19:07:03.802Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-01T19:07:03.802Z",
+      "lastSignalAt": "2026-11-18T09:11:18.000Z"
     },
     {
       "id": "early-cve-2026-76418",
       "url": "https://securitythreatpulse.com/events/early-cve-2026-76418",
       "title": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software: attackers can knock it offline",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 37 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 38 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access.",
       "tier": "now",
       "rankScore": 5,
       "rankWhy": [
@@ -3015,21 +3050,22 @@
       "kevDateAdded": "2026-10-29",
       "kevDueDate": "2026-11-01",
       "firstSeenAt": "2026-10-29T12:54:01.000Z",
-      "updatedAt": "2026-12-04T20:30:04.138Z",
-      "newestEvidenceAt": "2026-12-01T12:18:00.102Z"
+      "updatedAt": "2026-12-05T20:30:06.452Z",
+      "newestEvidenceAt": "2026-12-01T12:18:00.102Z",
+      "lastSignalAt": "2026-11-02T06:05:05.000Z"
     },
     {
       "id": "early-cve-2026-129448",
       "url": "https://securitythreatpulse.com/events/early-cve-2026-129448",
       "title": "Apache Software Foundation Apache Roller: attackers can run their own code",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 17 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.8). The exploit prediction score is 52%.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 18 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.8). The exploit prediction score is 52%.",
       "tier": "now",
       "rankScore": 5,
       "rankWhy": [
         "Exploitation is confirmed by an authoritative source.",
         "Ready-made attack tools are public.",
-        "The confirmation is 15 days old."
+        "The confirmation is 16 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -3087,15 +3123,16 @@
       "kevDateAdded": "2026-11-20",
       "kevDueDate": "2026-11-23",
       "firstSeenAt": "2026-11-20T05:00:08.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-11-25T00:22:03.394Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-11-25T00:22:03.394Z",
+      "lastSignalAt": "2026-11-20T18:42:05.015Z"
     },
     {
       "id": "kev-2026-11-06-sonicwall-sonicos-sslvpn",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-06-sonicwall-sonicos-sslvpn",
       "title": "SonicWall SonicOS SSLVPN: security flaw used in attacks",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 28 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 29 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access.",
       "tier": "now",
       "rankScore": 5,
       "rankWhy": [
@@ -3157,15 +3194,16 @@
       "kevDateAdded": "2026-11-06",
       "kevDueDate": "2026-11-20",
       "firstSeenAt": "2026-11-06T00:00:00.000Z",
-      "updatedAt": "2026-12-04T19:30:10.908Z",
-      "newestEvidenceAt": "2026-11-24T23:38:34.768Z"
+      "updatedAt": "2026-12-05T19:30:07.192Z",
+      "newestEvidenceAt": "2026-11-24T23:38:34.768Z",
+      "lastSignalAt": "2026-11-06T19:03:00.616Z"
     },
     {
       "id": "kev-2026-10-23-arista-velocloud-orchestrator",
       "url": "https://securitythreatpulse.com/events/kev-2026-10-23-arista-velocloud-orchestrator",
       "title": "Arista VeloCloud Orchestrator: attackers can read or change its database",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 43 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access. The severity score is critical (9.4).",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 44 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access. The severity score is critical (9.4).",
       "tier": "now",
       "rankScore": 5,
       "rankWhy": [
@@ -3217,8 +3255,9 @@
       "kevDateAdded": "2026-10-23",
       "kevDueDate": "2026-10-26",
       "firstSeenAt": "2026-10-23T00:00:00.000Z",
-      "updatedAt": "2026-12-04T21:00:40.621Z",
-      "newestEvidenceAt": "2026-11-24T20:58:52.668Z"
+      "updatedAt": "2026-12-05T21:02:23.282Z",
+      "newestEvidenceAt": "2026-11-24T20:58:52.668Z",
+      "lastSignalAt": "2026-10-23T23:00:56.000Z"
     },
     {
       "id": "kev-2026-09-24-wso2-multiple-products",
@@ -3333,14 +3372,15 @@
       "kevDueDate": "2026-09-27",
       "firstSeenAt": "2026-09-24T00:00:00.000Z",
       "updatedAt": "2026-11-23T08:00:06.060Z",
-      "newestEvidenceAt": "2026-11-17T15:30:10.371Z"
+      "newestEvidenceAt": "2026-11-17T15:30:10.371Z",
+      "lastSignalAt": "2026-09-24T00:00:00.000Z"
     },
     {
       "id": "kev-2026-10-15-atlassian-multiple-products",
       "url": "https://securitythreatpulse.com/events/kev-2026-10-15-atlassian-multiple-products",
       "title": "Several Atlassian products: security flaw used in attacks",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 60 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.3). The exploit prediction score is 91%.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 61 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.3). The exploit prediction score is 91%.",
       "tier": "now",
       "rankScore": 5,
       "rankWhy": [
@@ -3480,15 +3520,16 @@
       "kevDateAdded": "2026-10-15",
       "kevDueDate": "2026-10-18",
       "firstSeenAt": "2026-10-15T00:00:00.000Z",
-      "updatedAt": "2026-12-04T21:30:05.571Z",
-      "newestEvidenceAt": "2026-11-17T14:03:22.859Z"
+      "updatedAt": "2026-12-05T21:30:04.872Z",
+      "newestEvidenceAt": "2026-11-17T14:03:22.859Z",
+      "lastSignalAt": "2026-10-23T00:00:00.000Z"
     },
     {
       "id": "kev-2026-10-27-adobe-commerce-and-magento",
       "url": "https://securitythreatpulse.com/events/kev-2026-10-27-adobe-commerce-and-magento",
       "title": "Adobe Commerce and Magento: attackers can run their own code",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 143 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.3). The exploit prediction score is 76%.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 144 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.3). The exploit prediction score is 76%.",
       "tier": "now",
       "rankScore": 5,
       "rankWhy": [
@@ -3628,8 +3669,9 @@
       "kevDateAdded": "2026-10-27",
       "kevDueDate": "2026-11-10",
       "firstSeenAt": "2026-10-27T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-11-17T11:30:33.220Z"
+      "updatedAt": "2026-12-05T20:00:32.264Z",
+      "newestEvidenceAt": "2026-11-17T11:30:33.220Z",
+      "lastSignalAt": "2026-10-27T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-30-cisco-catalyst-sd-wan-manager",
@@ -3699,7 +3741,8 @@
       "kevDueDate": "2026-10-03",
       "firstSeenAt": "2026-09-30T00:00:00.000Z",
       "updatedAt": "2026-11-28T13:30:31.899Z",
-      "newestEvidenceAt": "2026-11-08T13:00:26.001Z"
+      "newestEvidenceAt": "2026-11-08T13:00:26.001Z",
+      "lastSignalAt": "2026-09-30T13:04:32.095Z"
     },
     {
       "id": "kev-2026-09-11-connectwise-screenconnect",
@@ -3759,7 +3802,8 @@
       "kevDueDate": "2026-09-14",
       "firstSeenAt": "2026-09-11T00:00:00.000Z",
       "updatedAt": "2026-11-10T19:31:15.956Z",
-      "newestEvidenceAt": "2026-11-05T10:06:28.723Z"
+      "newestEvidenceAt": "2026-11-05T10:06:28.723Z",
+      "lastSignalAt": "2026-09-11T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-09-citrix-netscaler",
@@ -3818,7 +3862,8 @@
       "kevDueDate": "2026-09-12",
       "firstSeenAt": "2026-09-09T00:00:00.000Z",
       "updatedAt": "2026-11-08T16:37:40.566Z",
-      "newestEvidenceAt": "2026-10-30T08:16:12.435Z"
+      "newestEvidenceAt": "2026-10-30T08:16:12.435Z",
+      "lastSignalAt": "2026-09-09T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-24-adobe-commerce-and-magento",
@@ -3911,7 +3956,8 @@
       "kevDueDate": "2026-09-27",
       "firstSeenAt": "2026-09-24T00:00:00.000Z",
       "updatedAt": "2026-11-23T18:00:11.923Z",
-      "newestEvidenceAt": "2026-10-25T01:02:39.879Z"
+      "newestEvidenceAt": "2026-10-25T01:02:39.879Z",
+      "lastSignalAt": "2026-09-24T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-22-f5-big-ip-apm",
@@ -3981,7 +4027,8 @@
       "kevDueDate": "2026-09-25",
       "firstSeenAt": "2026-09-22T00:00:00.000Z",
       "updatedAt": "2026-11-21T14:30:23.701Z",
-      "newestEvidenceAt": "2026-09-24T16:48:59.969Z"
+      "newestEvidenceAt": "2026-09-24T16:48:59.969Z",
+      "lastSignalAt": "2026-09-22T14:17:42.730Z"
     },
     {
       "id": "kev-2026-09-22-arista-velocloud-orchestrator",
@@ -4051,7 +4098,8 @@
       "kevDueDate": "2026-09-25",
       "firstSeenAt": "2026-09-22T00:00:00.000Z",
       "updatedAt": "2026-11-21T08:00:05.262Z",
-      "newestEvidenceAt": "2026-09-22T07:37:24.300Z"
+      "newestEvidenceAt": "2026-09-22T07:37:24.300Z",
+      "lastSignalAt": "2026-09-22T07:37:24.300Z"
     },
     {
       "id": "kev-2026-09-09-fortinet-multiple-products",
@@ -4110,14 +4158,210 @@
       "kevDueDate": "2026-09-12",
       "firstSeenAt": "2026-09-09T00:00:00.000Z",
       "updatedAt": "2026-11-08T16:37:40.566Z",
-      "newestEvidenceAt": "2026-09-09T00:00:00.000Z"
+      "newestEvidenceAt": "2026-09-09T00:00:00.000Z",
+      "lastSignalAt": "2026-09-09T00:00:00.000Z"
+    },
+    {
+      "id": "early-cve-2026-76466",
+      "url": "https://securitythreatpulse.com/events/early-cve-2026-76466",
+      "title": "Cisco TelePresence Video Communication Server (VCS) Expressway: attackers can run their own code",
+      "verdict": "act_now",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 45 days old, so many systems are likely still unpatched. The severity score is critical (9.8).",
+      "tier": "now",
+      "rankScore": 4,
+      "rankWhy": [
+        "Exploitation is confirmed by an authoritative source.",
+        "The confirmation is 16 days old."
+      ],
+      "rulesVersion": "v3",
+      "ladder": {
+        "talk": "confirmed",
+        "damage": "none",
+        "attempts": "confirmed",
+        "exposure": "none",
+        "exploited": "confirmed"
+      },
+      "untrackedRungs": [
+        "exposure",
+        "damage"
+      ],
+      "cves": [
+        "CVE-2026-76466"
+      ],
+      "vendor": "Cisco",
+      "product": "Cisco TelePresence Video Communication Server (VCS) Expressway",
+      "affectedProducts": [
+        {
+          "kind": "direct",
+          "slug": "cisco/ciscotelepresencevideocommunicationservervcsexpressway",
+          "vendor": "Cisco",
+          "product": "Cisco TelePresence Video Communication Server (VCS) Expressway",
+          "evidence": [
+            "kev",
+            "cpe"
+          ],
+          "vendorKey": "cisco",
+          "productKey": "ciscotelepresencevideocommunicationservervcsexpressway"
+        },
+        {
+          "kind": "direct",
+          "slug": "cisco/expressway",
+          "vendor": "Cisco",
+          "product": "Expressway",
+          "evidence": [
+            "cpe"
+          ],
+          "vendorKey": "cisco",
+          "productKey": "expressway"
+        }
+      ],
+      "category": {
+        "id": "other",
+        "label": "Other software",
+        "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
+        "doThis": "Find out if you use it. If you do, apply the vendor's fix."
+      },
+      "summary": "A vulnerability in the database service feature of Cisco Expressway Series could allow an unauthenticated, remote attacker with network access to a Cisco Expressway device to execute arbitrary operating system commands as&nbsp;root. This vulnerability is due to the use of persistent cookies.",
+      "cvss": 9.8,
+      "epss": 0.02697,
+      "exploitMaturity": "poc",
+      "kevListed": true,
+      "kevDateAdded": "2026-11-20",
+      "kevDueDate": "2026-11-23",
+      "firstSeenAt": "2026-11-19T05:40:06.000Z",
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-05T21:29:25.454Z",
+      "lastSignalAt": "2026-11-23T21:30:56.000Z"
+    },
+    {
+      "id": "kev-2026-10-14-ahsay-ahsaycbs",
+      "url": "https://securitythreatpulse.com/events/kev-2026-10-14-ahsay-ahsaycbs",
+      "title": "AhsayCBS: 2 flaws used in attacks; attackers can get in without a password",
+      "verdict": "act_now",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 62 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (10.0). The exploit prediction score is 87%.",
+      "tier": "now",
+      "rankScore": 4,
+      "rankWhy": [
+        "Exploitation is confirmed by an authoritative source.",
+        "Ready-made attack tools are public."
+      ],
+      "rulesVersion": "v3",
+      "ladder": {
+        "talk": "confirmed",
+        "damage": "none",
+        "attempts": "confirmed",
+        "exposure": "none",
+        "exploited": "confirmed"
+      },
+      "untrackedRungs": [
+        "exposure",
+        "damage"
+      ],
+      "cves": [
+        "CVE-2026-105133",
+        "CVE-2026-105134"
+      ],
+      "vendor": "Ahsay",
+      "product": "AhsayCBS",
+      "affectedProducts": [
+        {
+          "kind": "direct",
+          "slug": "ahsay/ahsaycbs",
+          "vendor": "Ahsay",
+          "product": "AhsayCBS",
+          "evidence": [
+            "kev",
+            "cpe"
+          ],
+          "vendorKey": "ahsay",
+          "productKey": "ahsaycbs"
+        }
+      ],
+      "category": {
+        "id": "server-backup",
+        "label": "Servers and backups",
+        "why": "It runs or protects many systems at once, including your backups.",
+        "doThis": "Patch it and keep its admin access off the internet."
+      },
+      "summary": "Ahsay AhsayCBS contains an improper authentication vulnerability that could allow a remote attacker to bypass authentication via manipulation of the random parameter in the API component’s checkSysPwd function. This vulnerability can be chained with CVE-2026-105134.",
+      "cvss": 10,
+      "epss": 0.87443,
+      "exploitMaturity": "weaponized",
+      "kevListed": true,
+      "kevDateAdded": "2026-10-14",
+      "kevDueDate": "2026-10-17",
+      "firstSeenAt": "2026-10-14T00:00:00.000Z",
+      "updatedAt": "2026-12-05T06:00:33.614Z",
+      "newestEvidenceAt": "2026-12-05T16:00:09.000Z",
+      "lastSignalAt": "2026-11-10T17:19:31.000Z"
+    },
+    {
+      "id": "kev-2026-11-09-openbsd-openssh",
+      "url": "https://securitythreatpulse.com/events/kev-2026-11-09-openbsd-openssh",
+      "title": "OpenBSD OpenSSH: attackers can get in without a password",
+      "verdict": "act_now",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 30 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The exploit prediction score is 90%.",
+      "tier": "now",
+      "rankScore": 4,
+      "rankWhy": [
+        "Exploitation is confirmed by an authoritative source.",
+        "Ready-made attack tools are public."
+      ],
+      "rulesVersion": "v3",
+      "ladder": {
+        "talk": "confirmed",
+        "damage": "none",
+        "attempts": "confirmed",
+        "exposure": "none",
+        "exploited": "confirmed"
+      },
+      "untrackedRungs": [
+        "exposure",
+        "damage"
+      ],
+      "cves": [
+        "CVE-2026-123158"
+      ],
+      "vendor": "OpenBSD",
+      "product": "OpenSSH",
+      "affectedProducts": [
+        {
+          "kind": "direct",
+          "slug": "openbsd/openssh",
+          "vendor": "OpenBSD",
+          "product": "OpenSSH",
+          "evidence": [
+            "kev",
+            "cpe"
+          ],
+          "vendorKey": "openbsd",
+          "productKey": "openssh"
+        }
+      ],
+      "category": {
+        "id": "other",
+        "label": "Other software",
+        "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
+        "doThis": "Find out if you use it. If you do, apply the vendor's fix."
+      },
+      "summary": "OpenBSD OpenSSH on Linux contains an unexpected status code or return value vulnerability that could allow for authentication bypass.",
+      "cvss": 8.1,
+      "epss": 0.89631,
+      "exploitMaturity": "weaponized",
+      "kevListed": true,
+      "kevDateAdded": "2026-11-09",
+      "kevDueDate": "2026-11-12",
+      "firstSeenAt": "2026-11-09T00:00:00.000Z",
+      "updatedAt": "2026-12-05T16:00:36.999Z",
+      "newestEvidenceAt": "2026-12-05T08:30:19.132Z",
+      "lastSignalAt": "2026-11-10T00:00:37.000Z"
     },
     {
       "id": "kev-2026-11-03-wordpress-wordpress-core",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-03-wordpress-wordpress-core",
       "title": "WordPress Core: attackers can run their own code",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 34 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The exploit prediction score is 57%.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 35 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The exploit prediction score is 57%.",
       "tier": "now",
       "rankScore": 4,
       "rankWhy": [
@@ -4179,15 +4423,16 @@
       "kevDateAdded": "2026-11-03",
       "kevDueDate": "2026-11-06",
       "firstSeenAt": "2026-11-03T00:00:00.000Z",
-      "updatedAt": "2026-12-04T06:00:38.578Z",
-      "newestEvidenceAt": "2026-12-05T00:07:04.731Z"
+      "updatedAt": "2026-12-05T06:00:33.614Z",
+      "newestEvidenceAt": "2026-12-05T00:07:04.731Z",
+      "lastSignalAt": "2026-11-08T16:37:36.000Z"
     },
     {
       "id": "kev-2026-11-10-barracuda-networks-multiple-products",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-10-barracuda-networks-multiple-products",
       "title": "Several Barracuda Networks products: attackers can run commands on it",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 32 days old, so many systems are likely still unpatched. The exploit prediction score is 66%.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 33 days old, so many systems are likely still unpatched. The exploit prediction score is 66%.",
       "tier": "now",
       "rankScore": 4,
       "rankWhy": [
@@ -4359,15 +4604,16 @@
       "kevDateAdded": "2026-11-10",
       "kevDueDate": "2026-11-13",
       "firstSeenAt": "2026-11-10T00:00:00.000Z",
-      "updatedAt": "2026-12-04T13:00:22.514Z",
-      "newestEvidenceAt": "2026-12-04T22:50:19.708Z"
+      "updatedAt": "2026-12-05T13:00:46.121Z",
+      "newestEvidenceAt": "2026-12-04T22:50:19.708Z",
+      "lastSignalAt": "2026-11-11T00:00:47.000Z"
     },
     {
       "id": "kev-2026-10-28-linux-kernel",
       "url": "https://securitythreatpulse.com/events/kev-2026-10-28-linux-kernel",
       "title": "Linux Kernel: security flaw used in attacks",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 195 days old, so many systems are likely still unpatched. Ready-made attack tools are public.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 196 days old, so many systems are likely still unpatched. Ready-made attack tools are public.",
       "tier": "now",
       "rankScore": 4,
       "rankWhy": [
@@ -4429,86 +4675,16 @@
       "kevDateAdded": "2026-10-28",
       "kevDueDate": "2026-10-31",
       "firstSeenAt": "2026-10-28T00:00:00.000Z",
-      "updatedAt": "2026-12-04T12:00:45.700Z",
-      "newestEvidenceAt": "2026-12-04T19:00:47.572Z"
-    },
-    {
-      "id": "early-cve-2026-76466",
-      "url": "https://securitythreatpulse.com/events/early-cve-2026-76466",
-      "title": "Cisco TelePresence Video Communication Server (VCS) Expressway: attackers can run their own code",
-      "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 44 days old, so many systems are likely still unpatched. The severity score is critical (9.8).",
-      "tier": "now",
-      "rankScore": 4,
-      "rankWhy": [
-        "Exploitation is confirmed by an authoritative source.",
-        "The confirmation is 15 days old."
-      ],
-      "rulesVersion": "v3",
-      "ladder": {
-        "talk": "confirmed",
-        "damage": "none",
-        "attempts": "confirmed",
-        "exposure": "none",
-        "exploited": "confirmed"
-      },
-      "untrackedRungs": [
-        "exposure",
-        "damage"
-      ],
-      "cves": [
-        "CVE-2026-76466"
-      ],
-      "vendor": "Cisco",
-      "product": "Cisco TelePresence Video Communication Server (VCS) Expressway",
-      "affectedProducts": [
-        {
-          "kind": "direct",
-          "slug": "cisco/ciscotelepresencevideocommunicationservervcsexpressway",
-          "vendor": "Cisco",
-          "product": "Cisco TelePresence Video Communication Server (VCS) Expressway",
-          "evidence": [
-            "kev",
-            "cpe"
-          ],
-          "vendorKey": "cisco",
-          "productKey": "ciscotelepresencevideocommunicationservervcsexpressway"
-        },
-        {
-          "kind": "direct",
-          "slug": "cisco/expressway",
-          "vendor": "Cisco",
-          "product": "Expressway",
-          "evidence": [
-            "cpe"
-          ],
-          "vendorKey": "cisco",
-          "productKey": "expressway"
-        }
-      ],
-      "category": {
-        "id": "other",
-        "label": "Other software",
-        "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
-        "doThis": "Find out if you use it. If you do, apply the vendor's fix."
-      },
-      "summary": "A vulnerability in the database service feature of Cisco Expressway Series could allow an unauthenticated, remote attacker with network access to a Cisco Expressway device to execute arbitrary operating system commands as&nbsp;root. This vulnerability is due to the use of persistent cookies.",
-      "cvss": 9.8,
-      "epss": 0.02697,
-      "exploitMaturity": "poc",
-      "kevListed": true,
-      "kevDateAdded": "2026-11-20",
-      "kevDueDate": "2026-11-23",
-      "firstSeenAt": "2026-11-19T05:40:06.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-04T18:28:33.945Z"
+      "updatedAt": "2026-12-05T12:00:32.796Z",
+      "newestEvidenceAt": "2026-12-04T19:00:47.572Z",
+      "lastSignalAt": "2026-11-26T06:37:19.000Z"
     },
     {
       "id": "kev-2026-11-10-microsoft-office",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-10-microsoft-office",
       "title": "Microsoft Office: security flaw used in attacks",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 24 days old, so many systems are likely still unpatched.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 25 days old, so many systems are likely still unpatched.",
       "tier": "now",
       "rankScore": 4,
       "rankWhy": [
@@ -4625,20 +4801,21 @@
       "kevDateAdded": "2026-11-10",
       "kevDueDate": "2026-11-24",
       "firstSeenAt": "2026-11-10T00:00:00.000Z",
-      "updatedAt": "2026-12-04T18:30:07.092Z",
-      "newestEvidenceAt": "2026-12-04T17:31:20.070Z"
+      "updatedAt": "2026-12-05T18:30:06.389Z",
+      "newestEvidenceAt": "2026-12-04T17:31:20.070Z",
+      "lastSignalAt": "2026-11-12T15:33:51.621Z"
     },
     {
       "id": "early-cve-2026-131914",
       "url": "https://securitythreatpulse.com/events/early-cve-2026-131914",
       "title": "Idunno AntiCsrf: attackers can run their own code",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 16 days old, so many systems are likely still unpatched. The severity score is critical (9.3).",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 17 days old, so many systems are likely still unpatched. The severity score is critical (9.3).",
       "tier": "now",
       "rankScore": 4,
       "rankWhy": [
         "Exploitation is confirmed by an authoritative source.",
-        "The confirmation is 11 days old."
+        "The confirmation is 12 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -4696,20 +4873,21 @@
       "kevDateAdded": "2026-11-24",
       "kevDueDate": "2026-11-27",
       "firstSeenAt": "2026-11-23T09:17:14.000Z",
-      "updatedAt": "2026-12-05T01:30:04.748Z",
-      "newestEvidenceAt": "2026-12-04T10:15:06.481Z"
+      "updatedAt": "2026-12-06T01:30:05.342Z",
+      "newestEvidenceAt": "2026-12-04T10:15:06.481Z",
+      "lastSignalAt": "2026-11-24T18:42:13.103Z"
     },
     {
       "id": "early-cve-2026-136716",
       "url": "https://securitythreatpulse.com/events/early-cve-2026-136716",
       "title": "Drupal core: security flaw used in attacks",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 9 days old, so many systems are likely still unpatched. The severity score is critical (9.8).",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 10 days old, so many systems are likely still unpatched. The severity score is critical (9.8).",
       "tier": "now",
       "rankScore": 4,
       "rankWhy": [
         "Exploitation is confirmed by an authoritative source.",
-        "The confirmation is 8 days old."
+        "The confirmation is 9 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -4767,20 +4945,21 @@
       "kevDateAdded": "2026-11-27",
       "kevDueDate": "2026-11-30",
       "firstSeenAt": "2026-11-26T07:04:24.000Z",
-      "updatedAt": "2026-12-05T01:00:57.408Z",
-      "newestEvidenceAt": "2026-12-03T19:15:28.876Z"
+      "updatedAt": "2026-12-06T01:00:23.515Z",
+      "newestEvidenceAt": "2026-12-03T19:15:28.876Z",
+      "lastSignalAt": "2026-11-27T18:42:07.885Z"
     },
     {
       "id": "kev-2026-11-25-mitel-micollab",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-25-mitel-micollab",
       "title": "Mitel MiCollab: 5 flaws used in attacks; attackers can run commands on it",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 15 days old, so many systems are likely still unpatched. The severity score is critical (10.0).",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 16 days old, so many systems are likely still unpatched. The severity score is critical (10.0).",
       "tier": "now",
       "rankScore": 4,
       "rankWhy": [
         "Exploitation is confirmed by an authoritative source.",
-        "The confirmation is 10 days old."
+        "The confirmation is 11 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -4831,8 +5010,9 @@
       "kevDateAdded": "2026-11-25",
       "kevDueDate": "2026-11-28",
       "firstSeenAt": "2026-11-25T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-03T11:03:27.887Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-03T11:03:27.887Z",
+      "lastSignalAt": "2026-11-25T00:00:00.000Z"
     },
     {
       "id": "kev-2026-10-08-apache-struts",
@@ -4891,19 +5071,20 @@
       "kevDueDate": "2026-10-11",
       "firstSeenAt": "2026-10-08T00:00:00.000Z",
       "updatedAt": "2026-12-02T07:00:20.138Z",
-      "newestEvidenceAt": "2026-12-02T06:30:20.387Z"
+      "newestEvidenceAt": "2026-12-02T06:30:20.387Z",
+      "lastSignalAt": "2026-10-08T00:00:00.000Z"
     },
     {
       "id": "kev-2026-11-24-optimizely-web-experimentation",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-24-optimizely-web-experimentation",
       "title": "Optimizely Web Experimentation: security flaw used in attacks",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 16 days old, so many systems are likely still unpatched.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 17 days old, so many systems are likely still unpatched.",
       "tier": "now",
       "rankScore": 4,
       "rankWhy": [
         "Exploitation is confirmed by an authoritative source.",
-        "The confirmation is 11 days old."
+        "The confirmation is 12 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -4950,15 +5131,16 @@
       "kevDateAdded": "2026-11-24",
       "kevDueDate": "2026-11-27",
       "firstSeenAt": "2026-11-24T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-01T23:40:36.211Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-01T23:40:36.211Z",
+      "lastSignalAt": "2026-11-24T18:42:06.199Z"
     },
     {
       "id": "kev-2026-10-29-gitlab-community-edition-and-enterpri",
       "url": "https://securitythreatpulse.com/events/kev-2026-10-29-gitlab-community-edition-and-enterpri",
       "title": "GitLab Community Edition and Enterprise Edition: attackers can run their own code",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 53 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (10.0). The exploit prediction score is 76%.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 54 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (10.0). The exploit prediction score is 76%.",
       "tier": "now",
       "rankScore": 4,
       "rankWhy": [
@@ -5020,15 +5202,16 @@
       "kevDateAdded": "2026-10-29",
       "kevDueDate": "2026-11-01",
       "firstSeenAt": "2026-10-29T00:00:00.000Z",
-      "updatedAt": "2026-12-05T01:30:04.748Z",
-      "newestEvidenceAt": "2026-12-01T18:18:18.567Z"
+      "updatedAt": "2026-12-06T01:30:05.342Z",
+      "newestEvidenceAt": "2026-12-01T18:18:18.567Z",
+      "lastSignalAt": "2026-11-02T18:00:07.000Z"
     },
     {
       "id": "kev-2026-10-27-google-brotli",
       "url": "https://securitythreatpulse.com/events/kev-2026-10-27-google-brotli",
       "title": "Google Brotli: attackers can run their own code",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 43 days old, so many systems are likely still unpatched. The severity score is critical (9.2). The exploit prediction score is 100%.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 44 days old, so many systems are likely still unpatched. The severity score is critical (9.2). The exploit prediction score is 100%.",
       "tier": "now",
       "rankScore": 4,
       "rankWhy": [
@@ -5201,15 +5384,16 @@
       "kevDateAdded": "2026-10-27",
       "kevDueDate": "2026-11-10",
       "firstSeenAt": "2026-10-27T00:00:00.000Z",
-      "updatedAt": "2026-12-04T14:00:38.037Z",
-      "newestEvidenceAt": "2026-12-01T08:12:07.838Z"
+      "updatedAt": "2026-12-05T14:00:20.837Z",
+      "newestEvidenceAt": "2026-12-01T08:12:07.838Z",
+      "lastSignalAt": "2026-10-27T00:00:00.000Z"
     },
     {
       "id": "kev-2026-10-13-microsoft-windows",
       "url": "https://securitythreatpulse.com/events/kev-2026-10-13-microsoft-windows",
       "title": "Microsoft Windows: attackers can run commands on it",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 52 days old, so many systems are likely still unpatched.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 53 days old, so many systems are likely still unpatched.",
       "tier": "now",
       "rankScore": 4,
       "rankWhy": [
@@ -5381,15 +5565,16 @@
       "kevDateAdded": "2026-10-13",
       "kevDueDate": "2026-10-16",
       "firstSeenAt": "2026-10-13T00:00:00.000Z",
-      "updatedAt": "2026-12-04T19:30:10.908Z",
-      "newestEvidenceAt": "2026-11-28T11:03:39.949Z"
+      "updatedAt": "2026-12-05T19:30:07.192Z",
+      "newestEvidenceAt": "2026-11-28T11:03:39.949Z",
+      "lastSignalAt": "2026-10-26T07:00:00.000Z"
     },
     {
       "id": "kev-2026-11-09-gpustack-gpustack",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-09-gpustack-gpustack",
       "title": "GPUStack: attackers can run their own code",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 30 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.8).",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 31 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.8).",
       "tier": "now",
       "rankScore": 4,
       "rankWhy": [
@@ -5441,15 +5626,16 @@
       "kevDateAdded": "2026-11-09",
       "kevDueDate": "2026-11-12",
       "firstSeenAt": "2026-11-09T00:00:00.000Z",
-      "updatedAt": "2026-12-04T21:30:05.571Z",
-      "newestEvidenceAt": "2026-11-28T08:22:24.017Z"
+      "updatedAt": "2026-12-05T21:30:04.872Z",
+      "newestEvidenceAt": "2026-11-28T08:22:24.017Z",
+      "lastSignalAt": "2026-11-09T16:50:07.009Z"
     },
     {
       "id": "kev-2026-10-28-broadcom-vmware-esx",
       "url": "https://securitythreatpulse.com/events/kev-2026-10-28-broadcom-vmware-esx",
       "title": "Broadcom VMware ESX: security flaw used in attacks",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 127 days old, so many systems are likely still unpatched.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 128 days old, so many systems are likely still unpatched.",
       "tier": "now",
       "rankScore": 4,
       "rankWhy": [
@@ -5544,75 +5730,16 @@
       "kevDateAdded": "2026-10-28",
       "kevDueDate": "2026-11-11",
       "firstSeenAt": "2026-10-28T00:00:00.000Z",
-      "updatedAt": "2026-12-04T13:00:22.514Z",
-      "newestEvidenceAt": "2026-11-28T06:24:58.370Z"
-    },
-    {
-      "id": "kev-2026-11-09-openbsd-openssh",
-      "url": "https://securitythreatpulse.com/events/kev-2026-11-09-openbsd-openssh",
-      "title": "OpenBSD OpenSSH: attackers can get in without a password",
-      "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 29 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The exploit prediction score is 90%.",
-      "tier": "now",
-      "rankScore": 4,
-      "rankWhy": [
-        "Exploitation is confirmed by an authoritative source.",
-        "Ready-made attack tools are public."
-      ],
-      "rulesVersion": "v3",
-      "ladder": {
-        "talk": "confirmed",
-        "damage": "none",
-        "attempts": "confirmed",
-        "exposure": "none",
-        "exploited": "confirmed"
-      },
-      "untrackedRungs": [
-        "exposure",
-        "damage"
-      ],
-      "cves": [
-        "CVE-2026-123158"
-      ],
-      "vendor": "OpenBSD",
-      "product": "OpenSSH",
-      "affectedProducts": [
-        {
-          "kind": "direct",
-          "slug": "openbsd/openssh",
-          "vendor": "OpenBSD",
-          "product": "OpenSSH",
-          "evidence": [
-            "kev",
-            "cpe"
-          ],
-          "vendorKey": "openbsd",
-          "productKey": "openssh"
-        }
-      ],
-      "category": {
-        "id": "other",
-        "label": "Other software",
-        "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
-        "doThis": "Find out if you use it. If you do, apply the vendor's fix."
-      },
-      "summary": "OpenBSD OpenSSH on Linux contains an unexpected status code or return value vulnerability that could allow for authentication bypass.",
-      "cvss": 8.1,
-      "epss": 0.89631,
-      "exploitMaturity": "weaponized",
-      "kevListed": true,
-      "kevDateAdded": "2026-11-09",
-      "kevDueDate": "2026-11-12",
-      "firstSeenAt": "2026-11-09T00:00:00.000Z",
-      "updatedAt": "2026-12-04T16:00:22.891Z",
-      "newestEvidenceAt": "2026-11-27T07:00:24.402Z"
+      "updatedAt": "2026-12-05T13:00:46.121Z",
+      "newestEvidenceAt": "2026-11-28T06:24:58.370Z",
+      "lastSignalAt": "2026-10-29T06:28:20.000Z"
     },
     {
       "id": "kev-2026-11-09-signalwire-freeswitch",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-09-signalwire-freeswitch",
       "title": "SignalWire FreeSwitch: attackers can run their own code",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 29 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.8).",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 30 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.8).",
       "tier": "now",
       "rankScore": 4,
       "rankWhy": [
@@ -5664,15 +5791,16 @@
       "kevDateAdded": "2026-11-09",
       "kevDueDate": "2026-11-12",
       "firstSeenAt": "2026-11-09T00:00:00.000Z",
-      "updatedAt": "2026-12-04T20:00:32.612Z",
-      "newestEvidenceAt": "2026-11-27T07:00:24.304Z"
+      "updatedAt": "2026-12-05T20:00:32.264Z",
+      "newestEvidenceAt": "2026-11-27T07:00:24.304Z",
+      "lastSignalAt": "2026-11-09T16:50:26.568Z"
     },
     {
       "id": "kev-2026-11-10-openwave-messaging-l-webtop-media-transcoder",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-10-openwave-messaging-l-webtop-media-transcoder",
       "title": "Openwave Messaging Webtop Media Transcoder: security flaw used in attacks",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 49 days old, so many systems are likely still unpatched.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 50 days old, so many systems are likely still unpatched.",
       "tier": "now",
       "rankScore": 4,
       "rankWhy": [
@@ -5745,15 +5873,16 @@
       "kevDateAdded": "2026-11-10",
       "kevDueDate": "2026-11-24",
       "firstSeenAt": "2026-11-10T00:00:00.000Z",
-      "updatedAt": "2026-12-04T18:30:07.092Z",
-      "newestEvidenceAt": "2026-11-26T19:37:19.831Z"
+      "updatedAt": "2026-12-05T18:30:06.389Z",
+      "newestEvidenceAt": "2026-11-26T19:37:19.831Z",
+      "lastSignalAt": "2026-11-11T00:00:47.000Z"
     },
     {
       "id": "kev-2026-11-13-unrealircd-unrealircd",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-13-unrealircd-unrealircd",
       "title": "UnrealIRCd: security flaw used in attacks",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 26 days old, so many systems are likely still unpatched. Ready-made attack tools are public.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 27 days old, so many systems are likely still unpatched. Ready-made attack tools are public.",
       "tier": "now",
       "rankScore": 4,
       "rankWhy": [
@@ -5805,8 +5934,9 @@
       "kevDateAdded": "2026-11-13",
       "kevDueDate": "2026-11-16",
       "firstSeenAt": "2026-11-13T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-11-26T02:40:55.484Z"
+      "updatedAt": "2026-12-05T03:00:35.855Z",
+      "newestEvidenceAt": "2026-11-26T02:40:55.484Z",
+      "lastSignalAt": "2026-11-17T00:00:50.000Z"
     },
     {
       "id": "kev-2026-10-23-collabora-collabora-online-built-in-code",
@@ -5866,14 +5996,15 @@
       "kevDueDate": "2026-10-26",
       "firstSeenAt": "2026-10-23T00:00:00.000Z",
       "updatedAt": "2026-12-05T02:30:05.883Z",
-      "newestEvidenceAt": "2026-11-25T21:49:55.000Z"
+      "newestEvidenceAt": "2026-11-25T21:49:55.000Z",
+      "lastSignalAt": "2026-10-23T23:00:55.000Z"
     },
     {
       "id": "kev-2026-11-10-cisco-broadworks",
       "url": "https://securitythreatpulse.com/events/kev-2026-11-10-cisco-broadworks",
       "title": "Cisco BroadWorks: security flaw used in attacks",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 107 days old, so many systems are likely still unpatched.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 108 days old, so many systems are likely still unpatched.",
       "tier": "now",
       "rankScore": 4,
       "rankWhy": [
@@ -5979,8 +6110,9 @@
       "kevDateAdded": "2026-11-10",
       "kevDueDate": "2026-11-24",
       "firstSeenAt": "2026-11-10T00:00:00.000Z",
-      "updatedAt": "2026-12-04T17:00:35.566Z",
-      "newestEvidenceAt": "2026-11-25T09:26:49.149Z"
+      "updatedAt": "2026-12-05T17:00:24.962Z",
+      "newestEvidenceAt": "2026-11-25T09:26:49.149Z",
+      "lastSignalAt": "2026-11-11T00:00:47.000Z"
     },
     {
       "id": "kev-2026-09-25-wordpress-core",
@@ -6050,14 +6182,15 @@
       "kevDueDate": "2026-09-28",
       "firstSeenAt": "2026-09-25T00:00:00.000Z",
       "updatedAt": "2026-11-24T17:00:05.674Z",
-      "newestEvidenceAt": "2026-11-23T23:00:08.000Z"
+      "newestEvidenceAt": "2026-11-23T23:00:08.000Z",
+      "lastSignalAt": "2026-09-25T00:00:00.000Z"
     },
     {
       "id": "kev-2026-10-20-plex-media-server",
       "url": "https://securitythreatpulse.com/events/kev-2026-10-20-plex-media-server",
       "title": "Plex Media Server: 4 flaws used in attacks; attackers can reach systems behind it",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 72 days old, so many systems are likely still unpatched. Ready-made attack tools are public.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 73 days old, so many systems are likely still unpatched. Ready-made attack tools are public.",
       "tier": "now",
       "rankScore": 4,
       "rankWhy": [
@@ -6112,8 +6245,9 @@
       "kevDateAdded": "2026-10-20",
       "kevDueDate": "2026-10-23",
       "firstSeenAt": "2026-10-20T00:00:00.000Z",
-      "updatedAt": "2026-12-04T16:30:05.709Z",
-      "newestEvidenceAt": "2026-11-20T00:43:40.229Z"
+      "updatedAt": "2026-12-05T16:30:07.322Z",
+      "newestEvidenceAt": "2026-11-20T00:43:40.229Z",
+      "lastSignalAt": "2026-10-20T00:00:00.000Z"
     },
     {
       "id": "kev-2026-10-08-onlyoffice-docs",
@@ -6172,75 +6306,15 @@
       "kevDueDate": "2026-10-11",
       "firstSeenAt": "2026-10-08T00:00:00.000Z",
       "updatedAt": "2026-11-25T23:31:12.805Z",
-      "newestEvidenceAt": "2026-11-18T15:30:09.438Z"
-    },
-    {
-      "id": "kev-2026-10-14-ahsay-ahsaycbs",
-      "url": "https://securitythreatpulse.com/events/kev-2026-10-14-ahsay-ahsaycbs",
-      "title": "AhsayCBS: 2 flaws used in attacks; attackers can get in without a password",
-      "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 61 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (10.0). The exploit prediction score is 87%.",
-      "tier": "now",
-      "rankScore": 4,
-      "rankWhy": [
-        "Exploitation is confirmed by an authoritative source.",
-        "Ready-made attack tools are public."
-      ],
-      "rulesVersion": "v3",
-      "ladder": {
-        "talk": "confirmed",
-        "damage": "none",
-        "attempts": "confirmed",
-        "exposure": "none",
-        "exploited": "confirmed"
-      },
-      "untrackedRungs": [
-        "exposure",
-        "damage"
-      ],
-      "cves": [
-        "CVE-2026-105133",
-        "CVE-2026-105134"
-      ],
-      "vendor": "Ahsay",
-      "product": "AhsayCBS",
-      "affectedProducts": [
-        {
-          "kind": "direct",
-          "slug": "ahsay/ahsaycbs",
-          "vendor": "Ahsay",
-          "product": "AhsayCBS",
-          "evidence": [
-            "kev",
-            "cpe"
-          ],
-          "vendorKey": "ahsay",
-          "productKey": "ahsaycbs"
-        }
-      ],
-      "category": {
-        "id": "server-backup",
-        "label": "Servers and backups",
-        "why": "It runs or protects many systems at once, including your backups.",
-        "doThis": "Patch it and keep its admin access off the internet."
-      },
-      "summary": "Ahsay AhsayCBS contains an improper authentication vulnerability that could allow a remote attacker to bypass authentication via manipulation of the random parameter in the API component’s checkSysPwd function. This vulnerability can be chained with CVE-2026-105134.",
-      "cvss": 10,
-      "epss": 0.87443,
-      "exploitMaturity": "weaponized",
-      "kevListed": true,
-      "kevDateAdded": "2026-10-14",
-      "kevDueDate": "2026-10-17",
-      "firstSeenAt": "2026-10-14T00:00:00.000Z",
-      "updatedAt": "2026-12-04T06:00:38.578Z",
-      "newestEvidenceAt": "2026-11-15T08:48:21.343Z"
+      "newestEvidenceAt": "2026-11-18T15:30:09.438Z",
+      "lastSignalAt": "2026-10-08T00:00:00.000Z"
     },
     {
       "id": "kev-2026-10-20-eg-secure-solutions-siteguard-server-edition",
       "url": "https://securitythreatpulse.com/events/kev-2026-10-20-eg-secure-solutions-siteguard-server-edition",
       "title": "EG Secure Solutions SiteGuard Server Edition: attackers can run commands on it",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 51 days old, so many systems are likely still unpatched.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 52 days old, so many systems are likely still unpatched.",
       "tier": "now",
       "rankScore": 4,
       "rankWhy": [
@@ -6346,8 +6420,9 @@
       "kevDateAdded": "2026-10-20",
       "kevDueDate": "2026-10-23",
       "firstSeenAt": "2026-10-20T00:00:00.000Z",
-      "updatedAt": "2026-12-04T05:00:23.888Z",
-      "newestEvidenceAt": "2026-11-15T00:57:22.624Z"
+      "updatedAt": "2026-12-05T05:00:27.712Z",
+      "newestEvidenceAt": "2026-11-15T00:57:22.624Z",
+      "lastSignalAt": "2026-10-20T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-29-apple-multiple-products",
@@ -6428,7 +6503,8 @@
       "kevDueDate": "2026-10-13",
       "firstSeenAt": "2026-09-29T00:00:00.000Z",
       "updatedAt": "2026-11-27T19:30:53.367Z",
-      "newestEvidenceAt": "2026-11-14T05:29:02.000Z"
+      "newestEvidenceAt": "2026-11-14T05:29:02.000Z",
+      "lastSignalAt": "2026-09-29T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-21-zyxel-gs1900-series-switches",
@@ -6597,7 +6673,8 @@
       "kevDueDate": "2026-09-24",
       "firstSeenAt": "2026-09-21T00:00:00.000Z",
       "updatedAt": "2026-11-20T02:30:20.082Z",
-      "newestEvidenceAt": "2026-11-13T02:34:04.457Z"
+      "newestEvidenceAt": "2026-11-13T02:34:04.457Z",
+      "lastSignalAt": "2026-09-21T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-18-linux-kernel",
@@ -6702,7 +6779,8 @@
       "kevDueDate": "2026-09-21",
       "firstSeenAt": "2026-09-18T00:00:00.000Z",
       "updatedAt": "2026-11-17T09:00:06.210Z",
-      "newestEvidenceAt": "2026-11-10T10:10:01.886Z"
+      "newestEvidenceAt": "2026-11-10T10:10:01.886Z",
+      "lastSignalAt": "2026-09-18T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-11-jfrog-artifactory",
@@ -6763,7 +6841,8 @@
       "kevDueDate": "2026-09-25",
       "firstSeenAt": "2026-09-11T00:00:00.000Z",
       "updatedAt": "2026-11-10T18:00:06.591Z",
-      "newestEvidenceAt": "2026-11-08T00:00:08.000Z"
+      "newestEvidenceAt": "2026-11-08T00:00:08.000Z",
+      "lastSignalAt": "2026-09-11T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-25-microsoft-sharepoint",
@@ -6855,7 +6934,8 @@
       "kevDueDate": "2026-09-28",
       "firstSeenAt": "2026-09-25T00:00:00.000Z",
       "updatedAt": "2026-11-24T17:30:21.603Z",
-      "newestEvidenceAt": "2026-11-05T10:06:28.695Z"
+      "newestEvidenceAt": "2026-11-05T10:06:28.695Z",
+      "lastSignalAt": "2026-09-25T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-11-gitlab-community-edition-and-enterpri",
@@ -6925,7 +7005,8 @@
       "kevDueDate": "2026-09-14",
       "firstSeenAt": "2026-09-11T00:00:00.000Z",
       "updatedAt": "2026-11-10T03:00:07.880Z",
-      "newestEvidenceAt": "2026-11-02T18:00:07.000Z"
+      "newestEvidenceAt": "2026-11-02T18:00:07.000Z",
+      "lastSignalAt": "2026-11-02T18:00:07.000Z"
     },
     {
       "id": "kev-2026-09-16-acronis-backup",
@@ -7017,7 +7098,8 @@
       "kevDueDate": "2026-09-19",
       "firstSeenAt": "2026-09-16T00:00:00.000Z",
       "updatedAt": "2026-11-15T23:00:04.906Z",
-      "newestEvidenceAt": "2026-09-17T22:57:18.089Z"
+      "newestEvidenceAt": "2026-09-17T22:57:18.089Z",
+      "lastSignalAt": "2026-09-17T22:57:18.089Z"
     },
     {
       "id": "kev-2026-10-08-isc-bind",
@@ -7075,14 +7157,15 @@
       "kevDueDate": "2026-10-11",
       "firstSeenAt": "2026-10-08T00:00:00.000Z",
       "updatedAt": "2026-11-08T16:37:40.566Z",
-      "newestEvidenceAt": "2026-12-01T03:30:20.049Z"
+      "newestEvidenceAt": "2026-12-01T03:30:20.049Z",
+      "lastSignalAt": "2026-10-08T00:00:00.000Z"
     },
     {
       "id": "early-cve-2026-125350",
       "url": "https://securitythreatpulse.com/events/early-cve-2026-125350",
       "title": "Google Chrome: attackers can run their own code",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 24 days old, so many systems are likely still unpatched.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 25 days old, so many systems are likely still unpatched.",
       "tier": "now",
       "rankScore": 3,
       "rankWhy": [
@@ -7133,15 +7216,16 @@
       "kevDateAdded": "2026-11-10",
       "kevDueDate": "2026-11-24",
       "firstSeenAt": "2026-11-10T07:04:20.000Z",
-      "updatedAt": "2026-12-04T17:30:05.994Z",
-      "newestEvidenceAt": "2026-11-27T08:43:18.407Z"
+      "updatedAt": "2026-12-05T17:30:06.163Z",
+      "newestEvidenceAt": "2026-11-27T08:43:18.407Z",
+      "lastSignalAt": "2026-11-16T12:35:24.000Z"
     },
     {
       "id": "early-cve-2026-123218",
       "url": "https://securitythreatpulse.com/events/early-cve-2026-123218",
       "title": "IBM Aspera Faspex: attackers can gain admin rights",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 27 days old, so many systems are likely still unpatched. The severity score is critical (9.8).",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 28 days old, so many systems are likely still unpatched. The severity score is critical (9.8).",
       "tier": "now",
       "rankScore": 3,
       "rankWhy": [
@@ -7192,8 +7276,9 @@
       "kevDateAdded": "2026-11-09",
       "kevDueDate": "2026-11-12",
       "firstSeenAt": "2026-11-09T00:00:00.000Z",
-      "updatedAt": "2026-12-04T04:02:38.384Z",
-      "newestEvidenceAt": "2026-11-27T07:00:24.472Z"
+      "updatedAt": "2026-12-05T04:00:32.624Z",
+      "newestEvidenceAt": "2026-11-27T07:00:24.472Z",
+      "lastSignalAt": "2026-11-10T11:42:03.000Z"
     },
     {
       "id": "kev-2026-09-25-mikrotik-routeros",
@@ -7252,7 +7337,8 @@
       "kevDueDate": "2026-09-28",
       "firstSeenAt": "2026-09-25T00:00:00.000Z",
       "updatedAt": "2026-11-24T20:30:25.747Z",
-      "newestEvidenceAt": "2026-11-24T10:44:13.000Z"
+      "newestEvidenceAt": "2026-11-24T10:44:13.000Z",
+      "lastSignalAt": "2026-09-25T00:00:00.000Z"
     },
     {
       "id": "kev-2026-10-02-zammad-gmbh-zammad",
@@ -7312,7 +7398,8 @@
       "kevDueDate": "2026-10-05",
       "firstSeenAt": "2026-10-02T00:00:00.000Z",
       "updatedAt": "2026-12-01T16:30:08.205Z",
-      "newestEvidenceAt": "2026-11-17T14:03:28.862Z"
+      "newestEvidenceAt": "2026-11-17T14:03:28.862Z",
+      "lastSignalAt": "2026-10-02T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-09-google-chromium-v8",
@@ -7370,14 +7457,15 @@
       "kevDueDate": "2026-09-23",
       "firstSeenAt": "2026-09-09T00:00:00.000Z",
       "updatedAt": "2026-11-08T16:37:40.566Z",
-      "newestEvidenceAt": "2026-11-03T16:09:23.000Z"
+      "newestEvidenceAt": "2026-11-03T16:09:23.000Z",
+      "lastSignalAt": "2026-09-09T00:09:38.419Z"
     },
     {
       "id": "kev-2026-10-20-siemens-software-center",
       "url": "https://securitythreatpulse.com/events/kev-2026-10-20-siemens-software-center",
       "title": "Siemens Software Center: attackers can run their own code",
       "verdict": "act_now",
-      "verdictReason": "Attacks are confirmed. The vulnerability is 50 days old, so many systems are likely still unpatched.",
+      "verdictReason": "Attacks are confirmed. The vulnerability is 51 days old, so many systems are likely still unpatched.",
       "tier": "now",
       "rankScore": 3,
       "rankWhy": [
@@ -7438,8 +7526,9 @@
       "kevDateAdded": "2026-10-20",
       "kevDueDate": "2026-11-03",
       "firstSeenAt": "2026-10-20T00:00:00.000Z",
-      "updatedAt": "2026-12-04T14:30:05.919Z",
-      "newestEvidenceAt": "2026-10-21T22:56:17.000Z"
+      "updatedAt": "2026-12-05T14:30:05.603Z",
+      "newestEvidenceAt": "2026-10-21T22:56:17.000Z",
+      "lastSignalAt": "2026-10-20T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-10-mikrotik-routeros",
@@ -7499,7 +7588,8 @@
       "kevDueDate": "2026-09-13",
       "firstSeenAt": "2026-09-10T00:00:00.000Z",
       "updatedAt": "2026-11-09T20:07:40.209Z",
-      "newestEvidenceAt": "2026-09-24T00:00:00.000Z"
+      "newestEvidenceAt": "2026-09-24T00:00:00.000Z",
+      "lastSignalAt": "2026-09-10T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-16-google-pixel",
@@ -7568,7 +7658,8 @@
       "kevDueDate": "2026-09-19",
       "firstSeenAt": "2026-09-16T00:00:00.000Z",
       "updatedAt": "2026-11-15T19:00:05.377Z",
-      "newestEvidenceAt": "2026-09-16T00:00:00.000Z"
+      "newestEvidenceAt": "2026-09-16T00:00:00.000Z",
+      "lastSignalAt": "2026-09-16T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-08-adobe-commerce-and-magento",
@@ -7624,7 +7715,8 @@
       "kevDueDate": "2026-09-11",
       "firstSeenAt": "2026-09-08T00:00:00.000Z",
       "updatedAt": "2026-11-07T23:37:40.191Z",
-      "newestEvidenceAt": "2026-11-05T15:30:06.518Z"
+      "newestEvidenceAt": "2026-11-05T15:30:06.518Z",
+      "lastSignalAt": "2026-09-08T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-08-n-able-n-central",
@@ -7680,7 +7772,8 @@
       "kevDueDate": "2026-09-11",
       "firstSeenAt": "2026-09-08T00:00:00.000Z",
       "updatedAt": "2026-11-07T02:22:40.909Z",
-      "newestEvidenceAt": "2026-11-04T10:39:36.596Z"
+      "newestEvidenceAt": "2026-11-04T10:39:36.596Z",
+      "lastSignalAt": "2026-09-08T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-08-microsoft-windows",
@@ -7737,7 +7830,8 @@
       "kevDueDate": "2026-09-22",
       "firstSeenAt": "2026-09-08T00:00:00.000Z",
       "updatedAt": "2026-11-07T17:22:40.206Z",
-      "newestEvidenceAt": "2026-11-04T06:24:45.979Z"
+      "newestEvidenceAt": "2026-11-04T06:24:45.979Z",
+      "lastSignalAt": "2026-09-08T17:19:13.121Z"
     },
     {
       "id": "kev-2026-09-04-google-chromium-v8",
@@ -7793,7 +7887,8 @@
       "kevDueDate": "2026-09-18",
       "firstSeenAt": "2026-09-04T00:00:00.000Z",
       "updatedAt": "2026-11-03T19:37:40.448Z",
-      "newestEvidenceAt": "2026-11-03T16:09:23.000Z"
+      "newestEvidenceAt": "2026-11-03T16:09:23.000Z",
+      "lastSignalAt": "2026-09-04T00:00:00.000Z"
     },
     {
       "id": "kev-2026-08-31-papercut-ng-mf",
@@ -7850,7 +7945,8 @@
       "kevDueDate": "2026-09-14",
       "firstSeenAt": "2026-08-31T00:00:00.000Z",
       "updatedAt": "2026-10-30T23:37:41.203Z",
-      "newestEvidenceAt": "2026-10-28T01:37:04.194Z"
+      "newestEvidenceAt": "2026-10-28T01:37:04.194Z",
+      "lastSignalAt": "2026-08-31T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-02-berriai-litellm",
@@ -7906,7 +8002,8 @@
       "kevDueDate": "2026-09-16",
       "firstSeenAt": "2026-09-02T00:00:00.000Z",
       "updatedAt": "2026-11-01T19:37:40.189Z",
-      "newestEvidenceAt": "2026-10-26T12:41:05.000Z"
+      "newestEvidenceAt": "2026-10-26T12:41:05.000Z",
+      "lastSignalAt": "2026-09-02T00:00:00.000Z"
     },
     {
       "id": "kev-2026-08-25-gitea-gitea",
@@ -7962,7 +8059,8 @@
       "kevDueDate": "2026-08-28",
       "firstSeenAt": "2026-08-25T00:00:00.000Z",
       "updatedAt": "2026-10-24T23:23:22.790Z",
-      "newestEvidenceAt": "2026-10-24T23:23:07.997Z"
+      "newestEvidenceAt": "2026-10-24T23:23:07.997Z",
+      "lastSignalAt": "2026-08-26T19:45:00.000Z"
     },
     {
       "id": "kev-2026-09-02-jfrog-artifactory",
@@ -8018,7 +8116,8 @@
       "kevDueDate": "2026-09-05",
       "firstSeenAt": "2026-09-02T00:00:00.000Z",
       "updatedAt": "2026-11-01T18:37:40.206Z",
-      "newestEvidenceAt": "2026-10-24T23:23:07.997Z"
+      "newestEvidenceAt": "2026-10-24T23:23:07.997Z",
+      "lastSignalAt": "2026-09-02T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-02-kludex-starlette",
@@ -8074,7 +8173,8 @@
       "kevDueDate": "2026-09-16",
       "firstSeenAt": "2026-09-02T00:00:00.000Z",
       "updatedAt": "2026-11-01T22:07:41.078Z",
-      "newestEvidenceAt": "2026-10-24T23:23:07.997Z"
+      "newestEvidenceAt": "2026-10-24T23:23:07.997Z",
+      "lastSignalAt": "2026-09-02T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-02-sangoma-switchvox",
@@ -8130,7 +8230,8 @@
       "kevDueDate": "2026-09-05",
       "firstSeenAt": "2026-09-02T00:00:00.000Z",
       "updatedAt": "2026-11-01T16:07:40.213Z",
-      "newestEvidenceAt": "2026-10-24T23:23:07.997Z"
+      "newestEvidenceAt": "2026-10-24T23:23:07.997Z",
+      "lastSignalAt": "2026-09-02T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-02-sonicwall-sma1000-appliances",
@@ -8187,7 +8288,8 @@
       "kevDueDate": "2026-09-05",
       "firstSeenAt": "2026-09-02T00:00:00.000Z",
       "updatedAt": "2026-11-01T21:37:40.840Z",
-      "newestEvidenceAt": "2026-10-24T23:23:07.997Z"
+      "newestEvidenceAt": "2026-10-24T23:23:07.997Z",
+      "lastSignalAt": "2026-09-02T00:00:00.000Z"
     },
     {
       "id": "kev-2026-08-26-citrix-netscaler-adc-and-netscaler-ga",
@@ -8243,7 +8345,8 @@
       "kevDueDate": "2026-08-29",
       "firstSeenAt": "2026-08-26T00:00:00.000Z",
       "updatedAt": "2026-10-25T12:52:40.299Z",
-      "newestEvidenceAt": "2026-10-24T20:00:08.947Z"
+      "newestEvidenceAt": "2026-10-24T20:00:08.947Z",
+      "lastSignalAt": "2026-08-26T00:00:00.000Z"
     },
     {
       "id": "kev-2026-09-02-kestra-kestra-oss",
@@ -8299,7 +8402,8 @@
       "kevDueDate": "2026-09-05",
       "firstSeenAt": "2026-09-02T00:00:00.000Z",
       "updatedAt": "2026-11-01T21:07:40.565Z",
-      "newestEvidenceAt": "2026-09-02T00:00:00.000Z"
+      "newestEvidenceAt": "2026-09-02T00:00:00.000Z",
+      "lastSignalAt": "2026-09-02T00:00:00.000Z"
     },
     {
       "id": "kev-2026-08-27-jfrog-artifactory",
@@ -8355,7 +8459,8 @@
       "kevDueDate": "2026-09-10",
       "firstSeenAt": "2026-08-27T00:00:00.000Z",
       "updatedAt": "2026-10-26T15:22:40.236Z",
-      "newestEvidenceAt": "2026-08-28T16:06:44.000Z"
+      "newestEvidenceAt": "2026-08-28T16:06:44.000Z",
+      "lastSignalAt": "2026-08-27T00:00:00.000Z"
     },
     {
       "id": "kev-2026-08-26-linux-kernel",
@@ -8412,7 +8517,8 @@
       "kevDueDate": "2026-08-29",
       "firstSeenAt": "2026-08-26T00:00:00.000Z",
       "updatedAt": "2026-10-26T12:07:40.282Z",
-      "newestEvidenceAt": "2026-08-27T00:00:00.000Z"
+      "newestEvidenceAt": "2026-08-27T00:00:00.000Z",
+      "lastSignalAt": "2026-08-27T00:00:00.000Z"
     },
     {
       "id": "kev-2026-08-27-owncloud-owncloud",
@@ -8468,7 +8574,8 @@
       "kevDueDate": "2026-08-30",
       "firstSeenAt": "2026-08-27T00:00:00.000Z",
       "updatedAt": "2026-10-26T03:37:40.509Z",
-      "newestEvidenceAt": "2026-08-27T00:00:00.000Z"
+      "newestEvidenceAt": "2026-08-27T00:00:00.000Z",
+      "lastSignalAt": "2026-08-27T00:00:00.000Z"
     },
     {
       "id": "kev-2026-08-26-ajax-net-professiona-ajax-net-professional",
@@ -8524,7 +8631,8 @@
       "kevDueDate": "2026-09-09",
       "firstSeenAt": "2026-08-26T00:00:00.000Z",
       "updatedAt": "2026-10-24T23:23:22.790Z",
-      "newestEvidenceAt": "2026-08-26T00:00:00.000Z"
+      "newestEvidenceAt": "2026-08-26T00:00:00.000Z",
+      "lastSignalAt": "2026-08-26T00:00:00.000Z"
     },
     {
       "id": "kev-2026-08-26-microsoft-sql-server",
@@ -8580,7 +8688,8 @@
       "kevDueDate": "2026-08-29",
       "firstSeenAt": "2026-08-26T00:00:00.000Z",
       "updatedAt": "2026-10-24T23:22:40.337Z",
-      "newestEvidenceAt": "2026-08-26T00:00:00.000Z"
+      "newestEvidenceAt": "2026-08-26T00:00:00.000Z",
+      "lastSignalAt": "2026-08-26T00:00:00.000Z"
     },
     {
       "id": "kev-2026-08-26-red-hat-automatic-bug-reporting-tool",
@@ -8636,7 +8745,8 @@
       "kevDueDate": "2026-09-09",
       "firstSeenAt": "2026-08-26T00:00:00.000Z",
       "updatedAt": "2026-10-24T23:23:22.790Z",
-      "newestEvidenceAt": "2026-08-26T00:00:00.000Z"
+      "newestEvidenceAt": "2026-08-26T00:00:00.000Z",
+      "lastSignalAt": "2026-08-26T00:00:00.000Z"
     },
     {
       "id": "kev-2026-08-26-red-hat-libuser",
@@ -8692,7 +8802,8 @@
       "kevDueDate": "2026-09-09",
       "firstSeenAt": "2026-08-26T00:00:00.000Z",
       "updatedAt": "2026-10-24T23:37:40.396Z",
-      "newestEvidenceAt": "2026-08-26T00:00:00.000Z"
+      "newestEvidenceAt": "2026-08-26T00:00:00.000Z",
+      "lastSignalAt": "2026-08-26T00:00:00.000Z"
     },
     {
       "id": "kev-2026-11-20-sap-netweaver",
@@ -8704,7 +8815,7 @@
       "rankScore": 5,
       "rankWhy": [
         "Exploitation is confirmed by an authoritative source.",
-        "The confirmation is 15 days old.",
+        "The confirmation is 16 days old.",
         "3 products are affected."
       ],
       "rulesVersion": "v3",
@@ -8773,21 +8884,22 @@
       "kevDateAdded": "2026-11-20",
       "kevDueDate": "2026-11-23",
       "firstSeenAt": "2026-11-20T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-11-28T07:35:00.000Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-11-28T07:35:00.000Z",
+      "lastSignalAt": "2026-11-20T18:42:15.844Z"
     },
     {
       "id": "early-cve-2026-99362",
       "url": "https://securitythreatpulse.com/events/early-cve-2026-99362",
       "title": "Linux: security flaw reported in attacks",
       "verdict": "watch",
-      "verdictReason": "One source reports attacks and the vulnerability is 15 days old. In our backtest a single early report was confirmed within 30 days about one time in twenty, so we wait for a second report or for attack attempts to be seen.",
+      "verdictReason": "One source reports attacks and the vulnerability is 16 days old. In our backtest a single early report was confirmed within 30 days about one time in twenty, so we wait for a second report or for attack attempts to be seen.",
       "tier": null,
       "rankScore": 4,
       "rankWhy": [
         "Exploitation is reported.",
         "Ready-made attack tools are public.",
-        "The first report is 5 days old."
+        "The first report is 6 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -8834,8 +8946,9 @@
       "kevDateAdded": null,
       "kevDueDate": null,
       "firstSeenAt": "2026-11-30T07:29:58.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-04T23:48:45.000Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-05T09:44:10.733Z",
+      "lastSignalAt": "2026-11-30T07:29:58.000Z"
     },
     {
       "id": "kev-2026-11-04-apple-multiple-products",
@@ -8949,7 +9062,8 @@
       "kevDueDate": "2026-11-18",
       "firstSeenAt": "2026-11-04T00:00:00.000Z",
       "updatedAt": "2026-11-26T00:00:06.220Z",
-      "newestEvidenceAt": "2026-12-04T23:40:54.465Z"
+      "newestEvidenceAt": "2026-12-04T23:40:54.465Z",
+      "lastSignalAt": "2026-11-05T05:27:36.000Z"
     },
     {
       "id": "early-cve-2024-10914",
@@ -8961,7 +9075,7 @@
       "rankScore": 4,
       "rankWhy": [
         "Ready-made attack tools are public.",
-        "The first report is 6 days old.",
+        "The first report is 7 days old.",
         "4 products are affected."
       ],
       "rulesVersion": "v3",
@@ -9042,8 +9156,9 @@
       "kevDateAdded": null,
       "kevDueDate": null,
       "firstSeenAt": "2026-11-29T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-01T00:01:11.933Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-01T00:01:11.933Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2022-21894",
@@ -9224,7 +9339,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T16:44:37.000Z",
       "updatedAt": "2026-11-13T00:00:07.702Z",
-      "newestEvidenceAt": "2026-11-17T12:34:20.304Z"
+      "newestEvidenceAt": "2026-11-17T12:34:20.304Z",
+      "lastSignalAt": "2026-10-22T16:44:37.000Z"
     },
     {
       "id": "early-cve-2022-31814",
@@ -9236,7 +9352,7 @@
       "rankScore": 3,
       "rankWhy": [
         "Ready-made attack tools are public.",
-        "The first report is 6 days old."
+        "The first report is 7 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -9270,8 +9386,9 @@
       "kevDateAdded": null,
       "kevDueDate": null,
       "firstSeenAt": "2026-11-29T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-01T00:01:11.933Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-01T00:01:11.933Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2014-3206",
@@ -9283,7 +9400,7 @@
       "rankScore": 3,
       "rankWhy": [
         "Ready-made attack tools are public.",
-        "The first report is 6 days old."
+        "The first report is 7 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -9317,8 +9434,9 @@
       "kevDateAdded": null,
       "kevDueDate": null,
       "firstSeenAt": "2026-11-29T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-01T00:01:11.897Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-01T00:01:11.897Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2016-15043",
@@ -9330,7 +9448,7 @@
       "rankScore": 3,
       "rankWhy": [
         "Ready-made attack tools are public.",
-        "The first report is 6 days old."
+        "The first report is 7 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -9377,8 +9495,9 @@
       "kevDateAdded": null,
       "kevDueDate": null,
       "firstSeenAt": "2026-11-29T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-01T00:01:11.897Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-01T00:01:11.897Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2018-16159",
@@ -9390,7 +9509,7 @@
       "rankScore": 3,
       "rankWhy": [
         "Ready-made attack tools are public.",
-        "The first report is 6 days old."
+        "The first report is 7 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -9424,8 +9543,9 @@
       "kevDateAdded": null,
       "kevDueDate": null,
       "firstSeenAt": "2026-11-29T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-01T00:01:11.897Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-01T00:01:11.897Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2019-12985",
@@ -9437,7 +9557,7 @@
       "rankScore": 3,
       "rankWhy": [
         "Ready-made attack tools are public.",
-        "The first report is 6 days old."
+        "The first report is 7 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -9471,8 +9591,9 @@
       "kevDateAdded": null,
       "kevDueDate": null,
       "firstSeenAt": "2026-11-29T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-01T00:01:11.897Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-01T00:01:11.897Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2019-12986",
@@ -9484,7 +9605,7 @@
       "rankScore": 3,
       "rankWhy": [
         "Ready-made attack tools are public.",
-        "The first report is 6 days old."
+        "The first report is 7 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -9518,8 +9639,9 @@
       "kevDateAdded": null,
       "kevDueDate": null,
       "firstSeenAt": "2026-11-29T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-01T00:01:11.897Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-01T00:01:11.897Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2019-12987",
@@ -9531,7 +9653,7 @@
       "rankScore": 3,
       "rankWhy": [
         "Ready-made attack tools are public.",
-        "The first report is 6 days old."
+        "The first report is 7 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -9565,8 +9687,9 @@
       "kevDateAdded": null,
       "kevDueDate": null,
       "firstSeenAt": "2026-11-29T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-01T00:01:11.897Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-01T00:01:11.897Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2019-18952",
@@ -9578,7 +9701,7 @@
       "rankScore": 3,
       "rankWhy": [
         "Ready-made attack tools are public.",
-        "The first report is 6 days old."
+        "The first report is 7 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -9612,8 +9735,9 @@
       "kevDateAdded": null,
       "kevDueDate": null,
       "firstSeenAt": "2026-11-29T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-01T00:01:11.897Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-01T00:01:11.897Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2021-29441",
@@ -9625,7 +9749,7 @@
       "rankScore": 3,
       "rankWhy": [
         "Ready-made attack tools are public.",
-        "The first report is 6 days old."
+        "The first report is 7 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -9672,8 +9796,9 @@
       "kevDateAdded": null,
       "kevDueDate": null,
       "firstSeenAt": "2026-11-29T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-01T00:01:11.897Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-01T00:01:11.897Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2021-29442",
@@ -9685,7 +9810,7 @@
       "rankScore": 3,
       "rankWhy": [
         "Ready-made attack tools are public.",
-        "The first report is 6 days old."
+        "The first report is 7 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -9732,20 +9857,21 @@
       "kevDateAdded": null,
       "kevDueDate": null,
       "firstSeenAt": "2026-11-29T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-12-01T00:01:11.897Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-12-01T00:01:11.897Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2026-129514",
       "url": "https://securitythreatpulse.com/events/early-cve-2026-129514",
       "title": "Hexpm: attackers can run their own code",
       "verdict": "watch",
-      "verdictReason": "One source reports attacks and the vulnerability is 10 days old. In our backtest a single early report was confirmed within 30 days about one time in twenty, so we wait for a second report or for attack attempts to be seen.",
+      "verdictReason": "One source reports attacks and the vulnerability is 11 days old. In our backtest a single early report was confirmed within 30 days about one time in twenty, so we wait for a second report or for attack attempts to be seen.",
       "tier": null,
       "rankScore": 3,
       "rankWhy": [
         "Exploitation is reported.",
-        "The first report is 5 days old."
+        "The first report is 6 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -9792,8 +9918,9 @@
       "kevDateAdded": null,
       "kevDueDate": null,
       "firstSeenAt": "2026-11-30T07:29:58.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-11-30T07:29:58.000Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-11-30T07:29:58.000Z",
+      "lastSignalAt": "2026-11-30T07:29:58.000Z"
     },
     {
       "id": "early-cve-2016-20016",
@@ -9805,7 +9932,7 @@
       "rankScore": 3,
       "rankWhy": [
         "Ready-made attack tools are public.",
-        "The first report is 6 days old."
+        "The first report is 7 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -9839,8 +9966,9 @@
       "kevDateAdded": null,
       "kevDueDate": null,
       "firstSeenAt": "2026-11-29T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-11-29T00:00:00.000Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-11-29T00:00:00.000Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2020-35665",
@@ -9852,7 +9980,7 @@
       "rankScore": 3,
       "rankWhy": [
         "Ready-made attack tools are public.",
-        "The first report is 6 days old."
+        "The first report is 7 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -9886,8 +10014,9 @@
       "kevDateAdded": null,
       "kevDueDate": null,
       "firstSeenAt": "2026-11-29T00:00:00.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-11-29T00:00:00.000Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-11-29T00:00:00.000Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2026-2699",
@@ -9947,14 +10076,15 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T00:00:00.000Z",
       "updatedAt": "2026-11-13T00:00:07.702Z",
-      "newestEvidenceAt": "2026-11-29T00:00:00.000Z"
+      "newestEvidenceAt": "2026-11-29T00:00:00.000Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2026-118207",
       "url": "https://securitythreatpulse.com/events/early-cve-2026-118207",
       "title": "Microsoft Exchange Server Subscription Edition RTM: attackers can run their own code",
       "verdict": "watch",
-      "verdictReason": "One source reports attacks and the vulnerability is 24 days old. In our backtest a single early report was confirmed within 30 days about one time in twenty, so we wait for a second report or for attack attempts to be seen.",
+      "verdictReason": "One source reports attacks and the vulnerability is 25 days old. In our backtest a single early report was confirmed within 30 days about one time in twenty, so we wait for a second report or for attack attempts to be seen.",
       "tier": null,
       "rankScore": 3,
       "rankWhy": [
@@ -10017,8 +10147,9 @@
       "kevDateAdded": null,
       "kevDueDate": null,
       "firstSeenAt": "2026-11-11T03:38:18.000Z",
-      "updatedAt": "2026-12-04T18:30:07.092Z",
-      "newestEvidenceAt": "2026-11-12T14:55:00.000Z"
+      "updatedAt": "2026-12-05T18:30:06.389Z",
+      "newestEvidenceAt": "2026-11-12T14:55:00.000Z",
+      "lastSignalAt": "2026-11-11T03:38:18.000Z"
     },
     {
       "id": "early-cve-2022-39952",
@@ -10078,7 +10209,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T00:00:00.000Z",
       "updatedAt": "2026-11-13T00:00:07.702Z",
-      "newestEvidenceAt": "2026-10-24T23:23:07.970Z"
+      "newestEvidenceAt": "2026-10-24T23:23:07.970Z",
+      "lastSignalAt": "2026-10-22T00:00:00.000Z"
     },
     {
       "id": "early-cve-2023-24488",
@@ -10138,7 +10270,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T00:00:00.000Z",
       "updatedAt": "2026-11-13T00:00:07.702Z",
-      "newestEvidenceAt": "2026-10-24T23:23:07.970Z"
+      "newestEvidenceAt": "2026-10-24T23:23:07.970Z",
+      "lastSignalAt": "2026-10-23T00:00:00.000Z"
     },
     {
       "id": "early-cve-2024-0204",
@@ -10198,7 +10331,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T00:00:00.000Z",
       "updatedAt": "2026-11-13T00:00:07.702Z",
-      "newestEvidenceAt": "2026-10-24T23:23:07.970Z"
+      "newestEvidenceAt": "2026-10-24T23:23:07.970Z",
+      "lastSignalAt": "2026-10-23T00:00:00.000Z"
     },
     {
       "id": "kev-2026-10-08-strapi-strapi",
@@ -10256,7 +10390,8 @@
       "kevDueDate": "2026-10-11",
       "firstSeenAt": "2026-10-08T00:00:00.000Z",
       "updatedAt": "2026-11-08T16:37:40.566Z",
-      "newestEvidenceAt": "2026-10-08T00:00:00.000Z"
+      "newestEvidenceAt": "2026-10-08T00:00:00.000Z",
+      "lastSignalAt": "2026-10-08T00:00:00.000Z"
     },
     {
       "id": "early-cve-2024-12847",
@@ -10316,7 +10451,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T00:00:00.000Z",
       "updatedAt": "2026-11-24T06:30:24.444Z",
-      "newestEvidenceAt": "2026-11-29T00:00:00.000Z"
+      "newestEvidenceAt": "2026-11-29T00:00:00.000Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2024-7339",
@@ -10409,7 +10545,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-23T00:00:00.000Z",
       "updatedAt": "2026-11-14T00:00:06.192Z",
-      "newestEvidenceAt": "2026-11-29T00:00:00.000Z"
+      "newestEvidenceAt": "2026-11-29T00:00:00.000Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2025-34037",
@@ -10579,7 +10716,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T00:00:00.000Z",
       "updatedAt": "2026-11-13T00:00:07.702Z",
-      "newestEvidenceAt": "2026-11-29T00:00:00.000Z"
+      "newestEvidenceAt": "2026-11-29T00:00:00.000Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2026-58115",
@@ -10682,19 +10820,20 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-11-03T08:09:54.000Z",
       "updatedAt": "2026-11-25T00:00:05.483Z",
-      "newestEvidenceAt": "2026-11-26T03:40:25.505Z"
+      "newestEvidenceAt": "2026-11-26T03:40:25.505Z",
+      "lastSignalAt": "2026-11-03T08:09:54.000Z"
     },
     {
       "id": "early-cve-2026-82384",
       "url": "https://securitythreatpulse.com/events/early-cve-2026-82384",
       "title": "Apache Software Foundation Apache Roller: attackers can run their own code",
       "verdict": "watch",
-      "verdictReason": "One source reports attacks and the vulnerability is 67 days old. In our backtest a single early report was confirmed within 30 days about one time in twenty, so we wait for a second report or for attack attempts to be seen.",
+      "verdictReason": "One source reports attacks and the vulnerability is 68 days old. In our backtest a single early report was confirmed within 30 days about one time in twenty, so we wait for a second report or for attack attempts to be seen.",
       "tier": null,
       "rankScore": 2,
       "rankWhy": [
         "Exploitation is reported.",
-        "The first report is 15 days old."
+        "The first report is 16 days old."
       ],
       "rulesVersion": "v3",
       "ladder": {
@@ -10741,15 +10880,16 @@
       "kevDateAdded": null,
       "kevDueDate": null,
       "firstSeenAt": "2026-11-20T05:00:08.000Z",
-      "updatedAt": "2026-12-05T00:00:49.096Z",
-      "newestEvidenceAt": "2026-11-25T00:22:03.450Z"
+      "updatedAt": "2026-12-06T00:00:52.624Z",
+      "newestEvidenceAt": "2026-11-25T00:22:03.450Z",
+      "lastSignalAt": "2026-11-20T05:00:08.000Z"
     },
     {
       "id": "early-cve-2026-107441",
       "url": "https://securitythreatpulse.com/events/early-cve-2026-107441",
       "title": "Zyxel GS1900-24E firmware: a memory flaw attackers can abuse",
       "verdict": "watch",
-      "verdictReason": "One source reports attacks and the vulnerability is 32 days old. In our backtest a single early report was confirmed within 30 days about one time in twenty, so we wait for a second report or for attack attempts to be seen.",
+      "verdictReason": "One source reports attacks and the vulnerability is 33 days old. In our backtest a single early report was confirmed within 30 days about one time in twenty, so we wait for a second report or for attack attempts to be seen.",
       "tier": null,
       "rankScore": 2,
       "rankWhy": [
@@ -10900,8 +11040,9 @@
       "kevDateAdded": null,
       "kevDueDate": null,
       "firstSeenAt": "2026-11-08T18:27:10.000Z",
-      "updatedAt": "2026-12-05T02:00:22.015Z",
-      "newestEvidenceAt": "2026-11-13T02:34:03.829Z"
+      "updatedAt": "2026-12-06T02:00:51.183Z",
+      "newestEvidenceAt": "2026-11-13T02:34:03.829Z",
+      "lastSignalAt": "2026-11-08T18:27:10.000Z"
     },
     {
       "id": "early-cve-2026-42589",
@@ -10972,7 +11113,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-11-04T16:07:28.000Z",
       "updatedAt": "2026-11-26T00:00:06.220Z",
-      "newestEvidenceAt": "2026-11-05T05:30:59.371Z"
+      "newestEvidenceAt": "2026-11-05T05:30:59.371Z",
+      "lastSignalAt": "2026-11-04T16:07:28.000Z"
     },
     {
       "id": "early-cve-2025-2611",
@@ -11032,7 +11174,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-11-04T14:05:23.000Z",
       "updatedAt": "2026-11-26T00:00:06.220Z",
-      "newestEvidenceAt": "2026-11-05T05:30:59.334Z"
+      "newestEvidenceAt": "2026-11-05T05:30:59.334Z",
+      "lastSignalAt": "2026-11-04T14:05:23.000Z"
     },
     {
       "id": "early-cve-2026-98432",
@@ -11102,7 +11245,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-11-02T04:04:19.000Z",
       "updatedAt": "2026-12-01T12:30:05.049Z",
-      "newestEvidenceAt": "2026-12-01T11:00:03.480Z"
+      "newestEvidenceAt": "2026-12-01T11:00:03.480Z",
+      "lastSignalAt": "2026-11-02T04:04:19.000Z"
     },
     {
       "id": "early-cve-2016-10372",
@@ -11148,7 +11292,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T00:00:00.000Z",
       "updatedAt": "2026-11-13T00:00:07.702Z",
-      "newestEvidenceAt": "2026-11-29T00:00:00.000Z"
+      "newestEvidenceAt": "2026-11-29T00:00:00.000Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2018-9995",
@@ -11194,7 +11339,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-23T00:00:00.000Z",
       "updatedAt": "2026-11-14T00:00:06.192Z",
-      "newestEvidenceAt": "2026-11-29T00:00:00.000Z"
+      "newestEvidenceAt": "2026-11-29T00:00:00.000Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2019-12780",
@@ -11240,7 +11386,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T00:00:00.000Z",
       "updatedAt": "2026-11-13T00:00:07.702Z",
-      "newestEvidenceAt": "2026-11-29T00:00:00.000Z"
+      "newestEvidenceAt": "2026-11-29T00:00:00.000Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2023-38646",
@@ -11286,7 +11433,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T00:00:00.000Z",
       "updatedAt": "2026-11-13T00:00:07.702Z",
-      "newestEvidenceAt": "2026-11-29T00:00:00.000Z"
+      "newestEvidenceAt": "2026-11-29T00:00:00.000Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2026-2652",
@@ -11356,7 +11504,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T00:00:00.000Z",
       "updatedAt": "2026-11-13T00:00:07.702Z",
-      "newestEvidenceAt": "2026-11-29T00:00:00.000Z"
+      "newestEvidenceAt": "2026-11-29T00:00:00.000Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2026-115560",
@@ -11415,7 +11564,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-26T13:24:16.000Z",
       "updatedAt": "2026-11-24T15:00:06.988Z",
-      "newestEvidenceAt": "2026-11-24T21:11:17.340Z"
+      "newestEvidenceAt": "2026-11-24T21:11:17.340Z",
+      "lastSignalAt": "2026-10-26T13:24:16.000Z"
     },
     {
       "id": "early-cve-2026-110264",
@@ -11474,7 +11624,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-11-02T18:00:07.000Z",
       "updatedAt": "2026-12-02T01:00:41.187Z",
-      "newestEvidenceAt": "2026-11-21T02:16:44.074Z"
+      "newestEvidenceAt": "2026-11-21T02:16:44.074Z",
+      "lastSignalAt": "2026-11-02T18:00:07.000Z"
     },
     {
       "id": "early-cve-2025-29927",
@@ -11533,7 +11684,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T00:00:00.000Z",
       "updatedAt": "2026-11-13T00:00:07.702Z",
-      "newestEvidenceAt": "2026-11-16T09:00:05.000Z"
+      "newestEvidenceAt": "2026-11-16T09:00:05.000Z",
+      "lastSignalAt": "2026-10-22T00:00:00.000Z"
     },
     {
       "id": "early-cve-2024-3721",
@@ -11603,7 +11755,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-23T00:00:00.000Z",
       "updatedAt": "2026-11-14T00:00:06.192Z",
-      "newestEvidenceAt": "2026-11-07T16:35:07.997Z"
+      "newestEvidenceAt": "2026-11-07T16:35:07.997Z",
+      "lastSignalAt": "2026-11-07T16:35:07.997Z"
     },
     {
       "id": "early-cve-2025-5054",
@@ -11662,7 +11815,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-11-04T19:58:47.740Z",
       "updatedAt": "2026-11-26T00:00:06.220Z",
-      "newestEvidenceAt": "2026-11-04T19:58:47.740Z"
+      "newestEvidenceAt": "2026-11-04T19:58:47.740Z",
+      "lastSignalAt": "2026-11-04T19:58:47.740Z"
     },
     {
       "id": "early-cve-2022-2588",
@@ -11721,7 +11875,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-11-04T19:57:18.462Z",
       "updatedAt": "2026-11-26T00:00:06.220Z",
-      "newestEvidenceAt": "2026-11-04T19:57:18.462Z"
+      "newestEvidenceAt": "2026-11-04T19:57:18.462Z",
+      "lastSignalAt": "2026-11-04T19:57:18.462Z"
     },
     {
       "id": "early-cve-2026-49950",
@@ -11780,7 +11935,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-11-04T16:07:28.000Z",
       "updatedAt": "2026-12-03T20:30:05.211Z",
-      "newestEvidenceAt": "2026-11-04T16:07:28.000Z"
+      "newestEvidenceAt": "2026-11-04T16:07:28.000Z",
+      "lastSignalAt": "2026-11-04T16:07:28.000Z"
     },
     {
       "id": "early-cve-2024-6188",
@@ -11839,7 +11995,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T00:00:00.000Z",
       "updatedAt": "2026-11-13T00:00:07.702Z",
-      "newestEvidenceAt": "2026-10-25T05:31:49.216Z"
+      "newestEvidenceAt": "2026-10-25T05:31:49.216Z",
+      "lastSignalAt": "2026-10-22T00:00:00.000Z"
     },
     {
       "id": "early-cve-2023-47253",
@@ -11885,7 +12042,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-23T00:00:00.000Z",
       "updatedAt": "2026-11-14T00:00:06.192Z",
-      "newestEvidenceAt": "2026-10-24T23:23:07.970Z"
+      "newestEvidenceAt": "2026-10-24T23:23:07.970Z",
+      "lastSignalAt": "2026-10-23T00:00:00.000Z"
     },
     {
       "id": "early-cve-2024-54763",
@@ -11931,7 +12089,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T00:00:00.000Z",
       "updatedAt": "2026-11-13T00:00:07.702Z",
-      "newestEvidenceAt": "2026-10-24T23:23:07.970Z"
+      "newestEvidenceAt": "2026-10-24T23:23:07.970Z",
+      "lastSignalAt": "2026-10-22T00:00:00.000Z"
     },
     {
       "id": "early-cve-2024-54764",
@@ -11977,7 +12136,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T00:00:00.000Z",
       "updatedAt": "2026-11-13T00:00:07.702Z",
-      "newestEvidenceAt": "2026-10-24T23:23:07.970Z"
+      "newestEvidenceAt": "2026-10-24T23:23:07.970Z",
+      "lastSignalAt": "2026-10-22T00:00:00.000Z"
     },
     {
       "id": "early-cve-2019-19824",
@@ -12023,7 +12183,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-23T00:00:00.000Z",
       "updatedAt": "2026-11-14T00:00:06.192Z",
-      "newestEvidenceAt": "2026-10-24T23:23:07.941Z"
+      "newestEvidenceAt": "2026-10-24T23:23:07.941Z",
+      "lastSignalAt": "2026-10-23T00:00:00.000Z"
     },
     {
       "id": "early-cve-2020-36870",
@@ -12203,7 +12364,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T00:00:00.000Z",
       "updatedAt": "2026-11-13T00:00:07.702Z",
-      "newestEvidenceAt": "2026-10-22T00:00:00.000Z"
+      "newestEvidenceAt": "2026-10-22T00:00:00.000Z",
+      "lastSignalAt": "2026-10-22T00:00:00.000Z"
     },
     {
       "id": "early-cve-2017-17215",
@@ -12260,7 +12422,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T00:00:00.000Z",
       "updatedAt": "2026-11-13T00:00:07.702Z",
-      "newestEvidenceAt": "2026-11-29T00:00:00.000Z"
+      "newestEvidenceAt": "2026-11-29T00:00:00.000Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2021-27691",
@@ -12304,7 +12467,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T00:00:00.000Z",
       "updatedAt": "2026-11-13T00:00:07.702Z",
-      "newestEvidenceAt": "2026-11-29T00:00:00.000Z"
+      "newestEvidenceAt": "2026-11-29T00:00:00.000Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2025-34036",
@@ -12361,7 +12525,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T00:00:00.000Z",
       "updatedAt": "2026-11-13T00:00:07.702Z",
-      "newestEvidenceAt": "2026-11-29T00:00:00.000Z"
+      "newestEvidenceAt": "2026-11-29T00:00:00.000Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2025-34043",
@@ -12418,7 +12583,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T00:00:00.000Z",
       "updatedAt": "2026-11-13T00:00:07.702Z",
-      "newestEvidenceAt": "2026-11-29T00:00:00.000Z"
+      "newestEvidenceAt": "2026-11-29T00:00:00.000Z",
+      "lastSignalAt": "2026-11-29T00:00:00.000Z"
     },
     {
       "id": "early-cve-2023-7334",
@@ -12475,7 +12641,8 @@
       "kevDueDate": null,
       "firstSeenAt": "2026-10-22T00:00:00.000Z",
       "updatedAt": "2026-11-13T00:00:07.702Z",
-      "newestEvidenceAt": "2026-10-22T00:00:00.000Z"
+      "newestEvidenceAt": "2026-10-22T00:00:00.000Z",
+      "lastSignalAt": "2026-10-22T00:00:00.000Z"
     }
   ]
 }

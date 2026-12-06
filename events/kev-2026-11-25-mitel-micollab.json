@@ -3,12 +3,12 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-11-25-mitel-micollab",
   "title": "Mitel MiCollab: 5 flaws used in attacks; attackers can run commands on it",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 15 days old, so many systems are likely still unpatched. The severity score is critical (10.0).",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 16 days old, so many systems are likely still unpatched. The severity score is critical (10.0).",
   "tier": "now",
   "rankScore": 4,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 10 days old."
+    "The confirmation is 11 days old."
   ],
   "rulesVersion": "v3",
   "ladder": {
@@ -59,8 +59,9 @@
   "kevDateAdded": "2026-11-25",
   "kevDueDate": "2026-11-28",
   "firstSeenAt": "2026-11-25T00:00:00.000Z",
-  "updatedAt": "2026-12-05T00:00:49.096Z",
+  "updatedAt": "2026-12-06T00:00:52.624Z",
   "newestEvidenceAt": "2026-12-03T11:03:27.887Z",
+  "lastSignalAt": "2026-11-25T00:00:00.000Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Nov 28, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
     "disclosed": {

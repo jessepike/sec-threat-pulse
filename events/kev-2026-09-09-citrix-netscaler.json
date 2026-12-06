@@ -56,6 +56,7 @@
   "firstSeenAt": "2026-09-09T00:00:00.000Z",
   "updatedAt": "2026-11-08T16:37:40.566Z",
   "newestEvidenceAt": "2026-10-30T08:16:12.435Z",
+  "lastSignalAt": "2026-09-09T00:00:00.000Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Sep 12, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
     "disclosed": {
