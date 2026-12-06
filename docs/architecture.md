@@ -119,7 +119,7 @@ not). A site that keeps attempting and never completes is `delayed`, and says so
   `src/app/api/[...path]`. Every API answer carries `RateLimit-Policy` (published fair use, not
   enforced), `API-Version` and a `Link` to the deprecation policy, OpenAPI and docs.
 - **Home page** carries Organization, WebSite and WebAPI JSON-LD (`lib/agent/jsonld.ts`) and a canonical link.
-- **CLI**: `cli/stp.mjs`, zero dependencies, not yet on npm.
+- **CLI**: `cli/stp.mjs`, zero dependencies, published on npm as `security-threat-pulse` (command `stp`) from Dec 6, 2026. Publishing needs the owner's npm sign-in and a browser two-factor approval.
 
 ## Failure handling
 

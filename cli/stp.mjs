@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // stp: the Security Threat Pulse command line. Zero dependencies, Node 20 or later.
 // Reads the free public API (no key). Run `stp help` for commands.
-import { pathToFileURL } from "node:url";
+import { realpathSync } from "node:fs";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 export const DEFAULT_BASE = "https://securitythreatpulse.com";
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 // The project identifier from AGENTS.md (product token and site URL), plus the CLI version. The contact address stays out: the CLI runs on other people's machines.
 export const USER_AGENT = `SecurityThreatPulse/0.1 (+https://securitythreatpulse.com) stp-cli/${VERSION}`;
 
@@ -146,6 +147,16 @@ export async function run(argv, { fetchImpl = globalThis.fetch, out = console.lo
   return 0;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+/** True when Node was started on this file, also through a link such as node_modules/.bin/stp (npx, global installs). */
+export function isMain(argv1 = process.argv[1], selfUrl = import.meta.url) {
+  if (!argv1) return false;
+  try {
+    return realpathSync(fileURLToPath(selfUrl)) === realpathSync(argv1);
+  } catch {
+    return selfUrl === pathToFileURL(argv1).href;
+  }
+}
+
+if (isMain()) {
   run(process.argv.slice(2)).then((code) => process.exit(code));
 }

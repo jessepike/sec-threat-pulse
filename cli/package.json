@@ -1,13 +1,32 @@
 {
   "name": "security-threat-pulse",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Command line for Security Threat Pulse: security flaws under attack, with sourced verdicts. Free, read only, no key.",
   "type": "module",
-  "bin": { "stp": "./stp.mjs" },
-  "files": ["stp.mjs", "README.md"],
-  "engines": { "node": ">=20" },
+  "bin": {
+    "stp": "stp.mjs"
+  },
+  "files": [
+    "stp.mjs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "homepage": "https://securitythreatpulse.com/developers",
-  "repository": { "type": "git", "url": "git+https://github.com/jessepike/sec-threat-pulse.git", "directory": "cli" },
-  "keywords": ["security", "cve", "kev", "vulnerabilities", "threat", "cli", "mcp"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jessepike/sec-threat-pulse.git",
+    "directory": "cli"
+  },
+  "keywords": [
+    "security",
+    "cve",
+    "kev",
+    "vulnerabilities",
+    "threat",
+    "cli",
+    "mcp"
+  ],
   "license": "MIT"
 }

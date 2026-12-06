@@ -46,3 +46,18 @@ describe("stp CLI", () => {
     expect(out).toMatch(/attempts\s+none/);
   });
 });
+
+describe("stp CLI entry point", () => {
+  it("runs when started through a link, as npx and global installs do", async () => {
+    const { mkdtempSync, symlinkSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const { join, resolve } = await import("node:path");
+    const { spawnSync } = await import("node:child_process");
+    const dir = mkdtempSync(join(tmpdir(), "stp-bin-"));
+    const link = join(dir, "stp");
+    symlinkSync(resolve("cli/stp.mjs"), link);
+    const r = spawnSync(process.execPath, [link, "help"], { encoding: "utf8" });
+    expect(r.status).toBe(0);
+    expect(r.stdout).toContain("Usage:");
+  });
+});

@@ -5,12 +5,13 @@ https://securitythreatpulse.com (no key) and prints this week's exploited securi
 events, stack checks and changes. Zero dependencies. Node 20 or later.
 
 ```
-node cli/stp.mjs brief
-node cli/stp.mjs events --verdict act_now
-node cli/stp.mjs check Fortinet PAN-OS Ivanti
-node cli/stp.mjs event <id> --json
+npx security-threat-pulse brief
+npx security-threat-pulse events --verdict act_now
+npx security-threat-pulse check Fortinet PAN-OS Ivanti
+npx security-threat-pulse event <id> --json
 ```
 
-Not published to npm yet. Once it is: `npx security-threat-pulse brief`.
+Or install it once with `npm install -g security-threat-pulse` and run `stp brief`. From a clone of
+the repository: `node cli/stp.mjs brief`.
 
 Docs: https://securitythreatpulse.com/docs/api
