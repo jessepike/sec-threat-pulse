@@ -151,8 +151,13 @@ describe("ivanti-psirt", () => {
     }
   });
 
-  it("credits none of a named set when Ivanti says only one or some were exploited", () => {
-    for (const s of ["Ivanti is aware of exploitation of one of these vulnerabilities (CVE-2026-11111, CVE-2026-22222).", "We are aware of limited exploitation of some of the vulnerabilities, CVE-2026-11111 and CVE-2026-22222."]) {
+  it("credits no CVE from a statement that names several", () => {
+    for (const s of [
+      "Ivanti is aware of exploitation of one of these vulnerabilities (CVE-2026-11111, CVE-2026-22222).",
+      "We are aware of limited exploitation of some of the vulnerabilities, CVE-2026-11111 and CVE-2026-22222.",
+      "Ivanti is aware of exploitation of one of CVE-2026-11111 or CVE-2026-22222.",
+      "Ivanti is aware of exploitation of CVE-2026-11111 and is investigating whether CVE-2026-22222 has also been exploited.",
+    ]) {
       expect(classifyIvantiPost(`<p>${s}</p>`), s).toEqual({ findings: [], unattributed: 1 });
     }
   });
