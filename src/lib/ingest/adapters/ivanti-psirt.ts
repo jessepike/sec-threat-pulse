@@ -14,8 +14,10 @@ import { extractCves, isCveId, truncate } from "../util";
 // researcher", "be aware that", proof-of-concept and exploit code notes and hedged wording (could,
 // may, likely, if) add nothing.
 // A statement credits the CVEs it names. One that names none credits the CVEs in the link of the
-// one security advisory in its part of the post. A part with several advisories, or a statement
-// about "some of" them, credits none, because Ivanti did not say which.
+// one security advisory in its part of the post, unless another statement there names a CVE. A
+// part with several advisories, or a statement about "some of" them, credits none, because Ivanti
+// did not say which. Any sentence about attempts is rung 3 at most. Wording about techniques,
+// research or a similar flaw elsewhere never counts.
 
 export const IVANTI_RSS_URL = "https://www.ivanti.com/blog/topics/security-advisory/rss";
 /** Posts published within this many days are read. */
@@ -32,7 +34,7 @@ const ATTEMPT_WORD = /\battempt/i;
 const ATTEMPTS = new RegExp(SUBJECT + QUALIFIERS + String.raw`(?:attempted exploitation|exploitation attempts?|attempts to exploit)\b`, "i");
 const EXPLOITED = [
   // "Ivanti is aware of limited exploitation in the wild", "we are aware of very limited exploitation of CVE-..."
-  new RegExp(SUBJECT + QUALIFIERS + String.raw`exploitation\b(?!\s+(?:attempts?|techniques?|methods?|research|scenarios?|requirements?|chains?|paths?|steps?)\b)`, "i"),
+  new RegExp(SUBJECT + QUALIFIERS + String.raw`exploitation\b(?!\s+(?:attempts?|techniques?|methods?|research|scenarios?|requirements?|chains?|paths?|steps?|code|details|tools?|scripts?|guidance|write-?ups?)\b)`, "i"),
   // "we are aware of a very limited number of customers whose solution has been exploited"
   new RegExp(SUBJECT + String.raw`(?:a\s+)?(?:(?:very|limited|small)\s+)*(?:number of\s+)?customers\b[^.]{0,80}?\b(?:has|have|had)\s+been\s+exploited\b`, "i"),
 ];
@@ -91,13 +93,18 @@ export function classifyIvantiPost(html: string): { findings: IvantiFinding[]; u
     const product = only && only[1] && only[1].length <= 80 && !/advisory/i.test(only[1]) ? only[1] : undefined;
     for (const [status, used] of [["exploited", exploited], ["attempts", attempts]] as const) {
       if (!used.length) continue;
-      const named = extractCves(used);
-      const cves = (named.length ? named : only && !used.some((x) => PARTIAL.test(x)) ? extractCves(only[0]) : []).filter(isCveId);
-      if (!cves.length) {
-        unattributed++;
-        continue;
+      // Statement by statement: one that names CVEs credits those. One that names none ("this
+      // vulnerability") borrows the advisory's CVEs only when no statement in the section names a
+      // CVE; otherwise it may mean a CVE named nearby, so it is counted as unattributed instead.
+      const sectionNames = extractCves([...exploited, ...attempts]).length > 0;
+      const cves = new Set<string>();
+      for (const x of used) {
+        const named = extractCves(x).filter(isCveId);
+        const borrowed = !named.length && !sectionNames && only && !PARTIAL.test(x) ? extractCves(only[0]).filter(isCveId) : [];
+        if (!named.length && !borrowed.length) unattributed++;
+        for (const c of [...named, ...borrowed]) cves.add(c);
       }
-      findings.push({ status, cves, product });
+      if (cves.size) findings.push({ status, cves: [...cves], product });
     }
   }
   return { findings, unattributed };

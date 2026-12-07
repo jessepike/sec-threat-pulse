@@ -80,6 +80,8 @@ describe("ivanti-psirt", () => {
       "Customers should be aware that threat actors may attempt to exploit this issue.",
       "We are aware of limited exploitation of CVE-2026-11111 and have no evidence of exploitation of CVE-2026-22222.",
       "Ivanti is aware of exploitation techniques described by researchers.",
+      "Ivanti is aware of exploitation details published for CVE-2026-11111.",
+      "Ivanti is aware of exploitation tools targeting CVE-2026-11111.",
       "Ivanti is aware of exploitation of a similar flaw in another vendor's product.",
       "Ivanti is aware of publicly available proof-of-concept exploit code for CVE-2026-11111.",
     ]) {
@@ -101,12 +103,20 @@ describe("ivanti-psirt", () => {
     for (const s of [
       "Ivanti is aware of very limited exploitation attempts against CVE-2026-11111.",
       "Ivanti is aware of targeted exploitation attempts against CVE-2026-11111.",
-      "We are aware of limited exploitation and attempts against CVE-2026-11111.",
     ]) {
       const f = classifyIvantiPost(`<p>${s}</p>${adv("Security-Advisory-X-CVE-2026-11111")}`).findings;
       expect(f.every((x) => x.status === "attempts"), s).toBe(true);
     }
     expect(classifyIvantiPost(`<p>Ivanti is aware of very limited exploitation attempts against CVE-2026-11111.</p>`).findings).toEqual([{ status: "attempts", cves: ["CVE-2026-11111"], product: undefined }]);
+  });
+
+  it("drops a mixed exploitation-and-attempts sentence instead of guessing", () => {
+    expect(classifyIvantiPost(`<p>We are aware of limited exploitation and attempts against CVE-2026-11111.</p>`).findings).toEqual([]);
+  });
+
+  it("does not lend the advisory's CVEs to an unnamed statement when another statement names a CVE", () => {
+    const html = `<p>Ivanti is aware of limited exploitation of CVE-2026-11111.</p><p>We are aware of active exploitation of this vulnerability.</p>${adv("Security-Advisory-X-CVE-2026-22222")}`;
+    expect(classifyIvantiPost(html)).toEqual({ findings: [{ status: "exploited", cves: ["CVE-2026-11111"], product: undefined }], unattributed: 1 });
   });
 
   it("keeps exploitation and attempts apart in one section", () => {
