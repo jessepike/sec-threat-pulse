@@ -14,7 +14,7 @@ import { extractCves, isCveId, truncate } from "../util";
 // researcher", "be aware that", proof-of-concept and exploit code notes and hedged wording (could,
 // may, likely, if) add nothing.
 // A statement credits the CVEs it names. One that names none credits the CVEs in the link of the
-// one security advisory in its part of the post, unless another statement there names a CVE. A
+// one security advisory in its part of the post, unless any sentence there names a CVE. A
 // part with several advisories, or a statement about "some of" them, credits none, because Ivanti
 // did not say which. Any sentence about attempts is rung 3 at most. Wording about techniques,
 // research or a similar flaw elsewhere never counts.
@@ -80,7 +80,8 @@ export function classifyIvantiPost(html: string): { findings: IvantiFinding[]; u
   const findings: IvantiFinding[] = [];
   let unattributed = 0;
   for (const part of html.split(/<h[1-6][^>]*>/i)) {
-    const usable = sentences(part).filter((x) => !NEGATION.test(x) && !NOT_ATTACKS.test(x));
+    const all = sentences(part);
+    const usable = all.filter((x) => !NEGATION.test(x) && !NOT_ATTACKS.test(x));
     // Attempts are read first, so "aware of exploitation attempts" never becomes confirmed exploitation.
     const attempts = usable.filter((x) => ATTEMPTS.test(x));
     const exploited = usable.filter((x) => !ATTEMPT_WORD.test(x) && EXPLOITED.some((re) => re.test(x)));
@@ -95,8 +96,9 @@ export function classifyIvantiPost(html: string): { findings: IvantiFinding[]; u
       if (!used.length) continue;
       // Statement by statement: one that names CVEs credits those. One that names none ("this
       // vulnerability") borrows the advisory's CVEs only when no statement in the section names a
-      // CVE; otherwise it may mean a CVE named nearby, so it is counted as unattributed instead.
-      const sectionNames = extractCves([...exploited, ...attempts]).length > 0;
+      // CVE, negated or not; otherwise it may mean a CVE named nearby, so it is counted as
+      // unattributed instead.
+      const sectionNames = extractCves(all).length > 0;
       const cves = new Set<string>();
       for (const x of used) {
         const named = extractCves(x).filter(isCveId);
