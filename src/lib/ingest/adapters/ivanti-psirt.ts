@@ -13,13 +13,12 @@ import { extractCves, isCveId, truncate } from "../util";
 // Only Ivanti speaking ("Ivanti is aware of", "we are aware of") counts: "made aware by a
 // researcher", "be aware that", proof-of-concept and exploit code notes and hedged wording (could,
 // may, likely, if) add nothing.
-// A statement credits the CVEs it names. One that names none ("this vulnerability") credits the
-// CVE in the link of the one security advisory in its part of the post, only when that CVE is
-// the only one the part mentions anywhere (text or links) and no sentence there names a CVE or denies exploitation. When the link
-// carries several CVEs Ivanti did not say which was exploited, so nothing is credited and the
-// statement is counted as unattributed. A part with several advisories, or a statement about
-// "some of" them, credits none. Any sentence about attempts is rung 3 at most. Wording about
-// techniques, research or a similar flaw elsewhere never counts.
+// A statement credits the CVEs it names, unless it says only "one of" or "some of" them were
+// exploited: then none. One that names none ("this vulnerability") credits the CVE in the link of
+// the one security advisory in its part of the post, only when that CVE is the only one the part
+// mentions anywhere (text or links) and no sentence there names a CVE or denies exploitation.
+// Anything else is counted as unattributed, never guessed. Any sentence about attempts is rung 3
+// at most. Wording about techniques, research or a similar flaw elsewhere never counts.
 
 export const IVANTI_RSS_URL = "https://www.ivanti.com/blog/topics/security-advisory/rss";
 /** Posts published within this many days are read. */
@@ -104,7 +103,13 @@ export function classifyIvantiPost(html: string): { findings: IvantiFinding[]; u
       const sectionNames = extractCves(all).length > 0 || all.some((x) => NEGATION.test(x) && /exploit/i.test(x));
       const cves = new Set<string>();
       for (const x of used) {
-        const named = extractCves(x).filter(isCveId);
+        // "one of these vulnerabilities (CVE-A, CVE-B)": Ivanti did not say which, so none is credited.
+        const listed = extractCves(x).filter(isCveId);
+        const named = listed.length > 1 && PARTIAL.test(x) ? [] : listed;
+        if (listed.length && !named.length) {
+          unattributed++;
+          continue;
+        }
         // Every CVE id anywhere in the part, links included: the advisory's CVE is lent only when it
         // is the only one the part mentions at all.
         const linked = only ? extractCves(only[0]).filter(isCveId) : [];
