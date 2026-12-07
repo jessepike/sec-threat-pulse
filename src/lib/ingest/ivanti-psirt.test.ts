@@ -120,7 +120,7 @@ describe("ivanti-psirt", () => {
   });
 
   it("does not lend the advisory's CVEs when a negated or plain sentence names a CVE", () => {
-    for (const other of ["We have no evidence of exploitation of CVE-2026-22222.", "CVE-2026-22222 is a lower severity issue."]) {
+    for (const other of ["We have no evidence of exploitation of CVE-2026-22222.", "CVE-2026-22222 is a lower severity issue.", "The other vulnerability has not been exploited.", "We have no evidence that the second issue is exploited."]) {
       const html = `<p>We are aware of limited exploitation of this vulnerability.</p><p>${other}</p>${adv("Security-Advisory-X-CVE-2026-11111-CVE-2026-22222")}`;
       expect(classifyIvantiPost(html), other).toEqual({ findings: [], unattributed: 1 });
     }
