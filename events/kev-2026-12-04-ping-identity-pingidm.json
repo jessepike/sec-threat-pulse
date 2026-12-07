@@ -3,13 +3,13 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-04-ping-identity-pingidm",
   "title": "Ping Identity PingIDM: 2 flaws used in attacks",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 3 days old, so many systems are likely still unpatched. The severity score is critical (9.3).",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 4 days old, so many systems are likely still unpatched. The severity score is critical (9.3).",
   "tier": "today",
   "rankScore": 7,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "The product faces the internet or gives remote access.",
-    "The confirmation is 2 days old."
+    "The confirmation is 3 days old."
   ],
   "rulesVersion": "v3",
   "ladder": {
@@ -51,14 +51,14 @@
   },
   "summary": "Ping Identity PingIDM contains an incorrect permission assignment for critical resource vulnerability that allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application.",
   "cvss": 9.3,
-  "epss": 0.00697,
+  "epss": 0.03063,
   "exploitMaturity": "none",
   "kevListed": true,
   "kevDateAdded": "2026-12-04",
   "kevDueDate": "2026-12-07",
   "firstSeenAt": "2026-12-04T00:00:00.000Z",
-  "updatedAt": "2026-12-06T00:00:52.624Z",
-  "newestEvidenceAt": "2026-12-05T22:15:36.140Z",
+  "updatedAt": "2026-12-07T00:00:56.046Z",
+  "newestEvidenceAt": "2026-12-06T21:43:00.697Z",
   "lastSignalAt": "2026-12-04T19:42:15.736Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 7, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -154,5 +154,5 @@
       }
     }
   ],
-  "evidenceWithheld": 83
+  "evidenceWithheld": 94
 }

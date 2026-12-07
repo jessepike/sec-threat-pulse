@@ -1,6 +1,6 @@
 # Security Threat Pulse: data snapshot
 
-Taken 2026-12-06T02:29:00.492Z from https://securitythreatpulse.com. Rebuilt every night by `.github/workflows/snapshot.yml` on the `main` branch.
+Taken 2026-12-07T02:42:59.151Z from https://securitythreatpulse.com. Rebuilt every night by `.github/workflows/snapshot.yml` on the `main` branch.
 
 - `events.json`: every visible event as the API lists it (167 events), with the rules version and the license.
 - `events/<id>.json`: one file per event with its dated, linked evidence, as `/api/v1/events/<id>` serves it.

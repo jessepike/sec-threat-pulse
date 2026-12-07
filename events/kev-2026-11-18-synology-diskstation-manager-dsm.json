@@ -9,7 +9,7 @@
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "Ransomware groups are known to use it.",
-    "The confirmation is 18 days old.",
+    "The confirmation is 19 days old.",
     "4 products are affected."
   ],
   "rulesVersion": "v3",
@@ -90,7 +90,7 @@
   "kevDateAdded": "2026-11-18",
   "kevDueDate": "2026-11-21",
   "firstSeenAt": "2026-11-18T00:00:00.000Z",
-  "updatedAt": "2026-12-06T00:00:52.624Z",
+  "updatedAt": "2026-12-07T00:00:56.046Z",
   "newestEvidenceAt": "2026-12-03T15:28:06.880Z",
   "lastSignalAt": "2026-11-18T20:42:05.214Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Nov 21, 2026, has passed. It is a US government deadline; use it as a guide.",
