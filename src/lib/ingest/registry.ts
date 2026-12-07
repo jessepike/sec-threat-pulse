@@ -3,6 +3,7 @@ import { cisaKevAdapter } from "./adapters/cisa-kev";
 import { vulncheckKevAdapter } from "./adapters/vulncheck-kev";
 import { msrcAdapter } from "./adapters/msrc";
 import { ciscoPsirtAdapter } from "./adapters/cisco-psirt";
+import { ivantiPsirtAdapter } from "./adapters/ivanti-psirt";
 import { epssAdapter } from "./adapters/epss";
 import { cvelistAdapter } from "./adapters/cvelist";
 import { nvdAdapter } from "./adapters/nvd";
@@ -39,6 +40,7 @@ export const SOURCE_REGISTRY: SourceDefinition[] = [
   { adapter: vulncheckKevAdapter, category: "kev", homepage: "https://vulncheck.com/kev", termsStatus: "attribution", attribution: "VulnCheck KEV", requiresEnv: ["VULNCHECK_API_TOKEN"] },
   { adapter: msrcAdapter, category: "vendor", homepage: "https://msrc.microsoft.com/update-guide", termsStatus: "attribution", attribution: "Microsoft Security Response Center security update guide" },
   { adapter: ciscoPsirtAdapter, category: "vendor", homepage: "https://sec.cloudapps.cisco.com/security/center/publicationListing.x", termsStatus: "attribution", attribution: "Cisco PSIRT security advisories" },
+  { adapter: ivantiPsirtAdapter, category: "vendor", homepage: "https://www.ivanti.com/blog/topics/security-advisory", termsStatus: "attribution", attribution: "Ivanti security advisories" },
   { adapter: nvdAdapter, category: "cve-record", homepage: "https://nvd.nist.gov/", termsStatus: "attribution", attribution: "This product uses the NVD API but is not endorsed or certified by the NVD." },
   { adapter: cvelistAdapter, category: "cve-record", homepage: "https://github.com/CVEProject/cvelistV5", termsStatus: "open", attribution: "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)" },
   { adapter: epssAdapter, category: "forecast", homepage: "https://www.first.org/epss/", termsStatus: "attribution", attribution: "EPSS scores by FIRST (first.org/epss)" },
