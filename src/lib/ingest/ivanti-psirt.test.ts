@@ -5,7 +5,8 @@ import { IVANTI_LOOKBACK_DAYS, classifyIvantiPost, ivantiPsirtAdapter, parseIvan
 
 // Fixture recorded Dec 7, 2026 from www.ivanti.com/blog/topics/security-advisory/rss: 5 of its
 // 19 posts, unedited. Three say Ivanti knows of exploitation (Oct 2026, May 2026 EPMM, Jan 2026
-// EPMM); two say it does not (Nov 2026, Jun 2026 ITSM).
+// EPMM); two say it does not (Nov 2026, Jun 2026 ITSM). Jan 2026 names no CVE and links one
+// advisory with two, so Ivanti did not say which was exploited: it is counted, not credited.
 const now = new Date("2026-12-07T18:00:00Z");
 const ctx = (f: typeof fetch, extra: Partial<AdapterContext> = {}): AdapterContext => ({ fetch: f, now, sleep: noSleep, ...extra });
 const adv = (path: string, text = "Security Advisory") => `<a href="https://forums.ivanti.com/s/article/${path}">${text}</a>`;
@@ -23,7 +24,7 @@ describe("ivanti-psirt", () => {
     const r = await ivantiPsirtAdapter.run(ctx(ff.fetch));
     expect(ff.calls).toHaveLength(1);
     expect(ff.calls[0].headers["User-Agent"]).toMatch(/^SecurityThreatPulse\//);
-    expect(r.observations.map((o) => o.cveIds[0])).toEqual(["CVE-2026-1281", "CVE-2026-1340", "CVE-2026-6973", "CVE-2026-104935"]);
+    expect(r.observations.map((o) => o.cveIds[0])).toEqual(["CVE-2026-6973", "CVE-2026-104935"]);
     for (const o of r.observations) {
       expect(o).toMatchObject({ sourceId: "ivanti-psirt", kind: "exploited", strength: "confirmed", vendor: "Ivanti" });
       expect(o.dedupeKey).toBe(`ivanti-psirt:${o.cveIds[0]}:exploited`);
@@ -39,7 +40,7 @@ describe("ivanti-psirt", () => {
     // May names CVE-2026-6973 and says the others were not exploited.
     expect(r.observations.filter((o) => o.url.includes("may-2026"))).toHaveLength(1);
     expect(r.vulnerabilities).toEqual([]);
-    expect(r.stats).toMatchObject({ posts: 5, read: 5, exploited: 4, attempts: 0, unattributed: 0 });
+    expect(r.stats).toMatchObject({ posts: 5, read: 5, exploited: 2, attempts: 0, unattributed: 1 });
   });
 
   it("is idempotent: a second run yields the same dedupe keys", async () => {
@@ -48,9 +49,9 @@ describe("ivanti-psirt", () => {
   });
 
   it("skips posts older than the lookback", async () => {
-    const later = new Date(Date.parse("2026-01-29T19:05:22Z") + (IVANTI_LOOKBACK_DAYS + 1) * 86_400_000);
+    const later = new Date(Date.parse("2026-05-07T14:23:06Z") + (IVANTI_LOOKBACK_DAYS + 1) * 86_400_000);
     const r = await ivantiPsirtAdapter.run(ctx(fakeFetch([["rss", fixture("ivanti-psirt/rss.xml")]]).fetch, { now: later }));
-    expect(r.observations.map((o) => o.cveIds[0])).not.toContain("CVE-2026-1281");
+    expect(r.observations.map((o) => o.cveIds[0])).toEqual(["CVE-2026-104935"]);
   });
 
   it("fails the run when the feed has no posts", async () => {
@@ -122,6 +123,13 @@ describe("ivanti-psirt", () => {
   it("does not lend the advisory's CVEs when a negated or plain sentence names a CVE", () => {
     for (const other of ["We have no evidence of exploitation of CVE-2026-22222.", "CVE-2026-22222 is a lower severity issue.", "The other vulnerability has not been exploited.", "We have no evidence that the second issue is exploited."]) {
       const html = `<p>We are aware of limited exploitation of this vulnerability.</p><p>${other}</p>${adv("Security-Advisory-X-CVE-2026-11111-CVE-2026-22222")}`;
+      expect(classifyIvantiPost(html), other).toEqual({ findings: [], unattributed: 1 });
+    }
+  });
+
+  it("never lends an advisory link that carries several CVEs, whatever the other sentences say", () => {
+    for (const other of ["", "<p>The other vulnerability is unexploited.</p>", "<p>We have seen no attacks against the other issue.</p>", "<p>Ivanti is unaware of attacks on the second issue.</p>"]) {
+      const html = `<p>We are aware of limited exploitation of this vulnerability.</p>${other}${adv("Security-Advisory-X-CVE-2026-11111-CVE-2026-22222")}`;
       expect(classifyIvantiPost(html), other).toEqual({ findings: [], unattributed: 1 });
     }
   });
