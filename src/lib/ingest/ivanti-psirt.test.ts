@@ -134,6 +134,23 @@ describe("ivanti-psirt", () => {
     }
   });
 
+  it("never lends the advisory's CVE when any other link in the section carries another CVE", () => {
+    for (const other of [`<a href="https://forums.ivanti.com/s/article/EPMM-CVE-2026-22222">other</a>`, `<a href="https://example.com/CVE-2026-22222">other</a>`]) {
+      const html = `${adv("Security-Advisory-EPMM-CVE-2026-11111")}${other}<p>Ivanti is aware of limited exploitation.</p>`;
+      expect(classifyIvantiPost(html), other).toEqual({ findings: [], unattributed: 1 });
+    }
+  });
+
+  it("drops a named CVE whose clause is denied after a semicolon or with un- wording", () => {
+    for (const s of [
+      "We are aware of limited exploitation of CVE-2026-11111; CVE-2026-22222 remains unexploited.",
+      "We are aware of limited exploitation of CVE-2026-11111 and are unaware of attacks on CVE-2026-22222.",
+    ]) {
+      const cves = classifyIvantiPost(`<p>${s}</p>`).findings.flatMap((f) => f.cves);
+      expect(cves, s).not.toContain("CVE-2026-22222");
+    }
+  });
+
   it("keeps exploitation and attempts apart in one section", () => {
     const html = `<p>We are aware of limited exploitation of CVE-2026-11111.</p><p>We are aware of exploitation attempts against CVE-2026-22222.</p>${adv("Security-Advisory-X-CVE-2026-11111-CVE-2026-22222")}`;
     expect(classifyIvantiPost(html).findings).toEqual([

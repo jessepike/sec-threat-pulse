@@ -14,8 +14,8 @@ import { extractCves, isCveId, truncate } from "../util";
 // researcher", "be aware that", proof-of-concept and exploit code notes and hedged wording (could,
 // may, likely, if) add nothing.
 // A statement credits the CVEs it names. One that names none ("this vulnerability") credits the
-// CVE in the link of the one security advisory in its part of the post, only when that link
-// carries exactly one CVE and no sentence there names a CVE or denies exploitation. When the link
+// CVE in the link of the one security advisory in its part of the post, only when that CVE is
+// the only one the part mentions anywhere (text or links) and no sentence there names a CVE or denies exploitation. When the link
 // carries several CVEs Ivanti did not say which was exploited, so nothing is credited and the
 // statement is counted as unattributed. A part with several advisories, or a statement about
 // "some of" them, credits none. Any sentence about attempts is rung 3 at most. Wording about
@@ -27,7 +27,7 @@ export const IVANTI_LOOKBACK_DAYS = 365;
 
 export type IvantiStatus = "exploited" | "attempts";
 
-const NEGATION = /\b(?:not|no|never|without|nor|isn't|aren't|cannot|unable)\b/i;
+const NEGATION = /\b(?:not|no|never|without|nor|isn't|aren't|cannot|unable|unaware|unexploited)\b/i;
 /** Ivanti itself ("Ivanti is aware of", "we are aware of"), never "made aware" or "be aware". */
 const SUBJECT = String.raw`\b(?:Ivanti|we)\s+(?:is|are|was|were|has been|have been|remains?)\s+aware of\s+`;
 const QUALIFIERS = String.raw`(?:(?:a|the|very|limited|active|ongoing|targeted|malicious|small|number of)\s+)*`;
@@ -63,7 +63,7 @@ function sentences(html: string): string[] {
     .replace(/&nbsp;|\u00a0/g, " ")
     .replace(/[\u2018\u2019]/g, "'");
   return text
-    .split(/\n|(?<=[.!?])\s+/)
+    .split(/\n|;\s*|(?<=[.!?])\s+/)
     .map((s) => s.replace(/\s+/g, " ").trim())
     .filter(Boolean);
 }
@@ -105,8 +105,11 @@ export function classifyIvantiPost(html: string): { findings: IvantiFinding[]; u
       const cves = new Set<string>();
       for (const x of used) {
         const named = extractCves(x).filter(isCveId);
+        // Every CVE id anywhere in the part, links included: the advisory's CVE is lent only when it
+        // is the only one the part mentions at all.
         const linked = only ? extractCves(only[0]).filter(isCveId) : [];
-        const borrowed = !named.length && !sectionNames && linked.length === 1 && !PARTIAL.test(x) ? linked : [];
+        const lendable = linked.length === 1 && extractCves(part).filter(isCveId).length === 1;
+        const borrowed = !named.length && !sectionNames && lendable && !PARTIAL.test(x) ? linked : [];
         if (!named.length && !borrowed.length) unattributed++;
         for (const c of [...named, ...borrowed]) cves.add(c);
       }
