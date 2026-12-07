@@ -26,15 +26,18 @@ export type IvantiStatus = "exploited" | "attempts";
 const NEGATION = /\b(?:not|no|never|without|nor|isn't|aren't|cannot|unable)\b/i;
 /** Ivanti itself ("Ivanti is aware of", "we are aware of"), never "made aware" or "be aware". */
 const SUBJECT = String.raw`\b(?:Ivanti|we)\s+(?:is|are|was|were|has been|have been|remains?)\s+aware of\s+`;
-const ATTEMPTS = new RegExp(SUBJECT + String.raw`(?:(?:the|limited|active|ongoing)\s+)*(?:attempted exploitation|exploitation attempts?|attempts to exploit)\b`, "i");
+const QUALIFIERS = String.raw`(?:(?:a|the|very|limited|active|ongoing|targeted|malicious|small|number of)\s+)*`;
+/** Any sentence that speaks of attempts is read as attempts at most, never as confirmed exploitation. */
+const ATTEMPT_WORD = /\battempt/i;
+const ATTEMPTS = new RegExp(SUBJECT + QUALIFIERS + String.raw`(?:attempted exploitation|exploitation attempts?|attempts to exploit)\b`, "i");
 const EXPLOITED = [
   // "Ivanti is aware of limited exploitation in the wild", "we are aware of very limited exploitation of CVE-..."
-  new RegExp(SUBJECT + String.raw`(?:(?:the|very|limited|active|ongoing|targeted|malicious)\s+)*exploitation\b`, "i"),
+  new RegExp(SUBJECT + QUALIFIERS + String.raw`exploitation\b(?!\s+(?:attempts?|techniques?|methods?|research|scenarios?|requirements?|chains?|paths?|steps?)\b)`, "i"),
   // "we are aware of a very limited number of customers whose solution has been exploited"
   new RegExp(SUBJECT + String.raw`(?:a\s+)?(?:(?:very|limited|small)\s+)*(?:number of\s+)?customers\b[^.]{0,80}?\b(?:has|have|had)\s+been\s+exploited\b`, "i"),
 ];
 /** Wording about code or conditions, not attacks: never counted, even beside a match. */
-const NOT_ATTACKS = /proof.of.concept|\bpoc\b|exploit code|\b(?:could|may|might|would|likely|if)\b/i;
+const NOT_ATTACKS = /proof.of.concept|\bpoc\b|exploit code|\b(?:could|may|might|would|likely|if|similar)\b|another vendor/i;
 const PARTIAL = /\b(?:some|one|two|several|certain|a subset) of (?:these|the|them)\b/i;
 
 function decode(s: string): string {
@@ -78,7 +81,7 @@ export function classifyIvantiPost(html: string): { findings: IvantiFinding[]; u
     const usable = sentences(part).filter((x) => !NEGATION.test(x) && !NOT_ATTACKS.test(x));
     // Attempts are read first, so "aware of exploitation attempts" never becomes confirmed exploitation.
     const attempts = usable.filter((x) => ATTEMPTS.test(x));
-    const exploited = usable.filter((x) => !ATTEMPTS.test(x) && EXPLOITED.some((re) => re.test(x)));
+    const exploited = usable.filter((x) => !ATTEMPT_WORD.test(x) && EXPLOITED.some((re) => re.test(x)));
     if (!attempts.length && !exploited.length) continue;
     const advisories = new Map<string, string>();
     for (const m of part.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
