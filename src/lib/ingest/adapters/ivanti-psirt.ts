@@ -10,6 +10,9 @@ import { extractCves, isCveId, truncate } from "../util";
 //   has been exploited": the vendor confirms attacks, kind `exploited`, strength `confirmed`.
 // - "aware of attempted exploitation" or "exploitation attempts": kind `attempts`, `confirmed`.
 // - "no evidence of ... being exploited", "not aware of ...": nothing.
+// Only Ivanti speaking ("Ivanti is aware of", "we are aware of") counts: "made aware by a
+// researcher", "be aware that", proof-of-concept and exploit code notes and hedged wording (could,
+// may, likely, if) add nothing.
 // A statement credits the CVEs it names. One that names none credits the CVEs in the link of the
 // one security advisory in its part of the post. A part with several advisories, or a statement
 // about "some of" them, credits none, because Ivanti did not say which.
@@ -21,7 +24,17 @@ export const IVANTI_LOOKBACK_DAYS = 365;
 export type IvantiStatus = "exploited" | "attempts";
 
 const NEGATION = /\b(?:not|no|never|without|nor|isn't|aren't|cannot|unable)\b/i;
-const ATTEMPTS = /\battempt(?:s|ed)?\b/i;
+/** Ivanti itself ("Ivanti is aware of", "we are aware of"), never "made aware" or "be aware". */
+const SUBJECT = String.raw`\b(?:Ivanti|we)\s+(?:is|are|was|were|has been|have been|remains?)\s+aware of\s+`;
+const ATTEMPTS = new RegExp(SUBJECT + String.raw`(?:(?:the|limited|active|ongoing)\s+)*(?:attempted exploitation|exploitation attempts?|attempts to exploit)\b`, "i");
+const EXPLOITED = [
+  // "Ivanti is aware of limited exploitation in the wild", "we are aware of very limited exploitation of CVE-..."
+  new RegExp(SUBJECT + String.raw`(?:(?:the|very|limited|active|ongoing|targeted|malicious)\s+)*exploitation\b`, "i"),
+  // "we are aware of a very limited number of customers whose solution has been exploited"
+  new RegExp(SUBJECT + String.raw`(?:a\s+)?(?:(?:very|limited|small)\s+)*(?:number of\s+)?customers\b[^.]{0,80}?\b(?:has|have|had)\s+been\s+exploited\b`, "i"),
+];
+/** Wording about code or conditions, not attacks: never counted, even beside a match. */
+const NOT_ATTACKS = /proof.of.concept|\bpoc\b|exploit code|\b(?:could|may|might|would|likely|if)\b/i;
 const PARTIAL = /\b(?:some|one|two|several|certain|a subset) of (?:these|the|them)\b/i;
 
 function decode(s: string): string {
@@ -62,29 +75,27 @@ export function classifyIvantiPost(html: string): { findings: IvantiFinding[]; u
   const findings: IvantiFinding[] = [];
   let unattributed = 0;
   for (const part of html.split(/<h[1-6][^>]*>/i)) {
-    const hits = sentences(part).filter((s) => /\baware\b/i.test(s) && /\bexploit/i.test(s) && !NEGATION.test(s));
-    if (!hits.length) continue;
-    const exploited = hits.filter((s) => !ATTEMPTS.test(s));
-    const used = exploited.length ? exploited : hits;
-    const status: IvantiStatus = exploited.length ? "exploited" : "attempts";
+    const usable = sentences(part).filter((x) => !NEGATION.test(x) && !NOT_ATTACKS.test(x));
+    // Attempts are read first, so "aware of exploitation attempts" never becomes confirmed exploitation.
+    const attempts = usable.filter((x) => ATTEMPTS.test(x));
+    const exploited = usable.filter((x) => !ATTEMPTS.test(x) && EXPLOITED.some((re) => re.test(x)));
+    if (!attempts.length && !exploited.length) continue;
     const advisories = new Map<string, string>();
     for (const m of part.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
       if (/^https:\/\/forums\.ivanti\.com\/.*security-advisory/i.test(m[1])) advisories.set(m[1], m[2].replace(/<[^>]*>/g, " ").replace(/&nbsp;|\u00a0/g, " ").replace(/\s+/g, " ").trim());
     }
-    const named = extractCves(used);
-    let cves: string[] = named;
-    let product: string | undefined;
-    if (advisories.size === 1) {
-      const [[href, text]] = [...advisories];
-      if (text && text.length <= 80 && !/advisory/i.test(text)) product = text;
-      if (!named.length && !used.some((s) => PARTIAL.test(s))) cves = extractCves(href);
+    const only = advisories.size === 1 ? [...advisories][0] : undefined;
+    const product = only && only[1] && only[1].length <= 80 && !/advisory/i.test(only[1]) ? only[1] : undefined;
+    for (const [status, used] of [["exploited", exploited], ["attempts", attempts]] as const) {
+      if (!used.length) continue;
+      const named = extractCves(used);
+      const cves = (named.length ? named : only && !used.some((x) => PARTIAL.test(x)) ? extractCves(only[0]) : []).filter(isCveId);
+      if (!cves.length) {
+        unattributed++;
+        continue;
+      }
+      findings.push({ status, cves, product });
     }
-    cves = cves.filter(isCveId);
-    if (!cves.length) {
-      unattributed++;
-      continue;
-    }
-    findings.push({ status, cves, product });
   }
   return { findings, unattributed };
 }

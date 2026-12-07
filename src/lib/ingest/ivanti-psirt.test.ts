@@ -68,6 +68,40 @@ describe("ivanti-psirt", () => {
     }
   });
 
+  it("counts only Ivanti saying it knows of attacks, not talk about code or conditions", () => {
+    for (const s of [
+      "Ivanti was made aware of the issue by a researcher who showed it could be exploited.",
+      "Customers should be aware that exploitation is likely once details are public.",
+      "Please be aware that exploitation requires admin access.",
+      "Ivanti is aware of a public proof-of-concept exploit.",
+      "Ivanti is aware of a public proof of concept exploit for this vulnerability.",
+      "We are aware that exploit code is publicly available.",
+      "Ivanti is aware of a third party blog post describing how to exploit this issue.",
+      "Customers should be aware that threat actors may attempt to exploit this issue.",
+      "We are aware of limited exploitation of CVE-2026-11111 and have no evidence of exploitation of CVE-2026-22222.",
+    ]) {
+      expect(classifyIvantiPost(`<p>${s}</p>${adv("Security-Advisory-X-CVE-2026-11111-CVE-2026-22222")}`).findings, s).toEqual([]);
+    }
+  });
+
+  it("reads Ivanti's own phrasings as confirmed exploitation", () => {
+    for (const s of [
+      "At the time of disclosure, Ivanti is aware of limited exploitation in the wild.",
+      "At the time of disclosure, we are aware of a very limited number of customers whose solution has been exploited.",
+      "We are aware of active exploitation of this vulnerability.",
+    ]) {
+      expect(classifyIvantiPost(`<p>${s}</p>${adv("Security-Advisory-X-CVE-2026-11111")}`).findings, s).toEqual([{ status: "exploited", cves: ["CVE-2026-11111"], product: undefined }]);
+    }
+  });
+
+  it("keeps exploitation and attempts apart in one section", () => {
+    const html = `<p>We are aware of limited exploitation of CVE-2026-11111.</p><p>We are aware of exploitation attempts against CVE-2026-22222.</p>${adv("Security-Advisory-X-CVE-2026-11111-CVE-2026-22222")}`;
+    expect(classifyIvantiPost(html).findings).toEqual([
+      { status: "exploited", cves: ["CVE-2026-11111"], product: undefined },
+      { status: "attempts", cves: ["CVE-2026-22222"], product: undefined },
+    ]);
+  });
+
   it("reads attempts as attempts, never as confirmed exploitation", () => {
     const r = classifyIvantiPost(`<p>Ivanti is aware of attempted exploitation of this issue.</p><ul><li>${adv("Security-Advisory-EPM-CVE-2026-22222", "Ivanti EPM")}</li></ul>`);
     expect(r.findings).toEqual([{ status: "attempts", cves: ["CVE-2026-22222"], product: "Ivanti EPM" }]);
