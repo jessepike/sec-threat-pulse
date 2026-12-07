@@ -5,6 +5,7 @@ Reviewers: C = Codex, S = Claude on sonnet, O = Claude on opus (adversarial), G 
 
 | Date | Item | Target metric | Before | After | Result | Reviewers | PR |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-07 | Ivanti security advisory posts as a keyless vendor exploitation source (`ivanti-psirt`), tier 2 | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 14) | 31 | 32 | kept | C a (after two P1 and three P2 fixes), S r x3 then a, O r x2 then a | #114 |
 | 2026-12-04 | Cisco PSIRT exploitation notes as a keyless source (`cisco-psirt`), tier 2 | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 11) | 30 | 31 | kept | C a (after a P1 and a P2 fix), S r then a, O r then a | #94 |
 | 2026-12-02 | None: nothing in the coverage lane scored above 0.5; the seven source hosts are still refused | none | | | none | not run (no change) | |
 | 2026-11-30 | None: stopped at step 1, alert issues #77 and #78 open (site down since Nov 28) | none | | | stopped | not run (no change) | |
@@ -111,3 +112,17 @@ ASA/FTD SSL VPN), matching a manual read of every note. Both Claude reviewers re
 credited all of them; a date that could precede Cisco's statement) and approved after one fix round;
 Codex's P1 (no time bound inside the shared cron) was fixed too. Merged as #94.
 
+Dec 7, run 8. Gates clear: no PAUSE, no alert issue, no open improve pull request. Live scorecard from
+the Dec 7 02:43 UTC snapshot: `live.sourcesOk` 31, `repo.keylessSources` 31, `live.earlyActNowShare` 0,
+`live.agentTestsPassRate` 1. No kept row is due a recheck (Cisco PSIRT's is Dec 11). Candidates: ENISA
+EUVD's exploited list scored about 0.3 (all 8 current entries are already in KEV, so it adds only a
+source count); GHSA through OSV about 0.4; Ivanti about 0.6 (vendor-confirmed exploitation for one of
+the most exploited vendors; its blog RSS answers and robots.txt allows /blog; forums.ivanti.com does
+not answer). Built `ivanti-psirt`: each post's own words, split at headings. Only "Ivanti is aware of"
+or "we are aware of" exploitation counts; attempts cap at rung 3; a statement credits a CVE only when
+it names exactly one, or borrows the advisory link's CVE only when that is the only CVE its section
+mentions and no sentence there names a CVE or denies exploitation. KEEP, `repo.keylessSources` 31 to 32,
+nothing regressed. Live read: CVE-2026-104935 (Connect Secure, Oct 13) and CVE-2026-6973 (EPMM, May 7);
+the Jan 29 EPMM post is unattributed because it names neither of its advisory's two CVEs. CISA listed
+both credited CVEs the same day. The panel took nine rounds: every reject was a wording or attribution
+path that could over-credit rung 4, and each fix made the rule stricter. Merged as #114.
