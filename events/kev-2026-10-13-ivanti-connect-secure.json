@@ -3,7 +3,7 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-10-13-ivanti-connect-secure",
   "title": "Ivanti Connect Secure: attackers can get in without a password",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 54 days old, so many systems are likely still unpatched. Ready-made attack tools are public. It affects a product that faces the internet or gives remote access. The exploit prediction score is 93%.",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 55 days old, so many systems are likely still unpatched. Ready-made attack tools are public. It affects a product that faces the internet or gives remote access. The exploit prediction score is 93%.",
   "tier": "now",
   "rankScore": 6,
   "rankWhy": [
@@ -56,8 +56,8 @@
   "kevDateAdded": "2026-10-13",
   "kevDueDate": "2026-10-16",
   "firstSeenAt": "2026-10-13T00:00:00.000Z",
-  "updatedAt": "2026-12-06T16:00:41.367Z",
-  "newestEvidenceAt": "2026-12-06T06:01:41.946Z",
+  "updatedAt": "2026-12-07T16:00:41.873Z",
+  "newestEvidenceAt": "2026-12-07T06:02:13.403Z",
   "lastSignalAt": "2026-11-02T11:51:23.000Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Oct 16, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -72,8 +72,8 @@
     },
     "firstReport": {
       "date": "2026-10-13",
-      "label": "CISA Known Exploited Vulnerabilities",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-104935"
+      "label": "Ivanti security advisories",
+      "url": "https://www.ivanti.com/blog/october-2026-security-update"
     },
     "kevListed": {
       "date": "2026-10-13",
@@ -91,8 +91,8 @@
   "ladderSources": {
     "talk": 4,
     "exposure": 0,
-    "attempts": 3,
-    "exploited": 3,
+    "attempts": 4,
+    "exploited": 4,
     "damage": 0
   },
   "evidence": [
@@ -171,6 +171,18 @@
     {
       "rung": "exploited",
       "strength": "confirmed",
+      "title": "Ivanti confirms exploitation: Ivanti Connect Secure (October 2026 Security Update)",
+      "url": "https://www.ivanti.com/blog/october-2026-security-update",
+      "publishedAt": "2026-10-13T14:33:02.000Z",
+      "source": {
+        "id": "ivanti-psirt",
+        "name": "Ivanti security advisories",
+        "attribution": "Ivanti security advisories"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
       "title": "Ivanti Connect Secure Authentication Bypass by Spoofing Vulnerability",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-104935",
       "publishedAt": "2026-10-13T00:00:00.000Z",
@@ -181,5 +193,5 @@
       }
     }
   ],
-  "evidenceWithheld": 50
+  "evidenceWithheld": 51
 }
