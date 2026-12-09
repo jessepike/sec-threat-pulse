@@ -5,6 +5,7 @@ Reviewers: C = Codex, S = Claude on sonnet, O = Claude on opus (adversarial), G 
 
 | Date | Item | Target metric | Before | After | Result | Reviewers | PR |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-09 | None: nothing buildable in the coverage lane scored above 0.5; the top pick (Fortinet PSIRT) needs filestore.fortinet.com, which the build container cannot reach | none | | | none | not run (no change) | |
 | 2026-12-07 | Ivanti security advisory posts as a keyless vendor exploitation source (`ivanti-psirt`), tier 2 | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 14) | 31 | 32 | kept | C a (after two P1 and three P2 fixes), S r x3 then a, O r x2 then a | #114 |
 | 2026-12-04 | Cisco PSIRT exploitation notes as a keyless source (`cisco-psirt`), tier 2 | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 11) | 30 | 31 | kept | C a (after a P1 and a P2 fix), S r then a, O r then a | #94 |
 | 2026-12-02 | None: nothing in the coverage lane scored above 0.5; the seven source hosts are still refused | none | | | none | not run (no change) | |
@@ -126,3 +127,16 @@ nothing regressed. Live read: CVE-2026-104935 (Connect Secure, Oct 13) and CVE-2
 the Jan 29 EPMM post is unattributed because it names neither of its advisory's two CVEs. CISA listed
 both credited CVEs the same day. The panel took nine rounds: every reject was a wording or attribution
 path that could over-credit rung 4, and each fix made the rule stricter. Merged as #114.
+
+Dec 9, run 9. Gates clear: no PAUSE, no alert or feedback issue, no open pull request. Live
+scorecard from the Dec 9 00:10 UTC snapshot: `live.sourcesOk` 32, `repo.keylessSources` 32,
+`live.earlyActNowShare` 0, `live.agentTestsPassRate` 1; backtest figures unchanged. No kept row is
+due a recheck (Cisco's is Dec 11, Ivanti's Dec 14). `live.earlyActNowShare` stays 0 because both
+vendor sources so far credit CVEs that CISA listed the same day. Scores: Fortinet PSIRT about 0.5
+(edge vendor, its "exploited in the wild" notes can come before KEV) but its RSS redirects to
+filestore.fortinet.com, still refused by the proxy; GHSA through OSV about 0.4; Ivanti wording
+follow-ups and Cisco follow-ups about 0.1 each (each recovers a missed credit for a CVE already in
+KEV, so no lead time); ENISA EUVD exploited list about 0.3. Chrome Releases, Apple security
+releases and the Android bulletin would be the next vendor sources (Google, Apple and Android
+state "exploited in the wild" themselves) but none of their hosts is allowed either. Nothing
+shipped. Asked the owner once about allowing filestore.fortinet.com.
