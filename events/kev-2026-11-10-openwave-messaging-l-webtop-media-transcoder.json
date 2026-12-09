@@ -3,7 +3,7 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-11-10-openwave-messaging-l-webtop-media-transcoder",
   "title": "Openwave Messaging Webtop Media Transcoder: security flaw used in attacks",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 52 days old, so many systems are likely still unpatched.",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 53 days old, so many systems are likely still unpatched.",
   "tier": "now",
   "rankScore": 4,
   "rankWhy": [
@@ -76,7 +76,7 @@
   "kevDateAdded": "2026-11-10",
   "kevDueDate": "2026-11-24",
   "firstSeenAt": "2026-11-10T00:00:00.000Z",
-  "updatedAt": "2026-12-07T18:30:07.807Z",
+  "updatedAt": "2026-12-08T18:30:10.439Z",
   "newestEvidenceAt": "2026-11-26T19:37:19.831Z",
   "lastSignalAt": "2026-11-11T00:00:47.000Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Nov 24, 2026, has passed. It is a US government deadline; use it as a guide.",

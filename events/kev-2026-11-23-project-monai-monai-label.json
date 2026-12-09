@@ -3,13 +3,13 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-11-23-project-monai-monai-label",
   "title": "Project MONAI MONAI Label: attackers can read or change files",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 17 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.8). The exploit prediction score is 63%.",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 18 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.8). The exploit prediction score is 63%.",
   "tier": "now",
   "rankScore": 5,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "Ready-made attack tools are public.",
-    "The confirmation is 15 days old."
+    "The confirmation is 16 days old."
   ],
   "rulesVersion": "v3",
   "ladder": {
@@ -66,7 +66,7 @@
   "kevDateAdded": "2026-11-23",
   "kevDueDate": "2026-11-26",
   "firstSeenAt": "2026-11-23T00:00:00.000Z",
-  "updatedAt": "2026-12-08T00:00:56.585Z",
+  "updatedAt": "2026-12-09T00:01:03.197Z",
   "newestEvidenceAt": "2026-12-06T14:00:07.000Z",
   "lastSignalAt": "2026-11-24T04:55:23.445Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Nov 26, 2026, has passed. It is a US government deadline; use it as a guide.",
