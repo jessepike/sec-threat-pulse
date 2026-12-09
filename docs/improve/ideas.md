@@ -34,4 +34,6 @@ its own and parks what needs the owner. Lane, then the metric it should move.
   seven vendor and ENISA hosts. Fortinet's RSS redirects to filestore.fortinet.com, which is not on
   the list; www.cisa.gov and www.ivanti.com answer 403 to a plain request.
 
+- Vendor zero-day statements from Chrome Releases (chromereleases.googleblog.com), Apple security releases (support.apple.com) and the Android bulletin (source.android.com): each vendor says in its own words when a flaw is exploited in the wild. None of these hosts is allowed in the cloud environment (checked Dec 9). Needs the owner to add them. `live.earlyActNowShare`.
+
 - Install Gemini Code Assist on the repo as a fourth reviewer (owner's click, check the free tier first).
