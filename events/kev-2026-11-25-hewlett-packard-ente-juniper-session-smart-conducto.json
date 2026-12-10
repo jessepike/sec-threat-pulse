@@ -3,13 +3,13 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-11-25-hewlett-packard-ente-juniper-session-smart-conducto",
   "title": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router: attackers can run commands on it",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 41 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access. The severity score is critical (9.8).",
-  "tier": "today",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 42 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access. The severity score is critical (9.8).",
+  "tier": "now",
   "rankScore": 6,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "The product faces the internet or gives remote access.",
-    "The confirmation is 14 days old."
+    "The confirmation is 15 days old."
   ],
   "rulesVersion": "v3",
   "ladder": {
@@ -66,7 +66,7 @@
   "kevDateAdded": "2026-11-25",
   "kevDueDate": "2026-11-28",
   "firstSeenAt": "2026-11-25T00:00:00.000Z",
-  "updatedAt": "2026-12-09T00:01:03.197Z",
+  "updatedAt": "2026-12-10T00:00:55.208Z",
   "newestEvidenceAt": "2026-12-05T07:18:18.097Z",
   "lastSignalAt": "2026-11-25T15:15:11.579Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Nov 28, 2026, has passed. It is a US government deadline; use it as a guide.",

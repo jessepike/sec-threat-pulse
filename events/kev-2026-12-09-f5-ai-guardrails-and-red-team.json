@@ -1,0 +1,165 @@
+{
+  "id": "kev-2026-12-09-f5-ai-guardrails-and-red-team",
+  "url": "https://securitythreatpulse.com/events/kev-2026-12-09-f5-ai-guardrails-and-red-team",
+  "title": "F5 AI Guardrails and Red Team: attackers can reach systems behind it",
+  "verdict": "act_now",
+  "verdictReason": "Attacks are confirmed. The vulnerability is new today, so almost nothing is patched yet.",
+  "tier": "now",
+  "rankScore": 6,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "The confirmation is 1 day old.",
+    "4 products are affected."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "confirmed",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2026-144435"
+  ],
+  "vendor": "F5",
+  "product": "AI Guardrails and Red Team",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "f5/aiguardrailsandredteam",
+      "vendor": "F5",
+      "product": "AI Guardrails and Red Team",
+      "evidence": [
+        "kev"
+      ],
+      "vendorKey": "f5",
+      "productKey": "aiguardrailsandredteam"
+    },
+    {
+      "kind": "direct",
+      "slug": "f5/f5aiguardrailsandredteam",
+      "vendor": "F5",
+      "product": "F5 Ai Guardrails And Red Team",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "f5",
+      "productKey": "f5aiguardrailsandredteam"
+    },
+    {
+      "kind": "direct",
+      "slug": "f5/aiguardrails",
+      "vendor": "F5",
+      "product": "Ai Guardrails",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "f5",
+      "productKey": "aiguardrails"
+    },
+    {
+      "kind": "direct",
+      "slug": "f5/airedteam",
+      "vendor": "F5",
+      "product": "Ai Red Team",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "f5",
+      "productKey": "airedteam"
+    }
+  ],
+  "category": {
+    "id": "other",
+    "label": "Other software",
+    "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
+    "doThis": "Find out if you use it. If you do, apply the vendor's fix."
+  },
+  "summary": "F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause the affected system to send HTTP requests to services on the local network.",
+  "cvss": 8.5,
+  "epss": null,
+  "exploitMaturity": "none",
+  "kevListed": true,
+  "kevDateAdded": "2026-12-09",
+  "kevDueDate": "2026-12-23",
+  "firstSeenAt": "2026-12-09T00:00:00.000Z",
+  "updatedAt": "2026-12-10T00:00:55.208Z",
+  "newestEvidenceAt": "2026-12-10T03:50:14.997Z",
+  "lastSignalAt": "2026-12-09T17:51:34.091Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 23, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "disclosed": {
+      "date": "2026-12-09",
+      "label": "CVE-2026-144435 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-144435"
+    },
+    "firstReport": {
+      "date": "2026-12-09",
+      "label": "CVE List V5 and CISA Vulnrichment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-144435"
+    },
+    "kevListed": {
+      "date": "2026-12-09",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-144435"
+    },
+    "kevDue": {
+      "date": "2026-12-23",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-144435"
+    },
+    "daysToFirstReport": 0,
+    "daysToKev": 0
+  },
+  "ladderSources": {
+    "talk": 2,
+    "exposure": 0,
+    "attempts": 2,
+    "exploited": 2,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "advisory",
+      "strength": "reported",
+      "title": "F5 security advisory (AV26-1249)",
+      "url": "https://cyber.gc.ca/en/alerts-advisories/f5-security-advisory-av26-1249",
+      "publishedAt": "2026-12-09T19:06:39.000Z",
+      "source": {
+        "id": "advisory-cccs",
+        "name": "Canadian Centre for Cyber Security",
+        "attribution": "Advisory headlines and links from Canadian Centre for Cyber Security"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2026-144435 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-144435",
+      "publishedAt": "2026-12-09T17:51:34.091Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-144435",
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    }
+  ],
+  "evidenceWithheld": 11
+}

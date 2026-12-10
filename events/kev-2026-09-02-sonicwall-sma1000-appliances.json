@@ -46,7 +46,7 @@
   },
   "summary": "SonicWall SMA1000 Appliances contains a server-side request forgery vulnerability that could allow a remote unauthenticated attacker to gain unauthorized access to sensitive functionality and perform unauthorized operations.",
   "cvss": 10,
-  "epss": 0.76468,
+  "epss": 0.78749,
   "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-09-02",

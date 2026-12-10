@@ -5,11 +5,10 @@
   "verdict": "act_now",
   "verdictReason": "Attacks are confirmed. Ransomware groups are known to use it. The severity score is critical (9.8).",
   "tier": "now",
-  "rankScore": 7,
+  "rankScore": 6,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "Ransomware groups are known to use it.",
-    "The confirmation is 21 days old.",
     "4 products are affected."
   ],
   "rulesVersion": "v3",
@@ -90,8 +89,8 @@
   "kevDateAdded": "2026-11-18",
   "kevDueDate": "2026-11-21",
   "firstSeenAt": "2026-11-18T00:00:00.000Z",
-  "updatedAt": "2026-12-09T00:01:03.197Z",
-  "newestEvidenceAt": "2026-12-03T15:28:06.880Z",
+  "updatedAt": "2026-12-10T00:00:55.208Z",
+  "newestEvidenceAt": "2026-12-09T11:06:53.682Z",
   "lastSignalAt": "2026-11-18T20:42:05.214Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Nov 21, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -187,5 +186,5 @@
       }
     }
   ],
-  "evidenceWithheld": 49
+  "evidenceWithheld": 51
 }
