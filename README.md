@@ -11,8 +11,9 @@ Confirmed damage. Each rung is confirmed, reported or missing, and every claim l
 Verdicts (Act now, Watch, Low) come from versioned rules that are backtested and published, never
 from model opinion. See the [methodology](https://securitythreatpulse.com/methodology).
 
-The site is in build. It is not indexed yet and not a SOC tool: no IOC feeds, detection rules or
-exploit code.
+The site is in public preview and is not a SOC tool: no IOC feeds, detection rules or exploit code.
+See the live [track record](https://securitythreatpulse.com/track-record) for published verdict
+performance.
 
 ## For agents and developers
 
