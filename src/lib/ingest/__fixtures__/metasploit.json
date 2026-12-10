@@ -61,7 +61,7 @@
   "type": "exploit",
   "author": [
    "Tim Brown",
-   "bcoles <bcoles@gmail.com>"
+   "bcoles <bcoles@example.invalid>"
   ],
   "description": "This module exploits a command injection vulnerability in IBM AIX\n          invscout set-uid root utility present in AIX 7.2 and earlier.\n\n          The undocumented -rpm argument can be used to insta",
   "references": [
@@ -110,7 +110,7 @@
   "type": "exploit",
   "author": [
    "Narendra Shinde",
-   "Zack Flack <dzflack@gmail.com>"
+   "Zack Flack <dzflack@example.invalid>"
   ],
   "description": "WARNING: Successful execution of this module results in /etc/passwd being overwritten.\n\n          This module is a port of the OpenBSD X11 Xorg exploit to run on AIX.\n\n          A permission check fla",
   "references": [
@@ -1362,7 +1362,7 @@
    "Rafal Wojtczuk",
    "John Baldwin",
    "iZsh",
-   "bcoles <bcoles@gmail.com>"
+   "bcoles <bcoles@example.invalid>"
   ],
   "description": "This module exploits a vulnerability in the FreeBSD kernel,\n          when running on 64-bit Intel processors.\n\n          By design, 64-bit processors following the X86-64 specification will\n         ",
   "references": [

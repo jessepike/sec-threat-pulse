@@ -1,6 +1,6 @@
 # Security Market Pulse as the model
 
-Read Nov 7, 2026 from the sibling repo (`/Users/jessepike/code/projects/sec-market`, live at
+Read Nov 7, 2026 from the sibling repo (`jessepike/sec-market`, live at
 https://securitymarketpulse.com). Owner direction: use SMP as the model for tech stack and
 architecture, durability, eval and scoring, and autonomy. This note records what SMP does, what
 transfers to STP, and what does not.

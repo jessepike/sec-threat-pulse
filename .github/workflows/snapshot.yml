@@ -70,7 +70,7 @@ jobs:
           set -eu
           cd data
           git config user.name "Jesse Pike"
-          git config user.email "jesse@keatingpike.com"
+          git config user.email "35935144+jessepike@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "No change since the last snapshot."; exit 0; fi
           git commit -q -m "data: snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
