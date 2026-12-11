@@ -1,12 +1,14 @@
 # Status
 
-Updated Dec 10, 2026, 12:20 UTC. The site is healthy. The Nov 28 outage was the Neon free plan's monthly compute hours running out; it ended at the Dec 1 reset.
+Updated Dec 11, 2026, 04:30 UTC. The site is healthy. The Nov 28 outage was the Neon free plan's monthly compute hours running out; it ended at the Dec 1 reset.
 
-**Now.** Rules v3 is live. Waves 0 to 3 are built and Wave 4 prep is merged; the repo is public and indexing is on. One scheduled run every 30 minutes ingests and then rebuilds events. The outside probe owns every alert issue. A smoke test runs after each production deployment. Every source was current at the Dec 10 04:19 UTC snapshot; Cisco PSIRT was added Dec 4 and Ivanti Dec 7; VulnCheck KEV has no key and is skipped. 173 events (116 Act now, 57 Watch, 0 Low).
+**Now.** Rules v3 is live. Waves 0 to 3 are built and Wave 4 prep is merged; the repo is public and indexing is on. One scheduled run every 30 minutes ingests and then rebuilds events. The outside probe owns every alert issue. A smoke test runs after each production deployment. Every source was current at the Dec 10 04:19 UTC snapshot; Cisco PSIRT was added Dec 4, Ivanti Dec 7 and Fortinet Dec 11; VulnCheck KEV has no key and is skipped. 173 events (116 Act now, 57 Watch, 0 Low).
 
 **Waiting on the owner.** The first local backup (`npm run backup:local` needs `DATABASE_URL` in `.env.local`; the address has to come from the Vercel Storage page). Turning off Vercel Agent review. The CIRCL email, and the ransomware.live and Shadowserver forms.
 
 **Next.** Watch Neon compute hours before they run out (the read-only snapshot fallback landed Dec 3). A scheduled backup once the owner picks a place for it. Routine-drafted write-ups and the blind scorer review from Wave 3. More keyless sources and the next rules version from Wave 2.
+
+**Dec 11 Fortinet source.** Added `fortinet-psirt`: Fortinet's own statements in its PSIRT advisory summaries that a flaw was exploited (rung 4) or saw attempts (rung 3), with CVE ids from each flagged advisory's CSAF file. filestore.fortinet.com was allowed in the cloud environment on Dec 9, which cleared the Dec 9 blocker. A live read credits CVE-2026-147577 (FortiManager, FG-IR-26-290, Dec 9). Keyless sources 32 to 33.
 
 **Dec 9 MCP registry.** The MCP server is listed in the official registry as `com.securitythreatpulse/security-threat-pulse` 1.0.1 (1.0.1 adds the pulse icons, which mcptry scores), proven by a root TXT record (`v=MCPv1; k=ed25519; p=...`) in Cloudflare. The signing key was not kept: to publish a new version, make a new ed25519 key, replace that TXT record, then run `mcp-publisher login dns` and `mcp-publisher publish`. The GitHub repo now has a description, topics and the securitythreatpulse.com homepage. Check Smithery, PulseMCP and Glama for pickup around Dec 16 before submitting by hand.
 
