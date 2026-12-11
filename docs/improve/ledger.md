@@ -5,6 +5,7 @@ Reviewers: C = Codex, S = Claude on sonnet, O = Claude on opus (adversarial), G 
 
 | Date | Item | Target metric | Before | After | Result | Reviewers | PR |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-11 | Chrome Releases in-the-wild statements as a keyless vendor exploitation source (`chrome-releases`), tier 2. Recheck of #94 (`cisco-psirt`): gain holds | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 18) | 33 | 34 | kept | PANEL | #127 |
 | 2026-12-09 | None: nothing buildable in the coverage lane scored above 0.5; the top pick (Fortinet PSIRT) needs filestore.fortinet.com, which the build container cannot reach | none | | | none | not run (no change) | |
 | 2026-12-07 | Ivanti security advisory posts as a keyless vendor exploitation source (`ivanti-psirt`), tier 2 | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 14) | 31 | 32 | kept | C a (after two P1 and three P2 fixes), S r x3 then a, O r x2 then a | #114 |
 | 2026-12-04 | Cisco PSIRT exploitation notes as a keyless source (`cisco-psirt`), tier 2 | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 11) | 30 | 31 | kept | C a (after a P1 and a P2 fix), S r then a, O r then a | #94 |
@@ -140,3 +141,14 @@ KEV, so no lead time); ENISA EUVD exploited list about 0.3. Chrome Releases, App
 releases and the Android bulletin would be the next vendor sources (Google, Apple and Android
 state "exploited in the wild" themselves) but none of their hosts is allowed either. Nothing
 shipped. Asked the owner once about allowing filestore.fortinet.com.
+
+Dec 11, run 10. Gates clear: no PAUSE, no alert or feedback issue, no open pull request. Live
+scorecard from the Dec 11 06:40 UTC snapshot: `live.sourcesOk` 33, `repo.keylessSources` 33,
+`live.earlyActNowShare` 0.0082 (off 0 for the first time), `live.agentTestsPassRate` 1; backtest
+figures unchanged. Recheck of #94 (Cisco, kept Dec 4): `cisco-psirt` is ok live and
+`live.sourcesOk` is 33, above its after value of 31, so the gain holds. Pick: Chrome Releases, about
+0.6. Google writes one fixed sentence when a fixed flaw is attacked, and CISA often lists the CVE a
+day or more later (CVE-2026-125350: Google Nov 9, KEV Nov 10), so it can move
+`live.earlyActNowShare`. Apple and Android are next, one per run. Credit rule from the start:
+one named CVE per statement, else unattributed (the Ivanti lesson). A live read credits
+CVE-2026-125350 from 30 posts.

@@ -94,6 +94,11 @@ describe("chrome-releases", () => {
     ]);
     expect(r.observations).toEqual([]);
     expect(r).toMatchObject({ statements: 2, unattributed: 2 });
+    // A bug line glued to the statement in one paragraph never lends its CVE.
+    const glued = chromeToObservations([post("<p><span>[TBD][1] High CVE-2026-3333: Type confusion in V8.</span><span>Google is aware that an exploit for this issue exists in the wild.</span></p>")]);
+    expect(glued.observations).toEqual([]);
+    expect(glued.unattributed).toBe(1);
+    expect(classifyChromePost("<p><span>Google is aware that an exploit for this issue exists in the wild, see CVE-2026-4444</span></p>")[0]).toMatchObject({ cve: undefined });
   });
 
   it("keeps one observation per CVE: confirmed over reported, then the earliest post", () => {

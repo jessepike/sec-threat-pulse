@@ -12,7 +12,7 @@ import { extractCves, isCveId, truncate } from "../util";
 // - "Google is aware of reports that an exploit for CVE-X exists in the wild": Google repeats a
 //   report it has not confirmed, strength `reported`.
 // - Negations and hedged wording (could, may, if) add nothing.
-// A statement credits a CVE only when it names exactly one. One that names several or none is
+// A statement credits a CVE only when it names exactly one, between "exploit for" and "in the wild". One that names several or none is
 // counted as unattributed, never guessed. We store the post id, title and link and the CVE id.
 
 export const CHROME_FEED_URL = "https://chromereleases.googleblog.com/feeds/posts/default/-/Desktop%20Update?redirect=false&max-results=50";
@@ -22,7 +22,7 @@ export const CHROME_LOOKBACK_DAYS = 365;
 const NEGATION = /\b(?:not|no|never|without|nor|isn't|aren't|hasn't|haven't|cannot|unable|unaware)\b/i;
 const HEDGE = /\b(?:could|may|might|would|can|should|likely|potentially|possible|possibly|if|unless|once|when)\b|proof.of.concept|\bpoc\b/i;
 /** Google's own sentence. "exists in the wild" is the claim; the CVE sits between. */
-const STATEMENT = /\bGoogle is aware (of reports )?that (?:an )?exploits? for\b.*\bexists? in the wild\b/i;
+const STATEMENT = /\bGoogle is aware (of reports )?that (?:an )?exploits? for\b(.*?)\bexists? in the wild\b/i;
 
 function decode(s: string): string {
   return s
@@ -43,7 +43,8 @@ export function chromeSentences(html: string): string[] {
     .replace(/&nbsp;| /g, " ")
     .replace(/[‘’]/g, "'");
   return text
-    .split(/\n|(?<=[.!?])\s+/)
+    // Spans are joined with no space, so "in V8.Google is aware" must split too.
+    .split(/\n|(?<=[.!?])\s+|(?<=[a-z0-9)\]][.!?])(?=[A-Z])/)
     .map((s) => s.replace(/\s+/g, " ").trim())
     .filter(Boolean);
 }
@@ -61,7 +62,8 @@ export function classifyChromePost(html: string): ChromeStatement[] {
   for (const s of chromeSentences(html)) {
     const m = STATEMENT.exec(s);
     if (!m || NEGATION.test(s) || HEDGE.test(s)) continue;
-    const named = [...new Set(extractCves(s).filter(isCveId))];
+    // Only the CVE between "exploit for" and "in the wild" is the one Google speaks of.
+    const named = [...new Set(extractCves(m[2]).filter(isCveId))];
     out.push({ strength: m[1] ? "reported" : "confirmed", cve: named.length === 1 ? named[0] : undefined, sentence: s });
   }
   return out;
