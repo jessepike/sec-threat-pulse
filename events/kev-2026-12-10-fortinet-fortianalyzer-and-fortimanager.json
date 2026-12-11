@@ -1,0 +1,265 @@
+{
+  "id": "kev-2026-12-10-fortinet-fortianalyzer-and-fortimanager",
+  "url": "https://securitythreatpulse.com/events/kev-2026-12-10-fortinet-fortianalyzer-and-fortimanager",
+  "title": "Fortinet FortiAnalyzer and FortiManager: attackers can get in without a password",
+  "verdict": "act_now",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 1 days old, so many systems are likely still unpatched. The severity score is critical (9.6).",
+  "tier": "today",
+  "rankScore": 8,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "The product faces the internet or gives remote access.",
+    "The confirmation is 2 days old.",
+    "5 products are affected."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "confirmed",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2026-147577"
+  ],
+  "vendor": "Fortinet",
+  "product": "FortiAnalyzer and FortiManager",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "fortinet/fortianalyzerandfortimanager",
+      "vendor": "Fortinet",
+      "product": "FortiAnalyzer and FortiManager",
+      "evidence": [
+        "kev"
+      ],
+      "vendorKey": "fortinet",
+      "productKey": "fortianalyzerandfortimanager"
+    },
+    {
+      "kind": "direct",
+      "slug": "fortinet/fortianalyzer",
+      "vendor": "Fortinet",
+      "product": "FortiAnalyzer",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "fortinet",
+      "productKey": "fortianalyzer"
+    },
+    {
+      "kind": "direct",
+      "slug": "fortinet/fortianalyzercloud",
+      "vendor": "Fortinet",
+      "product": "Fortianalyzer Cloud",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "fortinet",
+      "productKey": "fortianalyzercloud"
+    },
+    {
+      "kind": "direct",
+      "slug": "fortinet/fortimanager",
+      "vendor": "Fortinet",
+      "product": "FortiManager",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "fortinet",
+      "productKey": "fortimanager"
+    },
+    {
+      "kind": "direct",
+      "slug": "fortinet/fortimanagercloud",
+      "vendor": "Fortinet",
+      "product": "Fortimanager Cloud",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "fortinet",
+      "productKey": "fortimanagercloud"
+    }
+  ],
+  "category": {
+    "id": "edge",
+    "label": "VPN, firewall or gateway",
+    "why": "It sits at the edge of your network and faces the internet, so attackers can reach it directly.",
+    "doThis": "If you have it, patch it today. If you cannot, block access to it from the internet until you can."
+  },
+  "summary": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.",
+  "cvss": 9.6,
+  "epss": 0.00991,
+  "exploitMaturity": "poc",
+  "kevListed": true,
+  "kevDateAdded": "2026-12-10",
+  "kevDueDate": "2026-12-13",
+  "firstSeenAt": "2026-12-10T00:00:00.000Z",
+  "updatedAt": "2026-12-11T04:30:05.023Z",
+  "newestEvidenceAt": "2026-12-11T05:58:32.358Z",
+  "lastSignalAt": "2026-12-10T16:05:41.271Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 13, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "disclosed": {
+      "date": "2026-12-09",
+      "label": "CVE-2026-147577 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-147577"
+    },
+    "exploitCode": {
+      "date": "2026-12-10",
+      "label": "a source withheld from the API"
+    },
+    "firstReport": {
+      "date": "2026-12-09",
+      "label": "Fortinet PSIRT advisories",
+      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290"
+    },
+    "kevListed": {
+      "date": "2026-12-10",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-147577"
+    },
+    "kevDue": {
+      "date": "2026-12-13",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-147577"
+    },
+    "daysToFirstReport": 0,
+    "daysToKev": 1
+  },
+  "ladderSources": {
+    "talk": 7,
+    "exposure": 0,
+    "attempts": 3,
+    "exploited": 3,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Fortinet Fixes Critical FortiManager Flaw Exploited in the Wild",
+      "url": "https://securityaffairs.com/205197/hacking/fortinet-fixes-critical-fortimanager-flaw-exploited-in-the-wild.html",
+      "publishedAt": "2026-12-10T19:20:27.000Z",
+      "source": {
+        "id": "news-securityaffairs",
+        "name": "Security Affairs",
+        "attribution": "Headlines and links from Security Affairs"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation",
+      "url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
+      "publishedAt": "2026-12-10T18:44:25.000Z",
+      "source": {
+        "id": "news-thehackernews",
+        "name": "The Hacker News",
+        "attribution": "Headlines and links from The Hacker News"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Fortinet warns of critical FortiManager flaw exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/",
+      "publishedAt": "2026-12-10T17:14:11.000Z",
+      "source": {
+        "id": "news-bleepingcomputer",
+        "name": "BleepingComputer",
+        "attribution": "Headlines and links from BleepingComputer"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2026-147577 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-147577",
+      "publishedAt": "2026-12-10T16:05:41.271Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "advisory",
+      "strength": "reported",
+      "title": "Fortinet security advisory (AV26-1256)",
+      "url": "https://cyber.gc.ca/en/alerts-advisories/fortinet-security-advisory-av26-1256",
+      "publishedAt": "2026-12-10T14:57:05.000Z",
+      "source": {
+        "id": "advisory-cccs",
+        "name": "Canadian Centre for Cyber Security",
+        "attribution": "Advisory headlines and links from Canadian Centre for Cyber Security"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Fortinet, F5 and Palo Alto Networks confirm attacks on their products",
+      "url": "https://www.helpnetsecurity.com/2026/12/10/fortinet-f5-palo-alto-attacks-confirmed/",
+      "publishedAt": "2026-12-10T14:50:46.000Z",
+      "source": {
+        "id": "news-helpnetsecurity",
+        "name": "Help Net Security",
+        "attribution": "Headlines and links from Help Net Security"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Fortinet Warns of Exploited FortiManager Vulnerability",
+      "url": "https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/",
+      "publishedAt": "2026-12-10T11:32:54.000Z",
+      "source": {
+        "id": "news-securityweek",
+        "name": "SecurityWeek",
+        "attribution": "Headlines and links from SecurityWeek"
+      }
+    },
+    {
+      "rung": "exploit_available",
+      "strength": "claimed",
+      "title": "1 public GitHub repository claims a proof of concept for CVE-2026-147577",
+      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-147577.json",
+      "publishedAt": "2026-12-10T09:59:23.000Z",
+      "source": {
+        "id": "poc-github",
+        "name": "PoC-in-GitHub",
+        "attribution": "PoC-in-GitHub (CC0, nomi-sec)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-147577",
+      "publishedAt": "2026-12-10T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "Fortinet confirms exploitation: FortiManager (Authentication bypass in administrative interface)",
+      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "source": {
+        "id": "fortinet-psirt",
+        "name": "Fortinet PSIRT advisories",
+        "attribution": "Fortinet PSIRT advisories (FortiGuard Labs)"
+      }
+    }
+  ],
+  "evidenceWithheld": 47
+}

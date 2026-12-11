@@ -1,0 +1,204 @@
+{
+  "id": "kev-2026-12-10-jetbrains-teamcity",
+  "url": "https://securitythreatpulse.com/events/kev-2026-12-10-jetbrains-teamcity",
+  "title": "JetBrains TeamCity: security flaw used in attacks",
+  "verdict": "act_now",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 8 days old, so many systems are likely still unpatched. The severity score is critical (9.1).",
+  "tier": "now",
+  "rankScore": 5,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "The confirmation is 1 day old."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "confirmed",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2026-136858"
+  ],
+  "vendor": "JetBrains",
+  "product": "TeamCity",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "jetbrains/teamcity",
+      "vendor": "JetBrains",
+      "product": "TeamCity",
+      "evidence": [
+        "kev",
+        "cpe"
+      ],
+      "vendorKey": "jetbrains",
+      "productKey": "teamcity"
+    }
+  ],
+  "category": {
+    "id": "developer",
+    "label": "Developer tools",
+    "why": "It holds source code and the keys used to build and ship software.",
+    "doThis": "Patch it. If it faced the internet, change the keys and passwords stored in it."
+  },
+  "summary": "JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept builds, access build secrets, and tamper with build results and artifacts.",
+  "cvss": 9.1,
+  "epss": 0.01662,
+  "exploitMaturity": "poc",
+  "kevListed": true,
+  "kevDateAdded": "2026-12-10",
+  "kevDueDate": "2026-12-13",
+  "firstSeenAt": "2026-12-10T00:00:00.000Z",
+  "updatedAt": "2026-12-11T00:02:54.168Z",
+  "newestEvidenceAt": "2026-12-11T05:19:57.948Z",
+  "lastSignalAt": "2026-12-10T16:05:37.244Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 13, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "disclosed": {
+      "date": "2026-12-02",
+      "label": "CVE-2026-136858 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-136858"
+    },
+    "firstReport": {
+      "date": "2026-12-10",
+      "label": "CVE List V5 and CISA Vulnrichment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-136858"
+    },
+    "kevListed": {
+      "date": "2026-12-10",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-136858"
+    },
+    "kevDue": {
+      "date": "2026-12-13",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-136858"
+    },
+    "daysToFirstReport": 8,
+    "daysToKev": 8
+  },
+  "ladderSources": {
+    "talk": 7,
+    "exposure": 0,
+    "attempts": 2,
+    "exploited": 2,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2026-136858 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-136858",
+      "publishedAt": "2026-12-10T16:05:37.244Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-136858",
+      "publishedAt": "2026-12-10T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    },
+    {
+      "rung": "exploit_available",
+      "strength": "claimed",
+      "title": "1 public GitHub repository claims a proof of concept for CVE-2026-136858",
+      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-136858.json",
+      "publishedAt": "2026-12-06T04:21:49.000Z",
+      "source": {
+        "id": "poc-github",
+        "name": "PoC-in-GitHub",
+        "attribution": "PoC-in-GitHub (CC0, nomi-sec)"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Hackers exploit critical JetBrains TeamCity flaw one day after disclosure",
+      "url": "https://securityaffairs.com/204721/hacking/hackers-exploit-critical-jetbrains-teamcity-flaw-one-day-after-disclosure.html",
+      "publishedAt": "2026-12-05T12:50:15.000Z",
+      "source": {
+        "id": "news-securityaffairs",
+        "name": "Security Affairs",
+        "attribution": "Headlines and links from Security Affairs"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
+      "publishedAt": "2026-12-04T19:18:19.000Z",
+      "source": {
+        "id": "news-bleepingcomputer",
+        "name": "BleepingComputer",
+        "attribution": "Headlines and links from BleepingComputer"
+      }
+    },
+    {
+      "rung": "advisory",
+      "strength": "reported",
+      "title": "JetBrains security advisory (AV26-1224) – Update 1",
+      "url": "https://cyber.gc.ca/en/alerts-advisories/jetbrains-security-advisory-av26-1224",
+      "publishedAt": "2026-12-04T19:00:46.000Z",
+      "source": {
+        "id": "advisory-cccs",
+        "name": "Canadian Centre for Cyber Security",
+        "attribution": "Advisory headlines and links from Canadian Centre for Cyber Security"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "JetBrains TeamCity Vulnerability Exploited One Day After Disclosure",
+      "url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/",
+      "publishedAt": "2026-12-04T10:51:24.000Z",
+      "source": {
+        "id": "news-securityweek",
+        "name": "SecurityWeek",
+        "attribution": "Headlines and links from SecurityWeek"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Critical TeamCity flaw lets unauthenticated attackers pose as build agents, grab secrets (CVE-2026-136858)",
+      "url": "https://www.helpnetsecurity.com/2026/12/03/teamcity-vulnerability-cve-2026-136858-fixed/",
+      "publishedAt": "2026-12-03T14:44:24.000Z",
+      "source": {
+        "id": "news-helpnetsecurity",
+        "name": "Help Net Security",
+        "attribution": "Headlines and links from Help Net Security"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication",
+      "url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html",
+      "publishedAt": "2026-12-03T06:44:42.000Z",
+      "source": {
+        "id": "news-thehackernews",
+        "name": "The Hacker News",
+        "attribution": "Headlines and links from The Hacker News"
+      }
+    }
+  ],
+  "evidenceWithheld": 16
+}

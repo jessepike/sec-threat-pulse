@@ -3,12 +3,12 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-09-f5-ai-guardrails-and-red-team",
   "title": "F5 AI Guardrails and Red Team: attackers can reach systems behind it",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is new today, so almost nothing is patched yet.",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 1 days old, so many systems are likely still unpatched.",
   "tier": "now",
   "rankScore": 6,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 1 day old.",
+    "The confirmation is 2 days old.",
     "4 products are affected."
   ],
   "rulesVersion": "v3",
@@ -82,14 +82,14 @@
   },
   "summary": "F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause the affected system to send HTTP requests to services on the local network.",
   "cvss": 8.5,
-  "epss": null,
+  "epss": 0.0249,
   "exploitMaturity": "none",
   "kevListed": true,
   "kevDateAdded": "2026-12-09",
   "kevDueDate": "2026-12-23",
   "firstSeenAt": "2026-12-09T00:00:00.000Z",
-  "updatedAt": "2026-12-10T00:00:55.208Z",
-  "newestEvidenceAt": "2026-12-10T03:50:14.997Z",
+  "updatedAt": "2026-12-11T00:02:54.168Z",
+  "newestEvidenceAt": "2026-12-11T01:00:24.823Z",
   "lastSignalAt": "2026-12-09T17:51:34.091Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 23, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -117,13 +117,25 @@
     "daysToKev": 0
   },
   "ladderSources": {
-    "talk": 2,
+    "talk": 3,
     "exposure": 0,
     "attempts": 2,
     "exploited": 2,
     "damage": 0
   },
   "evidence": [
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "F5 Warns of Two Actively Exploited Flaws, Including Critical BIG-IP RCE Vulnerability",
+      "url": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html",
+      "publishedAt": "2026-12-10T06:25:53.000Z",
+      "source": {
+        "id": "news-thehackernews",
+        "name": "The Hacker News",
+        "attribution": "Headlines and links from The Hacker News"
+      }
+    },
     {
       "rung": "advisory",
       "strength": "reported",
@@ -161,5 +173,5 @@
       }
     }
   ],
-  "evidenceWithheld": 11
+  "evidenceWithheld": 22
 }

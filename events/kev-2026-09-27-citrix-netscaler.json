@@ -73,7 +73,7 @@
   },
   "summary": "Citrix NetScaler ADC and NetScaler Gateway contain an improper input validation vulnerability that could allow an unauthenticated attacker to execute arbitrary commands.",
   "cvss": 9.5,
-  "epss": 0.79097,
+  "epss": 0.83116,
   "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-09-27",

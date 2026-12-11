@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-10T04:19:02.640Z",
+  "at": "2026-12-11T06:40:57.807Z",
   "base": "https://securitythreatpulse.com",
   "metrics": {
-    "live.sourcesOk": 32,
+    "live.sourcesOk": 33,
     "live.actNowRate": 1,
-    "live.kevCalledBeforeShare": 0.0317,
-    "live.earlyActNowShare": 0,
+    "live.kevCalledBeforeShare": 0.0294,
+    "live.earlyActNowShare": 0.0082,
     "live.agentTestsPassRate": 1
   },
   "detail": {
@@ -52,6 +52,10 @@
       },
       {
         "id": "exploitdb",
+        "state": "ok"
+      },
+      {
+        "id": "fortinet-psirt",
         "state": "ok"
       },
       {
@@ -143,7 +147,7 @@
         "state": "ok"
       }
     ],
-    "actNowEvents": 116,
+    "actNowEvents": 122,
     "agentTestsFailed": []
   },
   "errors": []
