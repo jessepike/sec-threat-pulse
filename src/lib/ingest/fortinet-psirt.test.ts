@@ -128,6 +128,12 @@ describe("fortinet-psirt", () => {
       "Difficult to exploit vulnerability allows unauthenticated attacker with network access to compromise Oracle Java SE.",
       "Note: This vulnerability can only be exploited by supplying data to APIs in the specified Component.",
       "Fortinet has observed exploitation of a similar flaw in another vendor's product.",
+      "Fortinet has observed that this vulnerability can be exploited by an authenticated attacker.",
+      "Fortinet is aware that this issue is exploitable without authentication.",
+      "Fortinet has observed that exploitation requires administrator access.",
+      "Fortinet has observed that an attacker is able to exploit this issue remotely.",
+      "Fortinet is aware of how this vulnerability is exploited once a session is open.",
+      "This vulnerability was found to be exploited only when the debug feature is enabled.",
     ]) {
       expect(classifyFortinetSummary(p(s)).statements, s).toEqual([]);
     }
