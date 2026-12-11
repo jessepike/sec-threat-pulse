@@ -99,15 +99,23 @@ describe("chrome-releases", () => {
     expect(glued.observations).toEqual([]);
     expect(glued.unattributed).toBe(1);
     expect(classifyChromePost("<p><span>Google is aware that an exploit for this issue exists in the wild, see CVE-2026-4444</span></p>")[0]).toMatchObject({ cve: undefined });
+    // Nested tags are stripped all the way.
+    expect(classifyChromePost("<p><<b>i>Google is aware that an exploit for CVE-2026-5555 exists in the wild.</p>")[0]).toMatchObject({ cve: "CVE-2026-5555" });
   });
 
-  it("keeps one observation per CVE: confirmed over reported, then the earliest post", () => {
+  it("keeps one observation per CVE and strength, from the earliest post", () => {
     const r = chromeToObservations([
       post(p("Google is aware of reports that an exploit for CVE-2026-1111 exists in the wild."), { id: "a", publishedAt: "2026-11-01T00:00:00.000Z" }),
       post(p("Google is aware that an exploit for CVE-2026-1111 exists in the wild."), { id: "b", publishedAt: "2026-11-05T00:00:00.000Z" }),
       post(p("Google is aware that an exploit for CVE-2026-1111 exists in the wild."), { id: "c", publishedAt: "2026-11-03T00:00:00.000Z" }),
     ]);
-    expect(r.observations).toHaveLength(1);
-    expect(r.observations[0]).toMatchObject({ strength: "confirmed", publishedAt: "2026-11-03T00:00:00.000Z", metadata: { post: "c" } });
+    expect(r.observations.map((o) => [o.dedupeKey, o.strength, o.publishedAt, o.metadata?.post])).toEqual([
+      ["chrome-releases:CVE-2026-1111:exploited:reported", "reported", "2026-11-01T00:00:00.000Z", "a"],
+      ["chrome-releases:CVE-2026-1111:exploited", "confirmed", "2026-11-03T00:00:00.000Z", "c"],
+    ]);
+    // A later confirmation has its own key, so the runner's insert-or-skip never drops it behind a stored report.
+    const first = chromeToObservations([post(p("Google is aware of reports that an exploit for CVE-2026-1111 exists in the wild."))]).observations.map((o) => o.dedupeKey);
+    const second = chromeToObservations([post(p("Google is aware that an exploit for CVE-2026-1111 exists in the wild."))]).observations.map((o) => o.dedupeKey);
+    expect(second.filter((k) => first.includes(k))).toEqual([]);
   });
 });

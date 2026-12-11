@@ -37,9 +37,13 @@ function decode(s: string): string {
 
 /** Post HTML to plain sentences. Google splits one sentence across several spans, so only block ends break a line. */
 export function chromeSentences(html: string): string[] {
-  const text = html
-    .replace(/<\/(?:p|li|div|h\d|tr)>|<br\s*\/?>/gi, "\n")
-    .replace(/<[^>]*>/g, "")
+  let text = html.replace(/<\/(?:p|li|div|h\d|tr)>|<br\s*\/?>/gi, "\n");
+  // Strip tags until none is left, so a nested "<<b>x>" cannot rebuild one. The text is only matched, never shown.
+  for (let prev = ""; prev !== text; ) {
+    prev = text;
+    text = text.replace(/<[^>]*>/g, "");
+  }
+  text = text
     .replace(/&nbsp;| /g, " ")
     .replace(/[‘’]/g, "'");
   return text
@@ -92,7 +96,10 @@ export function parseChromeFeed(xml: string): ChromePost[] {
   return out;
 }
 
-/** Posts to observations, one per CVE: confirmed beats reported, then the earliest post. Pure. */
+/**
+ * Posts to observations, one per CVE and strength, from the earliest post. Strength is part of the
+ * dedupe key, so a confirmation that follows an earlier "aware of reports" is stored, not dropped. Pure.
+ */
 export function chromeToObservations(posts: ChromePost[]): { observations: ObservationInput[]; statements: number; unattributed: number } {
   const best = new Map<string, { post: ChromePost; st: ChromeStatement }>();
   let statements = 0;
@@ -104,20 +111,17 @@ export function chromeToObservations(posts: ChromePost[]): { observations: Obser
         unattributed++;
         continue;
       }
-      const cur = best.get(st.cve);
-      const better =
-        !cur ||
-        (st.strength === "confirmed" && cur.st.strength === "reported") ||
-        (st.strength === cur.st.strength && (post.publishedAt ?? "9") < (cur.post.publishedAt ?? "9"));
-      if (better) best.set(st.cve, { post, st });
+      const key = `${st.cve}:${st.strength}`;
+      const cur = best.get(key);
+      if (!cur || (post.publishedAt ?? "9") < (cur.post.publishedAt ?? "9")) best.set(key, { post, st });
     }
   }
-  const observations = [...best.entries()].map(([cve, { post, st }]): ObservationInput => ({
+  const observations = [...best.values()].map(({ post, st }): ObservationInput => ({
     sourceId: "chrome-releases",
-    dedupeKey: `chrome-releases:${cve}:exploited`,
+    dedupeKey: `chrome-releases:${st.cve}:exploited${st.strength === "reported" ? ":reported" : ""}`,
     kind: "exploited",
     strength: st.strength,
-    cveIds: [cve],
+    cveIds: [st.cve!],
     vendor: "Google",
     product: "Chrome",
     title: truncate(`${st.strength === "confirmed" ? "Google confirms an exploit in the wild" : "Google reports an exploit in the wild"}: Chrome (${post.title})`, 300),
