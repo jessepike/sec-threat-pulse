@@ -5,7 +5,7 @@ Reviewers: C = Codex, S = Claude on sonnet, O = Claude on opus (adversarial), G 
 
 | Date | Item | Target metric | Before | After | Result | Reviewers | PR |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-11 | Chrome Releases in-the-wild statements as a keyless vendor exploitation source (`chrome-releases`), tier 2. Recheck of #94 (`cisco-psirt`): gain holds | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 18) | 33 | 34 | kept | PANEL | #127 |
+| 2026-12-11 | Chrome Releases in-the-wild statements as a keyless vendor exploitation source (`chrome-releases`), tier 2. Recheck of #94 (`cisco-psirt`): gain holds | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 18) | 33 | 34 | kept | C a (after a P2 fix: a confirmation after a stored report kept its own key), S a x2, O a x2 (after a fix to its first-round finding that a bug line glued by spans could lend its CVE) | #127 |
 | 2026-12-09 | None: nothing buildable in the coverage lane scored above 0.5; the top pick (Fortinet PSIRT) needs filestore.fortinet.com, which the build container cannot reach | none | | | none | not run (no change) | |
 | 2026-12-07 | Ivanti security advisory posts as a keyless vendor exploitation source (`ivanti-psirt`), tier 2 | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 14) | 31 | 32 | kept | C a (after two P1 and three P2 fixes), S r x3 then a, O r x2 then a | #114 |
 | 2026-12-04 | Cisco PSIRT exploitation notes as a keyless source (`cisco-psirt`), tier 2 | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 11) | 30 | 31 | kept | C a (after a P1 and a P2 fix), S r then a, O r then a | #94 |
