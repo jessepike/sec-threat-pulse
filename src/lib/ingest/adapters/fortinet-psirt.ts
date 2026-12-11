@@ -37,6 +37,8 @@ const SUBJECT = /\b(?:Fortinet|we)\s+(?:is|are|was|were|has|have|had)\s+(?:been\
 const PASSIVE = /\b(?:is|are|was|were|has been|have been)\s+(?:found|observed|seen|detected|reported)\s+(?:being\s+|to be\s+|to have been\s+)?exploited\b/i;
 const EXPLOIT_WORD = /\bexploit(?:ed|ation)\b(?!\s+(?:techniques?|methods?|research|scenarios?|requirements?|chains?|paths?|steps?|code|details|tools?|scripts?|guidance|write-?ups?)\b)/i;
 const ATTEMPT_WORD = /\battempt/i;
+/** "attempts to exploit", "attempted exploitation", "exploitation attempts": attacks seen, success not stated. */
+const ATTEMPTS = /\battempt(?:s|ed)?\s+to\s+exploit\b|\battempted\s+exploitation\b|\bexploit(?:ation)?\s+attempts?\b/i;
 const PARTIAL = /\b(?:some|one|two|several|certain|a subset) of (?:these|the|them)\b/i;
 
 function decode(s: string): string {
@@ -86,7 +88,7 @@ export function classifyFortinetSummary(html: string): { statements: FortinetSta
       continue;
     }
     if (NOT_ATTACKS.test(s)) continue;
-    const speaks = (SUBJECT.test(s) && EXPLOIT_WORD.test(s)) || PASSIVE.test(s);
+    const speaks = (SUBJECT.test(s) && (EXPLOIT_WORD.test(s) || ATTEMPTS.test(s))) || PASSIVE.test(s);
     if (!speaks) continue;
     const status: FortinetStatus = ATTEMPT_WORD.test(s) ? "attempts" : "exploited";
     const listed = extractCves(s).filter(isCveId);

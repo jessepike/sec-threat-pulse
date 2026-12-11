@@ -136,6 +136,18 @@ describe("fortinet-psirt", () => {
   it("reads attempt wording as attempts, never rung 4", () => {
     const r = fortinetToObservations(item(p("Fortinet has observed exploitation attempts against this vulnerability.")), csaf(["CVE-2026-11111"]));
     expect(r.observations.map((o) => [o.kind, o.title])).toEqual([["attempts", "Fortinet reports attempted exploitation: FortiOS (Test advisory)"]]);
+    for (const t of [
+      "Fortinet has observed attempts to exploit this vulnerability.",
+      "Fortinet is aware of attempts to exploit CVE-2026-11111.",
+      "Fortinet is aware of attempted exploitation of this issue.",
+      "Fortinet has observed exploit attempts in the wild.",
+    ]) {
+      const x = fortinetToObservations(item(p(t)), csaf(["CVE-2026-11111"]));
+      expect(x.observations.map((o) => [o.kind, o.cveIds[0]]), t).toEqual([["attempts", "CVE-2026-11111"]]);
+    }
+    for (const t of ["Threat actors may attempt to exploit this vulnerability.", "Fortinet has not observed attempts to exploit this issue."]) {
+      expect(classifyFortinetSummary(p(t)).statements, t).toEqual([]);
+    }
   });
 
   it("credits a named CVE, and none when a statement names several", () => {
