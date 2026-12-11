@@ -30,7 +30,8 @@ export const FORTINET_DELAY_MS = 2_000;
 export type FortinetStatus = "exploited" | "attempts";
 
 const NEGATION = /\b(?:not|no|never|without|nor|isn't|aren't|hasn't|haven't|cannot|unable|unaware|unexploited)\b/i;
-const NOT_ATTACKS = /proof.of.concept|\bpoc\b|exploit code|\b(?:could|may|might|would|likely|potentially|if|similar)\b|another vendor/i;
+/** Code, conditions or capability ("can be exploited", "is exploitable"), never an attack seen. */
+const NOT_ATTACKS = /proof.of.concept|\bpoc\b|exploit code|\b(?:could|may|might|would|can|should|likely|potentially|possible|possibly|if|similar|able|exploitable|allows?|requires?|unless|once|when)\b|another vendor/i;
 /** Fortinet itself: "Fortinet is aware of", "Fortinet has observed", "we have seen". */
 const SUBJECT = /\b(?:Fortinet|we)\s+(?:is|are|was|were|has|have|had)\s+(?:been\s+|also\s+)*(?:aware of|observed|seen|detected)\b/i;
 /** "This vulnerability was found being exploited", "has been observed to be exploited". */
@@ -62,7 +63,9 @@ export function fortinetSentences(html: string): string[] {
     // Fortinet's summaries run sentences together ("...requests.This vulnerability was found").
     .replace(/([a-z)\]])\.(?=[A-Z])/g, "$1. ");
   return text
-    .split(/\n|;\s*|(?<=[.!?])\s+/)
+    // A colon before a capital ends a clause too, so an indicator list ("compromise:IP:...You can
+    // check it") never joins the statement before it.
+    .split(/\n|;\s*|:\s*(?=[A-Z[])|(?<=[.!?])\s+/)
     .map((s) => s.replace(/\s+/g, " ").trim())
     .filter(Boolean);
 }
