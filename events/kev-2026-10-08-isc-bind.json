@@ -47,7 +47,7 @@
   },
   "summary": "ISC BIND contains a data processing errors vulnerability that could allow remote attackers to cause a denial of service via TKEY queries.",
   "cvss": 7.5,
-  "epss": 0.99584,
+  "epss": 0.99585,
   "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-10-08",

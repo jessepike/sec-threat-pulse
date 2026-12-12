@@ -3,13 +3,13 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-09-cisco-secure-email-gateway",
   "title": "Cisco Secure Email Gateway: attackers can run their own code",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 1 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access.",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 2 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access.",
   "tier": "today",
   "rankScore": 8,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "The product faces the internet or gives remote access.",
-    "The confirmation is 2 days old.",
+    "The confirmation is 3 days old.",
     "3 products are affected."
   ],
   "rulesVersion": "v3",
@@ -72,14 +72,14 @@
   },
   "summary": "Cisco AsyncOS Software for Cisco Secure Email Gateway contains an improper neutralization of directives in dynamically evaluated code vulnerability in the Anti-Spam engine's email-header parsing logic. An unauthenticated remote attacker can send a crafted email containing arbitrary code in certain SMTP headers, which may result in root-level command execution on the underlying operating system.",
   "cvss": 6.5,
-  "epss": 0.02379,
+  "epss": 0.09974,
   "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-12-09",
   "kevDueDate": "2026-12-12",
   "firstSeenAt": "2026-12-09T00:00:00.000Z",
-  "updatedAt": "2026-12-11T00:02:54.168Z",
-  "newestEvidenceAt": "2026-12-11T05:31:01.561Z",
+  "updatedAt": "2026-12-12T00:02:53.894Z",
+  "newestEvidenceAt": "2026-12-11T21:01:25.230Z",
   "lastSignalAt": "2026-12-09T17:51:37.910Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 12, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -87,6 +87,10 @@
       "date": "2026-12-09",
       "label": "CVE-2026-131530 published",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-131530"
+    },
+    "exploitCode": {
+      "date": "2026-12-11",
+      "label": "a source withheld from the API"
     },
     "firstReport": {
       "date": "2026-12-09",
@@ -235,5 +239,5 @@
       }
     }
   ],
-  "evidenceWithheld": 65
+  "evidenceWithheld": 77
 }

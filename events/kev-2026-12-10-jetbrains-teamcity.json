@@ -3,12 +3,12 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-10-jetbrains-teamcity",
   "title": "JetBrains TeamCity: security flaw used in attacks",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 8 days old, so many systems are likely still unpatched. The severity score is critical (9.1).",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 9 days old, so many systems are likely still unpatched. The severity score is critical (9.1).",
   "tier": "now",
   "rankScore": 5,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 1 day old."
+    "The confirmation is 2 days old."
   ],
   "rulesVersion": "v3",
   "ladder": {
@@ -49,14 +49,14 @@
   },
   "summary": "JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept builds, access build secrets, and tamper with build results and artifacts.",
   "cvss": 9.1,
-  "epss": 0.01662,
+  "epss": 0.10789,
   "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-12-10",
   "kevDueDate": "2026-12-13",
   "firstSeenAt": "2026-12-10T00:00:00.000Z",
-  "updatedAt": "2026-12-11T00:02:54.168Z",
-  "newestEvidenceAt": "2026-12-11T05:19:57.948Z",
+  "updatedAt": "2026-12-12T00:02:53.894Z",
+  "newestEvidenceAt": "2026-12-12T01:20:12.027Z",
   "lastSignalAt": "2026-12-10T16:05:37.244Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 13, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -200,5 +200,5 @@
       }
     }
   ],
-  "evidenceWithheld": 16
+  "evidenceWithheld": 36
 }

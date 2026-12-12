@@ -49,7 +49,7 @@
   },
   "summary": "ProFTPD contains an improper access control vulnerability that could allow remote attackers to read and write to arbitrary files via the site cpfr and site cpto commands.",
   "cvss": 10,
-  "epss": 0.99497,
+  "epss": 0.9895,
   "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-10-08",

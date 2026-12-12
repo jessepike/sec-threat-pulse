@@ -3,13 +3,13 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-10-palo-alto-networks-pan-os",
   "title": "Palo Alto Networks PAN-OS: attackers can knock it offline",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 1 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access.",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 2 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access.",
   "tier": "today",
   "rankScore": 8,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "The product faces the internet or gives remote access.",
-    "The confirmation is 1 day old.",
+    "The confirmation is 2 days old.",
     "3 products are affected."
   ],
   "rulesVersion": "v3",
@@ -73,14 +73,14 @@
   },
   "summary": "Palo Alto Networks PAN-OS contains an improper verification of cryptographic signature vulnerability in SAML authentication that allows an unauthenticated attacker to cause a denial of service or cause the affected firewall to make unauthorized requests to internal services.",
   "cvss": 8.3,
-  "epss": 0.00426,
+  "epss": 0.01611,
   "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-12-10",
   "kevDueDate": "2026-12-24",
   "firstSeenAt": "2026-12-10T00:00:00.000Z",
-  "updatedAt": "2026-12-11T00:02:54.168Z",
-  "newestEvidenceAt": "2026-12-11T05:58:31.526Z",
+  "updatedAt": "2026-12-12T00:02:53.894Z",
+  "newestEvidenceAt": "2026-12-12T03:16:17.729Z",
   "lastSignalAt": "2026-12-10T18:20:04.000Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 24, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -107,13 +107,49 @@
     "daysToKev": 1
   },
   "ladderSources": {
-    "talk": 3,
+    "talk": 5,
     "exposure": 0,
     "attempts": 3,
     "exploited": 3,
     "damage": 0
   },
   "evidence": [
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Palo Alto Firewalls Targeted via Newly Patched SAML Vulnerability",
+      "url": "https://www.securityweek.com/palo-alto-firewalls-targeted-via-newly-patched-saml-vulnerability/",
+      "publishedAt": "2026-12-11T10:42:05.000Z",
+      "source": {
+        "id": "news-securityweek",
+        "name": "SecurityWeek",
+        "attribution": "Headlines and links from SecurityWeek"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "U.S. CISA adds JetBrains TeamCity, Fortinet, and Palo Alto Networks PAN-OS flaws to its Known Exploited Vulnerabilities catalog",
+      "url": "https://securityaffairs.com/205223/uncategorized/u-s-cisa-adds-jetbrains-teamcity-fortinet-and-palo-alto-networks-pan-os-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
+      "publishedAt": "2026-12-11T07:45:43.000Z",
+      "source": {
+        "id": "news-securityaffairs",
+        "name": "Security Affairs",
+        "attribution": "Headlines and links from Security Affairs"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "U.S. CISA adds JetBrains TeamCity, Fortinet, and Palo Alto Networks PAN-OS flaws to its Known Exploited Vulnerabilities catalog",
+      "url": "https://securityaffairs.com/205223/hacking/u-s-cisa-adds-jetbrains-teamcity-fortinet-and-palo-alto-networks-pan-os-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
+      "publishedAt": "2026-12-11T07:45:43.000Z",
+      "source": {
+        "id": "news-securityaffairs",
+        "name": "Security Affairs",
+        "attribution": "Headlines and links from Security Affairs"
+      }
+    },
     {
       "rung": "talk",
       "strength": "reported",
@@ -175,5 +211,5 @@
       }
     }
   ],
-  "evidenceWithheld": 49
+  "evidenceWithheld": 92
 }

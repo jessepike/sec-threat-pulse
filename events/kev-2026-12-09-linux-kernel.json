@@ -3,12 +3,12 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-09-linux-kernel",
   "title": "Linux Kernel: attackers can gain admin rights",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 174 days old, so many systems are likely still unpatched.",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 175 days old, so many systems are likely still unpatched.",
   "tier": "now",
   "rankScore": 6,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 3 days old.",
+    "The confirmation is 4 days old.",
     "7 products are affected."
   ],
   "rulesVersion": "v3",
@@ -115,14 +115,14 @@
   },
   "summary": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate privileges and potentially obtain root-level execution.",
   "cvss": 7.8,
-  "epss": 0.00407,
+  "epss": 0.0036,
   "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-12-09",
   "kevDueDate": "2026-12-12",
   "firstSeenAt": "2026-12-09T00:00:00.000Z",
-  "updatedAt": "2026-12-11T00:02:54.168Z",
-  "newestEvidenceAt": "2026-12-11T05:41:15.420Z",
+  "updatedAt": "2026-12-12T00:02:53.894Z",
+  "newestEvidenceAt": "2026-12-12T01:15:22.612Z",
   "lastSignalAt": "2026-12-09T00:00:00.000Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 12, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -218,5 +218,5 @@
       }
     }
   ],
-  "evidenceWithheld": 10
+  "evidenceWithheld": 17
 }

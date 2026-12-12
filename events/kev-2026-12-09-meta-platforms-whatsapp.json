@@ -1,14 +1,14 @@
 {
   "id": "kev-2026-12-09-meta-platforms-whatsapp",
   "url": "https://securitythreatpulse.com/events/kev-2026-12-09-meta-platforms-whatsapp",
-  "title": "Meta Platforms WhatsApp: attackers can reach systems behind it",
+  "title": "Meta Platforms WhatsApp: security flaw used in attacks",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 20 days old, so many systems are likely still unpatched.",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 21 days old, so many systems are likely still unpatched.",
   "tier": "now",
   "rankScore": 6,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 3 days old.",
+    "The confirmation is 4 days old.",
     "5 products are affected."
   ],
   "rulesVersion": "v3",
@@ -93,14 +93,14 @@
   },
   "summary": "Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displayed in a message thread.",
   "cvss": 3.5,
-  "epss": 0.01474,
+  "epss": 0.01586,
   "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-12-09",
   "kevDueDate": "2026-12-23",
   "firstSeenAt": "2026-12-09T00:00:00.000Z",
-  "updatedAt": "2026-12-11T00:02:54.168Z",
-  "newestEvidenceAt": "2026-12-11T01:45:04.610Z",
+  "updatedAt": "2026-12-12T00:02:53.894Z",
+  "newestEvidenceAt": "2026-12-12T05:41:25.816Z",
   "lastSignalAt": "2026-12-09T00:00:00.000Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 23, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -208,5 +208,5 @@
       }
     }
   ],
-  "evidenceWithheld": 4
+  "evidenceWithheld": 12
 }

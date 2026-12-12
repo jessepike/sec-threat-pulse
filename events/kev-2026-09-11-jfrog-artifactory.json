@@ -50,7 +50,7 @@
   },
   "summary": "JFrog Artifactory contains an incorrect authorization vulnerability that leads to a privilege escalation attack due to a validation check of the token signature/issuer and not the token’s scope.",
   "cvss": 8.1,
-  "epss": 0.51329,
+  "epss": 0.46296,
   "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-09-11",

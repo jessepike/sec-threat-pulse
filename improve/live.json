@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-11T06:40:57.807Z",
+  "at": "2026-12-12T06:37:36.168Z",
   "base": "https://securitythreatpulse.com",
   "metrics": {
-    "live.sourcesOk": 33,
+    "live.sourcesOk": 34,
     "live.actNowRate": 1,
-    "live.kevCalledBeforeShare": 0.0294,
-    "live.earlyActNowShare": 0.0082,
+    "live.kevCalledBeforeShare": 0.0286,
+    "live.earlyActNowShare": 0,
     "live.agentTestsPassRate": 1
   },
   "detail": {
@@ -24,6 +24,10 @@
       },
       {
         "id": "ca-ag",
+        "state": "ok"
+      },
+      {
+        "id": "chrome-releases",
         "state": "ok"
       },
       {
@@ -147,7 +151,7 @@
         "state": "ok"
       }
     ],
-    "actNowEvents": 122,
+    "actNowEvents": 123,
     "agentTestsFailed": []
   },
   "errors": []

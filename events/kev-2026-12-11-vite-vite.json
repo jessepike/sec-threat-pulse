@@ -1,0 +1,166 @@
+{
+  "id": "kev-2026-12-11-vite-vite",
+  "url": "https://securitythreatpulse.com/events/kev-2026-12-11-vite-vite",
+  "title": "Vite: attackers can run their own code",
+  "verdict": "act_now",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 11 days old, so many systems are likely still unpatched. The severity score is critical (9.1).",
+  "tier": "now",
+  "rankScore": 6,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "The confirmation is 1 day old.",
+    "3 products are affected."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "confirmed",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2026-140097"
+  ],
+  "vendor": "Vite",
+  "product": "Vite",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "vite/vite",
+      "vendor": "Vite",
+      "product": "Vite",
+      "evidence": [
+        "kev"
+      ],
+      "vendorKey": "vite",
+      "productKey": "vite"
+    },
+    {
+      "kind": "direct",
+      "slug": "vitejs/vite",
+      "vendor": "Vitejs",
+      "product": "Vite",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "vitejs",
+      "productKey": "vite"
+    },
+    {
+      "kind": "direct",
+      "slug": "vitejs/viteplus",
+      "vendor": "Vitejs",
+      "product": "Vite-plus",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "vitejs",
+      "productKey": "viteplus"
+    }
+  ],
+  "category": {
+    "id": "other",
+    "label": "Other software",
+    "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
+    "doThis": "Find out if you use it. If you do, apply the vendor's fix."
+  },
+  "summary": "Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.",
+  "cvss": 9.1,
+  "epss": 0.0233,
+  "exploitMaturity": "poc",
+  "kevListed": true,
+  "kevDateAdded": "2026-12-11",
+  "kevDueDate": "2026-12-14",
+  "firstSeenAt": "2026-12-11T00:00:00.000Z",
+  "updatedAt": "2026-12-12T00:02:53.894Z",
+  "newestEvidenceAt": "2026-12-12T05:23:58.792Z",
+  "lastSignalAt": "2026-12-12T01:43:21.000Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 14, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "disclosed": {
+      "date": "2026-11-30",
+      "label": "CVE-2026-140097 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-140097"
+    },
+    "firstReport": {
+      "date": "2026-12-11",
+      "label": "CVE List V5 and CISA Vulnrichment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-140097"
+    },
+    "kevListed": {
+      "date": "2026-12-11",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-140097"
+    },
+    "kevDue": {
+      "date": "2026-12-14",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-140097"
+    },
+    "daysToFirstReport": 11,
+    "daysToKev": 11
+  },
+  "ladderSources": {
+    "talk": 2,
+    "exposure": 0,
+    "attempts": 3,
+    "exploited": 3,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2026-140097 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-140097",
+      "publishedAt": "2026-12-11T20:19:59.201Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+      "publishedAt": "2026-12-11T16:41:37.000Z",
+      "source": {
+        "id": "news-thehackernews",
+        "name": "The Hacker News",
+        "attribution": "Headlines and links from The Hacker News"
+      }
+    },
+    {
+      "rung": "exploit_available",
+      "strength": "claimed",
+      "title": "2 public GitHub repositories claim a proof of concept for CVE-2026-140097",
+      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-140097.json",
+      "publishedAt": "2026-12-11T04:27:56.000Z",
+      "source": {
+        "id": "poc-github",
+        "name": "PoC-in-GitHub",
+        "attribution": "PoC-in-GitHub (CC0, nomi-sec)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "Vite Improper Encoding or Escaping of Output Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-140097",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    }
+  ],
+  "evidenceWithheld": 29
+}

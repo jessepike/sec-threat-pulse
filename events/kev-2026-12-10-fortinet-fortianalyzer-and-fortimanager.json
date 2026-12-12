@@ -3,13 +3,13 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-10-fortinet-fortianalyzer-and-fortimanager",
   "title": "Fortinet FortiAnalyzer and FortiManager: attackers can get in without a password",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 1 days old, so many systems are likely still unpatched. The severity score is critical (9.6).",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 2 days old, so many systems are likely still unpatched. The severity score is critical (9.6).",
   "tier": "today",
   "rankScore": 8,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "The product faces the internet or gives remote access.",
-    "The confirmation is 2 days old.",
+    "The confirmation is 3 days old.",
     "5 products are affected."
   ],
   "rulesVersion": "v3",
@@ -94,15 +94,15 @@
   },
   "summary": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.",
   "cvss": 9.6,
-  "epss": 0.00991,
+  "epss": 0.04002,
   "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-12-10",
   "kevDueDate": "2026-12-13",
   "firstSeenAt": "2026-12-10T00:00:00.000Z",
-  "updatedAt": "2026-12-11T04:30:05.023Z",
-  "newestEvidenceAt": "2026-12-11T05:58:32.358Z",
-  "lastSignalAt": "2026-12-10T16:05:41.271Z",
+  "updatedAt": "2026-12-12T00:02:53.894Z",
+  "newestEvidenceAt": "2026-12-12T05:01:16.101Z",
+  "lastSignalAt": "2026-12-11T06:11:46.000Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 13, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
     "disclosed": {
@@ -135,8 +135,8 @@
   "ladderSources": {
     "talk": 7,
     "exposure": 0,
-    "attempts": 3,
-    "exploited": 3,
+    "attempts": 4,
+    "exploited": 4,
     "damage": 0
   },
   "evidence": [
@@ -261,5 +261,5 @@
       }
     }
   ],
-  "evidenceWithheld": 47
+  "evidenceWithheld": 92
 }
