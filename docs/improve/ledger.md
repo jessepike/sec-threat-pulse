@@ -5,6 +5,7 @@ Reviewers: C = Codex, S = Claude on sonnet, O = Claude on opus (adversarial), G 
 
 | Date | Item | Target metric | Before | After | Result | Reviewers | PR |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-14 | Apple security releases (in-the-wild statements in Apple's CSAF files) as a keyless vendor exploitation source (`apple-security`), tier 2. Recheck of #114 (`ivanti-psirt`): gain holds | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 21) | 34 | 35 | kept | C a (after a P2 fix: a statement from a newer page is held while an older page is unread), S a x2, O a x2 | #137 |
 | 2026-12-11 | Chrome Releases in-the-wild statements as a keyless vendor exploitation source (`chrome-releases`), tier 2. Recheck of #94 (`cisco-psirt`): gain holds | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 18) | 33 | 34 | kept | C a (after a P2 fix: a confirmation after a stored report kept its own key), S a x2, O a x2 (after a fix to its first-round finding that a bug line glued by spans could lend its CVE) | #127 |
 | 2026-12-09 | None: nothing buildable in the coverage lane scored above 0.5; the top pick (Fortinet PSIRT) needs filestore.fortinet.com, which the build container cannot reach | none | | | none | not run (no change) | |
 | 2026-12-07 | Ivanti security advisory posts as a keyless vendor exploitation source (`ivanti-psirt`), tier 2 | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 14) | 31 | 32 | kept | C a (after two P1 and three P2 fixes), S r x3 then a, O r x2 then a | #114 |
@@ -152,3 +153,14 @@ day or more later (CVE-2026-125350: Google Nov 9, KEV Nov 10), so it can move
 `live.earlyActNowShare`. Apple and Android are next, one per run. Credit rule from the start:
 one named CVE per statement, else unattributed (the Ivanti lesson). A live read credits
 CVE-2026-125350 from 30 posts.
+
+Dec 14, run 11. Gates clear: no PAUSE, no alert or feedback issue, no open pull request. Live
+scorecard from the Dec 14 04:28 UTC snapshot: `live.sourcesOk` 34, `repo.keylessSources` 34,
+`live.earlyActNowShare` 0 (back from 0.0082 on Dec 11 as the window moved), `live.agentTestsPassRate`
+1; backtest figures unchanged. Recheck of #114 (Ivanti, kept Dec 7): `ivanti-psirt` is ok live and
+`live.sourcesOk` is 34, above its after value of 32, so the gain holds. Pick: Apple security
+releases, about 0.6. Apple publishes a CSAF file per release since about September 2026, one entry
+per CVE, so attribution is structural rather than free text. Apple's sentence is hedged ("may have
+been exploited"), so it is stored as a report, like Chrome's "aware of reports"; a backtest could
+justify more (parked in ideas, rules tier). A live read credits CVE-2026-86950 (iOS 26.7.1, Sep 28).
+Android is next.
