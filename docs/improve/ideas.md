@@ -13,6 +13,7 @@ its own and parks what needs the owner. Lane, then the metric it should move.
 - A second exploitation report source so two independent reports can confirm without KEV (BACKLOG Phase 2). `live.earlyActNowShare`.
 
 - `ivanti-psirt` follow-ups from the #114 panel (each misses, never over-credits): Ivanti's 2025 wording "a limited number of customers' appliances being exploited", "customers being exploited", "in-the-wild exploitation" and "has observed" give nothing; a statement naming several CVEs credits none, so a chained pair ("CVE-A chained with CVE-B") is lost; the Jan 2026 EPMM post (two CVEs, neither named) is unattributed by design.
+- `apple-security` follow-ups from the #137 panel (each delays, never over-credits): a never-read release that keeps failing (403, bad JSON) holds newer statements until it leaves the 90 day window, and only `stats.held` shows it (cap the hold or alert on it); a statement Apple adds later to an already-read older page can be stored from a newer page first (dated late); `product` is the file's first product, not the CVE's.
 - ENISA EUVD's exploited list (`/api/exploitedvulnerabilities`): checked Dec 7, all 8 current entries are already in CISA KEV, so it would add a source count and no lead time. Scores about 0.3.
 
 ## Accuracy (next lane)
