@@ -57,8 +57,13 @@ export interface AppleCsaf {
 }
 
 function decode(s: string): string {
+  // Strip tags until none is left, so a nested "<<b>x>" cannot rebuild one, then drop stray brackets.
+  for (let prev = ""; prev !== s; ) {
+    prev = s;
+    s = s.replace(/<[^>]*>/g, "");
+  }
   return s
-    .replace(/<[^>]*>/g, "")
+    .replace(/[<>]/g, "")
     .replace(/&nbsp;/g, " ")
     .replace(/&#39;|&rsquo;/g, "'")
     .replace(/&quot;/g, '"')
@@ -229,9 +234,23 @@ export const appleSecurityAdapter: SourceAdapter = {
         lastError = e;
       }
     }
+    // A statement is stored once (insert-or-skip), so it must come from the earliest page. While
+    // an older release in the window is still unread (failed or not reached), hold back statements
+    // from newer releases and read those releases again next run.
+    const pending = recent.filter((r) => !next[r.id]).map((r) => r.releasedAt).sort()[0];
+    const releasedAt = new Map(recent.map((r) => [r.id, r.releasedAt]));
+    let held = 0;
+    for (const [key, o] of best) {
+      const id = String(o.metadata?.release ?? "");
+      if (pending === undefined || (releasedAt.get(id) ?? "") <= pending) continue;
+      best.delete(key);
+      held++;
+      if (checked[id]) next[id] = checked[id];
+      else delete next[id];
+    }
     if (stats.documents > 0 && stats.failed === stats.documents) {
       throw new Error(`Apple security: every CSAF fetch failed (${stats.failed}): ${lastError instanceof Error ? lastError.message : String(lastError)}`);
     }
-    return { observations: [...best.values()], vulnerabilities: [], cursor: JSON.stringify(next), stats };
+    return { observations: [...best.values()], vulnerabilities: [], cursor: JSON.stringify(next), stats: { ...stats, held } };
   },
 };

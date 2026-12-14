@@ -89,6 +89,34 @@ describe("apple-security", () => {
     await expect(appleSecurityAdapter.run(ctx(fakeFetch([["/en-us/100100", "<html>blocked</html>"]]).fetch))).rejects.toThrow(/no releases/);
   });
 
+  it("holds back a statement while an older release is still unread", async () => {
+    // 149226 (Sep 28) fails, so the same CVE from 149228 (also Sep 28) is fine, but a newer page
+    // naming it must wait. Make 149715 (Nov 9) carry the statement too.
+    const newer = doc("149715");
+    newer.vulnerabilities![0] = { cve: "CVE-2026-86950", notes: [{ text: STATEMENT }] };
+    const failing = () =>
+      fakeFetch([
+        ["/en-us/100100", fixture("apple-security/index.html")],
+        ["149226", "not json"],
+        ["149228", "not json"],
+        ["149715", JSON.stringify(newer)],
+        ["/security/", (u) => fixture(`apple-security/${u.split("/").pop()}`)],
+      ]);
+    const r = await appleSecurityAdapter.run(ctx(failing().fetch));
+    expect(r.observations).toEqual([]);
+    expect(r.stats).toMatchObject({ held: 1, failed: 2 });
+    // The held release is not checked off, so it is read again next run.
+    expect(JSON.parse(r.cursor!)).not.toHaveProperty("149715");
+    const ff = fakeFetch([
+      ["/en-us/100100", fixture("apple-security/index.html")],
+      ["149715", JSON.stringify(newer)],
+      ["/security/", (u) => fixture(`apple-security/${u.split("/").pop()}`)],
+    ]);
+    const again = await appleSecurityAdapter.run(ctx(ff.fetch, { cursor: r.cursor }));
+    expect(again.observations.map((o) => o.url)).toEqual(["https://support.apple.com/en-us/149226"]);
+    expect(again.stats).toMatchObject({ held: 0 });
+  });
+
   it("starts no new file once the run's time budget is spent", async () => {
     let t = 0;
     const spy = vi.spyOn(Date, "now").mockImplementation(() => t);
