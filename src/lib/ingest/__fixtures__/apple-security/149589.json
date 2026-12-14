@@ -1,0 +1,148 @@
+{
+ "document": {
+  "title": "About the security content of Xcode 27.2",
+  "tracking": {
+   "id": "APPLE-SA-149589",
+   "version": "2",
+   "initial_release_date": "2026-10-29T00:00:00Z",
+   "current_release_date": "2026-11-19T17:16:14Z",
+   "revision_history": [
+    {
+     "number": "1",
+     "date": "2026-10-29T00:00:00Z",
+     "summary": "Initial release"
+    },
+    {
+     "number": "2",
+     "date": "2026-11-19T17:16:14Z",
+     "summary": "Content updated"
+    }
+   ]
+  },
+  "references": [
+   {
+    "category": "self",
+    "summary": "Apple Security Advisory",
+    "url": "https://support.apple.com/en-us/149589"
+   },
+   {
+    "category": "external",
+    "summary": "Apple security releases",
+    "url": "https://support.apple.com/en-us/100100"
+   }
+  ]
+ },
+ "product_tree": {
+  "branches": [
+   {
+    "category": "vendor",
+    "name": "Apple",
+    "branches": [
+     {
+      "category": "product_family",
+      "name": "Xcode",
+      "branches": [
+       {
+        "category": "product_name",
+        "name": "Xcode",
+        "branches": [
+         {
+          "category": "product_version",
+          "name": "27.2",
+          "product": {
+           "name": "Xcode 27.2",
+           "product_id": "APPLE-xcode-27_2"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "vulnerabilities": [
+  {
+   "cve": "CVE-2026-112605",
+   "title": "CoreDevice",
+   "notes": [
+    {
+     "category": "summary",
+     "text": "An app may be able to read arbitrary files",
+     "title": "Impact"
+    },
+    {
+     "category": "details",
+     "text": "This issue was addressed with improved handling of symlinks.",
+     "title": "Description"
+    },
+    {
+     "category": "general",
+     "text": "macOS Tahoe 26.6 and later",
+     "title": "Available for"
+    }
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Vladislav Shevchenko"
+     ],
+     "organization": "Positive Technologies"
+    }
+   ],
+   "references": [
+    {
+     "category": "external",
+     "summary": "CVE Record",
+     "url": "https://www.cve.org/CVERecord?id=CVE-2026-112605"
+    },
+    {
+     "category": "self",
+     "summary": "Apple Security Advisory",
+     "url": "https://support.apple.com/en-us/149589"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2026-112602",
+   "title": "Instruments",
+   "notes": [
+    {
+     "category": "summary",
+     "text": "An app may be able to access sensitive user data",
+     "title": "Impact"
+    },
+    {
+     "category": "details",
+     "text": "An authorization issue was addressed with improved state management.",
+     "title": "Description"
+    },
+    {
+     "category": "general",
+     "text": "macOS Tahoe 26.6 and later",
+     "title": "Available for"
+    }
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Roelof van Dijk"
+     ]
+    }
+   ],
+   "references": [
+    {
+     "category": "external",
+     "summary": "CVE Record",
+     "url": "https://www.cve.org/CVERecord?id=CVE-2026-112602"
+    },
+    {
+     "category": "self",
+     "summary": "Apple Security Advisory",
+     "url": "https://support.apple.com/en-us/149589"
+    }
+   ]
+  }
+ ]
+}

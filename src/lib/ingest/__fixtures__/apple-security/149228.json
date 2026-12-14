@@ -1,0 +1,107 @@
+{
+ "document": {
+  "title": "About the security content of macOS Tahoe 26.7.1",
+  "tracking": {
+   "id": "APPLE-SA-149228",
+   "version": "2",
+   "initial_release_date": "2026-09-28T00:00:00Z",
+   "current_release_date": "2026-09-29T20:48:58Z",
+   "revision_history": [
+    {
+     "number": "1",
+     "date": "2026-09-28T00:00:00Z",
+     "summary": "Initial release"
+    },
+    {
+     "number": "2",
+     "date": "2026-09-29T20:48:58Z",
+     "summary": "Content updated"
+    }
+   ]
+  },
+  "references": [
+   {
+    "category": "self",
+    "summary": "Apple Security Advisory",
+    "url": "https://support.apple.com/en-us/149228"
+   },
+   {
+    "category": "external",
+    "summary": "Apple security releases",
+    "url": "https://support.apple.com/en-us/100100"
+   }
+  ]
+ },
+ "product_tree": {
+  "branches": [
+   {
+    "category": "vendor",
+    "name": "Apple",
+    "branches": [
+     {
+      "category": "product_family",
+      "name": "macOS Tahoe",
+      "branches": [
+       {
+        "category": "product_name",
+        "name": "macOS Tahoe",
+        "branches": [
+         {
+          "category": "product_version",
+          "name": "26.7.1",
+          "product": {
+           "name": "macOS Tahoe 26.7.1",
+           "product_id": "APPLE-macos_tahoe-26_7_1"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "vulnerabilities": [
+  {
+   "cve": "CVE-2026-86950",
+   "title": "CoreGraphics",
+   "notes": [
+    {
+     "category": "summary",
+     "text": "Processing a maliciously crafted file may lead to arbitrary code execution. Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.",
+     "title": "Impact"
+    },
+    {
+     "category": "details",
+     "text": "An out-of-bounds write issue was addressed with improved bounds checking.",
+     "title": "Description"
+    },
+    {
+     "category": "general",
+     "text": "macOS Tahoe",
+     "title": "Available for"
+    }
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Meta Product Security"
+     ]
+    }
+   ],
+   "references": [
+    {
+     "category": "external",
+     "summary": "CVE Record",
+     "url": "https://www.cve.org/CVERecord?id=CVE-2026-86950"
+    },
+    {
+     "category": "self",
+     "summary": "Apple Security Advisory",
+     "url": "https://support.apple.com/en-us/149228"
+    }
+   ]
+  }
+ ]
+}
