@@ -1,51 +1,51 @@
 {
-  "snapshotAt": "2026-12-13T05:16:53.057Z",
-  "day": "2026-12-13",
+  "snapshotAt": "2026-12-14T04:27:37.605Z",
+  "day": "2026-12-14",
   "base": "https://securitythreatpulse.com",
   "events": 181,
   "files": {
     "status.json": {
-      "sha256": "ba464fe0cad06ea5921236a40d4fd8c3f7b965c9a0cae6d968c745d85f8a3bd1",
+      "sha256": "ade0edaa4487fa57859097e90c3434ecad5fdef4754383eeb8523e3ba875a9b8",
       "bytes": 7520
     },
     "events.json": {
-      "sha256": "f8fb1f28bd29b6281655c6a515823493e2ec00f238eddc20c49d48f0eb02b50d",
-      "bytes": 492608
+      "sha256": "c7e97ef71c8e3f6e5bba798e97f3c423e0b0e291bd02a7c33c6d8be329bc8a5f",
+      "bytes": 492611
     },
     "events/early-cve-2026-142748.json": {
-      "sha256": "887a10e55db0ce12d9391a899641812d4d86ec9dd0fe0582a95af91f396e8173",
+      "sha256": "85ae3466e5a61efbd6be9516d3e79063a009624822b93d2d66b66d41f29d16f6",
       "bytes": 17294
     },
     "events/kev-2026-12-10-palo-alto-networks-pan-os.json": {
-      "sha256": "e1f0b887ee032090257e10ba18ef341c5a8371644f165ed0853856396765d80f",
-      "bytes": 7928
+      "sha256": "e881a0807986156b00d4163ea78db4e9c3140cb140dc95262a4f099973ee45b8",
+      "bytes": 7929
     },
     "events/kev-2026-12-10-fortinet-fortianalyzer-and-fortimanager.json": {
-      "sha256": "25deda3973feb73140d0c4c58f5106189a42fd8a6303c1dd43ae0f805a5ed95f",
-      "bytes": 9260
+      "sha256": "b50c2726da4cf6d9daa26eb3ab112d1a0f24803d9cb69289c9e90898afbbd94e",
+      "bytes": 9271
     },
     "events/kev-2026-12-09-f5-big-ip-apm.json": {
-      "sha256": "d85dbeb24dd09f584b723f4103826a08a1a42d1f35f81f970c20a50f695eef9d",
+      "sha256": "84a9293249c3f8487b3ed4296dfcb74d8be68c838a26893ff4da64e7feb17a3e",
       "bytes": 5472
     },
-    "events/kev-2026-12-07-microsoft-exchange-server.json": {
-      "sha256": "294044610c5776dafe7cb7ec06e4003135025db372bcc5d5287da2ae9940e37b",
-      "bytes": 9509
-    },
     "events/kev-2026-12-09-cisco-secure-email-gateway.json": {
-      "sha256": "3e3fbd0c062644f6f87f9262af5bc24802291d026ea0795ebe1496ea170ca1be",
+      "sha256": "745618b537d847092e1f5072d50962f43e4d3add3d266dcd4845c371d9c31c78",
       "bytes": 9059
     },
+    "events/kev-2026-12-07-microsoft-exchange-server.json": {
+      "sha256": "6bb9e70d68b392feb76c7d28b656f055d6d87f00810798dd2f240c123b6d8321",
+      "bytes": 10041
+    },
     "events/kev-2026-12-04-ping-identity-pingidm.json": {
-      "sha256": "51082de2ec816042ae1a96d1469ea6ffee93f01380a298edfbc4d1e12c24604d",
-      "bytes": 6708
+      "sha256": "46599e385bb39e73c009cc162554ed298836deacef48d0cf832aed704b7850e3",
+      "bytes": 6709
     },
     "events/kev-2026-11-30-rejetto-http-file-server-hfs.json": {
-      "sha256": "997cb045792f1d573e95c8123450bcc2fae93bd19afb3b2dda1061f3a98bf49e",
+      "sha256": "9926c2dd749d7e643cb2a50771b3cf6d5588455d76e97c3b712408aec6b4004f",
       "bytes": 6972
     },
     "events/kev-2026-11-10-barracuda-networks-barracuda-email-security-gatew.json": {
-      "sha256": "e5d16b0b28bb8aecb9186dcbc473baeed8c8fae050d1a5dbdbb128415e612b58",
+      "sha256": "8b554ff69d91e082ee1a025166c6a62e4ce4ee0d858caf959952bac09cdb5a03",
       "bytes": 8808
     },
     "events/kev-2026-09-27-citrix-netscaler.json": {
@@ -60,40 +60,40 @@
       "sha256": "f1c79100105f1cd936ffaa3671ca3223e1b13734e816b17180804c54134d39f9",
       "bytes": 6026
     },
-    "events/early-cve-2026-105519.json": {
-      "sha256": "89a51a51619947e5d0b48e0ec0318abd37b574a63e771040b67a5e6226bc469d",
-      "bytes": 10564
-    },
     "events/kev-2026-12-11-vite-vite.json": {
-      "sha256": "d458b1e4d4ae246055abde7be25a3fefaf3885e440c2c6a967ae0895f75a732a",
-      "bytes": 5417
+      "sha256": "d270e6a08db7a3271bd33a3f75a25b4557cf524edb2fb4ab5104f1e90f22f8e7",
+      "bytes": 6028
+    },
+    "events/early-cve-2026-105519.json": {
+      "sha256": "6fe44eaf97d4a8fa8764da95e586418bae31bd118bb1f32f2c3f87226ee76989",
+      "bytes": 10574
+    },
+    "events/kev-2026-12-09-f5-ai-guardrails-and-red-team.json": {
+      "sha256": "48f75451de7c43f6651317b6cd3e978300277ff16e7de58db5a35bcfaeadc247",
+      "bytes": 5898
     },
     "events/kev-2026-12-09-meta-platforms-whatsapp.json": {
-      "sha256": "849a591d35a8d8670f2002eb13bffad458263fb32fb803ea82a5d1adc4a95478",
+      "sha256": "9d91200f67c0590ab2436b1ba112b421a7b94ef9d49cd06e038f4f7514ed38b5",
       "bytes": 7095
     },
     "events/kev-2026-11-13-check-point-multiple-products.json": {
-      "sha256": "b8938b7aec748fc08cdaf305ab40f74b1201678d1aabf515790513165bc479b2",
+      "sha256": "c16a75e5248c891e640b74c2db6d58577ce5cd513823eb1269c11ac0b161e926",
       "bytes": 6986
     },
     "events/kev-2026-12-09-linux-kernel.json": {
-      "sha256": "888c726797f65c7fe40273d24935feb71742bb9152e70b8a29ffe98631c791c2",
+      "sha256": "994584eec9a29882ef94febe7cbd423618277a9498c0613d40dbb6447f847c4f",
       "bytes": 7229
-    },
-    "events/kev-2026-12-09-f5-ai-guardrails-and-red-team.json": {
-      "sha256": "a543cf27762bc0754dc5c17b31d6a5cd9aa098cb7286627c82b6a8253d202491",
-      "bytes": 5898
     },
     "events/kev-2026-10-13-ivanti-connect-secure.json": {
       "sha256": "6afdec76a7151d8b07db0484cfa483b095cd72d41d215168ec5679ac94703ba2",
       "bytes": 6240
     },
     "events/kev-2026-10-14-palo-alto-networks-pan-os.json": {
-      "sha256": "44120e4ff81d2fb63c764b06f63de3a0135efb882470f14a811d993b5538cbac",
+      "sha256": "1545f1f0806e5a93130b260c01f94d4a6b2b5e1a465fb28a54ca89ce4e06aae3",
       "bytes": 6480
     },
     "events/kev-2026-11-25-danfoss-ak-sm-800a-series.json": {
-      "sha256": "18f8fd1d845ec4b655f45d12f6861a0b2c0460c34ad21d83702b8eb7642047bc",
+      "sha256": "875234d2e453edd8db50ac71abf8f4c3252c827a96d99937792d10f9ab990e2f",
       "bytes": 8631
     },
     "events/kev-2026-11-18-synology-diskstation-manager-dsm.json": {
@@ -101,15 +101,15 @@
       "bytes": 6597
     },
     "events/kev-2026-11-27-osgeo-geoserver.json": {
-      "sha256": "325af2704d1d60affb16281092bdc906620aee5e65461cc10a0f06a0c82073f8",
+      "sha256": "25075c4923f258d88548567cc7e39d74cf056590b0377357f40156463bd49541",
       "bytes": 8682
     },
     "events/kev-2026-11-25-hewlett-packard-ente-juniper-session-smart-conducto.json": {
-      "sha256": "544bce373b14bbf6f9fa139d97619f99f23879251d01d3b8cee22cede9f9f1a3",
+      "sha256": "e017bdb99dbcd224b534fd775cd1ee30c68e9c40429941cc87d5d349790de8e5",
       "bytes": 6499
     },
     "events/kev-2026-11-25-vates-xen-orchestra.json": {
-      "sha256": "18c2062960ca3f1947fe1b8354aea8de6e668eec98ce9ac1f5298ba12aa232e7",
+      "sha256": "407bb2a79428b07eb592405e74151fcf64d67c6488089bda5c33a953cdf585a4",
       "bytes": 6372
     },
     "events/kev-2026-10-08-proftpd-proftpd.json": {
@@ -117,7 +117,7 @@
       "bytes": 7327
     },
     "events/kev-2026-11-23-n-able-mailassure.json": {
-      "sha256": "edece897ba8c9a595aaf48ff32b8ee6c5a1b501c8039fd79535f38cd8ff6c83c",
+      "sha256": "b5a3e8c6c57f741fd36d23333a9de173de0e882087ea8b4f377f7588a5588960",
       "bytes": 6154
     },
     "events/kev-2026-10-01-fortinet-fortimail.json": {
@@ -125,15 +125,15 @@
       "bytes": 5310
     },
     "events/kev-2026-10-16-beyondtrust-remote-support.json": {
-      "sha256": "e95dd3d0188987c2a70639b45daaa5f289469aa746b4a3b4d0029056f8652943",
+      "sha256": "30bce2ac0f887832aa55b68d1bc52ee6f176f62899f39ea1f459b02d3d3d5507",
       "bytes": 7671
     },
     "events/kev-2026-10-16-fortinet-multiple-products.json": {
-      "sha256": "6ec4eb630e9884684d9b648f3d47b6d8611c2ceeb6ca2f411a3f7dd53e4d63fd",
+      "sha256": "b483a806d7d257f3492400dab7387929f6cc95c589993300205b4874b8b03cc2",
       "bytes": 5212
     },
     "events/kev-2026-10-14-cisco-secure-email-gateway.json": {
-      "sha256": "45e851dd2570b0617e4d3cd3c05170c917839ffc0617737f68aded1aeefd261f",
+      "sha256": "850be7cce737ae5cf3d336b79f06b4154091d4bc23362b5789081472884ee55b",
       "bytes": 6503
     },
     "events/kev-2026-09-14-cisco-secure-email-gateway.json": {
@@ -149,55 +149,55 @@
       "bytes": 6560
     },
     "events/kev-2026-12-10-jetbrains-teamcity.json": {
-      "sha256": "1bd76880ac8c39c32db21836a9726b1de3a616ec584c9afa0181c2f56b31953b",
-      "bytes": 7644
+      "sha256": "d879ff73e6d462f945fbe28c6de5b82f58e1b802f8ab257ce8670682aa97e62d",
+      "bytes": 7654
     },
     "events/early-cve-2026-109618.json": {
-      "sha256": "1b14f14f15f35eda90b403e2a57ac66893752db365749cff7425895093d9ebe6",
+      "sha256": "4e4eaf0de1728d9fb34a5ac9443ab67f69b42cde0f896ff9b7a890175cf0db86",
       "bytes": 28918
     },
     "events/kev-2026-12-03-acronis-acronis-backup.json": {
-      "sha256": "d7c1f7ccb58852fe6ab1d4a25c1d0445fd1d53a3e60c935ecf6abce9c1cf4ecb",
-      "bytes": 6581
+      "sha256": "2937acb445c078fd5c788392c67f3a45a434d12254ea7029bc766f4af68d9090",
+      "bytes": 6582
     },
     "events/kev-2026-11-23-project-monai-monai-label.json": {
-      "sha256": "36682d28165cf7e98afbbb508456748989349b562926999d8245727910f50804",
+      "sha256": "11b0ad6ba3c1cf5e39b9d35929d0ae7fae518379446a901f2cb2e3fef58f196e",
       "bytes": 6107
     },
     "events/kev-2026-10-15-atlassian-multiple-products.json": {
-      "sha256": "c0725358617d88ffdd2b6073d8d4423761f8690f53c33fad6c64f6406c5ad7fa",
+      "sha256": "6f2cd751c6c3d601c758f9d446c94b1edc4dfe19ee6b25e66f48307a7617d3e9",
       "bytes": 8160
     },
     "events/early-cve-2026-136716.json": {
-      "sha256": "68170f239399ef14747201e0c990ac743d92f5c91f441ad15cbdd05b4482d127",
+      "sha256": "9e115945438ad4ff06e2e067b02bdb9cf61cb65d2112c0e77e6a909741a91897",
       "bytes": 5835
     },
     "events/kev-2026-11-06-sonicwall-sonicos-sslvpn.json": {
-      "sha256": "5306a6e54976ea95aba65b191878897839723f6af1913daf9f0b0a95639e9708",
+      "sha256": "51218ac7c03dd6897f6f808e8652bee22e9ca71d847cf8542c66a02fb5d0e057",
       "bytes": 7519
     },
     "events/kev-2026-11-24-drupal-core.json": {
-      "sha256": "12d7205f535e2c83a111d1e36e066e3f64704a461c84d4e4ae12e9ed0cf97b25",
+      "sha256": "05a840258fdb3bc8ab004ff226ebcd631216ffe49eea929703c375ac2274a24e",
       "bytes": 8019
     },
     "events/early-cve-2026-40217.json": {
-      "sha256": "73d15bca0b850e21e7c520335a607b399efd609e75400fd880d51dc2a4906a99",
+      "sha256": "89c01d68840bf0cdb3a0ddcd8fabc7a18c8020e6e6152ca06ad38f6d9e7b568e",
       "bytes": 6404
     },
     "events/kev-2026-10-30-ivanti-connect-secure.json": {
-      "sha256": "5447e58b5ddc1d61bff8f2243281f215e3d109b3595760b91daedb68a0f7a807",
+      "sha256": "2aefd0623a040f5c539dc5f64a952dd8a0ea7bb5e359450422f9f5ad69eaaa98",
       "bytes": 8886
     },
     "events/early-cve-2026-76418.json": {
-      "sha256": "e336f1a9f068084d42c68af691c89d35876e4aaac5a84812e17e9f5b26f644dd",
+      "sha256": "5181f8cf40c9ec3202dfcb521da1d72fb7e5c1388e735e4b31eae826c394e15e",
       "bytes": 7495
     },
     "events/kev-2026-10-23-arista-velocloud-orchestrator.json": {
-      "sha256": "6bf5a35ce79bebb5b6f8ecff68ab71711f05ca95d7e61d6d25335bf5048fb89c",
+      "sha256": "f4a72c29af42f1638e915bfac4b72e0d3a9b1bd01304f933e3537e6edbfb6cab",
       "bytes": 5846
     },
     "events/kev-2026-11-18-vanderbilt-universit-research-electronic-data-captu.json": {
-      "sha256": "bb66ed8df7730008b72d8a726295fa38069782de7a2495ac3311974fe9d35838",
+      "sha256": "e9c0c390c4cab63ed11a82aee17720e7113bbd95ca06a3ffed37385e9f01c857",
       "bytes": 5857
     },
     "events/kev-2026-09-24-wso2-multiple-products.json": {
@@ -205,7 +205,7 @@
       "bytes": 6497
     },
     "events/kev-2026-10-27-adobe-commerce-and-magento.json": {
-      "sha256": "3de233c0303ecaac14eb62ac68285fd3af6a2d34328c72d5875f2e9cb6c65293",
+      "sha256": "b902717942b544efdb1361b9d38d8f56c1f7365f96ee72b6f033a865544b0853",
       "bytes": 8231
     },
     "events/kev-2026-09-30-cisco-catalyst-sd-wan-manager.json": {
@@ -225,7 +225,7 @@
       "bytes": 6011
     },
     "events/kev-2026-09-22-f5-big-ip-apm.json": {
-      "sha256": "6c063b9c6806d5f9b281ad05c998d66a465f7733cd74b3089a2d24615ede5fc8",
+      "sha256": "04af14c4dd094dc0b76b96dee5ca8b075624d5f5c76f1f130398d5bfb80bf664",
       "bytes": 4963
     },
     "events/kev-2026-09-22-arista-velocloud-orchestrator.json": {
@@ -236,8 +236,12 @@
       "sha256": "99ed7e77e94149cbbd5641741d176516f47215428a9591418b985b2b999e511d",
       "bytes": 4166
     },
+    "events/kev-2026-10-28-linux-kernel.json": {
+      "sha256": "d94fec00ce68b640c351b0286f5c33326124be4653f20a08659fce899aef6a3b",
+      "bytes": 5879
+    },
     "events/kev-2026-11-13-unrealircd-unrealircd.json": {
-      "sha256": "b24b6a6db46dc4f2b5fb6656b48aa0e9dd452876b924a9b53f1c6be1448d358b",
+      "sha256": "5f6df09a15c0a65c6e1ea69c77c03cd9affe65773e0af44958d50c3b230f5624",
       "bytes": 6018
     },
     "events/kev-2026-10-13-microsoft-windows.json": {
@@ -245,83 +249,79 @@
       "bytes": 8371
     },
     "events/kev-2026-11-20-broadcom-vmware-vcenter.json": {
-      "sha256": "6413c3ae33db1f18bbb8d76028b92bbbab19dd113f857fab70974c1a91d2f26f",
+      "sha256": "301f6bdfcb1d0ac18b12d5de7ba54b991af864713d4884dab865a6aa6279458c",
       "bytes": 9557
     },
     "events/early-cve-2026-139934.json": {
-      "sha256": "09b356661f8f9e9057ac6d00a3d8bd8628755cbcb55c3c972af49e84ffa39b71",
-      "bytes": 10429
+      "sha256": "1ad4d3cf67d958603147f4b3edb573897c68cf246b0343ec6289fd7b8294bccf",
+      "bytes": 10430
     },
     "events/kev-2026-10-29-gitlab-community-edition-and-enterpri.json": {
-      "sha256": "f3e29d773f7b7fb6386d983995af9fe70c217a94bdea0c16f63228dcbe455daa",
+      "sha256": "e4bf7e8329b767bacdfec985ea572b606c34a392e23e5518598b264e8475f141",
       "bytes": 8205
     },
     "events/kev-2026-11-10-cisco-broadworks.json": {
-      "sha256": "df633315885bdd714732274fc37b5ede696be938104d7475c094d79bf1986f57",
+      "sha256": "1e08434d4c73b283c03ec669ad301eaf68872689b322435e5a6acd74c41c6914",
       "bytes": 6938
     },
     "events/kev-2026-11-09-gpustack-gpustack.json": {
-      "sha256": "264a854c8a17a507d5cdf28977d0894e641ba1900e756c838afd0b612bda5c1d",
+      "sha256": "2cfe866faa615a04fdc93f78640ebf52e0e666683dd4e96a28e8a6b5bbc58122",
       "bytes": 6241
     },
     "events/kev-2026-11-10-microsoft-office.json": {
-      "sha256": "9174f8fc297d78a219c55d194321e1de2ae7da46258e4d3b71e2c782602b4ac5",
+      "sha256": "7c509b5ab763dd34d2bc036996bc59336326b0592e8c6741392e72690a3d6cfd",
       "bytes": 10983
     },
     "events/early-cve-2026-129448.json": {
-      "sha256": "883934f72ef6b0bcfb2324784a826f8be95ec89d4dbb6f362317be57e89e65e8",
+      "sha256": "b5e1408be9e3c9380fbd872bddf178baec2b5223c8ef7cd90c5e3c162370dd72",
       "bytes": 7598
     },
     "events/kev-2026-10-20-plex-media-server.json": {
-      "sha256": "0d78b5170f1130794824edba36841a76786e40fff6390582531b8d6f4e8a0e42",
+      "sha256": "9c7960ab6c3cebe8f5545ac2bfd5d09a2aa8d05b568066b0bfb6da8c3129ec05",
       "bytes": 11102
     },
     "events/kev-2026-11-10-openwave-messaging-l-webtop-media-transcoder.json": {
-      "sha256": "44b157ba65d4710142ec5395a8387267ad3cbc669f4f4d233d0c2962adcc3dfb",
+      "sha256": "597e95e33dd7af6aad8ac37fe165645219064dac4484af1bb90194dd8176fe8d",
       "bytes": 5783
     },
     "events/kev-2026-11-10-barracuda-networks-multiple-products.json": {
-      "sha256": "d8d05da224d2ef72d86b92b3f642fef48322bd0e9ee4bf5ce4ef4a6f81082def",
+      "sha256": "ef0c4573629c47ec483b4a5b4c386f42885d4e2d66c3305e464f8186b5fb7547",
       "bytes": 9906
     },
     "events/early-cve-2026-131914.json": {
-      "sha256": "5aefac4ae43142c62aa899c084ed711356a78bf815bb107a28060543a457e179",
+      "sha256": "8ed26303e2e7d8082d40a6862e8ecd13256be8240c4f48721cf31aa0bb09206c",
       "bytes": 6841
     },
     "events/kev-2026-10-27-google-brotli.json": {
-      "sha256": "94c3492956c912111463761198e10d7efd69a618cd6c57052944485f1065b035",
+      "sha256": "d02d64738fb7210f42d8914e7759152e86ff2f80b23db733b798a2cc419b1e95",
       "bytes": 15521
     },
     "events/kev-2026-11-09-openbsd-openssh.json": {
-      "sha256": "8420a211ef44256439626d0c1afd5b75cdcb0eb9fcc13fde4d956639b1c415da",
+      "sha256": "269be41ea0ba21926f5df26ea7fb5317a8b76a2b91852e399f7044b262469f7e",
       "bytes": 7486
     },
     "events/kev-2026-11-09-signalwire-freeswitch.json": {
-      "sha256": "9a5398ef36d9c027bd1386fd74a5d9e6b045759e09b4260f3b4645679d320d73",
+      "sha256": "e601cca6a2b2aea222c069321f2263ae14b735dc513f369bcc2ce90aaf9bbd1e",
       "bytes": 5623
     },
     "events/kev-2026-11-03-wordpress-wordpress-core.json": {
-      "sha256": "1ce4cb35eee8ff17b4a6f5e651b4ce350ccd019a519c8c80299e8670cfa38cac",
+      "sha256": "136996f0436a4ab009c1a5dddea28dbe818a48e179f454a8f67659aa9503b852",
       "bytes": 6937
     },
     "events/kev-2026-10-14-ahsay-ahsaycbs.json": {
-      "sha256": "2f3498f527bf963730257d28cee3c9200b9e0f06565da1480e834912b6d7154e",
+      "sha256": "c4fb1ff4f0e7211b6ee9f6305091519cc5b15454e32e11a2897744a51d70f86b",
       "bytes": 7545
     },
     "events/kev-2026-11-18-apache-axis.json": {
-      "sha256": "f41d886de4139c0ad85e449add494b67e2158edea229c0ca95541b493ddab04e",
+      "sha256": "a24fa87864d323f14b2a74a71aa51a6f34db89e02a8e585dbf0b6ff8dbb6a802",
       "bytes": 6168
     },
-    "events/kev-2026-10-28-linux-kernel.json": {
-      "sha256": "95d78e4d2234accc123e7618c49515d110f82cdfa0023deca69340071349d4bd",
-      "bytes": 5879
-    },
     "events/kev-2026-11-30-typo3-typo3-cms.json": {
-      "sha256": "b31ea824b787418afcc9b48993ca7b3d92147c3cd15891c7426e1b2edd49f941",
+      "sha256": "19a5576954312468742ebbf469965d50d85e7c3e4f6ef261db83332c6072bec3",
       "bytes": 4859
     },
     "events/kev-2026-11-25-mitel-micollab.json": {
-      "sha256": "325d91d0f5151962a79fb7deadf22cb415bf92f59136561c376ce89c7d71c377",
+      "sha256": "268aada9404255867beea5c19a1745d7d342a0b6de7ee0c1b86195af5f347a80",
       "bytes": 9315
     },
     "events/kev-2026-10-08-apache-struts.json": {
@@ -329,19 +329,19 @@
       "bytes": 5531
     },
     "events/kev-2026-11-24-optimizely-web-experimentation.json": {
-      "sha256": "eb575e9dc28c94d719a95a672e6a41214380b0ec63825d067f96a74e24d1a157",
+      "sha256": "74b096d8acaef42739050fa958bf615e38d33d31378a69b69a474044ca0f6423",
       "bytes": 4148
     },
     "events/kev-2026-11-17-perforce-puppet-enterprise.json": {
-      "sha256": "83c94d306d3985b36d40b279dd3697f1343fb1812fed1a4eba177fcb002e933f",
+      "sha256": "cc60cd486ada8ac281d387b6f7eb1de50f2946ade5f713b00d31c433dc0c2a3c",
       "bytes": 7260
     },
     "events/kev-2026-10-28-broadcom-vmware-esx.json": {
-      "sha256": "ea6c13beb8ac87adadfec597f536d666123476ecb57dfc501174f3fdb980e8ae",
+      "sha256": "6a4cc3e9b738ee3e5f2e9681f4f71c74a00a840b1b8714d8d06e513c0164a27b",
       "bytes": 7451
     },
     "events/kev-2026-10-23-collabora-collabora-online-built-in-code.json": {
-      "sha256": "4e18de9bbe1319d9afb7adbba8a2cd67ed09c430622ba9d48de278b0493b45ba",
+      "sha256": "8483c06e4a83d370759d1cd0b86881786b6e0b48d30dad944e2c03dce239f9cd",
       "bytes": 6282
     },
     "events/kev-2026-09-25-wordpress-core.json": {
@@ -385,15 +385,15 @@
       "bytes": 4850
     },
     "events/early-cve-2026-125350.json": {
-      "sha256": "624e60d370ecd6fa672eb4e56a6fa05d78bf7a225d601ddb4939bafa0670964b",
+      "sha256": "c278849b7046a1e7bb4da971eb83f919e3fe11e7d339adf8f295c38efdce32a0",
       "bytes": 6912
     },
     "events/early-cve-2026-123218.json": {
-      "sha256": "d2db9c86beeeb7a164d6b957d6fd469eff2c90f610ca3306b75530baf1c4430c",
+      "sha256": "1fc03b6e7315c52739575cd9de62a4122945433a5e748766d5c88ed7b996b042",
       "bytes": 4915
     },
     "events/early-cve-2026-76466.json": {
-      "sha256": "cf6a423b45da23901ca3b61b8c4e5fa57c43551771c28daa37b661a517d429b3",
+      "sha256": "12ec79b502b1bde665d84955cccb5b489844cc85c2a17f70c90c2a65bfdf077a",
       "bytes": 7013
     },
     "events/kev-2026-10-08-isc-bind.json": {
@@ -413,7 +413,7 @@
       "bytes": 4538
     },
     "events/kev-2026-10-20-siemens-software-center.json": {
-      "sha256": "5b235b17ec82453bb67e9c5c510f644b39e910a3418ed58d50f0eb7fddee2288",
+      "sha256": "2f5b7aea5f7f1ad78842c1339b4190de570074f7c951f724c6ebcb7f79d43dc9",
       "bytes": 5797
     },
     "events/kev-2026-09-10-mikrotik-routeros.json": {
@@ -505,7 +505,7 @@
       "bytes": 5347
     },
     "events/early-cve-2026-125812.json": {
-      "sha256": "3565c2013bbc0d81a76b6d242782402f13416df2fc3b82ae2bb4bcb851cc0c67",
+      "sha256": "0b1527eeac8db30b55a105aa6622074319ea00fd90200ddece323bcb415a0dae",
       "bytes": 3907
     },
     "events/kev-2026-11-04-apple-multiple-products.json": {
@@ -521,7 +521,7 @@
       "bytes": 6351
     },
     "events/early-cve-2026-99362.json": {
-      "sha256": "34673a4e2d5a1c728175a880f29c650d26ab815ccbba8d78f9dc82048b8be025",
+      "sha256": "2d0d39c477eac40f9967784258ffa23c24e3a56f8202a08179e9b5367df4fe5a",
       "bytes": 5177
     },
     "events/early-cve-2026-2699.json": {
@@ -529,11 +529,11 @@
       "bytes": 3946
     },
     "events/early-cve-2026-79707.json": {
-      "sha256": "d8a4258277555f56cb29ae337129108b378a7637e91356c7fc71320a3144fffb",
+      "sha256": "07c43664edd7688777b6ec92b29cbc71561e1bea158990a332aad44895eea685",
       "bytes": 2922
     },
     "events/early-cve-2024-10914.json": {
-      "sha256": "b8ad6e0e04a589cba4e878b1903b8451d5f954a9036e9f55268a5f1b27a40fd0",
+      "sha256": "2af23e5e1209572bed0dced6689b0affee738576227c2486816d7b15a786043f",
       "bytes": 5133
     },
     "events/early-cve-2026-118207.json": {
@@ -561,55 +561,55 @@
       "bytes": 5021
     },
     "events/early-cve-2026-129514.json": {
-      "sha256": "f349cf60b48bdbb181c684ab60b0b62920576a1139022eda3ae65f281b7a7bf7",
+      "sha256": "4b91503834f25715fec535fbfcb243fbae726d1033aeff805bdee3dad5a97887",
       "bytes": 3456
     },
     "events/early-cve-2016-15043.json": {
-      "sha256": "7c94e63ddc799d4dd1e9ed8e18acc758dff27e878e84aa9a0e76b7dfe50e8097",
+      "sha256": "02e70e3552dbf58b936c37a15512781ec2cb8cecc35ebf1f40fbaa7bce06db69",
       "bytes": 3951
     },
     "events/early-cve-2022-31814.json": {
-      "sha256": "364edec59535f8fb088341cff646bf3e0dbde6324a13e0e5625a40ce95e3a791",
+      "sha256": "1a0d297bbfbf6bf69e530d11f02b75a6726d18a446bae062c6c628fda9408000",
       "bytes": 4458
     },
     "events/early-cve-2014-3206.json": {
-      "sha256": "8157560bf69f56519ae109f4da985b409a6fe118bf91a46a1c8f636e9fdaae4f",
+      "sha256": "dd2c42c69e64e9fb04c1c6ca7dfb214ae81b6b8d21183a67a4461665fa54fb91",
       "bytes": 3521
     },
     "events/early-cve-2018-16159.json": {
-      "sha256": "7465959393576444602bdfcd2e1105db15cfa98bea440c66c865dd77952758c4",
+      "sha256": "2d216d1a68235e6d3709d11e5914c18a973e53a7315ecc316a1370303c307d81",
       "bytes": 3065
     },
     "events/early-cve-2019-12985.json": {
-      "sha256": "d4a59e48adc6fd7a2a770ff060e637197d83622141029ff157260569703e39be",
+      "sha256": "85a2d948e5a0a05c5bc68f4311f1c29fc5af0632123513a8c36439a1c1879376",
       "bytes": 2370
     },
     "events/early-cve-2019-12986.json": {
-      "sha256": "4ff5dd8cc2e3e165668148a01842f80321f587e41ca792add2144eab091a887c",
+      "sha256": "9d00cf238450d5eac6326ca24454b55c2b5ce39e585ba1c223a4e5c2ad3796b6",
       "bytes": 2370
     },
     "events/early-cve-2019-12987.json": {
-      "sha256": "8dca1a65a8953b319cba31655b9ea2bf2bb651ec07bb88f8a4f0403184e34c86",
+      "sha256": "ec409c5c277664952f2f1a52ac7098bee58bad268dde5ff7f5da3ffa30d1a8c6",
       "bytes": 2370
     },
     "events/early-cve-2019-18952.json": {
-      "sha256": "e8daba3b06b63c925427981d449daa9092a69495aa410ab14f9d8a02e8d584a8",
+      "sha256": "c9ba849d496fcc6b13f79c953cfecc26411815bc6b5579245d4b936c6635a43d",
       "bytes": 3067
     },
     "events/early-cve-2021-29441.json": {
-      "sha256": "a7f4e703cde9be967acb17160522b8dbdde136982bcb7399983450b97b0c4376",
+      "sha256": "95f844c411c26b62a5d66d66e424acd219f08d90d26d672cb23ce9aebbdce08f",
       "bytes": 3364
     },
     "events/early-cve-2021-29442.json": {
-      "sha256": "1ed6712ae58c5f37390fe88acb0035b840ccd1231ae5890029097071fe48e7a1",
+      "sha256": "e7c69158faee60b4744c7a1511d4e8efb0593527835bb77815e5a320797ef48f",
       "bytes": 3225
     },
     "events/early-cve-2016-20016.json": {
-      "sha256": "cf815913798f3b5517cc75e89a5ca6729512e74d25eda41ed1512c4e51a49559",
+      "sha256": "1dfea9c27b009624e91ab3cd1dddf5b4a673d0de6df1753ae09e03522817dfea",
       "bytes": 3770
     },
     "events/early-cve-2020-35665.json": {
-      "sha256": "dd536d8beb3835077e10eed769c27e727059fcb55a9974aa3c3c999844a92877",
+      "sha256": "d0b81d83a03df6161b333379d2ff386864498ddacc4110034d791c8343290b81",
       "bytes": 3142
     },
     "events/early-cve-2024-7339.json": {
@@ -661,7 +661,7 @@
       "bytes": 3429
     },
     "events/early-cve-2026-82384.json": {
-      "sha256": "d5aa0e9f855e0e8e0b0b7d477297aa08cfb1f7d138c09125f9589566e9ca8505",
+      "sha256": "7e548519ceab139e3def011105b5a7ab44d9da6dd3077c75c438ab0417a42899",
       "bytes": 3037
     },
     "events/early-cve-2026-115560.json": {
@@ -741,7 +741,7 @@
       "bytes": 734
     },
     "README.md": {
-      "sha256": "c68cba0e857ec35336600370fa6b1549bb86d824374ff324df81dc22e81203c0",
+      "sha256": "2b9baf277eb32a8925f47bb4db7dcfdeeaa2f3bbd32d2c5c921de61b2a8de0db",
       "bytes": 823
     }
   }

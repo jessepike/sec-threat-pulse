@@ -3,12 +3,12 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-09-meta-platforms-whatsapp",
   "title": "Meta Platforms WhatsApp: security flaw used in attacks",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 22 days old, so many systems are likely still unpatched.",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 23 days old, so many systems are likely still unpatched.",
   "tier": "now",
   "rankScore": 6,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 5 days old.",
+    "The confirmation is 6 days old.",
     "5 products are affected."
   ],
   "rulesVersion": "v3",
@@ -99,7 +99,7 @@
   "kevDateAdded": "2026-12-09",
   "kevDueDate": "2026-12-23",
   "firstSeenAt": "2026-12-09T00:00:00.000Z",
-  "updatedAt": "2026-12-13T00:02:53.704Z",
+  "updatedAt": "2026-12-14T00:01:05.864Z",
   "newestEvidenceAt": "2026-12-13T00:37:04.764Z",
   "lastSignalAt": "2026-12-09T00:00:00.000Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 23, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
