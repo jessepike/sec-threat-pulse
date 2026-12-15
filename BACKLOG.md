@@ -22,7 +22,7 @@ Mirror of the owner's planning doc. Gates decide when a phase is done.
 - [ ] Admin: split an event
 - [x] Feed health checks and alerts (GitHub issues labeled `alert`; DELAYED marker on the site)
 - [x] Cost alerts: database storage alert at 80% of the Neon free plan (Vercel usage not yet watched)
-- [ ] Survive a database outage (site was down from Nov 28): watch Neon compute hours before they run out. Done Dec 2: a production build goes on when only the database is unreachable. Done Dec 3: pages, API and MCP serve the nightly `data` branch snapshot read-only when Neon does not answer
+- [ ] Survive a database outage (site was down from Nov 28): watch Neon compute hours before they run out. Done Dec 2: a production build goes on when only the database is unreachable. Done Dec 3: pages, API and MCP serve the nightly `data` branch snapshot read-only when Neon does not answer. Dec 15: compute ran out again (402 quota, mid-month); quiet scheduled runs no longer expire the page cache and data caches keep 6 hours, so visits stop waking the database between runs. Still open: track record API and changes feed in the fallback; an outside trigger for the freshness probe (GitHub ran the 30 minute schedule about twice a day)
 - [x] Claim-labeling and takedown policy (`docs/policy-claims-and-takedown.md`, approved Oct 25, 2026; public on /methodology)
 
 ## Phase 2: Verdict rules · Gate: accuracy measured and near target
@@ -57,7 +57,7 @@ Mirror of the owner's planning doc. Gates decide when a phase is done.
 - [x] Nightly snapshot of the public API to a `data` branch, CC BY 4.0 for STP's own fields (first commit Nov 8, 12:00 UTC)
 - [x] Daily Claude Code routine: feedback issues, alerts, Dependabot, status.md; merges its own PRs on green (`docs/routine.md`, scheduled 4:23 AM Pacific)
 - [ ] Hygiene: merge safe Dependabot bumps and hold ESLint 10 (done Nov 8; TypeScript majors ignored in Dependabot since Nov 17); delete the 9 merged `feat/*` branches (owner); gitleaks-action 3 waits for the owner
-- [ ] Probe drill: a staged outage caught within 24 hours (the routine gets 403 on workflow dispatch; owner runs Freshness probe with `simulate: down` from the Actions tab)
+- [ ] Probe drill: a staged outage caught within 24 hours (workflow dispatch worked from the routine on Dec 15; owner can also run Freshness probe with `simulate: down` from the Actions tab)
 - [x] Small fixes from the site review: share-image font error, empty "why it matters" texts, duplicate CIRCL evidence rows, verdict reason template, first-seen date shift, Low count card, feed guids, sample data
 
 ## Wave 1: Evidence and product spine (started Nov 8, 2026) · Gate: the top 5 is computable and published with its rule; a 30-question agent test set passes nightly

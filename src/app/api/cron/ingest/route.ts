@@ -4,6 +4,7 @@ import { ensureMigrated } from "@/lib/db/migrate";
 import { isPruneTick, pruneSourceRuns, runDueSources, seedSources, type SourceRunSummary } from "@/lib/ingest/runner";
 import { runEventsSync } from "@/lib/ingest/events-run";
 import type { Db } from "@/lib/ingest/db";
+import { publicDataChanged } from "@/lib/ingest/cache-policy";
 import { checkCronAuth } from "../auth";
 
 export const runtime = "nodejs";
@@ -53,8 +54,9 @@ async function handle(req: Request): Promise<Response> {
   const prunedRuns = isPruneTick(new Date()) ? await pruneSourceRuns(db) : undefined;
 
   const events = withEvents ? await runEventsSync(db) : null;
-  // Public pages read through unstable_cache tagged "stp"; expire it so new data shows at once.
-  if (events?.ok || sources.some((s) => s.observationsNew > 0)) revalidateTag("stp", { expire: 0 });
+  // Public pages read through unstable_cache tagged "stp". Expire it only when the public record
+  // changed, so a quiet run does not send every later visit back to a sleeping database.
+  if (publicDataChanged(sources, events)) revalidateTag("stp", { expire: 0 });
 
   const ran = sources.filter((s) => s.status === "ok" || s.status === "error");
   const ok = !ingestError && (events ? events.ok : true);

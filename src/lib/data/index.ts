@@ -29,9 +29,13 @@ export * from "./types";
 export { EVENTS_PAGE_SIZE, parsePage, parseVerdictFilter } from "./listing";
 export { RUNG_SHORT } from "./sample";
 
-// Every scheduled run expires the "stp" tag, so this timer only matters when runs stop. It matches
-// the 30 minute run cadence: a shorter timer would wake the database between runs for nothing.
-const REVALIDATE = 1800;
+// The status strip refreshes on the 30 minute run cadence, so it shows a stopped cron within the hour.
+const STATUS_REVALIDATE = 1800;
+// Everything else changes only when a scheduled run changes the public record, and that run expires
+// the "stp" tag (see src/lib/ingest/cache-policy.ts). This timer is a backstop for rolling date
+// windows. A short one woke the database between runs on every visit and used up the Neon free
+// plan's compute hours by Dec 15, 2026.
+const REVALIDATE = 6 * 3600;
 
 export function getMode(): DataMode {
   return process.env.DATABASE_URL ? "live" : "sample";
@@ -80,7 +84,7 @@ export async function getStatus(): Promise<StatusView> {
   if (getMode() === "sample") return SAMPLE_STATUS;
   return liveStatus();
 }
-const cachedStatus = unstable_cache(() => dbStatus(), ["stp-status"], { revalidate: REVALIDATE, tags: ["stp"] });
+const cachedStatus = unstable_cache(() => dbStatus(), ["stp-status"], { revalidate: STATUS_REVALIDATE, tags: ["stp"] });
 const liveStatus = () => withFallback("status", cachedStatus, async () => snapshotStatus(await loadSnapshot()));
 
 /** The status strip while pages show the snapshot: the snapshot's own last complete run, no next run. */
