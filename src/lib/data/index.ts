@@ -182,7 +182,12 @@ async function snapshotHomeData(): Promise<HomeData> {
 }
 
 export async function getHomeData(): Promise<HomeData> {
-  return getMode() === "sample" ? sampleHome() : withFallback("home", cachedLiveHome, snapshotHomeData);
+  if (getMode() === "sample") return sampleHome();
+  const home = await withFallback("home", cachedLiveHome, snapshotHomeData);
+  if (home.status.snapshotAt) return home;
+  // The home content keeps for hours between real changes; the status strip must not, or a quiet
+  // run would show DELAYED. Read it from its own 30 minute cache.
+  return { ...home, status: await liveStatus(), weekOf: weekOfLabel(new Date()) };
 }
 
 /** Report figures and context: the /trends page. Nothing here comes from the database. */
