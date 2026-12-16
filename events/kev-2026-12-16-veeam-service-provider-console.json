@@ -1,0 +1,192 @@
+{
+  "id": "kev-2026-12-16-veeam-service-provider-console",
+  "url": "https://securitythreatpulse.com/events/kev-2026-12-16-veeam-service-provider-console",
+  "title": "Veeam Service Provider Console: 2 flaws used in attacks; attackers can read or change files",
+  "verdict": "act_now",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 134 days old, so many systems are likely still unpatched. The severity score is critical (9.5).",
+  "tier": "now",
+  "rankScore": 5,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "The confirmation is from today."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "confirmed",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2026-58072",
+    "CVE-2026-58073"
+  ],
+  "vendor": "Veeam",
+  "product": "Service Provider Console",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "veeam/serviceproviderconsole",
+      "vendor": "Veeam",
+      "product": "Service Provider Console",
+      "evidence": [
+        "kev",
+        "cpe"
+      ],
+      "vendorKey": "veeam",
+      "productKey": "serviceproviderconsole"
+    },
+    {
+      "kind": "direct",
+      "slug": "veeam/veeamserviceproviderconsole",
+      "vendor": "Veeam",
+      "product": "Veeam Service Provider Console",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "veeam",
+      "productKey": "veeamserviceproviderconsole"
+    }
+  ],
+  "category": {
+    "id": "server-backup",
+    "label": "Servers and backups",
+    "why": "It runs or protects many systems at once, including your backups.",
+    "doThis": "Patch it and keep its admin access off the internet."
+  },
+  "summary": "Veeam Service Provider Console contains a path traversal vulnerability that could allow an attacker to write arbitrary files to the management server, potentially resulting in remote code execution.",
+  "cvss": 9.5,
+  "epss": 0.00474,
+  "exploitMaturity": "poc",
+  "kevListed": true,
+  "kevDateAdded": "2026-12-16",
+  "kevDueDate": "2026-12-19",
+  "firstSeenAt": "2026-12-16T00:00:00.000Z",
+  "updatedAt": "2026-12-16T20:30:31.630Z",
+  "newestEvidenceAt": "2026-12-16T18:36:56.761Z",
+  "lastSignalAt": "2026-12-16T18:36:56.761Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 19, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "disclosed": {
+      "date": "2026-08-04",
+      "label": "CVE-2026-58073 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-58073"
+    },
+    "firstReport": {
+      "date": "2026-12-16",
+      "label": "CVE List V5 and CISA Vulnrichment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-58073"
+    },
+    "kevListed": {
+      "date": "2026-12-16",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-58072"
+    },
+    "kevDue": {
+      "date": "2026-12-19",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-58072"
+    },
+    "daysToFirstReport": 134,
+    "daysToKev": 134
+  },
+  "ladderSources": {
+    "talk": 2,
+    "exposure": 0,
+    "attempts": 2,
+    "exploited": 2,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2026-58073 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-58073",
+      "publishedAt": "2026-12-16T18:36:56.761Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2026-58072 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-58072",
+      "publishedAt": "2026-12-16T18:36:53.021Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "Veeam Service Provider Console Path Traversal Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-58072",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-58073",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+      "publishedAt": "2026-12-05T11:04:59.000Z",
+      "source": {
+        "id": "news-thehackernews",
+        "name": "The Hacker News",
+        "attribution": "Headlines and links from The Hacker News"
+      }
+    },
+    {
+      "rung": "advisory",
+      "strength": "reported",
+      "title": "Veeam security advisory (AV26-777) – Update 1",
+      "url": "https://cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777",
+      "publishedAt": "2026-12-02T18:28:52.000Z",
+      "source": {
+        "id": "advisory-cccs",
+        "name": "Canadian Centre for Cyber Security",
+        "attribution": "Advisory headlines and links from Canadian Centre for Cyber Security"
+      }
+    },
+    {
+      "rung": "exploit_available",
+      "strength": "claimed",
+      "title": "1 public GitHub repository claims a proof of concept for CVE-2026-58073",
+      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-58073.json",
+      "publishedAt": "2026-08-25T17:35:52.000Z",
+      "source": {
+        "id": "poc-github",
+        "name": "PoC-in-GitHub",
+        "attribution": "PoC-in-GitHub (CC0, nomi-sec)"
+      }
+    }
+  ],
+  "evidenceWithheld": 0
+}

@@ -1,0 +1,255 @@
+{
+  "id": "kev-2026-12-16-f5-big-ip",
+  "url": "https://securitythreatpulse.com/events/kev-2026-12-16-f5-big-ip",
+  "title": "F5 BIG-IP: attackers can run commands on it",
+  "verdict": "act_now",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 217 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access.",
+  "tier": "today",
+  "rankScore": 8,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "The product faces the internet or gives remote access.",
+    "The confirmation is from today.",
+    "12 products are affected."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "confirmed",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2026-41225"
+  ],
+  "vendor": "F5",
+  "product": "BIG-IP",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "f5/bigip",
+      "vendor": "F5",
+      "product": "BIG-IP",
+      "evidence": [
+        "kev",
+        "cpe"
+      ],
+      "vendorKey": "f5",
+      "productKey": "bigip"
+    },
+    {
+      "kind": "direct",
+      "slug": "f5/bigipaccesspolicymanager",
+      "vendor": "F5",
+      "product": "Big-ip Access Policy Manager",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "f5",
+      "productKey": "bigipaccesspolicymanager"
+    },
+    {
+      "kind": "direct",
+      "slug": "f5/bigipadvancedfirewallmanager",
+      "vendor": "F5",
+      "product": "Big-ip Advanced Firewall Manager",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "f5",
+      "productKey": "bigipadvancedfirewallmanager"
+    },
+    {
+      "kind": "direct",
+      "slug": "f5/bigipadvancedwebapplicationfirewall",
+      "vendor": "F5",
+      "product": "Big-ip Advanced Web Application Firewall",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "f5",
+      "productKey": "bigipadvancedwebapplicationfirewall"
+    },
+    {
+      "kind": "direct",
+      "slug": "f5/bigipanalytics",
+      "vendor": "F5",
+      "product": "Big-ip Analytics",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "f5",
+      "productKey": "bigipanalytics"
+    },
+    {
+      "kind": "direct",
+      "slug": "f5/bigipapplicationaccelerationmanager",
+      "vendor": "F5",
+      "product": "Big-ip Application Acceleration Manager",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "f5",
+      "productKey": "bigipapplicationaccelerationmanager"
+    },
+    {
+      "kind": "direct",
+      "slug": "f5/bigipapplicationsecuritymanager",
+      "vendor": "F5",
+      "product": "Big-ip Application Security Manager",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "f5",
+      "productKey": "bigipapplicationsecuritymanager"
+    },
+    {
+      "kind": "direct",
+      "slug": "f5/bigipapplicationvisibilityandreporting",
+      "vendor": "F5",
+      "product": "Big-ip Application Visibility And Reporting",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "f5",
+      "productKey": "bigipapplicationvisibilityandreporting"
+    },
+    {
+      "kind": "direct",
+      "slug": "f5/bigipautomationtoolchain",
+      "vendor": "F5",
+      "product": "Big-ip Automation Toolchain",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "f5",
+      "productKey": "bigipautomationtoolchain"
+    },
+    {
+      "kind": "direct",
+      "slug": "f5/bigipcarriergradenat",
+      "vendor": "F5",
+      "product": "Big-ip Carrier-grade Nat",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "f5",
+      "productKey": "bigipcarriergradenat"
+    },
+    {
+      "kind": "direct",
+      "slug": "f5/bigipcontaineringressservices",
+      "vendor": "F5",
+      "product": "Big-ip Container Ingress Services",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "f5",
+      "productKey": "bigipcontaineringressservices"
+    },
+    {
+      "kind": "direct",
+      "slug": "f5/bigipddoshybriddefender",
+      "vendor": "F5",
+      "product": "Big-ip Ddos Hybrid Defender",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "f5",
+      "productKey": "bigipddoshybriddefender"
+    }
+  ],
+  "category": {
+    "id": "edge",
+    "label": "VPN, firewall or gateway",
+    "why": "It sits at the edge of your network and faces the internet, so attackers can reach it directly.",
+    "doThis": "If you have it, patch it today. If you cannot, block access to it from the internet until you can."
+  },
+  "summary": "F5 BIG-IP contains an incorrect use of privileged APIs vulnerability in iControl REST that could allow a highly privileged, authenticated attacker with at least the Manager role to create configuration objects that run arbitrary commands.",
+  "cvss": 8.6,
+  "epss": 0.00367,
+  "exploitMaturity": "none",
+  "kevListed": true,
+  "kevDateAdded": "2026-12-16",
+  "kevDueDate": "2026-12-19",
+  "firstSeenAt": "2026-12-16T00:00:00.000Z",
+  "updatedAt": "2026-12-16T19:30:33.835Z",
+  "newestEvidenceAt": "2026-12-16T19:28:38.952Z",
+  "lastSignalAt": "2026-12-16T18:37:00.402Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 19, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "disclosed": {
+      "date": "2026-05-13",
+      "label": "CVE-2026-41225 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-41225"
+    },
+    "firstReport": {
+      "date": "2026-12-16",
+      "label": "CVE List V5 and CISA Vulnrichment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-41225"
+    },
+    "kevListed": {
+      "date": "2026-12-16",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-41225"
+    },
+    "kevDue": {
+      "date": "2026-12-19",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-41225"
+    },
+    "daysToFirstReport": 217,
+    "daysToKev": 217
+  },
+  "ladderSources": {
+    "talk": 2,
+    "exposure": 0,
+    "attempts": 2,
+    "exploited": 2,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "advisory",
+      "strength": "reported",
+      "title": "F5 security advisory (AV26-461) - Update 1",
+      "url": "https://cyber.gc.ca/en/alerts-advisories/f5-security-advisory-av26-461",
+      "publishedAt": "2026-12-16T19:09:15.000Z",
+      "source": {
+        "id": "advisory-cccs",
+        "name": "Canadian Centre for Cyber Security",
+        "attribution": "Advisory headlines and links from Canadian Centre for Cyber Security"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2026-41225 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-41225",
+      "publishedAt": "2026-12-16T18:37:00.402Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-41225",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    }
+  ],
+  "evidenceWithheld": 1
+}

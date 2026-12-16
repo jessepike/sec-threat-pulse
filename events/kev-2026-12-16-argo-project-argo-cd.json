@@ -1,0 +1,143 @@
+{
+  "id": "kev-2026-12-16-argo-project-argo-cd",
+  "url": "https://securitythreatpulse.com/events/kev-2026-12-16-argo-project-argo-cd",
+  "title": "Argo Project Argo CD: attackers can get in without a password",
+  "verdict": "act_now",
+  "verdictReason": "Attacks are confirmed. Ready-made attack tools are public.",
+  "tier": "today",
+  "rankScore": 6,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "Ready-made attack tools are public.",
+    "The confirmation is from today."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "reported",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2024-37152"
+  ],
+  "vendor": "Argo Project",
+  "product": "Argo CD",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "argoproject/argocd",
+      "vendor": "Argo Project",
+      "product": "Argo CD",
+      "evidence": [
+        "kev"
+      ],
+      "vendorKey": "argoproject",
+      "productKey": "argocd"
+    },
+    {
+      "kind": "direct",
+      "slug": "argoproj/argocd",
+      "vendor": "Argoproj",
+      "product": "Argo-cd",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "argoproj",
+      "productKey": "argocd"
+    }
+  ],
+  "category": {
+    "id": "other",
+    "label": "Other software",
+    "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
+    "doThis": "Find out if you use it. If you do, apply the vendor's fix."
+  },
+  "summary": "Argo CD contains an improper authentication vulnerability that could allow an unauthenticated attacker to access settings through the /api/v1/settings endpoint. The affected response hides other sensitive settings but exposes the passwordPattern setting.",
+  "cvss": 5.3,
+  "epss": 0.02348,
+  "exploitMaturity": "weaponized",
+  "kevListed": true,
+  "kevDateAdded": "2026-12-16",
+  "kevDueDate": "2026-12-19",
+  "firstSeenAt": "2026-12-16T00:00:00.000Z",
+  "updatedAt": "2026-12-16T20:30:31.630Z",
+  "newestEvidenceAt": "2026-12-16T20:55:05.562Z",
+  "lastSignalAt": "2026-12-16T18:37:30.382Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 19, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "disclosed": {
+      "date": "2024-06-06",
+      "label": "CVE-2024-37152 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2024-37152"
+    },
+    "firstReport": {
+      "date": "2026-12-16",
+      "label": "CVE List V5 and CISA Vulnrichment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2024-37152"
+    },
+    "kevListed": {
+      "date": "2026-12-16",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-37152"
+    },
+    "kevDue": {
+      "date": "2026-12-19",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-37152"
+    },
+    "daysToFirstReport": 923,
+    "daysToKev": 923
+  },
+  "ladderSources": {
+    "talk": 1,
+    "exposure": 0,
+    "attempts": 2,
+    "exploited": 2,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "exploit_available",
+      "strength": "confirmed",
+      "title": "Nuclei scan template: Argo CD Unauthenticated Access to sensitive setting",
+      "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-37152.yaml",
+      "publishedAt": null,
+      "source": {
+        "id": "nuclei",
+        "name": "nuclei-templates",
+        "attribution": "nuclei-templates (MIT, ProjectDiscovery)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2024-37152 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2024-37152",
+      "publishedAt": "2026-12-16T18:37:30.382Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "Argo Project Argo CD Improper Authentication Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-37152",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    }
+  ],
+  "evidenceWithheld": 3
+}

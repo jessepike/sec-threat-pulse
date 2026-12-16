@@ -3,13 +3,14 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-11-vite-vite",
   "title": "Vite: attackers can run their own code",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 13 days old, so many systems are likely still unpatched. The severity score is critical (9.1).",
-  "tier": "now",
-  "rankScore": 6,
+  "verdictReason": "Attacks are confirmed. The vulnerability is 15 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.1). The exploit prediction score is 56%.",
+  "tier": "today",
+  "rankScore": 7,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 3 days old.",
-    "3 products are affected."
+    "Ready-made attack tools are public.",
+    "The confirmation is 5 days old.",
+    "4 products are affected."
   ],
   "rulesVersion": "v3",
   "ladder": {
@@ -61,6 +62,17 @@
       ],
       "vendorKey": "vitejs",
       "productKey": "viteplus"
+    },
+    {
+      "kind": "direct",
+      "slug": "voidzero/vite",
+      "vendor": "Voidzero",
+      "product": "Vite+",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "voidzero",
+      "productKey": "vite"
     }
   ],
   "category": {
@@ -71,16 +83,16 @@
   },
   "summary": "Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.",
   "cvss": 9.1,
-  "epss": 0.04264,
-  "exploitMaturity": "poc",
+  "epss": 0.56382,
+  "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-12-11",
   "kevDueDate": "2026-12-14",
   "firstSeenAt": "2026-12-11T00:00:00.000Z",
-  "updatedAt": "2026-12-14T00:01:05.864Z",
-  "newestEvidenceAt": "2026-12-14T03:16:18.278Z",
-  "lastSignalAt": "2026-12-13T14:34:09.000Z",
-  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 14, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "updatedAt": "2026-12-16T18:32:26.797Z",
+  "newestEvidenceAt": "2026-12-16T18:32:16.948Z",
+  "lastSignalAt": "2026-12-15T00:00:00.000Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Dec 14, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
     "disclosed": {
       "date": "2026-11-30",
@@ -110,13 +122,49 @@
     "daysToKev": 11
   },
   "ladderSources": {
-    "talk": 3,
+    "talk": 4,
     "exposure": 0,
     "attempts": 3,
     "exploited": 3,
     "damage": 0
   },
   "evidence": [
+    {
+      "rung": "exploit_available",
+      "strength": "confirmed",
+      "title": "Nuclei scan template: Vite Dev Server - Virtual Module Injection",
+      "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-140097.yaml",
+      "publishedAt": null,
+      "source": {
+        "id": "nuclei",
+        "name": "nuclei-templates",
+        "attribution": "nuclei-templates (MIT, ProjectDiscovery)"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Critical Vite Vulnerability Exploited Before CVE Publication",
+      "url": "https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/",
+      "publishedAt": "2026-12-14T13:30:05.000Z",
+      "source": {
+        "id": "news-securityweek",
+        "name": "SecurityWeek",
+        "attribution": "Headlines and links from SecurityWeek"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex",
+      "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+      "publishedAt": "2026-12-14T07:57:25.000Z",
+      "source": {
+        "id": "news-thehackernews",
+        "name": "The Hacker News",
+        "attribution": "Headlines and links from The Hacker News"
+      }
+    },
     {
       "rung": "talk",
       "strength": "reported",
@@ -178,5 +226,5 @@
       }
     }
   ],
-  "evidenceWithheld": 91
+  "evidenceWithheld": 166
 }

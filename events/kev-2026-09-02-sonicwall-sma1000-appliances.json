@@ -59,8 +59,8 @@
   "clock": {
     "disclosed": {
       "date": "2026-09-01",
-      "label": "CVE-2026-83549 published",
-      "url": "https://www.cve.org/CVERecord?id=CVE-2026-83549"
+      "label": "CVE-2026-83548 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-83548"
     },
     "exploitCode": {
       "date": "2026-09-09",

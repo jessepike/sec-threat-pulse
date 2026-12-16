@@ -1,0 +1,178 @@
+{
+  "id": "kev-2026-12-16-sap-netweaver-as-abap-and-abap-pla",
+  "url": "https://securitythreatpulse.com/events/kev-2026-12-16-sap-netweaver-as-abap-and-abap-pla",
+  "title": "SAP NetWeaver AS ABAP and ABAP Platform: attackers can get in without a password",
+  "verdict": "act_now",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 36 days old, so many systems are likely still unpatched. The severity score is critical (10.0).",
+  "tier": "now",
+  "rankScore": 5,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "The confirmation is from today."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "confirmed",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2026-120017"
+  ],
+  "vendor": "SAP",
+  "product": "NetWeaver AS ABAP and ABAP Platform",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "sap/netweaverasabapandabapplatform",
+      "vendor": "SAP",
+      "product": "NetWeaver AS ABAP and ABAP Platform",
+      "evidence": [
+        "kev"
+      ],
+      "vendorKey": "sap",
+      "productKey": "netweaverasabapandabapplatform"
+    },
+    {
+      "kind": "direct",
+      "slug": "sapse/sapnetweaverasabapandabapplatformsaml2serviceprovider",
+      "vendor": "Sap Se",
+      "product": "Sap Netweaver As Abap And Abap Platform (saml2 Service Provider)",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "sapse",
+      "productKey": "sapnetweaverasabapandabapplatformsaml2serviceprovider"
+    }
+  ],
+  "category": {
+    "id": "business-app",
+    "label": "Business software",
+    "why": "It runs day-to-day business work such as finance, printing, phones or manufacturing.",
+    "doThis": "Ask the vendor or the team that owns it whether the fix is in."
+  },
+  "summary": "SAP NetWeaver AS ABAP and ABAP Platform contain an improper verification of cryptographic signature vulnerability that, under certain configurations, could allow an unauthenticated attacker to bypass authentication and impersonate users, including privileged accounts. Successful exploitation could result in full system compromise, potentially affecting connected systems.",
+  "cvss": 10,
+  "epss": 0.0044,
+  "exploitMaturity": "none",
+  "kevListed": true,
+  "kevDateAdded": "2026-12-16",
+  "kevDueDate": "2026-12-19",
+  "firstSeenAt": "2026-12-16T00:00:00.000Z",
+  "updatedAt": "2026-12-16T18:32:26.797Z",
+  "newestEvidenceAt": "2026-12-16T21:23:24.789Z",
+  "lastSignalAt": "2026-12-16T18:36:42.064Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 19, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "disclosed": {
+      "date": "2026-11-10",
+      "label": "CVE-2026-120017 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-120017"
+    },
+    "firstReport": {
+      "date": "2026-12-16",
+      "label": "CVE List V5 and CISA Vulnrichment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-120017"
+    },
+    "kevListed": {
+      "date": "2026-12-16",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-120017"
+    },
+    "kevDue": {
+      "date": "2026-12-19",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-120017"
+    },
+    "daysToFirstReport": 36,
+    "daysToKev": 36
+  },
+  "ladderSources": {
+    "talk": 5,
+    "exposure": 0,
+    "attempts": 2,
+    "exploited": 2,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "advisory",
+      "strength": "reported",
+      "title": "SAP security advisory – November 2026 monthly rollup (AV26-1137) – Update 1",
+      "url": "https://cyber.gc.ca/en/alerts-advisories/sap-security-advisory-november-2026-monthly-rollup-av26-1137",
+      "publishedAt": "2026-12-16T19:30:09.000Z",
+      "source": {
+        "id": "advisory-cccs",
+        "name": "Canadian Centre for Cyber Security",
+        "attribution": "Advisory headlines and links from Canadian Centre for Cyber Security"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2026-120017 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-120017",
+      "publishedAt": "2026-12-16T18:36:42.064Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Exploited SAP NetWeaver SAML vulnerability hands attackers super user access (CVE-2026-120017)",
+      "url": "https://www.helpnetsecurity.com/2026/12/16/exploiting-cve-2026-120017-sap-netweaver-saml-vulnerability/",
+      "publishedAt": "2026-12-16T15:05:35.000Z",
+      "source": {
+        "id": "news-helpnetsecurity",
+        "name": "Help Net Security",
+        "attribution": "Headlines and links from Help Net Security"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Max-Severity SAP NetWeaver Vulnerability Exploited in Attacks",
+      "url": "https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/",
+      "publishedAt": "2026-12-16T11:18:31.000Z",
+      "source": {
+        "id": "news-securityweek",
+        "name": "SecurityWeek",
+        "attribution": "Headlines and links from SecurityWeek"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html",
+      "publishedAt": "2026-12-16T10:24:02.000Z",
+      "source": {
+        "id": "news-thehackernews",
+        "name": "The Hacker News",
+        "attribution": "Headlines and links from The Hacker News"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-120017",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    }
+  ],
+  "evidenceWithheld": 6
+}

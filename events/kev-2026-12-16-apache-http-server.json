@@ -1,0 +1,142 @@
+{
+  "id": "kev-2026-12-16-apache-http-server",
+  "url": "https://securitythreatpulse.com/events/kev-2026-12-16-apache-http-server",
+  "title": "Apache HTTP Server: attackers can read data they should not see",
+  "verdict": "watch",
+  "verdictReason": "Attacks are confirmed, but the vulnerability is more than a year old and we see no ransomware use, public attack tools, internet-facing product, critical severity or high prediction score. Check whether it applies to you.",
+  "tier": null,
+  "rankScore": 5,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "The confirmation is from today."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "reported",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2024-38474"
+  ],
+  "vendor": "Apache",
+  "product": "HTTP Server",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "apache/httpserver",
+      "vendor": "Apache",
+      "product": "HTTP Server",
+      "evidence": [
+        "kev"
+      ],
+      "vendorKey": "apache",
+      "productKey": "httpserver"
+    },
+    {
+      "kind": "direct",
+      "slug": "apachesoftwarefoundation/apachehttpserver",
+      "vendor": "Apache Software Foundation",
+      "product": "Apache HTTP Server",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "apachesoftwarefoundation",
+      "productKey": "apachehttpserver"
+    }
+  ],
+  "category": {
+    "id": "website",
+    "label": "Website or online store",
+    "why": "It runs public websites, online stores or the software behind them.",
+    "doThis": "Ask whoever runs your website or store to update it."
+  },
+  "summary": "Apache HTTP Server contains an improper encoding or escaping of output vulnerability in mod_rewrite that could allow an attacker to execute scripts in directories permitted by the server configuration but not directly reachable by a URL, or disclose the source of scripts intended to execute as CGI. Exploitability depends on the server’s rewrite rules and configuration.",
+  "cvss": 8.1,
+  "epss": 0.02456,
+  "exploitMaturity": "poc",
+  "kevListed": true,
+  "kevDateAdded": "2026-12-16",
+  "kevDueDate": "2026-12-19",
+  "firstSeenAt": "2026-12-16T00:00:00.000Z",
+  "updatedAt": "2026-12-16T20:30:31.630Z",
+  "newestEvidenceAt": "2026-12-16T20:55:12.164Z",
+  "lastSignalAt": "2026-12-16T18:37:22.933Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 19, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "disclosed": {
+      "date": "2024-07-01",
+      "label": "CVE-2024-38474 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2024-38474"
+    },
+    "firstReport": {
+      "date": "2026-12-16",
+      "label": "CVE List V5 and CISA Vulnrichment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2024-38474"
+    },
+    "kevListed": {
+      "date": "2026-12-16",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-38474"
+    },
+    "kevDue": {
+      "date": "2026-12-19",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-38474"
+    },
+    "daysToFirstReport": 898,
+    "daysToKev": 898
+  },
+  "ladderSources": {
+    "talk": 1,
+    "exposure": 0,
+    "attempts": 2,
+    "exploited": 2,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2024-38474 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2024-38474",
+      "publishedAt": "2026-12-16T18:37:22.933Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "exploit_available",
+      "strength": "claimed",
+      "title": "1 public GitHub repository claims a proof of concept for CVE-2024-38474",
+      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2024/CVE-2024-38474.json",
+      "publishedAt": "2026-12-16T04:23:43.000Z",
+      "source": {
+        "id": "poc-github",
+        "name": "PoC-in-GitHub",
+        "attribution": "PoC-in-GitHub (CC0, nomi-sec)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-38474",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    }
+  ],
+  "evidenceWithheld": 3
+}

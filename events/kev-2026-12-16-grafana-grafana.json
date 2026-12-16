@@ -1,0 +1,162 @@
+{
+  "id": "kev-2026-12-16-grafana-grafana",
+  "url": "https://securitythreatpulse.com/events/kev-2026-12-16-grafana-grafana",
+  "title": "Grafana: attackers can hijack users' sessions",
+  "verdict": "act_now",
+  "verdictReason": "Attacks are confirmed. Ready-made attack tools are public. The exploit prediction score is 97%.",
+  "tier": "today",
+  "rankScore": 6,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "Ready-made attack tools are public.",
+    "The confirmation is from today."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "reported",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2025-4123"
+  ],
+  "vendor": "Grafana",
+  "product": "Grafana",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "grafana/grafana",
+      "vendor": "Grafana",
+      "product": "Grafana",
+      "evidence": [
+        "kev",
+        "cpe"
+      ],
+      "vendorKey": "grafana",
+      "productKey": "grafana"
+    }
+  ],
+  "category": {
+    "id": "other",
+    "label": "Other software",
+    "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
+    "doThis": "Find out if you use it. If you do, apply the vendor's fix."
+  },
+  "summary": "Grafana contains a cross-site scripting involving client-side path traversal and an open redirect vulnerability where an attacker could redirect a user to a site hosting a malicious frontend plugin, resulting in arbitrary JavaScript execution in the user’s browser.",
+  "cvss": 7.6,
+  "epss": 0.97396,
+  "exploitMaturity": "weaponized",
+  "kevListed": true,
+  "kevDateAdded": "2026-12-16",
+  "kevDueDate": "2026-12-30",
+  "firstSeenAt": "2026-12-16T00:00:00.000Z",
+  "updatedAt": "2026-12-16T20:30:31.630Z",
+  "newestEvidenceAt": "2026-12-16T20:55:22.681Z",
+  "lastSignalAt": "2026-12-16T18:37:12.201Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 30, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "disclosed": {
+      "date": "2025-05-22",
+      "label": "CVE-2025-4123 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2025-4123"
+    },
+    "exploitCode": {
+      "date": "2026-04-06",
+      "label": "Exploit-DB",
+      "url": "https://www.exploit-db.com/exploits/52491"
+    },
+    "firstReport": {
+      "date": "2026-12-16",
+      "label": "CVE List V5 and CISA Vulnrichment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2025-4123"
+    },
+    "kevListed": {
+      "date": "2026-12-16",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4123"
+    },
+    "kevDue": {
+      "date": "2026-12-30",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4123"
+    },
+    "daysToFirstReport": 573,
+    "daysToKev": 573
+  },
+  "ladderSources": {
+    "talk": 1,
+    "exposure": 0,
+    "attempts": 2,
+    "exploited": 2,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "exploit_available",
+      "strength": "confirmed",
+      "title": "Nuclei scan template: Grafana - XSS / Open Redirect / SSRF via Client Path Traversal",
+      "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-4123.yaml",
+      "publishedAt": null,
+      "source": {
+        "id": "nuclei",
+        "name": "nuclei-templates",
+        "attribution": "nuclei-templates (MIT, ProjectDiscovery)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2025-4123 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2025-4123",
+      "publishedAt": "2026-12-16T18:37:12.201Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "Grafana Cross-Site Scripting and Open Redirect Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4123",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    },
+    {
+      "rung": "exploit_available",
+      "strength": "reported",
+      "title": "Exploit-DB entry: Grafana 11.6.0 - '/render/public' Server-Side Request Forgery (SSRF)",
+      "url": "https://www.exploit-db.com/exploits/52491",
+      "publishedAt": "2026-04-06T00:00:00.000Z",
+      "source": {
+        "id": "exploitdb",
+        "name": "Exploit-DB",
+        "attribution": "Exploit-DB (OffSec), metadata and links only"
+      }
+    },
+    {
+      "rung": "exploit_available",
+      "strength": "claimed",
+      "title": "6 public GitHub repositories claim a proof of concept for CVE-2025-4123",
+      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2025/CVE-2025-4123.json",
+      "publishedAt": "2025-05-22T15:34:03.000Z",
+      "source": {
+        "id": "poc-github",
+        "name": "PoC-in-GitHub",
+        "attribution": "PoC-in-GitHub (CC0, nomi-sec)"
+      }
+    }
+  ],
+  "evidenceWithheld": 2
+}

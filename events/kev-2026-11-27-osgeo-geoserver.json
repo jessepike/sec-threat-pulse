@@ -3,13 +3,13 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-11-27-osgeo-geoserver",
   "title": "OSGeo GeoServer: 2 flaws used in attacks; attackers can run their own code",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 13 days old, so many systems are likely still unpatched. Ready-made attack tools are public.",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 16 days old, so many systems are likely still unpatched. Ready-made attack tools are public.",
   "tier": "now",
   "rankScore": 6,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "Ready-made attack tools are public.",
-    "The confirmation is 17 days old.",
+    "The confirmation is 19 days old.",
     "3 products are affected."
   ],
   "rulesVersion": "v3",
@@ -74,15 +74,15 @@
   },
   "summary": "OsGeo GeoServer contains an XML injection vulnerability that allows an unauthenticated remote attacker to cause the server to read local text files accessible to the GeoServer process or fetch attacker-specified HTTP or HTTPS URLs via a crafted ID parameter in the WFS 2.0 GetFeatureById stored query.",
   "cvss": 8.8,
-  "epss": 0.40193,
+  "epss": 0.39686,
   "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-11-27",
   "kevDueDate": "2026-11-30",
   "firstSeenAt": "2026-11-27T00:00:00.000Z",
-  "updatedAt": "2026-12-14T00:01:05.864Z",
-  "newestEvidenceAt": "2026-12-05T15:30:47.621Z",
-  "lastSignalAt": "2026-11-30T17:50:59.702Z",
+  "updatedAt": "2026-12-16T18:32:26.797Z",
+  "newestEvidenceAt": "2026-12-15T00:00:00.000Z",
+  "lastSignalAt": "2026-12-15T00:00:00.000Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Nov 30, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
     "disclosed": {
@@ -93,17 +93,17 @@
     "firstReport": {
       "date": "2026-11-27",
       "label": "CISA Known Exploited Vulnerabilities",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-129243"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-120705"
     },
     "kevListed": {
       "date": "2026-11-27",
       "label": "CISA KEV listing",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-129243"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-120705"
     },
     "kevDue": {
       "date": "2026-11-30",
       "label": "CISA deadline for US federal agencies",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-129243"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-120705"
     },
     "daysToFirstReport": -3,
     "daysToKev": -3
@@ -111,7 +111,7 @@
   "ladderSources": {
     "talk": 4,
     "exposure": 0,
-    "attempts": 2,
+    "attempts": 3,
     "exploited": 2,
     "damage": 0
   },
@@ -179,8 +179,8 @@
     {
       "rung": "exploited",
       "strength": "confirmed",
-      "title": "OSGeo GeoServer Incorrect Authorization Vulnerability",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-129243",
+      "title": "OSGeo GeoServer XML Injection Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-120705",
       "publishedAt": "2026-11-27T00:00:00.000Z",
       "source": {
         "id": "cisa-kev",
@@ -191,8 +191,8 @@
     {
       "rung": "exploited",
       "strength": "confirmed",
-      "title": "OSGeo GeoServer XML Injection Vulnerability",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-120705",
+      "title": "OSGeo GeoServer Incorrect Authorization Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-129243",
       "publishedAt": "2026-11-27T00:00:00.000Z",
       "source": {
         "id": "cisa-kev",
@@ -237,5 +237,5 @@
       }
     }
   ],
-  "evidenceWithheld": 55
+  "evidenceWithheld": 56
 }

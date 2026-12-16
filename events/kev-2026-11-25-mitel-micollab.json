@@ -3,12 +3,12 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-11-25-mitel-micollab",
   "title": "Mitel MiCollab: 5 flaws used in attacks; attackers can run commands on it",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 24 days old, so many systems are likely still unpatched. The severity score is critical (10.0).",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 27 days old, so many systems are likely still unpatched. The severity score is critical (10.0).",
   "tier": "now",
   "rankScore": 4,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 19 days old."
+    "The confirmation is 21 days old."
   ],
   "rulesVersion": "v3",
   "ladder": {
@@ -59,8 +59,8 @@
   "kevDateAdded": "2026-11-25",
   "kevDueDate": "2026-11-28",
   "firstSeenAt": "2026-11-25T00:00:00.000Z",
-  "updatedAt": "2026-12-14T00:01:05.864Z",
-  "newestEvidenceAt": "2026-12-03T11:03:27.887Z",
+  "updatedAt": "2026-12-16T18:32:26.797Z",
+  "newestEvidenceAt": "2026-12-14T16:47:08.775Z",
   "lastSignalAt": "2026-11-25T00:00:00.000Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Nov 28, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -72,17 +72,17 @@
     "firstReport": {
       "date": "2026-11-25",
       "label": "CVE List V5 and CISA Vulnrichment",
-      "url": "https://www.cve.org/CVERecord?id=CVE-2026-133324"
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-133275"
     },
     "kevListed": {
       "date": "2026-11-25",
       "label": "CISA KEV listing",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133303"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133323"
     },
     "kevDue": {
       "date": "2026-11-28",
       "label": "CISA deadline for US federal agencies",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133303"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133323"
     },
     "daysToFirstReport": 6,
     "daysToKev": 6
@@ -117,18 +117,6 @@
         "id": "advisory-cccs",
         "name": "Canadian Centre for Cyber Security",
         "attribution": "Advisory headlines and links from Canadian Centre for Cyber Security"
-      }
-    },
-    {
-      "rung": "exploited",
-      "strength": "confirmed",
-      "title": "CISA Vulnrichment marks CVE-2026-133324 as actively exploited",
-      "url": "https://www.cve.org/CVERecord?id=CVE-2026-133324",
-      "publishedAt": "2026-11-25T00:00:00.000Z",
-      "source": {
-        "id": "cvelist",
-        "name": "CVE List V5 and CISA Vulnrichment",
-        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
       }
     },
     {
@@ -182,6 +170,18 @@
     {
       "rung": "exploited",
       "strength": "confirmed",
+      "title": "Mitel MiCollab OS Command Injection Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133323",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
       "title": "Mitel MiCollab XML Injection Vulnerability",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133303",
       "publishedAt": "2026-11-25T00:00:00.000Z",
@@ -230,13 +230,13 @@
     {
       "rung": "exploited",
       "strength": "confirmed",
-      "title": "Mitel MiCollab OS Command Injection Vulnerability",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133323",
+      "title": "CISA Vulnrichment marks CVE-2026-133324 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-133324",
       "publishedAt": "2026-11-25T00:00:00.000Z",
       "source": {
-        "id": "cisa-kev",
-        "name": "CISA Known Exploited Vulnerabilities",
-        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
       }
     },
     {
@@ -252,5 +252,5 @@
       }
     }
   ],
-  "evidenceWithheld": 21
+  "evidenceWithheld": 22
 }

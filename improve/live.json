@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-14T04:28:15.360Z",
+  "at": "2026-12-16T21:51:06.763Z",
   "base": "https://securitythreatpulse.com",
   "metrics": {
-    "live.sourcesOk": 34,
+    "live.sourcesOk": 35,
     "live.actNowRate": 1,
-    "live.kevCalledBeforeShare": 0.0286,
+    "live.kevCalledBeforeShare": 0.0215,
     "live.earlyActNowShare": 0,
     "live.agentTestsPassRate": 1
   },
@@ -20,6 +20,10 @@
       },
       {
         "id": "advisory-ncsc-uk",
+        "state": "ok"
+      },
+      {
+        "id": "apple-security",
         "state": "ok"
       },
       {
@@ -151,7 +155,7 @@
         "state": "ok"
       }
     ],
-    "actNowEvents": 123,
+    "actNowEvents": 139,
     "agentTestsFailed": []
   },
   "errors": []

@@ -1,0 +1,304 @@
+{
+  "id": "kev-2026-12-15-broadcom-vmware-vcenter-server",
+  "url": "https://securitythreatpulse.com/events/kev-2026-12-15-broadcom-vmware-vcenter-server",
+  "title": "Broadcom VMware vCenter Server: attackers can get in without a password",
+  "verdict": "act_now",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 20 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.8). The exploit prediction score is 85%.",
+  "tier": "now",
+  "rankScore": 5,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "Ready-made attack tools are public.",
+    "9 products are affected."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "confirmed",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2026-123903"
+  ],
+  "vendor": "Broadcom",
+  "product": "VMware vCenter Server",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "broadcom/vmwarevcenterserver",
+      "vendor": "Broadcom",
+      "product": "VMware vCenter Server",
+      "evidence": [
+        "kev"
+      ],
+      "vendorKey": "broadcom",
+      "productKey": "vmwarevcenterserver"
+    },
+    {
+      "kind": "direct",
+      "slug": "vmware/cloudfoundation",
+      "vendor": "VMware",
+      "product": "Cloud Foundation",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "vmware",
+      "productKey": "cloudfoundation"
+    },
+    {
+      "kind": "direct",
+      "slug": "vmware/telcocloudinfrastructure",
+      "vendor": "VMware",
+      "product": "Telco Cloud Infrastructure",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "vmware",
+      "productKey": "telcocloudinfrastructure"
+    },
+    {
+      "kind": "direct",
+      "slug": "vmware/telcocloudplatform",
+      "vendor": "VMware",
+      "product": "Telco Cloud Platform",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "vmware",
+      "productKey": "telcocloudplatform"
+    },
+    {
+      "kind": "direct",
+      "slug": "vmware/vcenterserver",
+      "vendor": "VMware",
+      "product": "vCenter Server",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "vmware",
+      "productKey": "vcenterserver"
+    },
+    {
+      "kind": "direct",
+      "slug": "vmware/vmwarevcenterserver",
+      "vendor": "VMware",
+      "product": "Vmware Vcenter Server",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "vmware",
+      "productKey": "vmwarevcenterserver"
+    },
+    {
+      "kind": "direct",
+      "slug": "vmware/vmwarecloudfoundation",
+      "vendor": "VMware",
+      "product": "Vmware Cloud Foundation",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "vmware",
+      "productKey": "vmwarecloudfoundation"
+    },
+    {
+      "kind": "direct",
+      "slug": "vmware/vmwaretelcocloudplatform",
+      "vendor": "VMware",
+      "product": "Vmware Telco Cloud Platform",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "vmware",
+      "productKey": "vmwaretelcocloudplatform"
+    },
+    {
+      "kind": "direct",
+      "slug": "vmware/vmwaretelcocloudinfrastructure",
+      "vendor": "VMware",
+      "product": "Vmware Telco Cloud Infrastructure",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "vmware",
+      "productKey": "vmwaretelcocloudinfrastructure"
+    }
+  ],
+  "category": {
+    "id": "server-backup",
+    "label": "Servers and backups",
+    "why": "It runs or protects many systems at once, including your backups.",
+    "doThis": "Patch it and keep its admin access off the internet."
+  },
+  "summary": "Broadcom VMware vCenter Server contains an improper authentication vulnerability in VMware Directory Service (vmdir). An unauthenticated remote attacker with network access to the affected service can bypass authentication and perform unauthorized privileged directory operations, potentially allowing administrator account creation and access to sensitive vCenter SSO information.",
+  "cvss": 9.8,
+  "epss": 0.8524,
+  "exploitMaturity": "weaponized",
+  "kevListed": true,
+  "kevDateAdded": "2026-12-15",
+  "kevDueDate": "2026-12-18",
+  "firstSeenAt": "2026-12-15T00:00:00.000Z",
+  "updatedAt": "2026-12-16T18:32:26.797Z",
+  "newestEvidenceAt": "2026-12-16T19:41:12.942Z",
+  "lastSignalAt": "2026-12-15T00:00:00.000Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 18, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "disclosed": {
+      "date": "2026-11-26",
+      "label": "CVE-2026-123903 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-123903"
+    },
+    "firstReport": {
+      "date": "2026-11-24",
+      "label": "CVE List V5 and CISA Vulnrichment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-123903"
+    },
+    "kevListed": {
+      "date": "2026-12-15",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903"
+    },
+    "kevDue": {
+      "date": "2026-12-18",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903"
+    },
+    "daysToFirstReport": -2,
+    "daysToKev": 19
+  },
+  "ladderSources": {
+    "talk": 5,
+    "exposure": 0,
+    "attempts": 2,
+    "exploited": 2,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "exploit_available",
+      "strength": "confirmed",
+      "title": "Nuclei scan template: VMware vCenter - Authentication Bypass",
+      "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-123903.yaml",
+      "publishedAt": null,
+      "source": {
+        "id": "nuclei",
+        "name": "nuclei-templates",
+        "attribution": "nuclei-templates (MIT, ProjectDiscovery)"
+      }
+    },
+    {
+      "rung": "advisory",
+      "strength": "reported",
+      "title": "VMware security advisory (AV26-1203) – Update 2",
+      "url": "https://cyber.gc.ca/en/alerts-advisories/vmware-security-advisory-av26-1203",
+      "publishedAt": "2026-12-16T14:41:48.000Z",
+      "source": {
+        "id": "advisory-cccs",
+        "name": "Canadian Centre for Cyber Security",
+        "attribution": "Advisory headlines and links from Canadian Centre for Cyber Security"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "U.S. CISA adds ONLYOFFICE Workspace and VMware vCenter Server flaws to its Known Exploited Vulnerabilities catalog",
+      "url": "https://securityaffairs.com/205662/hacking/u-s-cisa-adds-onlyoffice-workspace-and-vmware-vcenter-server-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
+      "publishedAt": "2026-12-16T08:13:48.000Z",
+      "source": {
+        "id": "news-securityaffairs",
+        "name": "Security Affairs",
+        "attribution": "Headlines and links from Security Affairs"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
+      "publishedAt": "2026-12-16T05:46:48.000Z",
+      "source": {
+        "id": "news-thehackernews",
+        "name": "The Hacker News",
+        "attribution": "Headlines and links from The Hacker News"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Critical VMware vCenter auth-bypass bug exploited to hijack SSO directory and steal secrets",
+      "url": "https://www.theregister.com/security/2026/12/15/critical-vmware-vcenter-auth-bypass-bug-exploited-to-hijack-sso-directory-and-steal-secrets/5316858",
+      "publishedAt": "2026-12-15T22:21:04.000Z",
+      "source": {
+        "id": "news-theregister",
+        "name": "The Register (security)",
+        "attribution": "Headlines and links from The Register (security)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "Broadcom VMware vCenter Server Improper Authentication Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903",
+      "publishedAt": "2026-12-15T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "This could mess with Thanksgiving, says VMware as it drops third critical patch bundle in a week",
+      "url": "https://www.theregister.com/virtualization/2026/11/25/this-could-mess-with-thanksgiving-says-vmware-as-it-drops-third-critical-patch-bundle-in-a-week/5312017",
+      "publishedAt": "2026-11-25T05:15:08.000Z",
+      "source": {
+        "id": "news-theregister",
+        "name": "The Register (security)",
+        "attribution": "Headlines and links from The Register (security)"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "VMware vCenter Hit by Another Critical 9.8-Rated Auth Bypass Flaw After Zero-Day Exploitation",
+      "url": "https://thehackernews.com/2026/11/vmware-vcenter-hit-by-another-critical.html",
+      "publishedAt": "2026-11-24T13:28:26.000Z",
+      "source": {
+        "id": "news-thehackernews",
+        "name": "The Hacker News",
+        "attribution": "Headlines and links from The Hacker News"
+      }
+    },
+    {
+      "rung": "exploit_available",
+      "strength": "claimed",
+      "title": "2 public GitHub repositories claim a proof of concept for CVE-2026-123903",
+      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-123903.json",
+      "publishedAt": "2026-11-24T12:39:08.000Z",
+      "source": {
+        "id": "poc-github",
+        "name": "PoC-in-GitHub",
+        "attribution": "PoC-in-GitHub (CC0, nomi-sec)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2026-123903 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-123903",
+      "publishedAt": "2026-11-24T00:00:00.000Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    }
+  ],
+  "evidenceWithheld": 6
+}
