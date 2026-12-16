@@ -9,6 +9,8 @@ const UNREACHABLE = [
   /fetch failed/i,
   /exceeded the compute time quota/i,
   /exceeded the data transfer quota/i,
+  /exceeded the quota/i,
+  /HTTP status 402\b/i,
   /endpoint (?:is )?(?:disabled|suspended)/i,
   /\b(?:ECONNREFUSED|ECONNRESET|ENOTFOUND|EAI_AGAIN|ETIMEDOUT|UND_ERR_CONNECT_TIMEOUT)\b/,
   /HTTP status 5\d\d/i,

@@ -10,6 +10,9 @@ describe("isUnreachable", () => {
   it("sees a spent Neon compute quota", () => {
     expect(isUnreachable(wrap(new Error("Your account or project has exceeded the compute time quota. Upgrade your plan to increase limits.")))).toBe(true);
   });
+  it("sees Neon's plain quota message with HTTP 402 (Dec 15, 2026)", () => {
+    expect(isUnreachable(wrap(new Error('Server error (HTTP status 402): {"message":"Your account or project has exceeded the quota. Upgrade your plan to increase limits."}')))).toBe(true);
+  });
   it("sees a socket error code", () => {
     expect(isUnreachable(wrap(Object.assign(new Error("connect failed"), { code: "ECONNREFUSED" })))).toBe(true);
   });
