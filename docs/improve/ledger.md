@@ -5,6 +5,7 @@ Reviewers: C = Codex, S = Claude on sonnet, O = Claude on opus (adversarial), G 
 
 | Date | Item | Target metric | Before | After | Result | Reviewers | PR |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | None: stopped at step 1, alert issues #138, #139 and #144 open (Neon free plan quota exceeded since Dec 14, site serving the snapshot) | none | | | stopped | not run (no change) | |
 | 2026-12-14 | Apple security releases (in-the-wild statements in Apple's CSAF files) as a keyless vendor exploitation source (`apple-security`), tier 2. Recheck of #114 (`ivanti-psirt`): gain holds | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 21) | 34 | 35 | kept | C a (after a P2 fix: a statement from a newer page is held while an older page is unread), S a x2, O a x2 | #137 |
 | 2026-12-11 | Chrome Releases in-the-wild statements as a keyless vendor exploitation source (`chrome-releases`), tier 2. Recheck of #94 (`cisco-psirt`): gain holds | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 18) | 33 | 34 | kept | C a (after a P2 fix: a confirmation after a stored report kept its own key), S a x2, O a x2 (after a fix to its first-round finding that a bug line glued by spans could lend its CVE) | #127 |
 | 2026-12-09 | None: nothing buildable in the coverage lane scored above 0.5; the top pick (Fortinet PSIRT) needs filestore.fortinet.com, which the build container cannot reach | none | | | none | not run (no change) | |
@@ -164,3 +165,9 @@ per CVE, so attribution is structural rather than free text. Apple's sentence is
 been exploited"), so it is stored as a report, like Chrome's "aware of reports"; a backtest could
 justify more (parked in ideas, rules tier). A live read credits CVE-2026-86950 (iOS 26.7.1, Sep 28).
 Android is next.
+
+Dec 16, run 12. Stopped at step 1: alert issues #138 (agent test set), #139 (site freshness) and
+#144 (smoke test after a deploy) are open. Neon answers HTTP 402 (free plan compute hours used up)
+and the site serves the Dec 14 snapshot. No scorecard, no recheck, no build. The daily routine owns
+the outage. The Chrome recheck (due Dec 18) and the Apple recheck (due Dec 21) wait for the alerts to
+close. Android is still the next pick.
