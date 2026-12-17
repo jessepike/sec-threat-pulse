@@ -5,14 +5,15 @@
   "verdict": "watch",
   "verdictReason": "Attacks are confirmed, but the vulnerability is more than a year old and we see no ransomware use, public attack tools, internet-facing product, critical severity or high prediction score. Check whether it applies to you.",
   "tier": null,
-  "rankScore": 5,
+  "rankScore": 6,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is from today."
+    "The confirmation is 1 day old.",
+    "3 products are affected."
   ],
   "rulesVersion": "v3",
   "ladder": {
-    "talk": "reported",
+    "talk": "confirmed",
     "damage": "none",
     "attempts": "confirmed",
     "exposure": "none",
@@ -34,7 +35,8 @@
       "vendor": "Apache",
       "product": "HTTP Server",
       "evidence": [
-        "kev"
+        "kev",
+        "cpe"
       ],
       "vendorKey": "apache",
       "productKey": "httpserver"
@@ -49,6 +51,17 @@
       ],
       "vendorKey": "apachesoftwarefoundation",
       "productKey": "apachehttpserver"
+    },
+    {
+      "kind": "direct",
+      "slug": "netapp/clustereddataontap",
+      "vendor": "Netapp",
+      "product": "Clustered Data Ontap",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "netapp",
+      "productKey": "clustereddataontap"
     }
   ],
   "category": {
@@ -65,8 +78,8 @@
   "kevDateAdded": "2026-12-16",
   "kevDueDate": "2026-12-19",
   "firstSeenAt": "2026-12-16T00:00:00.000Z",
-  "updatedAt": "2026-12-16T20:30:31.630Z",
-  "newestEvidenceAt": "2026-12-16T20:55:12.164Z",
+  "updatedAt": "2026-12-17T07:30:29.715Z",
+  "newestEvidenceAt": "2026-12-17T17:00:03.917Z",
   "lastSignalAt": "2026-12-16T18:37:22.933Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 19, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -138,5 +151,5 @@
       }
     }
   ],
-  "evidenceWithheld": 3
+  "evidenceWithheld": 16
 }

@@ -9,11 +9,11 @@
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "Ready-made attack tools are public.",
-    "The confirmation is from today."
+    "The confirmation is 1 day old."
   ],
   "rulesVersion": "v3",
   "ladder": {
-    "talk": "reported",
+    "talk": "confirmed",
     "damage": "none",
     "attempts": "confirmed",
     "exposure": "none",
@@ -56,8 +56,8 @@
   "kevDateAdded": "2026-12-16",
   "kevDueDate": "2026-12-30",
   "firstSeenAt": "2026-12-16T00:00:00.000Z",
-  "updatedAt": "2026-12-16T20:30:31.630Z",
-  "newestEvidenceAt": "2026-12-16T20:55:22.681Z",
+  "updatedAt": "2026-12-17T07:30:29.715Z",
+  "newestEvidenceAt": "2026-12-17T12:36:16.154Z",
   "lastSignalAt": "2026-12-16T18:37:12.201Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 30, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -158,5 +158,5 @@
       }
     }
   ],
-  "evidenceWithheld": 2
+  "evidenceWithheld": 14
 }

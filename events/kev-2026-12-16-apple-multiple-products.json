@@ -8,12 +8,12 @@
   "rankScore": 6,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is from today.",
+    "The confirmation is 1 day old.",
     "7 products are affected."
   ],
   "rulesVersion": "v3",
   "ladder": {
-    "talk": "reported",
+    "talk": "confirmed",
     "damage": "none",
     "attempts": "confirmed",
     "exposure": "none",
@@ -122,8 +122,8 @@
   "kevDateAdded": "2026-12-16",
   "kevDueDate": "2026-12-19",
   "firstSeenAt": "2026-12-16T00:00:00.000Z",
-  "updatedAt": "2026-12-16T19:30:33.835Z",
-  "newestEvidenceAt": "2026-12-16T21:01:17.383Z",
+  "updatedAt": "2026-12-17T07:30:29.715Z",
+  "newestEvidenceAt": "2026-12-17T15:43:41.244Z",
   "lastSignalAt": "2026-12-16T18:36:34.290Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 19, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -140,12 +140,12 @@
     "kevListed": {
       "date": "2026-12-16",
       "label": "CISA KEV listing",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-32793"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-26771"
     },
     "kevDue": {
       "date": "2026-12-19",
       "label": "CISA deadline for US federal agencies",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-32793"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-26771"
     },
     "daysToFirstReport": 1665,
     "daysToKev": 1665
@@ -186,7 +186,7 @@
       "rung": "exploited",
       "strength": "confirmed",
       "title": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-32793",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-26771",
       "publishedAt": "2026-12-16T00:00:00.000Z",
       "source": {
         "id": "cisa-kev",
@@ -198,7 +198,7 @@
       "rung": "exploited",
       "strength": "confirmed",
       "title": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-26771",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-32793",
       "publishedAt": "2026-12-16T00:00:00.000Z",
       "source": {
         "id": "cisa-kev",
@@ -207,5 +207,5 @@
       }
     }
   ],
-  "evidenceWithheld": 18
+  "evidenceWithheld": 51
 }

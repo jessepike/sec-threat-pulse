@@ -3,12 +3,13 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-16-sap-netweaver-as-abap-and-abap-pla",
   "title": "SAP NetWeaver AS ABAP and ABAP Platform: attackers can get in without a password",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 36 days old, so many systems are likely still unpatched. The severity score is critical (10.0).",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 37 days old, so many systems are likely still unpatched. The severity score is critical (10.0).",
   "tier": "now",
-  "rankScore": 5,
+  "rankScore": 6,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is from today."
+    "The confirmation is 1 day old.",
+    "3 products are affected."
   ],
   "rulesVersion": "v3",
   "ladder": {
@@ -49,6 +50,17 @@
       ],
       "vendorKey": "sapse",
       "productKey": "sapnetweaverasabapandabapplatformsaml2serviceprovider"
+    },
+    {
+      "kind": "direct",
+      "slug": "sap/netweaverapplicationserverabap",
+      "vendor": "SAP",
+      "product": "Netweaver Application Server Abap",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "sap",
+      "productKey": "netweaverapplicationserverabap"
     }
   ],
   "category": {
@@ -65,8 +77,8 @@
   "kevDateAdded": "2026-12-16",
   "kevDueDate": "2026-12-19",
   "firstSeenAt": "2026-12-16T00:00:00.000Z",
-  "updatedAt": "2026-12-16T18:32:26.797Z",
-  "newestEvidenceAt": "2026-12-16T21:23:24.789Z",
+  "updatedAt": "2026-12-17T01:00:06.069Z",
+  "newestEvidenceAt": "2026-12-17T17:21:55.700Z",
   "lastSignalAt": "2026-12-16T18:36:42.064Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 19, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -174,5 +186,5 @@
       }
     }
   ],
-  "evidenceWithheld": 6
+  "evidenceWithheld": 39
 }

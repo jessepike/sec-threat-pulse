@@ -3,7 +3,7 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-11-24-drupal-core",
   "title": "Drupal Core: attackers can run their own code",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 20 days old, so many systems are likely still unpatched. Ready-made attack tools are public.",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 21 days old, so many systems are likely still unpatched. Ready-made attack tools are public.",
   "tier": "now",
   "rankScore": 5,
   "rankWhy": [
@@ -77,8 +77,8 @@
   "kevDateAdded": "2026-11-24",
   "kevDueDate": "2026-11-27",
   "firstSeenAt": "2026-11-24T00:00:00.000Z",
-  "updatedAt": "2026-12-16T18:32:26.797Z",
-  "newestEvidenceAt": "2026-12-16T18:32:16.948Z",
+  "updatedAt": "2026-12-17T01:00:06.069Z",
+  "newestEvidenceAt": "2026-12-17T15:31:35.207Z",
   "lastSignalAt": "2026-11-30T07:29:58.000Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Nov 27, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -238,5 +238,5 @@
       }
     }
   ],
-  "evidenceWithheld": 106
+  "evidenceWithheld": 107
 }

@@ -9,12 +9,12 @@
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "Ready-made attack tools are public.",
-    "The confirmation is from today.",
-    "3 products are affected."
+    "The confirmation is 1 day old.",
+    "5 products are affected."
   ],
   "rulesVersion": "v3",
   "ladder": {
-    "talk": "reported",
+    "talk": "confirmed",
     "damage": "none",
     "attempts": "confirmed",
     "exposure": "none",
@@ -64,6 +64,28 @@
       ],
       "vendorKey": "liferay",
       "productKey": "dxp"
+    },
+    {
+      "kind": "direct",
+      "slug": "liferay/digitalexperienceplatform",
+      "vendor": "Liferay",
+      "product": "Digital Experience Platform",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "liferay",
+      "productKey": "digitalexperienceplatform"
+    },
+    {
+      "kind": "direct",
+      "slug": "liferay/liferayportal",
+      "vendor": "Liferay",
+      "product": "Liferay Portal",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "liferay",
+      "productKey": "liferayportal"
     }
   ],
   "category": {
@@ -80,8 +102,8 @@
   "kevDateAdded": "2026-12-16",
   "kevDueDate": "2026-12-19",
   "firstSeenAt": "2026-12-16T00:00:00.000Z",
-  "updatedAt": "2026-12-16T19:30:33.835Z",
-  "newestEvidenceAt": "2026-12-16T21:23:18.484Z",
+  "updatedAt": "2026-12-17T07:30:29.715Z",
+  "newestEvidenceAt": "2026-12-17T13:25:07.861Z",
   "lastSignalAt": "2026-12-16T18:37:26.647Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 19, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -98,12 +120,12 @@
     "kevListed": {
       "date": "2026-12-16",
       "label": "CISA KEV listing",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4576"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4388"
     },
     "kevDue": {
       "date": "2026-12-19",
       "label": "CISA deadline for US federal agencies",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4576"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4388"
     },
     "daysToFirstReport": 1030,
     "daysToKev": 1030
@@ -116,18 +138,6 @@
     "damage": 0
   },
   "evidence": [
-    {
-      "rung": "exploit_available",
-      "strength": "confirmed",
-      "title": "Nuclei scan template: Liferay Portal & DXP - Cross-Site Scripting",
-      "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-4576.yaml",
-      "publishedAt": null,
-      "source": {
-        "id": "nuclei",
-        "name": "nuclei-templates",
-        "attribution": "nuclei-templates (MIT, ProjectDiscovery)"
-      }
-    },
     {
       "rung": "exploit_available",
       "strength": "confirmed",
@@ -145,6 +155,18 @@
       "strength": "confirmed",
       "title": "Nuclei scan template: Liferay Portal - Cross-Site Scripting",
       "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-4388.yaml",
+      "publishedAt": null,
+      "source": {
+        "id": "nuclei",
+        "name": "nuclei-templates",
+        "attribution": "nuclei-templates (MIT, ProjectDiscovery)"
+      }
+    },
+    {
+      "rung": "exploit_available",
+      "strength": "confirmed",
+      "title": "Nuclei scan template: Liferay Portal & DXP - Cross-Site Scripting",
+      "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-4576.yaml",
       "publishedAt": null,
       "source": {
         "id": "nuclei",
@@ -192,7 +214,7 @@
       "rung": "exploited",
       "strength": "confirmed",
       "title": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4576",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4388",
       "publishedAt": "2026-12-16T00:00:00.000Z",
       "source": {
         "id": "cisa-kev",
@@ -216,7 +238,7 @@
       "rung": "exploited",
       "strength": "confirmed",
       "title": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4388",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4576",
       "publishedAt": "2026-12-16T00:00:00.000Z",
       "source": {
         "id": "cisa-kev",
@@ -225,5 +247,5 @@
       }
     }
   ],
-  "evidenceWithheld": 7
+  "evidenceWithheld": 35
 }

@@ -5,15 +5,16 @@
   "verdict": "act_now",
   "verdictReason": "Attacks are confirmed. Ready-made attack tools are public.",
   "tier": "today",
-  "rankScore": 6,
+  "rankScore": 7,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "Ready-made attack tools are public.",
-    "The confirmation is from today."
+    "The confirmation is 1 day old.",
+    "6 products are affected."
   ],
   "rulesVersion": "v3",
   "ladder": {
-    "talk": "reported",
+    "talk": "confirmed",
     "damage": "none",
     "attempts": "confirmed",
     "exposure": "none",
@@ -35,7 +36,8 @@
       "vendor": "Apache",
       "product": "Tomcat",
       "evidence": [
-        "kev"
+        "kev",
+        "cpe"
       ],
       "vendorKey": "apache",
       "productKey": "tomcat"
@@ -50,6 +52,50 @@
       ],
       "vendorKey": "apachesoftwarefoundation",
       "productKey": "apachetomcat"
+    },
+    {
+      "kind": "direct",
+      "slug": "netapp/brocadesannavigator",
+      "vendor": "Netapp",
+      "product": "Brocade San Navigator",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "netapp",
+      "productKey": "brocadesannavigator"
+    },
+    {
+      "kind": "direct",
+      "slug": "netapp/ontaptools",
+      "vendor": "Netapp",
+      "product": "Ontap Tools",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "netapp",
+      "productKey": "ontaptools"
+    },
+    {
+      "kind": "direct",
+      "slug": "netapp/bootstrapos",
+      "vendor": "Netapp",
+      "product": "Bootstrap OS",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "netapp",
+      "productKey": "bootstrapos"
+    },
+    {
+      "kind": "direct",
+      "slug": "debian/debianlinux",
+      "vendor": "Debian",
+      "product": "Debian Linux",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "debian",
+      "productKey": "debianlinux"
     }
   ],
   "category": {
@@ -66,8 +112,8 @@
   "kevDateAdded": "2026-12-16",
   "kevDueDate": "2026-12-19",
   "firstSeenAt": "2026-12-16T00:00:00.000Z",
-  "updatedAt": "2026-12-16T18:32:26.797Z",
-  "newestEvidenceAt": "2026-12-16T21:15:14.117Z",
+  "updatedAt": "2026-12-17T07:30:29.715Z",
+  "newestEvidenceAt": "2026-12-17T12:39:50.246Z",
   "lastSignalAt": "2026-12-16T18:37:33.965Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 19, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -139,5 +185,5 @@
       }
     }
   ],
-  "evidenceWithheld": 7
+  "evidenceWithheld": 18
 }

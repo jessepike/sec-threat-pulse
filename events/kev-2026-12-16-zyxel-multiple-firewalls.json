@@ -10,12 +10,12 @@
     "Exploitation is confirmed by an authoritative source.",
     "The product faces the internet or gives remote access.",
     "Ready-made attack tools are public.",
-    "The confirmation is from today.",
-    "6 products are affected."
+    "The confirmation is 1 day old.",
+    "12 products are affected."
   ],
   "rulesVersion": "v3",
   "ladder": {
-    "talk": "reported",
+    "talk": "confirmed",
     "damage": "none",
     "attempts": "confirmed",
     "exposure": "none",
@@ -96,6 +96,72 @@
       ],
       "vendorKey": "zyxel",
       "productKey": "nsgseriesfirmware"
+    },
+    {
+      "kind": "direct",
+      "slug": "zyxel/usg40",
+      "vendor": "Zyxel",
+      "product": "Usg40 Firmware",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "zyxel",
+      "productKey": "usg40"
+    },
+    {
+      "kind": "direct",
+      "slug": "zyxel/usg40w",
+      "vendor": "Zyxel",
+      "product": "Usg40w Firmware",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "zyxel",
+      "productKey": "usg40w"
+    },
+    {
+      "kind": "direct",
+      "slug": "zyxel/usg60",
+      "vendor": "Zyxel",
+      "product": "Usg60 Firmware",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "zyxel",
+      "productKey": "usg60"
+    },
+    {
+      "kind": "direct",
+      "slug": "zyxel/usg60w",
+      "vendor": "Zyxel",
+      "product": "Usg60w Firmware",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "zyxel",
+      "productKey": "usg60w"
+    },
+    {
+      "kind": "direct",
+      "slug": "zyxel/zywall110",
+      "vendor": "Zyxel",
+      "product": "Zywall 110 Firmware",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "zyxel",
+      "productKey": "zywall110"
+    },
+    {
+      "kind": "direct",
+      "slug": "zyxel/zywall310",
+      "vendor": "Zyxel",
+      "product": "Zywall 310 Firmware",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "zyxel",
+      "productKey": "zywall310"
     }
   ],
   "category": {
@@ -112,8 +178,8 @@
   "kevDateAdded": "2026-12-16",
   "kevDueDate": "2026-12-19",
   "firstSeenAt": "2026-12-16T00:00:00.000Z",
-  "updatedAt": "2026-12-16T19:30:33.835Z",
-  "newestEvidenceAt": "2026-12-16T21:02:47.629Z",
+  "updatedAt": "2026-12-17T07:30:29.715Z",
+  "newestEvidenceAt": "2026-12-17T12:38:37.739Z",
   "lastSignalAt": "2026-12-16T18:37:37.884Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 19, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -141,7 +207,7 @@
     "daysToKev": 1724
   },
   "ladderSources": {
-    "talk": 1,
+    "talk": 2,
     "exposure": 0,
     "attempts": 2,
     "exploited": 2,
@@ -158,6 +224,18 @@
         "id": "nuclei",
         "name": "nuclei-templates",
         "attribution": "nuclei-templates (MIT, ProjectDiscovery)"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "U.S. CISA adds a record-breaking 22 vulnerabilities to its Known Exploited Vulnerabilities catalog",
+      "url": "https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html",
+      "publishedAt": "2026-12-17T07:06:58.000Z",
+      "source": {
+        "id": "news-securityaffairs",
+        "name": "Security Affairs",
+        "attribution": "Headlines and links from Security Affairs"
       }
     },
     {
@@ -185,5 +263,5 @@
       }
     }
   ],
-  "evidenceWithheld": 7
+  "evidenceWithheld": 18
 }
