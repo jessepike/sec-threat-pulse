@@ -1,0 +1,456 @@
+<html><body><article>
+<h1 class="devsite-page-title" tabindex="-1">
+      Android Security Bulletin—December 2026<span data-nosnippet>
+    <devsite-actions hidden><devsite-feature-tooltip
+      ack-key="AckCollectionsBookmarkTooltipDismiss"
+      analytics-category="Site-Wide Custom Events"
+      analytics-action-show="Callout Profile displayed"
+      analytics-action-close="Callout Profile dismissed"
+      analytics-label="Create Collection Callout"
+      class="devsite-page-bookmark-tooltip nocontent"
+      dismiss-button="true"
+      id="devsite-collections-dropdown"
+      
+      dismiss-button-text="Dismiss"
+
+      
+      close-button-text="Got it">
+
+    
+    
+      <devsite-bookmark></devsite-bookmark>
+    
+
+    <span slot="popout-heading" data-nosnippet>
+      
+      Stay organized with collections
+    </span>
+    <span slot="popout-contents" data-nosnippet>
+      
+      Save and categorize content based on your preferences.
+    </span>
+  </devsite-feature-tooltip></devsite-actions>
+  </span>
+  
+      
+    </h1>
+  <div class="devsite-page-title-meta"><devsite-view-release-notes></devsite-view-release-notes></div>
+  
+
+  <devsite-toc class="devsite-nav"
+    depth="2"
+    devsite-toc-embedded
+    >
+  </devsite-toc>
+  
+    
+  <div class="devsite-article-body clearfix
+  ">
+
+  
+    
+    
+<!--
+Copyright 2026 The Android Open Source Project
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+
+<em>Published December 7, 2026 | Updated December 9, 2026</em>
+
+<p>This Android Security Bulletin contains details of security vulnerabilities
+that affect Android devices. Security patch levels of
+2026-12-05 or later address all of these issues.
+To learn how to check a device&#39;s security patch level, see
+<a href="https://support.google.com/pixelphone/answer/4457705" rel="noreferrer">Check and update
+  your Android version</a>.</p>
+
+<p>
+  Source code patches for these issues have been released to the Android Open
+  Source Project (AOSP) repository and linked from this bulletin. This
+  bulletin also includes links to patches outside of AOSP.
+</p>
+
+<p>
+The most severe of these issues is a critical security vulnerability in the System component
+  that could lead to paired device escalation of privilege with no additional execution privileges
+  needed. User interaction is not needed for exploitation.
+The <a href="https://source.android.com/security/overview/updates-resources.html#severity"
+rel="noreferrer">severity assessment</a> is based on the effect that exploiting the vulnerability
+would possibly have on an affected device, assuming the platform and service mitigations are
+  turned off for development purposes or if successfully bypassed.
+</p>
+
+<p>For more details on the Android security platform protections and Google
+Play Protect, which improve the security of the Android platform,
+refer to the <a href="#mitigations">Android and Google Play Protect
+mitigations</a> section.</p>
+<p>We notify our Android partners of all issues at least a month before
+publishing the bulletin.</p>
+<h2 id="mitigations" data-text="Android and Google service mitigations" tabindex="-1">Android and Google service mitigations</h2>
+<p>This is a summary of the mitigations provided by the
+<a href="/security/enhancements" rel="noreferrer">Android security platform</a> and service
+protections such as
+<a href="https://developers.google.com/android/play-protect" rel="noreferrer">Google Play
+Protect</a>. These capabilities reduce the likelihood that security
+vulnerabilities could be successfully exploited on Android.</p>
+
+<ul>
+<li>Exploitation for many issues on Android is made more difficult by
+enhancements in newer versions of the Android platform. We encourage all users
+to update to the latest version of Android where possible.</li>
+<li>The Android security team actively monitors for abuse through
+<a href="https://developers.google.com/android/play-protect" rel="noreferrer">Google Play
+Protect</a> and warns users about
+<a href="/static/security/reports/Google_Android_Security_PHA_classifications.pdf" rel="noreferrer">Potentially
+Harmful Applications</a>. Google Play Protect is enabled by default on devices
+with <a href="http://www.android.com/gms" rel="noreferrer">Google Mobile
+Services</a>, and is especially important for users who install apps from
+outside of Google Play.</li>
+</ul>
+
+<h2 id="patch-details" data-text="2026-12-01 security patch level vulnerability details" tabindex="-1">2026-12-01 security patch level vulnerability details</h2>
+
+<p>
+  In the sections below, we provide details for each of the security
+  vulnerabilities that apply to the 2026-12-01 patch level.
+  Vulnerabilities are grouped under the component they affect.
+  Issues are described in the tables below and include CVE ID, associated
+  references, <a href="#type">type of vulnerability</a>,
+  <a href="/security/overview/updates-resources#severity" rel="noreferrer">severity</a>,
+  and updated AOSP versions (where applicable).
+  When available, we link the public change that addressed the issue to the
+  bug ID, like the AOSP change list.
+  When multiple changes relate to a single bug, additional references are
+  linked to numbers following the bug ID.
+    Devices with Android 10 and later may receive security updates as well as
+    <a href="https://support.google.com/android/answer/7680439" rel="noreferrer">Google Play
+    system updates</a>.
+</p>
+
+<h3 id="framework" data-text="Framework" tabindex="-1">Framework</h3>
+
+<p>The most severe vulnerability in this section could lead to local escalation of privilege
+  with no additional execution privileges needed. User interaction is not needed for
+  exploitation.</p>
+
+<table>
+  <colgroup>
+  <col width="21%">
+  <col width="21%">
+  <col width="14%">
+  <col width="14%">
+  <col width="30%">
+  </colgroup>
+  <tbody>
+    <tr>
+    <th>CVE</th>
+    <th>References</th>
+    <th>Type</th>
+    <th>Severity</th>
+      <th scope="col">Updated AOSP versions</th>
+  </tr>
+  <tr>
+    <td>
+      CVE-2026-58860
+    </td>
+    <td>
+      <a href="https://android.googlesource.com/platform/frameworks/av/+/237289dd22e131dfb3c1f2438c793968f7f7ea11" rel="noreferrer">A-503541238</a>
+      [<a href="https://android.googlesource.com/platform/frameworks/av/+/0e6c7b47516e6b9cc3bc2d05469053698f3e702d" rel="noreferrer">2</a>]
+    </td>
+    <td>EoP</td>
+    <td>High</td>
+    <td>14, 15, 16, 16-qpr2, 17</td>
+  </tr>
+  <tr>
+    <td>
+      CVE-2026-59054
+    </td>
+    <td>
+      <a href="https://android.googlesource.com/platform/frameworks/native/+/4bfcfae7e733494e78018aa48b23a9a02f402b62" rel="noreferrer">A-514736436</a>
+    </td>
+    <td>EoP</td>
+    <td>High</td>
+    <td>14, 15, 16, 17</td>
+  </tr>
+  <tr>
+    <td>
+      CVE-2026-59034
+    </td>
+    <td>
+      <a href="https://android.googlesource.com/platform/frameworks/av/+/43f77cd6efb1947ca11399cd92e8908e5b17a22b" rel="noreferrer">A-514734952</a>
+    </td>
+    <td>ID</td>
+    <td>High</td>
+    <td>16, 17</td>
+  </tr>
+  <tr>
+    <td>
+      CVE-2026-59056
+    </td>
+    <td>
+      <a href="https://android.googlesource.com/platform/frameworks/base/+/f27399fcac01a69bffaf7da9999af2967cbc74a9" rel="noreferrer">A-514735540</a>
+    </td>
+    <td>ID</td>
+    <td>High</td>
+    <td>15, 16, 16-qpr2, 17, 17-qpr2</td>
+  </tr>
+  <tr>
+    <td>
+      CVE-2026-59050
+    </td>
+    <td>
+      <a href="https://android.googlesource.com/platform/frameworks/base/+/e6f3e352fd4d6148478dade0a8e9d01ba47bed14" rel="noreferrer">A-514860635</a>
+    </td>
+    <td>DoS</td>
+    <td>High</td>
+    <td>14, 15, 16, 17</td>
+  </tr>
+  <tr>
+    <td>
+      CVE-2026-59063
+    </td>
+    <td>
+      <a href="https://android.googlesource.com/platform/frameworks/base/+/26542ae20df1ea7cc60dc80809ebc329b12a5cbd" rel="noreferrer">A-527036926</a>
+    </td>
+    <td>DoS</td>
+    <td>High</td>
+    <td>14, 15, 16, 17, 17-qpr2</td>
+  </tr>
+</tbody>
+</table>
+
+<h3 id="system" data-text="System" tabindex="-1">System</h3>
+
+<p>The most severe vulnerability in this section could lead to paired device escalation of
+  privilege with no additional execution privileges needed. User interaction is not needed
+  for exploitation.</p>
+
+<table>
+  <colgroup>
+  <col width="21%">
+  <col width="21%">
+  <col width="14%">
+  <col width="14%">
+  <col width="30%">
+  </colgroup>
+  <tbody>
+  <tr>
+    <th>CVE</th>
+    <th>References</th>
+    <th>Type</th>
+    <th>Severity</th>
+      <th scope="col">Updated AOSP versions</th>
+  </tr>
+  <tr>
+    <td>
+      CVE-2026-55268
+    </td>
+    <td>
+      <a href="https://android.googlesource.com/platform/packages/modules/Bluetooth/+/01cb44f098bee1fe8c8e1106d5927ea1aa58a00e" rel="noreferrer">A-522373202</a>
+    </td>
+    <td>EoP</td>
+    <td>Critical</td>
+    <td>16, 16-qpr2, 17</td>
+  </tr>
+  <tr>
+    <td>
+      CVE-2026-58820
+    </td>
+    <td>
+      <a href="https://android.googlesource.com/platform/packages/modules/Nfc/+/52c0818d37fcfdd62c7aae26e7011496d5c66b68" rel="noreferrer">A-522366268</a>
+      [<a href="https://android.googlesource.com/platform/packages/modules/Nfc/+/68cdf1a5fc3693b165258f7f16588cf33e314a48" rel="noreferrer">2</a>]
+    </td>
+    <td>EoP</td>
+    <td>Critical</td>
+    <td>16, 16-qpr2, 17, 17-qpr2</td>
+  </tr>
+  <tr>
+    <td>
+      CVE-2026-59062
+    </td>
+    <td>
+      <a href="https://android.googlesource.com/platform/packages/modules/CellBroadcastService/+/3e6a435e44934142f32e0077930f11555b550ce6" rel="noreferrer">A-540563975</a>
+    </td>
+    <td>DoS</td>
+    <td>Critical</td>
+    <td>15, 16, 17, 17-qpr2</td>
+  </tr>
+  <tr>
+    <td>
+      CVE-2026-59055
+    </td>
+    <td>
+      <a href="https://android.googlesource.com/platform/packages/modules/Media/+/e34c8b0876450b24c1207dca321c71901fc4606c" rel="noreferrer">A-514738597</a>
+    </td>
+    <td>EoP</td>
+    <td>High</td>
+    <td>17, 17-qpr2</td>
+  </tr>
+  <tr>
+    <td>
+      CVE-2026-104156
+    </td>
+    <td>
+      <a href="https://android.googlesource.com/platform/packages/modules/Nfc/+/36b577bc16d2d4b49f135cc4ccb79091296c5d27" rel="noreferrer">A-522373556</a>
+    </td>
+    <td>EoP</td>
+    <td>High</td>
+    <td>16, 17</td>
+  </tr>
+  <tr>
+    <td>
+      CVE-2026-59061
+    </td>
+    <td>
+      <a href="https://android.googlesource.com/platform/packages/providers/MediaProvider/+/a6ebf1b290df548374ab8901aa15684e479563a0" rel="noreferrer">A-517378591</a>
+    </td>
+    <td>ID</td>
+    <td>High</td>
+    <td>15, 16, 17, 17-qpr2</td>
+  </tr>
+  <tr>
+    <td>
+      CVE-2026-55260
+    </td>
+    <td>
+      <a href="https://android.googlesource.com/platform/packages/services/Telephony/+/ba3c68f022f30332abacb10fd6aaea1208be7342" rel="noreferrer">A-517377772</a>
+      [<a href="https://android.googlesource.com/platform/packages/services/Telephony/+/83b4d7e973b5a9d802f7a830a7e4ee047f66b027" rel="noreferrer">2</a>]
+    </td>
+    <td>DoS</td>
+    <td>High</td>
+    <td>15, 16, 16-qpr2, 17, 17-qpr2</td>
+  </tr>
+  <tr>
+    <td>
+      CVE-2026-55281
+    </td>
+    <td>
+      <a href="https://android.googlesource.com/platform/system/gsid/+/cf213a58d2a27c3e3a6dc67c6b50b728bd8e67c4" rel="noreferrer">A-514746480</a>
+    </td>
+    <td>DoS</td>
+    <td>High</td>
+    <td>17</td>
+  </tr>
+  <tr>
+    <td>
+      CVE-2026-55284
+    </td>
+    <td>
+      <a href="https://android.googlesource.com/platform/system/gsid/+/bad123c9293642c34a097fe7d7a78207e2df7a27" rel="noreferrer">A-514745323</a>
+    </td>
+    <td>DoS</td>
+    <td>High</td>
+    <td>17</td>
+  </tr>
+  <tr>
+    <td>
+      CVE-2026-58872
+    </td>
+    <td>
+      <a href="https://android.googlesource.com/platform/system/fs/fs_mgr/+/d33e850c2bf7f5724214f203f71e4319eafd7f85" rel="noreferrer">A-514746269</a>
+      [<a href="https://android.googlesource.com/platform/system/gsid/+/5bf69140547fb6c909f0e85ea01c0e977400c8b3" rel="noreferrer">2</a>]
+    </td>
+    <td>DoS</td>
+    <td>High</td>
+    <td>17</td>
+  </tr>
+  <tr>
+    <td>
+      CVE-2026-59049
+    </td>
+    <td>
+      <a href="https://android.googlesource.com/platform/system/gsid/+/fd02230047b89f9f0b471db2842e00cf07f67973" rel="noreferrer">A-514744718</a>
+    </td>
+    <td>DoS</td>
+    <td>High</td>
+    <td>14, 15, 16, 16-qpr2, 17</td>
+  </tr>
+  <tr>
+    <td>
+      CVE-2026-59051
+    </td>
+    <td>
+      <a href="https://android.googlesource.com/platform/system/apex/+/6150c7d97f7932e85e0a8973d7ad96c998e2d314" rel="noreferrer">A-515033319</a>
+    </td>
+    <td>DoS</td>
+    <td>High</td>
+    <td>14, 15, 16, 17</td>
+  </tr>
+</tbody>
+</table>
+
+  <h3 id="google-play-system-updates" data-text="Google Play system updates" tabindex="-1">Google Play system updates</h3>
+
+  <p>The following issues are included in Project Mainline components.</p>
+
+<table>
+  <colgroup>
+    <col width="21%"/>
+  <col width="21%"/>
+  </colgroup>
+      <tbody><tr>
+    <th>Subcomponent</th>
+    <th>CVE</th>
+  </tr>
+  <tr>
+    <td>Media Codecs</td>
+    <td>CVE-2026-59034</td>
+  </tr>
+  <tr>
+    <td>Media Codecs, Media Framework components</td>
+    <td>CVE-2026-58860</td>
+  </tr>
+  <tr>
+    <td>Cell Broadcast</td>
+    <td>CVE-2026-59062</td>
+  </tr>
+  <tr>
+    <td>Media Framework components</td>
+    <td>CVE-2026-59055</td>
+  </tr>
+  <tr>
+    <td>MediaProvider</td>
+    <td>CVE-2026-59061</td>
+  </tr>
+</tbody>
+</table>
+
+
+<h2 id="versions" data-text="Versions" tabindex="-1">Versions</h2>
+
+<table>
+<colgroup>
+<col width="25%"/>
+<col width="25%"/>
+<col width="50%"/>
+</colgroup>
+    <tbody><tr>
+  <th>Version</th>
+  <th>Date</th>
+  <th>Notes</th>
+</tr>
+<tr>
+  <td>1.0</td>
+  <td>December 7, 2026</td>
+  <td>Bulletin Published</td>
+</tr>
+<tr>
+  <td>1.1</td>
+  <td>December 9, 2026</td>
+  <td>AOSP links added</td>
+</tr>
+</tbody>
+</table>
+</article></body></html>

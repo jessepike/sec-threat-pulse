@@ -7,6 +7,7 @@ import { ivantiPsirtAdapter } from "./adapters/ivanti-psirt";
 import { fortinetPsirtAdapter } from "./adapters/fortinet-psirt";
 import { chromeReleasesAdapter } from "./adapters/chrome-releases";
 import { appleSecurityAdapter } from "./adapters/apple-security";
+import { androidBulletinAdapter } from "./adapters/android-bulletin";
 import { epssAdapter } from "./adapters/epss";
 import { cvelistAdapter } from "./adapters/cvelist";
 import { nvdAdapter } from "./adapters/nvd";
@@ -47,6 +48,7 @@ export const SOURCE_REGISTRY: SourceDefinition[] = [
   { adapter: fortinetPsirtAdapter, category: "vendor", homepage: "https://www.fortiguard.com/psirt", termsStatus: "attribution", attribution: "Fortinet PSIRT advisories (FortiGuard Labs)" },
   { adapter: chromeReleasesAdapter, category: "vendor", homepage: "https://chromereleases.googleblog.com/", termsStatus: "attribution", attribution: "Chrome Releases (Google)" },
   { adapter: appleSecurityAdapter, category: "vendor", homepage: "https://support.apple.com/en-us/100100", termsStatus: "attribution", attribution: "Apple security releases" },
+  { adapter: androidBulletinAdapter, category: "vendor", homepage: "https://source.android.com/docs/security/bulletin/asb-overview", termsStatus: "attribution", attribution: "Android Security Bulletins (Google)" },
   { adapter: nvdAdapter, category: "cve-record", homepage: "https://nvd.nist.gov/", termsStatus: "attribution", attribution: "This product uses the NVD API but is not endorsed or certified by the NVD." },
   { adapter: cvelistAdapter, category: "cve-record", homepage: "https://github.com/CVEProject/cvelistV5", termsStatus: "open", attribution: "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)" },
   { adapter: epssAdapter, category: "forecast", homepage: "https://www.first.org/epss/", termsStatus: "attribution", attribution: "EPSS scores by FIRST (first.org/epss)" },
