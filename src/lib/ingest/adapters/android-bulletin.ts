@@ -79,13 +79,19 @@ export function pageLanguage(html: string): string | undefined {
 
 const english = (url: string) => `${url}?hl=en`;
 
+/** The page without comments, scripts and styles, so text a reader never sees cannot credit. Pure. */
+function visible(html: string): string {
+  return html.replace(/<!--[\s\S]*?-->/g, " ").replace(/<(script|style|template)\b[\s\S]*?<\/\1\s*>/gi, " ");
+}
+
 /** When Google said it: the "Updated" date when there is one, else "Published". Pure. */
 export function androidStatedAt(html: string): string | undefined {
-  const line = /Published\s+([A-Z][a-z]+\s+\d{1,2},\s+\d{4})(?:\s*[|-]\s*Updated\s+([A-Z][a-z]+\s+\d{1,2},\s+\d{4}))?/.exec(text(html));
-  if (!line) return undefined;
-  const published = parseDate(line[1].replace(/\s+/g, " "));
-  const updated = parseDate(line[2]?.replace(/\s+/g, " "));
-  return updated ?? published;
+  const body = text(visible(html));
+  const published = parseDate(/Published\s+([A-Z][a-z]+\s+\d{1,2},\s+\d{4})/.exec(body)?.[1].replace(/\s+/g, " "));
+  if (!published) return undefined;
+  // "Updated" is read wherever it sits on the header line, whatever the separator, and the later date wins.
+  const updated = parseDate(/Published\s+[A-Z][a-z]+\s+\d{1,2},\s+\d{4}[^.]{0,20}?Updated\s+([A-Z][a-z]+\s+\d{1,2},\s+\d{4})/.exec(body)?.[1].replace(/\s+/g, " "));
+  return updated && updated > published ? updated : published;
 }
 
 export interface AndroidStatement {
@@ -101,14 +107,21 @@ export function isAndroidStatement(sentence: string): boolean {
 /** Google's statements on one bulletin page, with the CVE each credits (none when unattributed). Pure. */
 export function androidStatements(html: string): AndroidStatement[] {
   const out: AndroidStatement[] = [];
+  html = visible(html);
   const asides = [...html.matchAll(/<aside\b[^>]*>([\s\S]*?)<\/aside>/gi)];
   for (const [, inner] of asides) {
     const sentence = text(inner.replace(/<ul\b[\s\S]*?<\/ul>/gi, " "));
-    if (!isAndroidStatement(sentence)) continue;
+    if (!isAndroidStatement(sentence)) {
+      // The wording with a negation somewhere in the box: counted, never credited.
+      if (STATEMENT.test(sentence)) out.push({ sentence: truncate(sentence, 400) });
+      continue;
+    }
     const subject = STATEMENT.exec(sentence)![1].trim();
     const short = truncate(sentence, 400);
     if (/^the following$/i.test(subject)) {
-      const items = [...inner.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)].map((m) => text(m[1]));
+      const lists = [...inner.matchAll(/<ul\b[\s\S]*?<\/ul>/gi)];
+      // Exactly one list, or nothing: a second list in the box may be about something else.
+      const items = lists.length === 1 ? [...lists[0][0].matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)].map((m) => text(m[1])) : [];
       if (items.length === 0) out.push({ sentence: short });
       for (const item of items) out.push({ cve: isCveId(item) ? item.toUpperCase() : undefined, sentence: short });
     } else if (CVE_LIST.test(subject)) {
@@ -183,7 +196,11 @@ export const androidBulletinAdapter: SourceAdapter = {
         stats.read++;
         stats.statements += p.statements;
         stats.unattributed += p.unattributed;
-        if (p.undated) stats.undated++;
+        if (p.undated) {
+          // An undated page credits nothing, and like a failed page it holds newer statements.
+          stats.undated++;
+          oldestFailed ??= b.id;
+        }
         for (const o of p.observations) {
           if (oldestFailed !== undefined) {
             // An older bulletin is unread, so this CVE might belong to it: wait for the next run.

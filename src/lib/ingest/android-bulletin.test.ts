@@ -46,6 +46,14 @@ describe("android-bulletin", () => {
     expect(loose[0].cve).toBeUndefined();
     const items = androidStatements(aside("There are indications that the following may be under limited, targeted exploitation.<ul><li>CVE-2026-1111</li><li>CVE-2026-2222 (fixed in Pixel)</li></ul>"));
     expect(items.map((s) => s.cve)).toEqual(["CVE-2026-1111", undefined]);
+    // A second list in the box credits nothing; a hidden comment or script credits nothing.
+    const two = androidStatements(aside("There are indications that the following may be under limited, targeted exploitation.<ul><li>CVE-2026-1111</li></ul>Fixed elsewhere:<ul><li>CVE-2026-9999</li></ul>"));
+    expect(two.map((s) => s.cve)).toEqual([undefined]);
+    expect(androidStatements(`<!-- ${aside("There are indications that CVE-2026-1111 may be under limited, targeted exploitation.")} -->`)).toEqual([]);
+    expect(androidStatements(`<script>var x = '${aside("There are indications that CVE-2026-1111 may be under limited, targeted exploitation.")}';</script>`)).toEqual([]);
+    // A negation in the box is counted, never credited.
+    const negated = androidStatements(aside("There are indications that CVE-2026-1111 may be under limited, targeted exploitation. No action is needed."));
+    expect(negated.map((s) => s.cve)).toEqual([undefined]);
     expect(isAndroidStatement("There are no indications that CVE-2026-1111 may be under limited, targeted exploitation.")).toBe(false);
     expect(isAndroidStatement("Exploitation for many issues on Android is made more difficult by enhancements.")).toBe(false);
     // The sentence outside a note box is counted, never credited.
@@ -58,6 +66,8 @@ describe("android-bulletin", () => {
     expect(androidStatedAt(page("2026-03-01"))).toBe("2026-10-12T00:00:00.000Z");
     expect(androidStatedAt("<em>Published  July 6, 2026 </em>")).toBe("2026-07-06T00:00:00.000Z");
     expect(androidStatedAt("<em>Published April 6, 2026 - Updated April 8, 2026</em>")).toBe("2026-04-08T00:00:00.000Z");
+    expect(androidStatedAt("<em>Published June 1, 2026 \u2022 Updated June 20, 2026</em>")).toBe("2026-06-20T00:00:00.000Z");
+    expect(androidStatedAt("<em>Published June 1, 2026 | Updated May 20, 2026</em>")).toBe("2026-06-01T00:00:00.000Z");
     const undated = parseAndroidBulletin(page("2026-03-01").replace(/Published/g, "Posted"), ref("2026-03-01"));
     expect(undated).toMatchObject({ observations: [], statements: 1, undated: true });
   });
@@ -119,6 +129,16 @@ describe("android-bulletin", () => {
     expect(translated.calls.slice(1).every((c) => c.url.endsWith("?hl=en") && c.headers["Accept-Language"] === "en")).toBe(true);
     expect(t.observations).toEqual([]);
     expect(t.stats).toMatchObject({ read: 2, failed: 1, held: 1 });
+    // An undated older page holds newer statements too.
+    const undated = fakeFetch([
+      ["asb-overview", page("overview")],
+      ["2026-04-01", page("2026-12-01").replace(/Published/g, "Posted")],
+      ["2026-05-01", page("2026-12-01")],
+      ["2026-06-01", page("2026-06-01")],
+    ]);
+    const u = await androidBulletinAdapter.run(ctx(undated.fetch, { now: new Date("2026-06-20T00:00:00Z") }));
+    expect(u.observations).toEqual([]);
+    expect(u.stats).toMatchObject({ read: 3, undated: 1, held: 1 });
     const down = fakeFetch([["asb-overview", page("overview")]]);
     await expect(androidBulletinAdapter.run(ctx(down.fetch))).rejects.toThrow(/every page failed/);
     const empty = fakeFetch([["asb-overview", "<html></html>"]]);
