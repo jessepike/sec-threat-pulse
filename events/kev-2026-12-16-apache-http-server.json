@@ -8,7 +8,7 @@
   "rankScore": 6,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 1 day old.",
+    "The confirmation is 2 days old.",
     "3 products are affected."
   ],
   "rulesVersion": "v3",
@@ -72,14 +72,14 @@
   },
   "summary": "Apache HTTP Server contains an improper encoding or escaping of output vulnerability in mod_rewrite that could allow an attacker to execute scripts in directories permitted by the server configuration but not directly reachable by a URL, or disclose the source of scripts intended to execute as CGI. Exploitability depends on the server’s rewrite rules and configuration.",
   "cvss": 8.1,
-  "epss": 0.02456,
+  "epss": 0.04115,
   "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-12-16",
   "kevDueDate": "2026-12-19",
   "firstSeenAt": "2026-12-16T00:00:00.000Z",
-  "updatedAt": "2026-12-17T07:30:29.715Z",
-  "newestEvidenceAt": "2026-12-17T17:00:03.917Z",
+  "updatedAt": "2026-12-18T00:00:04.455Z",
+  "newestEvidenceAt": "2026-12-18T16:35:15.127Z",
   "lastSignalAt": "2026-12-16T18:37:22.933Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 19, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -151,5 +151,5 @@
       }
     }
   ],
-  "evidenceWithheld": 16
+  "evidenceWithheld": 21
 }

@@ -9,7 +9,7 @@
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "Ready-made attack tools are public.",
-    "The confirmation is 1 day old."
+    "The confirmation is 2 days old."
   ],
   "rulesVersion": "v3",
   "ladder": {
@@ -60,13 +60,13 @@
   },
   "summary": "Argo CD contains an improper authentication vulnerability that could allow an unauthenticated attacker to access settings through the /api/v1/settings endpoint. The affected response hides other sensitive settings but exposes the passwordPattern setting.",
   "cvss": 5.3,
-  "epss": 0.02348,
+  "epss": 0.18624,
   "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-12-16",
   "kevDueDate": "2026-12-19",
   "firstSeenAt": "2026-12-16T00:00:00.000Z",
-  "updatedAt": "2026-12-17T07:30:29.715Z",
+  "updatedAt": "2026-12-18T00:00:04.455Z",
   "newestEvidenceAt": "2026-12-17T12:43:26.072Z",
   "lastSignalAt": "2026-12-16T18:37:30.382Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 19, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",

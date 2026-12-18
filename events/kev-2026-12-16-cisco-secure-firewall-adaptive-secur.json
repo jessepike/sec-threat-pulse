@@ -3,13 +3,13 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-16-cisco-secure-firewall-adaptive-secur",
   "title": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software: attackers can run their own code",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 1 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access. The severity score is critical (10.0).",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 2 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access. The severity score is critical (10.0).",
   "tier": "today",
   "rankScore": 8,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "The product faces the internet or gives remote access.",
-    "The confirmation is 1 day old.",
+    "The confirmation is 2 days old.",
     "5 products are affected."
   ],
   "rulesVersion": "v3",
@@ -94,14 +94,14 @@
   },
   "summary": "Cisco Secure Firewall ASA Software and Secure Firewall FTD Software contain a heap-based buffer overflow vulnerability that could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device.",
   "cvss": 10,
-  "epss": null,
+  "epss": 0.09441,
   "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-12-16",
   "kevDueDate": "2026-12-19",
   "firstSeenAt": "2026-12-16T00:00:00.000Z",
-  "updatedAt": "2026-12-17T16:30:40.986Z",
-  "newestEvidenceAt": "2026-12-17T17:25:07.459Z",
+  "updatedAt": "2026-12-18T16:30:27.958Z",
+  "newestEvidenceAt": "2026-12-18T16:42:20.853Z",
   "lastSignalAt": "2026-12-16T18:37:45.374Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 19, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -129,13 +129,25 @@
     "daysToKev": 0
   },
   "ladderSources": {
-    "talk": 5,
+    "talk": 6,
     "exposure": 0,
     "attempts": 3,
     "exploited": 3,
     "damage": 0
   },
   "evidence": [
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Cisco inferno: 10.0-rated firewall flaw already under attack",
+      "url": "https://www.theregister.com/patches/2026/12/17/cisco-inferno-100-rated-firewall-flaw-already-under-attack/5317544",
+      "publishedAt": "2026-12-17T23:32:20.000Z",
+      "source": {
+        "id": "news-theregister",
+        "name": "The Register (security)",
+        "attribution": "Headlines and links from The Register (security)"
+      }
+    },
     {
       "rung": "talk",
       "strength": "reported",
@@ -233,5 +245,5 @@
       }
     }
   ],
-  "evidenceWithheld": 111
+  "evidenceWithheld": 142
 }

@@ -9,7 +9,7 @@
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "Ready-made attack tools are public.",
-    "The confirmation is 1 day old.",
+    "The confirmation is 2 days old.",
     "5 products are affected."
   ],
   "rulesVersion": "v3",
@@ -96,14 +96,14 @@
   },
   "summary": "Liferay Portal and Liferay DXP contain an open redirect vulnerability that could allow a remote attacker to bypass redirect validation and send users to an arbitrary external URL.",
   "cvss": 6.9,
-  "epss": 0.03895,
+  "epss": 0.16557,
   "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-12-16",
   "kevDueDate": "2026-12-19",
   "firstSeenAt": "2026-12-16T00:00:00.000Z",
-  "updatedAt": "2026-12-17T07:30:29.715Z",
-  "newestEvidenceAt": "2026-12-17T13:25:07.861Z",
+  "updatedAt": "2026-12-18T00:00:04.455Z",
+  "newestEvidenceAt": "2026-12-18T02:52:05.536Z",
   "lastSignalAt": "2026-12-16T18:37:26.647Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 19, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -120,12 +120,12 @@
     "kevListed": {
       "date": "2026-12-16",
       "label": "CISA KEV listing",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4388"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-25608"
     },
     "kevDue": {
       "date": "2026-12-19",
       "label": "CISA deadline for US federal agencies",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4388"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-25608"
     },
     "daysToFirstReport": 1030,
     "daysToKev": 1030
@@ -153,8 +153,8 @@
     {
       "rung": "exploit_available",
       "strength": "confirmed",
-      "title": "Nuclei scan template: Liferay Portal - Cross-Site Scripting",
-      "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-4388.yaml",
+      "title": "Nuclei scan template: Liferay Portal & DXP - Cross-Site Scripting",
+      "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-4576.yaml",
       "publishedAt": null,
       "source": {
         "id": "nuclei",
@@ -165,8 +165,8 @@
     {
       "rung": "exploit_available",
       "strength": "confirmed",
-      "title": "Nuclei scan template: Liferay Portal & DXP - Cross-Site Scripting",
-      "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-4576.yaml",
+      "title": "Nuclei scan template: Liferay Portal - Cross-Site Scripting",
+      "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-4388.yaml",
       "publishedAt": null,
       "source": {
         "id": "nuclei",
@@ -213,8 +213,8 @@
     {
       "rung": "exploited",
       "strength": "confirmed",
-      "title": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4388",
+      "title": "Liferay Portal and DXP Open Redirect Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-25608",
       "publishedAt": "2026-12-16T00:00:00.000Z",
       "source": {
         "id": "cisa-kev",
@@ -225,8 +225,8 @@
     {
       "rung": "exploited",
       "strength": "confirmed",
-      "title": "Liferay Portal and DXP Open Redirect Vulnerability",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-25608",
+      "title": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4388",
       "publishedAt": "2026-12-16T00:00:00.000Z",
       "source": {
         "id": "cisa-kev",
@@ -247,5 +247,5 @@
       }
     }
   ],
-  "evidenceWithheld": 35
+  "evidenceWithheld": 36
 }

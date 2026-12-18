@@ -1,0 +1,225 @@
+{
+  "id": "kev-2026-12-17-barracuda-networks-email-security-gateway-esg",
+  "url": "https://securitythreatpulse.com/events/kev-2026-12-17-barracuda-networks-email-security-gateway-esg",
+  "title": "Barracuda Networks Email Security Gateway (ESG): attackers can run commands on it",
+  "verdict": "act_now",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 1 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access. The severity score is critical (9.2).",
+  "tier": "today",
+  "rankScore": 8,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "The product faces the internet or gives remote access.",
+    "The confirmation is 1 day old.",
+    "6 products are affected."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "confirmed",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2026-151754"
+  ],
+  "vendor": "Barracuda Networks",
+  "product": "Email Security Gateway (ESG)",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "barracudanetworks/emailsecuritygatewayesg",
+      "vendor": "Barracuda Networks",
+      "product": "Email Security Gateway (ESG)",
+      "evidence": [
+        "kev",
+        "cpe"
+      ],
+      "vendorKey": "barracudanetworks",
+      "productKey": "emailsecuritygatewayesg"
+    },
+    {
+      "kind": "direct",
+      "slug": "barracuda/emailsecuritygateway300",
+      "vendor": "Barracuda",
+      "product": "Email Security Gateway 300 Firmware",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "barracuda",
+      "productKey": "emailsecuritygateway300"
+    },
+    {
+      "kind": "direct",
+      "slug": "barracuda/emailsecuritygateway400",
+      "vendor": "Barracuda",
+      "product": "Email Security Gateway 400 Firmware",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "barracuda",
+      "productKey": "emailsecuritygateway400"
+    },
+    {
+      "kind": "direct",
+      "slug": "barracuda/emailsecuritygateway600",
+      "vendor": "Barracuda",
+      "product": "Email Security Gateway 600 Firmware",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "barracuda",
+      "productKey": "emailsecuritygateway600"
+    },
+    {
+      "kind": "direct",
+      "slug": "barracuda/emailsecuritygateway800",
+      "vendor": "Barracuda",
+      "product": "Email Security Gateway 800 Firmware",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "barracuda",
+      "productKey": "emailsecuritygateway800"
+    },
+    {
+      "kind": "direct",
+      "slug": "barracuda/emailsecuritygateway900",
+      "vendor": "Barracuda",
+      "product": "Email Security Gateway 900 Firmware",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "barracuda",
+      "productKey": "emailsecuritygateway900"
+    }
+  ],
+  "category": {
+    "id": "edge",
+    "label": "VPN, firewall or gateway",
+    "why": "It sits at the edge of your network and faces the internet, so attackers can reach it directly.",
+    "doThis": "If you have it, patch it today. If you cannot, block access to it from the internet until you can."
+  },
+  "summary": "Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. Successful exploitation may result in root-level access to the appliance.",
+  "cvss": 9.2,
+  "epss": 0.01145,
+  "exploitMaturity": "none",
+  "kevListed": true,
+  "kevDateAdded": "2026-12-17",
+  "kevDueDate": "2026-12-20",
+  "firstSeenAt": "2026-12-17T00:00:00.000Z",
+  "updatedAt": "2026-12-18T00:00:04.455Z",
+  "newestEvidenceAt": "2026-12-18T17:10:01.449Z",
+  "lastSignalAt": "2026-12-17T18:42:03.890Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 20, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "disclosed": {
+      "date": "2026-12-16",
+      "label": "CVE-2026-151754 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-151754"
+    },
+    "firstReport": {
+      "date": "2026-12-17",
+      "label": "CVE List V5 and CISA Vulnrichment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-151754"
+    },
+    "kevListed": {
+      "date": "2026-12-17",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-151754"
+    },
+    "kevDue": {
+      "date": "2026-12-20",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-151754"
+    },
+    "daysToFirstReport": 1,
+    "daysToKev": 1
+  },
+  "ladderSources": {
+    "talk": 5,
+    "exposure": 0,
+    "attempts": 2,
+    "exploited": 2,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Attackers exploit Barracuda ESG flaw to gain root access, delete log entries (CVE-2026-151754)",
+      "url": "https://www.helpnetsecurity.com/2026/12/18/barracuda-esg-flaw-exploited-cve-2026-151754/",
+      "publishedAt": "2026-12-18T13:02:58.000Z",
+      "source": {
+        "id": "news-helpnetsecurity",
+        "name": "Help Net Security",
+        "attribution": "Headlines and links from Help Net Security"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Barracuda Warns of Third Exploited ESG Vulnerability Since November",
+      "url": "https://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/",
+      "publishedAt": "2026-12-18T09:12:30.000Z",
+      "source": {
+        "id": "news-securityweek",
+        "name": "SecurityWeek",
+        "attribution": "Headlines and links from SecurityWeek"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "U.S. CISA adds Barracuda, Drupal and Ping Identity PingAM flaws to its Known Exploited Vulnerabilities catalog",
+      "url": "https://securityaffairs.com/205827/hacking/u-s-cisa-adds-barracuda-drupal-and-ping-identity-pingam-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
+      "publishedAt": "2026-12-17T23:40:52.000Z",
+      "source": {
+        "id": "news-securityaffairs",
+        "name": "Security Affairs",
+        "attribution": "Headlines and links from Security Affairs"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2026-151754 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-151754",
+      "publishedAt": "2026-12-17T18:42:03.890Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "advisory",
+      "strength": "reported",
+      "title": "Barracuda security advisory (AV26-1275)",
+      "url": "https://cyber.gc.ca/en/alerts-advisories/barracuda-security-advisory-av26-1275",
+      "publishedAt": "2026-12-17T15:15:38.000Z",
+      "source": {
+        "id": "advisory-cccs",
+        "name": "Canadian Centre for Cyber Security",
+        "attribution": "Advisory headlines and links from Canadian Centre for Cyber Security"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "Barracuda Email Security Gateway OS Command Injection Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-151754",
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    }
+  ],
+  "evidenceWithheld": 71
+}

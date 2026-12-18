@@ -3,13 +3,13 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-16-grafana-grafana",
   "title": "Grafana: attackers can hijack users' sessions",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. Ready-made attack tools are public. The exploit prediction score is 97%.",
+  "verdictReason": "Attacks are confirmed. Ready-made attack tools are public. The exploit prediction score is 99%.",
   "tier": "today",
   "rankScore": 6,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "Ready-made attack tools are public.",
-    "The confirmation is 1 day old."
+    "The confirmation is 2 days old."
   ],
   "rulesVersion": "v3",
   "ladder": {
@@ -50,14 +50,14 @@
   },
   "summary": "Grafana contains a cross-site scripting involving client-side path traversal and an open redirect vulnerability where an attacker could redirect a user to a site hosting a malicious frontend plugin, resulting in arbitrary JavaScript execution in the user’s browser.",
   "cvss": 7.6,
-  "epss": 0.97396,
+  "epss": 0.98807,
   "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-12-16",
   "kevDueDate": "2026-12-30",
   "firstSeenAt": "2026-12-16T00:00:00.000Z",
-  "updatedAt": "2026-12-17T07:30:29.715Z",
-  "newestEvidenceAt": "2026-12-17T12:36:16.154Z",
+  "updatedAt": "2026-12-18T00:00:04.455Z",
+  "newestEvidenceAt": "2026-12-18T12:23:03.065Z",
   "lastSignalAt": "2026-12-16T18:37:12.201Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 30, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -158,5 +158,5 @@
       }
     }
   ],
-  "evidenceWithheld": 14
+  "evidenceWithheld": 20
 }

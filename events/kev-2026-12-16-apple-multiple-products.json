@@ -8,7 +8,7 @@
   "rankScore": 6,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 1 day old.",
+    "The confirmation is 2 days old.",
     "7 products are affected."
   ],
   "rulesVersion": "v3",
@@ -116,14 +116,14 @@
   },
   "summary": "Apple iOS, iPadOS, watchOS, and tvOS contain a memory corruption vulnerability that could allow a malicious application to execute arbitrary code with kernel privileges. Apple identifies the affected component as IOSurfaceAccelerator.",
   "cvss": 8.4,
-  "epss": 0.0119,
+  "epss": 0.02339,
   "exploitMaturity": "none",
   "kevListed": true,
   "kevDateAdded": "2026-12-16",
   "kevDueDate": "2026-12-19",
   "firstSeenAt": "2026-12-16T00:00:00.000Z",
-  "updatedAt": "2026-12-17T07:30:29.715Z",
-  "newestEvidenceAt": "2026-12-17T15:43:41.244Z",
+  "updatedAt": "2026-12-18T00:00:04.455Z",
+  "newestEvidenceAt": "2026-12-18T17:00:23.836Z",
   "lastSignalAt": "2026-12-16T18:36:34.290Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 19, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -207,5 +207,5 @@
       }
     }
   ],
-  "evidenceWithheld": 51
+  "evidenceWithheld": 53
 }
