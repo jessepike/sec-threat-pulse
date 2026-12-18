@@ -1,8 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { AdapterContext } from "@/lib/ladder/types";
 import { fakeFetch, fixture, noSleep } from "./testing";
 import {
   ANDROID_BULLETINS_PER_RUN,
+  ANDROID_RUN_BUDGET_MS,
   androidBulletinAdapter,
   androidStatedAt,
   androidStatements,
@@ -68,6 +69,7 @@ describe("android-bulletin", () => {
     expect(androidStatedAt("<em>Published April 6, 2026 - Updated April 8, 2026</em>")).toBe("2026-04-08T00:00:00.000Z");
     expect(androidStatedAt("<em>Published June 1, 2026 \u2022 Updated June 20, 2026</em>")).toBe("2026-06-20T00:00:00.000Z");
     expect(androidStatedAt("<em>Published June 1, 2026 | Updated May 20, 2026</em>")).toBe("2026-06-01T00:00:00.000Z");
+    expect(androidStatedAt("<em>Published June 1, 2026 | Last updated: 20 June 2026</em>")).toBeUndefined();
     const undated = parseAndroidBulletin(page("2026-03-01").replace(/Published/g, "Posted"), ref("2026-03-01"));
     expect(undated).toMatchObject({ observations: [], statements: 1, undated: true });
   });
@@ -143,5 +145,29 @@ describe("android-bulletin", () => {
     await expect(androidBulletinAdapter.run(ctx(down.fetch))).rejects.toThrow(/every page failed/);
     const empty = fakeFetch([["asb-overview", "<html></html>"]]);
     await expect(androidBulletinAdapter.run(ctx(empty.fetch))).rejects.toThrow(/no monthly bulletins/);
+  });
+
+  it("starts no new page after the run budget, and holds what comes after", async () => {
+    let clock = 0;
+    const spy = vi.spyOn(Date, "now").mockImplementation(() => clock);
+    try {
+      const ff = fakeFetch([
+        ["asb-overview", page("overview")],
+        [
+          "2026-04-01",
+          () => {
+            clock += ANDROID_RUN_BUDGET_MS + 1;
+            return page("2026-12-01");
+          },
+        ],
+        ["2026-06-01", page("2026-06-01")],
+      ]);
+      const r = await androidBulletinAdapter.run(ctx(ff.fetch, { now: new Date("2026-06-20T00:00:00Z") }));
+      expect(ff.calls).toHaveLength(2);
+      expect(r.observations).toEqual([]);
+      expect(r.stats).toMatchObject({ read: 1, waiting: 2, failed: 0 });
+    } finally {
+      spy.mockRestore();
+    }
   });
 });

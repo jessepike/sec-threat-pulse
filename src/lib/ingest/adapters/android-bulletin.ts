@@ -25,6 +25,8 @@ export const ANDROID_OVERVIEW_URL = "https://source.android.com/docs/security/bu
 const ANDROID_ORIGIN = "https://source.android.com";
 /** The newest bulletins read each run. A note is almost always in the first version of a bulletin. */
 export const ANDROID_BULLETINS_PER_RUN = 3;
+/** No new bulletin page is started after this many ms, so a slow Google hands control back to the cron. */
+export const ANDROID_RUN_BUDGET_MS = 45_000;
 /** Pause between bulletin pages, to be gentle with Google's site. */
 export const ANDROID_DELAY_MS = 1_000;
 
@@ -91,6 +93,8 @@ export function androidStatedAt(html: string): string | undefined {
   if (!published) return undefined;
   // "Updated" is read wherever it sits on the header line, whatever the separator, and the later date wins.
   const updated = parseDate(/Published\s+[A-Z][a-z]+\s+\d{1,2},\s+\d{4}[^.]{0,20}?Updated\s+([A-Z][a-z]+\s+\d{1,2},\s+\d{4})/.exec(body)?.[1].replace(/\s+/g, " "));
+  // A header that mentions an update we cannot read gives no date, so the note is never dated early.
+  if (!updated && /Published\s+[A-Z][a-z]+\s+\d{1,2},\s+\d{4}[^.]{0,40}?\bupdated\b/i.test(body)) return undefined;
   return updated && updated > published ? updated : published;
 }
 
@@ -175,6 +179,7 @@ export const androidBulletinAdapter: SourceAdapter = {
   name: "Android Security Bulletins",
   intervalMinutes: 360,
   async run(ctx): Promise<AdapterResult> {
+    const started = Date.now();
     const res = await httpGet(ctx.fetch, english(ANDROID_OVERVIEW_URL), { sleep: ctx.sleep, retries: 1, headers: ENGLISH });
     const today = ctx.now.toISOString().slice(0, 10);
     const bulletins = parseAndroidOverview(res.body).filter((b) => b.id <= today);
@@ -182,10 +187,16 @@ export const androidBulletinAdapter: SourceAdapter = {
     // Oldest first, so a CVE noted in two bulletins is stored from the earlier one.
     const batch = bulletins.slice(0, ANDROID_BULLETINS_PER_RUN).reverse();
     const best = new Map<string, ObservationInput>();
-    const stats = { bulletins: bulletins.length, read: 0, failed: 0, undated: 0, statements: 0, unattributed: 0, held: 0 };
+    const stats = { bulletins: bulletins.length, read: 0, failed: 0, waiting: 0, undated: 0, statements: 0, unattributed: 0, held: 0 };
     let oldestFailed: string | undefined;
     let lastError: unknown;
     for (const [i, b] of batch.entries()) {
+      if (Date.now() - started > ANDROID_RUN_BUDGET_MS) {
+        // Out of time: this page waits for the next run, and like a failed page it holds newer statements.
+        stats.waiting++;
+        oldestFailed ??= b.id;
+        continue;
+      }
       if (i > 0) await (ctx.sleep ?? ((ms: number) => new Promise<void>((ok) => setTimeout(ok, ms))))(ANDROID_DELAY_MS);
       // One bad page must not stop the others.
       try {
@@ -216,7 +227,7 @@ export const androidBulletinAdapter: SourceAdapter = {
         lastError = e;
       }
     }
-    if (stats.failed === batch.length) {
+    if (stats.failed > 0 && stats.failed + stats.waiting === batch.length) {
       throw new Error(`Android bulletins: every page failed (${stats.failed}): ${lastError instanceof Error ? lastError.message : String(lastError)}`);
     }
     return { observations: [...best.values()], vulnerabilities: [], stats };
