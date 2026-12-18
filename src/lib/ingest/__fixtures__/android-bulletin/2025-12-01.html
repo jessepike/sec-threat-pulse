@@ -1,0 +1,192 @@
+<html><body><article>
+<h1 class="devsite-page-title" tabindex="-1">
+      Android Security Bulletin—December 2025<span data-nosnippet>
+    <devsite-actions hidden><devsite-feature-tooltip
+      ack-key="AckCollectionsBookmarkTooltipDismiss"
+      analytics-category="Site-Wide Custom Events"
+      analytics-action-show="Callout Profile displayed"
+      analytics-action-close="Callout Profile dismissed"
+      analytics-label="Create Collection Callout"
+      class="devsite-page-bookmark-tooltip nocontent"
+      dismiss-button="true"
+      id="devsite-collections-dropdown"
+      
+      dismiss-button-text="Dismiss"
+
+      
+      close-button-text="Got it">
+
+    
+    
+      <devsite-bookmark></devsite-bookmark>
+    
+
+    <span slot="popout-heading" data-nosnippet>
+      
+      Stay organized with collections
+    </span>
+    <span slot="popout-contents" data-nosnippet>
+      
+      Save and categorize content based on your preferences.
+    </span>
+  </devsite-feature-tooltip></devsite-actions>
+  </span>
+  
+      
+    </h1>
+  <div class="devsite-page-title-meta"><devsite-view-release-notes></devsite-view-release-notes></div>
+  
+
+  <devsite-toc class="devsite-nav"
+    depth="2"
+    devsite-toc-embedded
+    >
+  </devsite-toc>
+  
+    
+  <div class="devsite-article-body clearfix
+  ">
+
+  
+    
+    
+<!--
+Copyright 2025 The Android Open Source Project
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+<p>
+<em>Published December 1, 2025 | Updated March 6, 2026</em>
+</p>
+<p>This Android Security Bulletin contains details of security vulnerabilities
+that affect Android devices. Security patch levels of
+2025-12-05 or later address all of these issues.
+To learn how to check a device's security patch level, see
+<a href="https://support.google.com/pixelphone/answer/4457705">Check and update your Android
+version</a>.</p>
+<p>
+Within 48 hours after the initial publication of this bulletin,
+we will release the corresponding source code patches to
+the Android Open Source Project (AOSP) repository. We will then revise this bulletin
+with the AOSP links.
+</p>
+<p>
+The most severe of these issues is a critical security vulnerability in the Framework component
+that could lead to remote denial of service with no additional execution privileges needed.
+The <a href="/docs/security/overview/updates-resources#severity"
+rel="noreferrer">severity assessment</a> is based on the effect that exploiting the vulnerability
+would possibly have on an affected device, assuming the platform and service mitigations are
+turned off for development purposes or if successfully bypassed.
+</p>
+
+<p>For more details on the Android security platform protections and Google
+Play Protect, which improve the security of the Android platform,
+refer to the <a href="#mitigations">Android and Google Play Protect
+mitigations</a> section.</p>
+<p>We notify our Android partners of all issues at least a month before
+publishing the bulletin.</p>
+<h2 id="Android-and-Google-service-mitigations" data-text="Android and Google service mitigations" tabindex="-1">Android and Google service mitigations</h2>
+<p>This is a summary of the mitigations provided by the
+<a href="/docs/security/enhancements" rel="noreferrer">Android security platform</a> and service
+protections such as
+<a href="https://developers.google.com/android/play-protect">Google Play
+Protect</a>. These capabilities reduce the likelihood that security
+vulnerabilities could be successfully exploited on Android.</p>
+
+<ul>
+<li>Exploitation for many issues on Android is made more difficult by
+enhancements in newer versions of the Android platform. We encourage all users
+to update to the latest version of Android where possible.</li>
+<li>The Android security team actively monitors for abuse through
+<a href="https://developers.google.com/android/play-protect">Google Play
+Protect</a> and warns users about
+<a href="/static/docs/security/reports/Google_Android_Security_PHA_classifications.pdf" rel="noreferrer">Potentially
+Harmful Applications</a>. Google Play Protect is enabled by default on devices
+with <a href="http://www.android.com/gms">Google Mobile
+Services</a>, and is especially important for users who install apps from
+outside of Google Play.</li>
+</ul>
+
+<aside class="note">
+<b>Note</b>: There are indications that the following may be under limited, targeted exploitation.
+<ul>
+    <li>CVE-2025-48633</li>
+    <li>CVE-2025-48572</li>
+</ul>
+</aside>
+
+
+<h2 id="Versions" data-text="Versions" tabindex="-1">Versions</h2>
+
+<table>
+<colgroup>
+<col width="25%">
+<col width="25%">
+<col width="50%">
+</colgroup>
+<tbody>
+  <tr>
+  <th>Version</th>
+  <th>Date</th>
+  <th>Notes</th>
+</tr>
+<tr>
+  <td>1.0</td>
+  <td>December 1, 2025</td>
+  <td>Bulletin Published</td>
+</tr>
+<tr>
+  <td>1.1</td>
+  <td>December 4, 2025</td>
+  <td>Bulletin revised to include AOSP links</td>
+</tr>
+<tr>
+  <td>1.2</td>
+  <td>December 17, 2025</td>
+  <td>CVE-2025-48600 and CVE-2025-48615 have been removed from ASB#2025-12 due to an
+    incomplete fix. Partners may keep these fixes. An updated fix will be required as part
+    of a future Android Security Bulletin.</td>
+</tr>
+<tr>
+  <td>1.3</td>
+  <td>January 8, 2026</td>
+  <td>CVE-2025-48631 has been removed due to an incomplete fix for Android 16 25Q4, all other
+    Android versions are fine. Partners may keep this fix. An updated fix will be required
+    as part of ASB#2026-03 Android Security Bulletin.
+</td>
+</tr>
+<tr>
+  <td>1.3</td>
+  <td>February 10, 2026</td>
+  <td>CVE-2025-48612 A-429417453 will be removed from ASB#2025-12 due to a possible regression that
+    may limit the ability to switch default payment apps for contactless payments. Partners may
+    keep this fix. An updated fix will be required as part of a future Android Security Bulletin.
+</td>
+</tr>
+<tr>
+  <td>1.4</td>
+  <td>March 3, 2026</td>
+  <td>CVE-2025-48565 A-407763772 will be removed from ASB#2025-12 due to an incomplete fix.
+    Partners may keep this fix. An updated fix will be required as part of a future Android
+    Security Bulletin.
+</td>
+</tr>
+<tr>
+  <td>1.5</td>
+  <td>March 6, 2026</td>
+  <td>CVE-2025-48566 and CVE-2025-48564 were removed as they share a fix with CVE-2025-48565.</td>
+</tr>
+</tbody>
+</table>
+</article></body></html>
