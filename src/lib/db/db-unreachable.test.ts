@@ -16,6 +16,9 @@ describe("isUnreachable", () => {
   it("sees a socket error code", () => {
     expect(isUnreachable(wrap(Object.assign(new Error("connect failed"), { code: "ECONNREFUSED" })))).toBe(true);
   });
+  it("sees a postgres.js connect timeout", () => {
+    expect(isUnreachable(Object.assign(new Error("write CONNECT_TIMEOUT aws-0-us-east-1.pooler.supabase.com:6543"), { code: "CONNECT_TIMEOUT" }))).toBe(true);
+  });
   it("does not treat a failed migration as unreachable", () => {
     expect(isUnreachable(wrap(Object.assign(new Error('relation "events" does not exist'), { code: "42P01" })))).toBe(false);
     expect(isUnreachable(wrap(new Error('column "title_override" of relation "events" already exists')))).toBe(false);
