@@ -1,22 +1,22 @@
 {
   "apiVersion": "1",
-  "generatedAt": "2026-12-18T18:11:57.950Z",
+  "generatedAt": "2026-12-19T17:42:21.862Z",
   "state": "ok",
   "summary": "Fresh. The last complete run was 12 minutes ago and every source is current.",
-  "lastCompleteAt": "2026-12-18T18:00:07.869Z",
-  "lastAttemptAt": "2026-12-18T18:00:07.869Z",
-  "nextRunDueAt": "2026-12-18T18:30:07.869Z",
+  "lastCompleteAt": "2026-12-19T17:30:31.249Z",
+  "lastAttemptAt": "2026-12-19T17:30:31.249Z",
+  "nextRunDueAt": "2026-12-19T18:00:31.249Z",
   "rulesVersion": "v3",
   "counts": {
-    "act_now": 142,
+    "act_now": 146,
     "watch": 67,
     "low": 0,
-    "total": 209
+    "total": 213
   },
-  "newestEvidenceAt": "2026-12-18T17:17:55.819Z",
+  "newestEvidenceAt": "2026-12-19T17:17:32.927Z",
   "sources": {
-    "total": 36,
-    "ok": 35,
+    "total": 37,
+    "ok": 36,
     "failing": 0,
     "stale": 0,
     "unconfigured": 1,
@@ -25,238 +25,245 @@
         "id": "advisory-cccs",
         "name": "Canadian Centre for Cyber Security",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T17:30:02.306Z",
+        "lastSuccessAt": "2026-12-19T17:30:02.195Z",
         "reason": ""
       },
       {
         "id": "advisory-cert-eu",
         "name": "CERT-EU",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T17:30:02.306Z",
+        "lastSuccessAt": "2026-12-19T17:30:02.195Z",
         "reason": ""
       },
       {
         "id": "advisory-ncsc-uk",
         "name": "UK NCSC",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T17:30:02.306Z",
+        "lastSuccessAt": "2026-12-19T17:30:02.195Z",
+        "reason": ""
+      },
+      {
+        "id": "android-bulletin",
+        "name": "Android Security Bulletins",
+        "state": "ok",
+        "lastSuccessAt": "2026-12-19T12:30:02.531Z",
         "reason": ""
       },
       {
         "id": "apple-security",
         "name": "Apple security releases",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T15:30:02.214Z",
+        "lastSuccessAt": "2026-12-19T15:30:02.582Z",
         "reason": ""
       },
       {
         "id": "ca-ag",
         "name": "California Attorney General breach notices",
         "state": "ok",
-        "lastSuccessAt": "2026-12-17T18:30:02.423Z",
+        "lastSuccessAt": "2026-12-18T18:30:02.593Z",
         "reason": ""
       },
       {
         "id": "chrome-releases",
         "name": "Chrome Releases",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T15:30:02.214Z",
+        "lastSuccessAt": "2026-12-19T15:30:02.582Z",
         "reason": ""
       },
       {
         "id": "circl-sightings",
         "name": "CIRCL Vulnerability-Lookup sightings",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T17:30:02.306Z",
+        "lastSuccessAt": "2026-12-19T17:30:02.195Z",
         "reason": ""
       },
       {
         "id": "cisa-ics",
         "name": "CISA ICS advisories",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T15:30:02.214Z",
+        "lastSuccessAt": "2026-12-19T15:30:02.582Z",
         "reason": ""
       },
       {
         "id": "cisa-kev",
         "name": "CISA Known Exploited Vulnerabilities",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T17:30:02.306Z",
+        "lastSuccessAt": "2026-12-19T17:30:02.195Z",
         "reason": ""
       },
       {
         "id": "cisco-psirt",
         "name": "Cisco PSIRT security advisories",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T15:30:02.214Z",
+        "lastSuccessAt": "2026-12-19T15:30:02.582Z",
         "reason": ""
       },
       {
         "id": "cvelist",
         "name": "CVE List V5 and CISA Vulnrichment",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T17:30:02.306Z",
+        "lastSuccessAt": "2026-12-19T17:30:02.195Z",
         "reason": ""
       },
       {
         "id": "epss",
         "name": "FIRST EPSS",
         "state": "ok",
-        "lastSuccessAt": "2026-12-17T18:30:02.423Z",
+        "lastSuccessAt": "2026-12-18T18:30:02.593Z",
         "reason": ""
       },
       {
         "id": "exploitdb",
         "name": "Exploit-DB",
         "state": "ok",
-        "lastSuccessAt": "2026-12-17T18:30:02.423Z",
+        "lastSuccessAt": "2026-12-18T18:30:02.593Z",
         "reason": ""
       },
       {
         "id": "fortinet-psirt",
         "name": "Fortinet PSIRT advisories",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T15:30:02.214Z",
+        "lastSuccessAt": "2026-12-19T15:30:02.582Z",
         "reason": ""
       },
       {
         "id": "hibp",
         "name": "Have I Been Pwned breaches",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T17:30:02.306Z",
+        "lastSuccessAt": "2026-12-19T17:30:02.195Z",
         "reason": ""
       },
       {
         "id": "ivanti-psirt",
         "name": "Ivanti security advisories",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T15:30:02.214Z",
+        "lastSuccessAt": "2026-12-19T15:30:02.582Z",
         "reason": ""
       },
       {
         "id": "metasploit",
         "name": "Metasploit module metadata",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T12:30:03.091Z",
+        "lastSuccessAt": "2026-12-19T12:30:02.531Z",
         "reason": ""
       },
       {
         "id": "msrc",
         "name": "Microsoft Security Response Center",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T15:30:02.214Z",
+        "lastSuccessAt": "2026-12-19T15:30:02.582Z",
         "reason": ""
       },
       {
         "id": "news-bleepingcomputer",
         "name": "BleepingComputer",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T18:00:02.485Z",
+        "lastSuccessAt": "2026-12-19T17:30:02.195Z",
         "reason": ""
       },
       {
         "id": "news-cyberscoop",
         "name": "CyberScoop",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T18:00:02.485Z",
+        "lastSuccessAt": "2026-12-19T17:30:02.195Z",
         "reason": ""
       },
       {
         "id": "news-cybersecuritydive",
         "name": "Cybersecurity Dive",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T18:00:02.485Z",
+        "lastSuccessAt": "2026-12-19T17:30:02.195Z",
         "reason": ""
       },
       {
         "id": "news-darkreading",
         "name": "Dark Reading",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T18:00:02.485Z",
+        "lastSuccessAt": "2026-12-19T17:30:02.195Z",
         "reason": ""
       },
       {
         "id": "news-helpnetsecurity",
         "name": "Help Net Security",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T18:00:02.485Z",
+        "lastSuccessAt": "2026-12-19T17:30:02.195Z",
         "reason": ""
       },
       {
         "id": "news-krebs",
         "name": "Krebs on Security",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T18:00:02.485Z",
+        "lastSuccessAt": "2026-12-19T17:30:02.195Z",
         "reason": ""
       },
       {
         "id": "news-sansisc",
         "name": "SANS Internet Storm Center",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T18:00:02.485Z",
+        "lastSuccessAt": "2026-12-19T17:30:02.195Z",
         "reason": ""
       },
       {
         "id": "news-securityaffairs",
         "name": "Security Affairs",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T18:00:02.485Z",
+        "lastSuccessAt": "2026-12-19T17:30:02.195Z",
         "reason": ""
       },
       {
         "id": "news-securityweek",
         "name": "SecurityWeek",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T18:00:02.485Z",
+        "lastSuccessAt": "2026-12-19T17:30:02.195Z",
         "reason": ""
       },
       {
         "id": "news-thehackernews",
         "name": "The Hacker News",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T18:00:02.485Z",
+        "lastSuccessAt": "2026-12-19T17:30:02.195Z",
         "reason": ""
       },
       {
         "id": "news-therecord",
         "name": "The Record",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T18:00:02.485Z",
+        "lastSuccessAt": "2026-12-19T17:30:02.195Z",
         "reason": ""
       },
       {
         "id": "news-theregister",
         "name": "The Register (security)",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T18:00:02.485Z",
+        "lastSuccessAt": "2026-12-19T17:30:02.195Z",
         "reason": ""
       },
       {
         "id": "nuclei",
         "name": "nuclei-templates",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T12:30:03.091Z",
+        "lastSuccessAt": "2026-12-19T12:30:02.531Z",
         "reason": ""
       },
       {
         "id": "nvd",
         "name": "NVD API 2.0",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T16:30:02.452Z",
+        "lastSuccessAt": "2026-12-19T16:30:02.199Z",
         "reason": ""
       },
       {
         "id": "poc-github",
         "name": "PoC-in-GitHub",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T15:30:02.214Z",
+        "lastSuccessAt": "2026-12-19T15:30:02.582Z",
         "reason": ""
       },
       {
         "id": "sec-8k",
         "name": "SEC EDGAR 8-K Item 1.05",
         "state": "ok",
-        "lastSuccessAt": "2026-12-18T17:30:02.306Z",
+        "lastSuccessAt": "2026-12-19T17:30:02.195Z",
         "reason": ""
       },
       {
@@ -270,14 +277,14 @@
         "id": "wa-ag",
         "name": "Washington Attorney General breach notices",
         "state": "ok",
-        "lastSuccessAt": "2026-12-17T18:30:02.423Z",
+        "lastSuccessAt": "2026-12-18T18:30:02.593Z",
         "reason": ""
       }
     ]
   },
   "eventsSync": {
     "state": "ok",
-    "lastSuccessAt": "2026-12-18T18:00:07.869Z",
+    "lastSuccessAt": "2026-12-19T17:30:31.249Z",
     "reason": ""
   },
   "database": {

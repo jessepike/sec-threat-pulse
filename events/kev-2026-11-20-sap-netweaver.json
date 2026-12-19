@@ -70,7 +70,7 @@
   },
   "summary": "SAP NetWeaver Enterprise Portal contains an improper neutralization of special elements in data query logic vulnerability that allows an unauthenticated attacker to disclose or modify server information via injected JNDI environment properties or a URL used during JNDI lookup operations.",
   "cvss": 6.5,
-  "epss": 0.01102,
+  "epss": 0.01185,
   "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-11-20",

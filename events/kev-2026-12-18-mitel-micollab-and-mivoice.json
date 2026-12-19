@@ -1,0 +1,142 @@
+{
+  "id": "kev-2026-12-18-mitel-micollab-and-mivoice",
+  "url": "https://securitythreatpulse.com/events/kev-2026-12-18-mitel-micollab-and-mivoice",
+  "title": "Mitel MiCollab and MiVoice: attackers can run their own code",
+  "verdict": "act_now",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 1 days old, so many systems are likely still unpatched. The severity score is critical (9.9).",
+  "tier": "now",
+  "rankScore": 6,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "The confirmation is 1 day old.",
+    "3 products are affected."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "confirmed",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2026-146868"
+  ],
+  "vendor": "Mitel",
+  "product": "MiCollab and MiVoice",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "mitel/micollabandmivoice",
+      "vendor": "Mitel",
+      "product": "MiCollab and MiVoice",
+      "evidence": [
+        "kev"
+      ],
+      "vendorKey": "mitel",
+      "productKey": "micollabandmivoice"
+    },
+    {
+      "kind": "direct",
+      "slug": "mitel/micollab",
+      "vendor": "Mitel",
+      "product": "Micollab",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "mitel",
+      "productKey": "micollab"
+    },
+    {
+      "kind": "direct",
+      "slug": "mitel/mivoicebusinesssolutionvirtualinstancemivbsvi",
+      "vendor": "Mitel",
+      "product": "Mivoice Business Solution Virtual Instance (mivb Svi)",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "mitel",
+      "productKey": "mivoicebusinesssolutionvirtualinstancemivbsvi"
+    }
+  ],
+  "category": {
+    "id": "other",
+    "label": "Other software",
+    "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
+    "doThis": "Find out if you use it. If you do, apply the vendor's fix."
+  },
+  "summary": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validation of uploaded content.",
+  "cvss": 9.9,
+  "epss": null,
+  "exploitMaturity": "none",
+  "kevListed": true,
+  "kevDateAdded": "2026-12-18",
+  "kevDueDate": "2026-12-21",
+  "firstSeenAt": "2026-12-18T00:00:00.000Z",
+  "updatedAt": "2026-12-19T15:00:06.068Z",
+  "newestEvidenceAt": "2026-12-19T13:53:46.671Z",
+  "lastSignalAt": "2026-12-18T20:42:18.606Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 21, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "disclosed": {
+      "date": "2026-12-18",
+      "label": "CVE-2026-146868 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-146868"
+    },
+    "firstReport": {
+      "date": "2026-12-18",
+      "label": "CVE List V5 and CISA Vulnrichment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-146868"
+    },
+    "kevListed": {
+      "date": "2026-12-18",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-146868"
+    },
+    "kevDue": {
+      "date": "2026-12-21",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-146868"
+    },
+    "daysToFirstReport": 0,
+    "daysToKev": 0
+  },
+  "ladderSources": {
+    "talk": 1,
+    "exposure": 0,
+    "attempts": 2,
+    "exploited": 2,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2026-146868 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-146868",
+      "publishedAt": "2026-12-18T20:42:18.606Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-146868",
+      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    }
+  ],
+  "evidenceWithheld": 21
+}

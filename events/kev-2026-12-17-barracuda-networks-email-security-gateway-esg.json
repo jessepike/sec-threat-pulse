@@ -3,13 +3,13 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-17-barracuda-networks-email-security-gateway-esg",
   "title": "Barracuda Networks Email Security Gateway (ESG): attackers can run commands on it",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 1 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access. The severity score is critical (9.2).",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 2 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access. The severity score is critical (9.2).",
   "tier": "today",
   "rankScore": 8,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "The product faces the internet or gives remote access.",
-    "The confirmation is 1 day old.",
+    "The confirmation is 2 days old.",
     "6 products are affected."
   ],
   "rulesVersion": "v3",
@@ -106,14 +106,14 @@
   },
   "summary": "Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. Successful exploitation may result in root-level access to the appliance.",
   "cvss": 9.2,
-  "epss": 0.01145,
+  "epss": 0.02296,
   "exploitMaturity": "none",
   "kevListed": true,
   "kevDateAdded": "2026-12-17",
   "kevDueDate": "2026-12-20",
   "firstSeenAt": "2026-12-17T00:00:00.000Z",
-  "updatedAt": "2026-12-18T00:00:04.455Z",
-  "newestEvidenceAt": "2026-12-18T17:10:01.449Z",
+  "updatedAt": "2026-12-19T00:00:04.938Z",
+  "newestEvidenceAt": "2026-12-19T14:21:41.559Z",
   "lastSignalAt": "2026-12-17T18:42:03.890Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 20, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -141,7 +141,7 @@
     "daysToKev": 1
   },
   "ladderSources": {
-    "talk": 5,
+    "talk": 4,
     "exposure": 0,
     "attempts": 2,
     "exploited": 2,
@@ -170,18 +170,6 @@
         "id": "news-securityweek",
         "name": "SecurityWeek",
         "attribution": "Headlines and links from SecurityWeek"
-      }
-    },
-    {
-      "rung": "talk",
-      "strength": "reported",
-      "title": "U.S. CISA adds Barracuda, Drupal and Ping Identity PingAM flaws to its Known Exploited Vulnerabilities catalog",
-      "url": "https://securityaffairs.com/205827/hacking/u-s-cisa-adds-barracuda-drupal-and-ping-identity-pingam-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
-      "publishedAt": "2026-12-17T23:40:52.000Z",
-      "source": {
-        "id": "news-securityaffairs",
-        "name": "Security Affairs",
-        "attribution": "Headlines and links from Security Affairs"
       }
     },
     {
@@ -221,5 +209,5 @@
       }
     }
   ],
-  "evidenceWithheld": 71
+  "evidenceWithheld": 92
 }

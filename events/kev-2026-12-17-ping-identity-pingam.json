@@ -1,0 +1,145 @@
+{
+  "id": "kev-2026-12-17-ping-identity-pingam",
+  "url": "https://securitythreatpulse.com/events/kev-2026-12-17-ping-identity-pingam",
+  "title": "Ping Identity PingAM: security flaw used in attacks",
+  "verdict": "act_now",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 2 days old, so many systems are likely still unpatched. The severity score is critical (9.5).",
+  "tier": "today",
+  "rankScore": 7,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "The product faces the internet or gives remote access.",
+    "The confirmation is 2 days old."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "confirmed",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2026-133146"
+  ],
+  "vendor": "Ping Identity",
+  "product": "PingAM",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "pingidentity/pingam",
+      "vendor": "Ping Identity",
+      "product": "PingAM",
+      "evidence": [
+        "kev",
+        "cpe"
+      ],
+      "vendorKey": "pingidentity",
+      "productKey": "pingam"
+    }
+  ],
+  "category": {
+    "id": "identity",
+    "label": "Logins and access",
+    "why": "It controls who can log in to what.",
+    "doThis": "Patch it and review who has admin access."
+  },
+  "summary": "Ping Identity PingAM contains an incomplete list of disallowed inputs vulnerability that could allow an attacker to register a username matching a reserved identity and gain temporary, unintended elevated access. The issue affects default, unhardened self-hosted deployments when self-service registration is exposed in the top-level realm, including certain deployments using PingIDM or ForgeOps.",
+  "cvss": 9.5,
+  "epss": null,
+  "exploitMaturity": "none",
+  "kevListed": true,
+  "kevDateAdded": "2026-12-17",
+  "kevDueDate": "2026-12-20",
+  "firstSeenAt": "2026-12-17T00:00:00.000Z",
+  "updatedAt": "2026-12-19T16:30:24.801Z",
+  "newestEvidenceAt": "2026-12-19T14:00:18.570Z",
+  "lastSignalAt": "2026-12-17T00:00:00.000Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 20, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "disclosed": {
+      "date": "2026-12-17",
+      "label": "CVE-2026-133146 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-133146"
+    },
+    "firstReport": {
+      "date": "2026-12-17",
+      "label": "CVE List V5 and CISA Vulnrichment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-133146"
+    },
+    "kevListed": {
+      "date": "2026-12-17",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146"
+    },
+    "kevDue": {
+      "date": "2026-12-20",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146"
+    },
+    "daysToFirstReport": 0,
+    "daysToKev": 0
+  },
+  "ladderSources": {
+    "talk": 3,
+    "exposure": 0,
+    "attempts": 2,
+    "exploited": 2,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+      "publishedAt": "2026-12-18T08:56:08.000Z",
+      "source": {
+        "id": "news-thehackernews",
+        "name": "The Hacker News",
+        "attribution": "Headlines and links from The Hacker News"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "U.S. CISA adds Barracuda, Drupal and Ping Identity PingAM flaws to its Known Exploited Vulnerabilities catalog",
+      "url": "https://securityaffairs.com/205827/hacking/u-s-cisa-adds-barracuda-drupal-and-ping-identity-pingam-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
+      "publishedAt": "2026-12-17T23:40:52.000Z",
+      "source": {
+        "id": "news-securityaffairs",
+        "name": "Security Affairs",
+        "attribution": "Headlines and links from Security Affairs"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2026-133146 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-133146",
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146",
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    }
+  ],
+  "evidenceWithheld": 5
+}

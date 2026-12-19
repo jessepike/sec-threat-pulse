@@ -9,7 +9,7 @@
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "Ready-made attack tools are public.",
-    "The confirmation is 2 days old."
+    "The confirmation is 3 days old."
   ],
   "rulesVersion": "v3",
   "ladder": {
@@ -50,14 +50,14 @@
   },
   "summary": "Grafana contains a cross-site scripting involving client-side path traversal and an open redirect vulnerability where an attacker could redirect a user to a site hosting a malicious frontend plugin, resulting in arbitrary JavaScript execution in the user’s browser.",
   "cvss": 7.6,
-  "epss": 0.98807,
+  "epss": 0.98702,
   "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-12-16",
   "kevDueDate": "2026-12-30",
   "firstSeenAt": "2026-12-16T00:00:00.000Z",
-  "updatedAt": "2026-12-18T00:00:04.455Z",
-  "newestEvidenceAt": "2026-12-18T12:23:03.065Z",
+  "updatedAt": "2026-12-19T00:00:04.938Z",
+  "newestEvidenceAt": "2026-12-19T02:18:09.444Z",
   "lastSignalAt": "2026-12-16T18:37:12.201Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 30, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -158,5 +158,5 @@
       }
     }
   ],
-  "evidenceWithheld": 20
+  "evidenceWithheld": 21
 }
