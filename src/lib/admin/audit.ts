@@ -10,7 +10,7 @@ export interface AuditEntry {
   details?: Record<string, unknown>;
 }
 
-/** Builds the audit insert without running it, so callers can include it in a batch. */
+/** Builds the audit insert without running it, so callers can include it in a transaction. */
 export function auditInsert(db: Db, entry: AuditEntry) {
   return db.insert(schema.auditLog).values({
     actor: entry.actor,

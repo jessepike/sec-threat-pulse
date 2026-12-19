@@ -141,8 +141,8 @@ export async function loadEventsSyncHealth(db: Db, now: Date = new Date()): Prom
   return assessEventsSync(await loadEventsSyncRecord(db), now);
 }
 
-/** Neon's free plan stores 0.5 GB per project. Alert at 80% so there is time to prune or upgrade. */
-export const DB_LIMIT_BYTES = Number(process.env.STP_DB_LIMIT_BYTES ?? 512 * 1024 * 1024);
+/** Supabase's free plan stores 500 MB per project. Alert at 80% so there is time to prune. */
+export const DB_LIMIT_BYTES = Number(process.env.STP_DB_LIMIT_BYTES ?? 500 * 1024 * 1024);
 export const DB_ALERT_RATIO = 0.8;
 
 export function assessDbSize(bytes: number, limit: number = DB_LIMIT_BYTES): SourceHealth {

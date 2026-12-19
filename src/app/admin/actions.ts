@@ -5,6 +5,8 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { eq, inArray } from "drizzle-orm";
 import { getDb, schema } from "@/lib/db/client";
+import { inTransaction } from "@/lib/db/tx";
+import type { Db } from "@/lib/admin/db";
 import { requireAdmin } from "@/lib/admin/session";
 import { writeAudit, auditInsert } from "@/lib/admin/audit";
 import { applyOverride, clearOverride, validateOverride, validateReason } from "@/lib/admin/override";
@@ -126,9 +128,9 @@ export async function setHiddenAction(fd: FormData) {
   const { admin, db } = await ctx(path);
   await loadEvent(db, id, path);
   const hidden = str(fd, "hidden") === "true";
-  await db.batch([
-    db.update(schema.events).set({ hidden, updatedAt: new Date() }).where(eq(schema.events.id, id)),
-    auditInsert(db, { actor: admin.login, action: hidden ? "event.hide" : "event.unhide", target: id }),
+  await inTransaction(db, (tx) => [
+    tx.update(schema.events).set({ hidden, updatedAt: new Date() }).where(eq(schema.events.id, id)),
+    auditInsert(tx, { actor: admin.login, action: hidden ? "event.hide" : "event.unhide", target: id }),
   ]);
   revalidatePath("/admin", "layout");
   back(path, "ok", hidden ? "Event hidden from the public site." : "Event is visible again.");
@@ -141,9 +143,9 @@ export async function renameEventAction(fd: FormData) {
   const event = await loadEvent(db, id, path);
   const title = str(fd, "title").trim();
   if (title.length < 3 || title.length > 200) back(path, "error", "Title must be 3 to 200 characters.");
-  await db.batch([
-    db.update(schema.events).set({ titleOverride: title, updatedAt: new Date() }).where(eq(schema.events.id, id)),
-    auditInsert(db, { actor: admin.login, action: "event.rename", target: id, details: { from: event.titleOverride ?? event.title, to: title } }),
+  await inTransaction(db, (tx) => [
+    tx.update(schema.events).set({ titleOverride: title, updatedAt: new Date() }).where(eq(schema.events.id, id)),
+    auditInsert(tx, { actor: admin.login, action: "event.rename", target: id, details: { from: event.titleOverride ?? event.title, to: title } }),
   ]);
   revalidatePath("/admin", "layout");
   back(path, "ok", "Event renamed.");
@@ -159,25 +161,24 @@ export async function mergeEventsAction(fd: FormData) {
   const from = await loadEvent(db, fromId, path);
   const into = await loadEvent(db, intoId, path);
   const cves = (await db.select().from(schema.eventCves).where(eq(schema.eventCves.eventId, fromId))).map((c) => c.cveId);
-  const ops = [
-    db.update(schema.observations).set({ eventId: intoId }).where(eq(schema.observations.eventId, fromId)),
+  await inTransaction(db, (tx) => [
+    tx.update(schema.observations).set({ eventId: intoId }).where(eq(schema.observations.eventId, fromId)),
     ...(cves.length
-      ? [db.insert(schema.eventCves).values(cves.map((cveId) => ({ eventId: intoId, cveId }))).onConflictDoNothing()]
+      ? [tx.insert(schema.eventCves).values(cves.map((cveId) => ({ eventId: intoId, cveId }))).onConflictDoNothing()]
       : []),
-    db.delete(schema.eventCves).where(eq(schema.eventCves.eventId, fromId)),
-    db
+    tx.delete(schema.eventCves).where(eq(schema.eventCves.eventId, fromId)),
+    tx
       .update(schema.events)
       .set({ hidden: true, summary: `Merged into ${intoId}.`, updatedAt: new Date() })
       .where(eq(schema.events.id, fromId)),
-    db.update(schema.events).set({ updatedAt: new Date() }).where(eq(schema.events.id, intoId)),
-    auditInsert(db, {
+    tx.update(schema.events).set({ updatedAt: new Date() }).where(eq(schema.events.id, intoId)),
+    auditInsert(tx, {
       actor: admin.login,
       action: "event.merge",
       target: fromId,
       details: { into: intoId, fromTitle: from.title, intoTitle: into.title, cves },
     }),
-  ] as const;
-  await db.batch(ops as unknown as Parameters<typeof db.batch>[0]);
+  ]);
   revalidatePath("/admin", "layout");
   redirect(`/admin/events/${encodeURIComponent(intoId)}?ok=${encodeURIComponent(`Merged ${fromId} into this event. The event job recomputes its ladder.`)}`);
 }
@@ -195,9 +196,9 @@ export async function addCorrectionAction(fd: FormData) {
     const found = await db.select({ id: schema.events.id }).from(schema.events).where(inArray(schema.events.id, [eventId]));
     if (!found.length) back(path, "error", "Event not found.");
   }
-  await db.batch([
-    db.insert(schema.corrections).values({ eventId: eventId || null, text, actor: `admin:${admin.login}` }),
-    auditInsert(db, { actor: admin.login, action: "correction.add", target: eventId || null, details: { text } }),
+  await inTransaction(db, (tx) => [
+    tx.insert(schema.corrections).values({ eventId: eventId || null, text, actor: `admin:${admin.login}` }),
+    auditInsert(tx, { actor: admin.login, action: "correction.add", target: eventId || null, details: { text } }),
   ]);
   revalidatePath(path);
   back(path, "ok", "Correction added.");
@@ -214,16 +215,16 @@ export async function saveSettingsAction(fd: FormData) {
   if (!flags.ok) back(path, "error", flags.error);
   const recipients = parseRecipients(str(fd, "recipients"));
   if (!recipients.ok) back(path, "error", recipients.error);
-  const upsert = (key: string, value: unknown) =>
-    db
+  const upsert = (tx: Db, key: string, value: unknown) =>
+    tx
       .insert(schema.settings)
       .values({ key, value })
       .onConflictDoUpdate({ target: schema.settings.key, set: { value, updatedAt: new Date() } });
-  await db.batch([
-    upsert("default_theme", theme.value),
-    upsert("feature_flags", flags.value),
-    upsert("alert_recipients", recipients.value),
-    auditInsert(db, {
+  await inTransaction(db, (tx) => [
+    upsert(tx, "default_theme", theme.value),
+    upsert(tx, "feature_flags", flags.value),
+    upsert(tx, "alert_recipients", recipients.value),
+    auditInsert(tx, {
       actor: admin.login,
       action: "settings.save",
       details: { theme: theme.value, flags: flags.value, recipients: recipients.value },

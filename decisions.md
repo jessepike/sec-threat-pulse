@@ -21,6 +21,7 @@ Newest first. Owner decisions carry her words where given.
 | 2026-10-24 | Home page opens with "Cut through the noise." (owner asked for a line on why the site exists). Act now events on the home page limited to those with an exploitation report in the last 30 days. |
 | 2026-10-24 | Backtest ground truth is CISA KEV, VulnCheck KEV and vendor confirmed exploitation only. Honeypot hits are attack attempts, never confirmation. Headline figures are population weighted with intervals; "all calls" precision and KEV coverage are secondary. Held-out results stay hidden during tuning and every reveal is logged. |
 | 2026-10-24 | Rules v2 active: an early Act now needs two separate exploitation reports or one report plus honeypot attempts. Chosen on the tuning period, revealed once on held-out (35.5% against v1's 21.5%, same listing day coverage). |
+| 2026-12-19 | Database moves from Neon to Supabase's free plan, in a personal Supabase org kept apart from other work. Owner will not pay for a database ("I don't want to start paying"). Neon's free compute hours ran out mid-month in Nov and Dec 2026. The app now uses the standard postgres.js driver, so any Postgres host works. |
 | 2026-10-24 | Stack: Vercel Pro, Cloudflare, GitHub, Neon Postgres ("Vercel yes, Cloudflare yes, GitHub"). Neon over Supabase: already in use, preview branching, Supabase extras unneeded. |
 | 2026-10-24 | Goal is gate-based, not dated: pass Phases 0 to 2. Agents work continuously; Claude leads. |
 | 2026-10-24 | Admin console behind login, including the roadmap. |

@@ -3,7 +3,7 @@
 // and SHA-256 hashes. Read only: one REPEATABLE READ, READ ONLY transaction, so every table comes from
 // the same snapshot even when the scheduled ingest writes during the backup.
 //
-// Why: Neon's free plan can restore only the last 6 hours, and the nightly snapshot on the `data`
+// Why: the free database plans keep only a short restore window, and the nightly snapshot on the `data`
 // branch holds only what the public API serves. Verdict history, withheld evidence, admin overrides,
 // corrections and the audit log exist nowhere else.
 //
@@ -17,7 +17,7 @@ import { chmod, mkdir, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
-import { Pool } from "@neondatabase/serverless";
+import postgres from "postgres";
 
 for (const f of [".env.local", ".env"]) {
   if (!process.env.DATABASE_URL && existsSync(f)) {
@@ -46,47 +46,51 @@ await mkdir(out, { recursive: true });
 await chmod(out, 0o700);
 
 const ident = (s) => `"${String(s).replace(/"/g, '""')}"`;
-const pool = new Pool({ connectionString: url, max: 1 });
-const db = await pool.connect();
+// Dates and times stay as Postgres prints them: a JavaScript Date would drop the microseconds.
+const RAW_TIME = Object.fromEntries(
+  [["date", 1082], ["timestamp", 1114], ["timestamptz", 1184], ["time", 1083], ["timetz", 1266]].map(([name, oid]) => [
+    name,
+    { to: oid, from: [oid], serialize: (x) => x, parse: (x) => x },
+  ]),
+);
+const sql = postgres(url, { prepare: false, max: 1, connect_timeout: 15, onnotice: () => {}, types: RAW_TIME });
 const manifest = { takenAt: new Date().toISOString(), format: "one gzipped NDJSON file per table, all tables read from one database snapshot", tables: {} };
 let total = 0;
 let tableCount = 0;
 try {
-  await db.query("begin transaction isolation level repeatable read read only");
-  const { rows: tables } = await db.query(
-    "select table_schema as schema, table_name as name from information_schema.tables where table_type = 'BASE TABLE' and table_schema in ('public', 'drizzle') order by 1, 2",
-  );
-  if (tables.length === 0) throw new Error("the database lists no tables");
-  tableCount = tables.length;
-  for (const t of tables) {
-    const from = `${ident(t.schema)}.${ident(t.name)}`;
-    const lines = [];
-    // A cursor inside the transaction reads the table once, in pages, from the same snapshot.
-    await db.query(`declare stp_backup no scroll cursor for select * from ${from}`);
-    for (;;) {
-      const { rows } = await db.query(`fetch ${PAGE} from stp_backup`);
-      for (const r of rows) lines.push(JSON.stringify(r));
-      if (rows.length < PAGE) break;
+  await sql.begin("isolation level repeatable read read only", async (db) => {
+    const tables = await db.unsafe(
+      "select table_schema as schema, table_name as name from information_schema.tables where table_type = 'BASE TABLE' and table_schema in ('public', 'drizzle') order by 1, 2",
+    );
+    if (tables.length === 0) throw new Error("the database lists no tables");
+    tableCount = tables.length;
+    for (const t of tables) {
+      const from = `${ident(t.schema)}.${ident(t.name)}`;
+      const lines = [];
+      // A cursor inside the transaction reads the table once, in pages, from the same snapshot.
+      await db.unsafe(`declare stp_backup no scroll cursor for select * from ${from}`);
+      for (;;) {
+        const rows = await db.unsafe(`fetch ${PAGE} from stp_backup`);
+        for (const r of rows) lines.push(JSON.stringify(r));
+        if (rows.length < PAGE) break;
+      }
+      await db.unsafe("close stp_backup");
+      const [{ n }] = await db.unsafe(`select count(*)::int as n from ${from}`);
+      if (n !== lines.length) throw new Error(`${t.schema}.${t.name}: read ${lines.length} rows but the snapshot holds ${n}`);
+      const text = lines.length ? `${lines.join("\n")}\n` : "";
+      const file = `${t.schema}.${t.name}.ndjson.gz`;
+      const gz = gzipSync(text);
+      await writeFile(path.join(out, file), gz, { mode: 0o600 });
+      manifest.tables[`${t.schema}.${t.name}`] = { file, rows: lines.length, sha256: createHash("sha256").update(text).digest("hex"), bytes: gz.length };
+      total += gz.length;
+      console.log(`${String(lines.length).padStart(8)} rows  ${file}`);
     }
-    await db.query("close stp_backup");
-    const { rows: [{ n }] } = await db.query(`select count(*)::int as n from ${from}`);
-    if (n !== lines.length) throw new Error(`${t.schema}.${t.name}: read ${lines.length} rows but the snapshot holds ${n}`);
-    const text = lines.length ? `${lines.join("\n")}\n` : "";
-    const file = `${t.schema}.${t.name}.ndjson.gz`;
-    const gz = gzipSync(text);
-    await writeFile(path.join(out, file), gz, { mode: 0o600 });
-    manifest.tables[`${t.schema}.${t.name}`] = { file, rows: lines.length, sha256: createHash("sha256").update(text).digest("hex"), bytes: gz.length };
-    total += gz.length;
-    console.log(`${String(lines.length).padStart(8)} rows  ${file}`);
-  }
-  await db.query("commit");
+  });
 } catch (e) {
-  await db.query("rollback").catch(() => {});
   console.error(`backup-local: failed, the backup in ${out} is incomplete. ${e instanceof Error ? e.message : e}`);
   process.exitCode = 1;
 } finally {
-  db.release();
-  await pool.end();
+  await sql.end({ timeout: 5 });
 }
 if (process.exitCode) process.exit(process.exitCode);
 await writeFile(path.join(out, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`, { mode: 0o600 });
