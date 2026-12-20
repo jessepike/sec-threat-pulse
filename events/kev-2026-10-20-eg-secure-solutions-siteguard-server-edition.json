@@ -138,25 +138,13 @@
     "daysToKev": 6
   },
   "ladderSources": {
-    "talk": 2,
+    "talk": 1,
     "exposure": 0,
     "attempts": 2,
     "exploited": 2,
     "damage": 0
   },
   "evidence": [
-    {
-      "rung": "talk",
-      "strength": "reported",
-      "title": "Security Affairs newsletter Round 601 by Pierluigi Paganini – INTERNATIONAL EDITION",
-      "url": "https://securityaffairs.com/201698/breaking-news/security-affairs-newsletter-round-601-by-pierluigi-paganini-international-edition.html",
-      "publishedAt": "2026-10-25T12:28:47.000Z",
-      "source": {
-        "id": "news-securityaffairs",
-        "name": "Security Affairs",
-        "attribution": "Headlines and links from Security Affairs"
-      }
-    },
     {
       "rung": "exploited",
       "strength": "confirmed",

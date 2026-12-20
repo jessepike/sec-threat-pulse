@@ -3,12 +3,12 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-18-mitel-micollab",
   "title": "Mitel MiCollab: 7 flaws used in attacks; attackers can read or change its database",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 1 days old, so many systems are likely still unpatched. The severity score is critical (9.0).",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 2 days old, so many systems are likely still unpatched. The severity score is critical (9.0).",
   "tier": "now",
   "rankScore": 5,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 1 day old."
+    "The confirmation is 2 days old."
   ],
   "rulesVersion": "v3",
   "ladder": {
@@ -55,14 +55,14 @@
   },
   "summary": "Mitel MiCollab contains a SQL injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to conduct a SQL injection attack due to insufficient input validation.",
   "cvss": 9,
-  "epss": null,
-  "exploitMaturity": "none",
+  "epss": 0.03403,
+  "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-12-18",
   "kevDueDate": "2026-12-21",
   "firstSeenAt": "2026-12-18T00:00:00.000Z",
-  "updatedAt": "2026-12-19T16:00:07.869Z",
-  "newestEvidenceAt": "2026-12-19T13:35:05.142Z",
+  "updatedAt": "2026-12-20T16:00:07.163Z",
+  "newestEvidenceAt": "2026-12-20T16:18:43.154Z",
   "lastSignalAt": "2026-12-18T21:24:01.909Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 21, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -97,6 +97,18 @@
     "damage": 0
   },
   "evidence": [
+    {
+      "rung": "exploit_available",
+      "strength": "claimed",
+      "title": "1 public GitHub repository claims a proof of concept for CVE-2026-146888",
+      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-146888.json",
+      "publishedAt": "2026-12-20T11:04:51.000Z",
+      "source": {
+        "id": "poc-github",
+        "name": "PoC-in-GitHub",
+        "attribution": "PoC-in-GitHub (CC0, nomi-sec)"
+      }
+    },
     {
       "rung": "talk",
       "strength": "reported",
@@ -256,6 +268,18 @@
     {
       "rung": "exploited",
       "strength": "confirmed",
+      "title": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-155111",
+      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
       "title": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-146879",
       "publishedAt": "2026-12-18T00:00:00.000Z",
@@ -280,18 +304,6 @@
     {
       "rung": "exploited",
       "strength": "confirmed",
-      "title": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-155111",
-      "publishedAt": "2026-12-18T00:00:00.000Z",
-      "source": {
-        "id": "cisa-kev",
-        "name": "CISA Known Exploited Vulnerabilities",
-        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
-      }
-    },
-    {
-      "rung": "exploited",
-      "strength": "confirmed",
       "title": "Mitel MiCollab OS Command Injection Vulnerability",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-155112",
       "publishedAt": "2026-12-18T00:00:00.000Z",
@@ -302,5 +314,5 @@
       }
     }
   ],
-  "evidenceWithheld": 97
+  "evidenceWithheld": 119
 }

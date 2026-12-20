@@ -52,7 +52,7 @@
   },
   "summary": "Plex Media Server contains a server-side request forgery (SSRF) vulnerability which could allow an attacker using any X-Plex-Token value to include a full URL in the 'protocol' parameter and force the Plex server to POST to the attacker's chosen destination. This vulnerability can be chained with CVE-2026-96654, CVE-2026-96655, and CVE-2026-96656.",
   "cvss": 8.6,
-  "epss": 0.3047,
+  "epss": 0.35508,
   "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-10-20",

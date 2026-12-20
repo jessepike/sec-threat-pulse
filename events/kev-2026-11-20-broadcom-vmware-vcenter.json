@@ -3,7 +3,7 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-11-20-broadcom-vmware-vcenter",
   "title": "Broadcom VMware vCenter: attackers can get in without a password",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 30 days old, so many systems are likely still unpatched. The severity score is critical (9.8).",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 31 days old, so many systems are likely still unpatched. The severity score is critical (9.8).",
   "tier": "now",
   "rankScore": 4,
   "rankWhy": [
@@ -109,8 +109,8 @@
   "kevDateAdded": "2026-11-20",
   "kevDueDate": "2026-11-23",
   "firstSeenAt": "2026-11-20T00:00:00.000Z",
-  "updatedAt": "2026-12-19T14:30:24.520Z",
-  "newestEvidenceAt": "2026-12-19T07:42:03.064Z",
+  "updatedAt": "2026-12-20T14:30:26.540Z",
+  "newestEvidenceAt": "2026-12-20T00:53:52.803Z",
   "lastSignalAt": "2026-11-25T05:59:51.000Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Nov 23, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -270,5 +270,5 @@
       }
     }
   ],
-  "evidenceWithheld": 130
+  "evidenceWithheld": 134
 }

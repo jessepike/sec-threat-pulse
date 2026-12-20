@@ -3,12 +3,12 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-17-drupal-core",
   "title": "Drupal Core: attackers can gain admin rights",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 1 days old, so many systems are likely still unpatched.",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 2 days old, so many systems are likely still unpatched.",
   "tier": "now",
   "rankScore": 6,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 2 days old.",
+    "The confirmation is 3 days old.",
     "3 products are affected."
   ],
   "rulesVersion": "v3",
@@ -71,14 +71,14 @@
   },
   "summary": "Drupal Core contains a missing authorization vulnerability in the JSON:API component that does not sufficiently enforce access restrictions on certain data and values. An unauthenticated remote attacker could exploit this vulnerability to access and disclose information that should otherwise be restricted.",
   "cvss": 5.3,
-  "epss": 0.00604,
+  "epss": 0.01575,
   "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-12-17",
   "kevDueDate": "2026-12-20",
   "firstSeenAt": "2026-12-17T00:00:00.000Z",
-  "updatedAt": "2026-12-19T00:00:04.938Z",
-  "newestEvidenceAt": "2026-12-19T13:00:08.248Z",
+  "updatedAt": "2026-12-20T00:00:08.808Z",
+  "newestEvidenceAt": "2026-12-20T14:47:09.148Z",
   "lastSignalAt": "2026-12-17T20:35:36.527Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 20, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -174,5 +174,5 @@
       }
     }
   ],
-  "evidenceWithheld": 62
+  "evidenceWithheld": 72
 }

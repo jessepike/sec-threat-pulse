@@ -3,12 +3,12 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-18-mitel-micollab-and-mivoice",
   "title": "Mitel MiCollab and MiVoice: attackers can run their own code",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 1 days old, so many systems are likely still unpatched. The severity score is critical (9.9).",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 2 days old, so many systems are likely still unpatched. The severity score is critical (9.9).",
   "tier": "now",
   "rankScore": 6,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 1 day old.",
+    "The confirmation is 2 days old.",
     "3 products are affected."
   ],
   "rulesVersion": "v3",
@@ -71,14 +71,14 @@
   },
   "summary": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validation of uploaded content.",
   "cvss": 9.9,
-  "epss": null,
+  "epss": 0.02095,
   "exploitMaturity": "none",
   "kevListed": true,
   "kevDateAdded": "2026-12-18",
   "kevDueDate": "2026-12-21",
   "firstSeenAt": "2026-12-18T00:00:00.000Z",
-  "updatedAt": "2026-12-19T15:00:06.068Z",
-  "newestEvidenceAt": "2026-12-19T13:53:46.671Z",
+  "updatedAt": "2026-12-20T15:00:05.869Z",
+  "newestEvidenceAt": "2026-12-20T07:01:22.598Z",
   "lastSignalAt": "2026-12-18T20:42:18.606Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 21, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -138,5 +138,5 @@
       }
     }
   ],
-  "evidenceWithheld": 21
+  "evidenceWithheld": 30
 }

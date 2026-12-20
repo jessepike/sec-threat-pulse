@@ -3,14 +3,14 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-16-fortinet-fortiweb",
   "title": "Fortinet FortiWeb: attackers can read or change files",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 9 days old, so many systems are likely still unpatched. Ready-made attack tools are public. It affects a product that faces the internet or gives remote access. The severity score is critical (9.8). The exploit prediction score is 58%.",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 10 days old, so many systems are likely still unpatched. Ready-made attack tools are public. It affects a product that faces the internet or gives remote access. The severity score is critical (9.8). The exploit prediction score is 76%.",
   "tier": "today",
   "rankScore": 8,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "The product faces the internet or gives remote access.",
     "Ready-made attack tools are public.",
-    "The confirmation is 3 days old."
+    "The confirmation is 4 days old."
   ],
   "rulesVersion": "v3",
   "ladder": {
@@ -51,16 +51,16 @@
   },
   "summary": "Fortinet FortiWeb contains a path traversal vulnerability in the GUI that may allow an unauthenticated remote attacker to bypass authentication and execute requests as an administrator.",
   "cvss": 9.8,
-  "epss": 0.58129,
+  "epss": 0.75921,
   "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-12-16",
   "kevDueDate": "2026-12-19",
   "firstSeenAt": "2026-12-16T00:00:00.000Z",
-  "updatedAt": "2026-12-19T00:00:04.938Z",
-  "newestEvidenceAt": "2026-12-19T17:00:19.865Z",
+  "updatedAt": "2026-12-20T00:00:08.808Z",
+  "newestEvidenceAt": "2026-12-20T09:35:45.916Z",
   "lastSignalAt": "2026-12-16T18:37:41.559Z",
-  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 19, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Dec 19, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
     "disclosed": {
       "date": "2026-12-09",
@@ -194,5 +194,5 @@
       }
     }
   ],
-  "evidenceWithheld": 97
+  "evidenceWithheld": 99
 }
