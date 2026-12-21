@@ -3,12 +3,12 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-16-sap-netweaver-as-abap-and-abap-pla",
   "title": "SAP NetWeaver AS ABAP and ABAP Platform: attackers can get in without a password",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 40 days old, so many systems are likely still unpatched. The severity score is critical (10.0).",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 41 days old, so many systems are likely still unpatched. The severity score is critical (10.0).",
   "tier": "now",
   "rankScore": 6,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 4 days old.",
+    "The confirmation is 5 days old.",
     "3 products are affected."
   ],
   "rulesVersion": "v3",
@@ -72,13 +72,13 @@
   "summary": "SAP NetWeaver AS ABAP and ABAP Platform contain an improper verification of cryptographic signature vulnerability that, under certain configurations, could allow an unauthenticated attacker to bypass authentication and impersonate users, including privileged accounts. Successful exploitation could result in full system compromise, potentially affecting connected systems.",
   "cvss": 10,
   "epss": 0.01303,
-  "exploitMaturity": "none",
+  "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-12-16",
   "kevDueDate": "2026-12-19",
   "firstSeenAt": "2026-12-16T00:00:00.000Z",
-  "updatedAt": "2026-12-20T01:00:05.320Z",
-  "newestEvidenceAt": "2026-12-20T12:42:01.680Z",
+  "updatedAt": "2026-12-21T01:00:05.595Z",
+  "newestEvidenceAt": "2026-12-21T18:58:09.818Z",
   "lastSignalAt": "2026-12-16T18:36:42.064Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Dec 19, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -113,6 +113,18 @@
     "damage": 0
   },
   "evidence": [
+    {
+      "rung": "exploit_available",
+      "strength": "claimed",
+      "title": "1 public GitHub repository claims a proof of concept for CVE-2026-120017",
+      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-120017.json",
+      "publishedAt": "2026-12-20T16:27:14.000Z",
+      "source": {
+        "id": "poc-github",
+        "name": "PoC-in-GitHub",
+        "attribution": "PoC-in-GitHub (CC0, nomi-sec)"
+      }
+    },
     {
       "rung": "advisory",
       "strength": "reported",
@@ -186,5 +198,5 @@
       }
     }
   ],
-  "evidenceWithheld": 56
+  "evidenceWithheld": 60
 }
