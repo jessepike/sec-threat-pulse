@@ -5,6 +5,7 @@ Reviewers: C = Codex, S = Claude on sonnet, O = Claude on opus (adversarial), G 
 
 | Date | Item | Target metric | Before | After | Result | Reviewers | PR |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-21 | None: nothing in the coverage lane scored above 0.5 (top: GHSA through OSV about 0.4; Mozilla advisories about 0.3, no in-the-wild statement since Oct 2024). Recheck of #137 (`apple-security`): gain holds | live.sourcesOk (recheck) | 35 | 36 | none | not run (no change) | |
 | 2026-12-18 | Android Security Bulletins (Google's "indications ... limited, targeted exploitation" note box) as a keyless vendor exploitation source (`android-bulletin`), tier 2. Recheck of #127 (`chrome-releases`): gain holds | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 25) | 35 | 36 | kept | C a (after a P2 fix: a 45 s run budget, so a slow Google cannot overrun the shared cron), S a x3, O a x3 (edge cases from their approvals fixed along the way: a second list in a note box, hidden comments and scripts, an "Updated" date after another separator or unreadable, an undated page holding newer ones) | #148 |
 | 2026-12-16 | None: stopped at step 1, alert issues #138, #139 and #144 open (Neon free plan quota exceeded since Dec 14, site serving the snapshot) | none | | | stopped | not run (no change) | |
 | 2026-12-14 | Apple security releases (in-the-wild statements in Apple's CSAF files) as a keyless vendor exploitation source (`apple-security`), tier 2. Recheck of #114 (`ivanti-psirt`): gain holds | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 21) | 34 | 35 | kept | C a (after a P2 fix: a statement from a newer page is held while an older page is unread), S a x2, O a x2 | #137 |
@@ -183,3 +184,16 @@ allowed Dec 9. Google's note is structural (a note box, a list of CVE ids or one
 attribution needs no free-text rules. It is quiet: about six CVEs in 21 months, none since June
 2026. Google sometimes serves a machine-translated page; every request asks for English and a page
 in another language counts as failed. The Apple recheck is due Dec 21.
+
+Dec 21, run 14. Gates clear: no PAUSE, no alert or feedback issue, no open improve pull request
+(#149 belongs to the database thread). Live scorecard from the Dec 20 17:51 UTC snapshot:
+`live.sourcesOk` 36, `repo.keylessSources` 36, `live.earlyActNowShare` 0, `live.kevCalledBeforeShare`
+0.0187, `live.agentTestsPassRate` 1; backtest figures unchanged. Recheck of #137 (Apple, kept Dec 14):
+`apple-security` is ok live and `live.sourcesOk` is 36, above its after value of 35, so the gain
+holds. All four vendor hosts the owner allowed Dec 9 are built. Scores: GHSA through OSV about 0.4;
+Mozilla security advisories about 0.3 (its YAML on raw.githubusercontent.com is per CVE and needs
+no new host, but across all 240 advisories of 2025 and 2026 Mozilla never says a flaw is attacked;
+the last such note is CVE-2024-9680, Oct 2024); Android Pixel bulletins, ENISA EUVD and the
+`cisa-ics` guard about 0.3 or less. Nothing shipped. Adobe and SonicWall would be the next vendor
+statements with lead time, but neither host has been checked yet (parked in ideas). The Android
+recheck is due Dec 25.
