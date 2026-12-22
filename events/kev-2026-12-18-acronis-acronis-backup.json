@@ -3,12 +3,12 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-18-acronis-acronis-backup",
   "title": "Acronis Backup: 2 flaws used in attacks; attackers can gain admin rights",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 4 days old, so many systems are likely still unpatched.",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 5 days old, so many systems are likely still unpatched.",
   "tier": "now",
   "rankScore": 5,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 3 days old."
+    "The confirmation is 4 days old."
   ],
   "rulesVersion": "v3",
   "ladder": {
@@ -61,14 +61,14 @@
   },
   "summary": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collectioon that allows for local privilege escalation.",
   "cvss": 8.8,
-  "epss": 0.03502,
+  "epss": 0.03462,
   "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-12-18",
   "kevDueDate": "2027-01-01",
   "firstSeenAt": "2026-12-18T00:00:00.000Z",
-  "updatedAt": "2026-12-21T16:30:22.796Z",
-  "newestEvidenceAt": "2026-12-21T21:29:38.520Z",
+  "updatedAt": "2026-12-22T15:00:04.996Z",
+  "newestEvidenceAt": "2026-12-22T11:46:02.980Z",
   "lastSignalAt": "2026-12-18T20:42:07.569Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Jan 1, 2027 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -176,5 +176,5 @@
       }
     }
   ],
-  "evidenceWithheld": 89
+  "evidenceWithheld": 94
 }

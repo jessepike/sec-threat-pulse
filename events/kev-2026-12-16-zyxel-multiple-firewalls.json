@@ -10,7 +10,7 @@
     "Exploitation is confirmed by an authoritative source.",
     "The product faces the internet or gives remote access.",
     "Ready-made attack tools are public.",
-    "The confirmation is 5 days old.",
+    "The confirmation is 6 days old.",
     "12 products are affected."
   ],
   "rulesVersion": "v3",
@@ -178,7 +178,7 @@
   "kevDateAdded": "2026-12-16",
   "kevDueDate": "2026-12-19",
   "firstSeenAt": "2026-12-16T00:00:00.000Z",
-  "updatedAt": "2026-12-21T00:00:07.024Z",
+  "updatedAt": "2026-12-22T00:00:05.208Z",
   "newestEvidenceAt": "2026-12-21T17:00:07.352Z",
   "lastSignalAt": "2026-12-16T18:37:37.884Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Dec 19, 2026, has passed. It is a US government deadline; use it as a guide.",

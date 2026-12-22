@@ -8,7 +8,7 @@
   "rankScore": 6,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 4 days old.",
+    "The confirmation is 5 days old.",
     "3 products are affected."
   ],
   "rulesVersion": "v3",
@@ -77,8 +77,8 @@
   "kevDateAdded": "2026-12-17",
   "kevDueDate": "2026-12-20",
   "firstSeenAt": "2026-12-17T00:00:00.000Z",
-  "updatedAt": "2026-12-21T20:30:20.667Z",
-  "newestEvidenceAt": "2026-12-21T17:05:46.176Z",
+  "updatedAt": "2026-12-22T00:00:05.208Z",
+  "newestEvidenceAt": "2026-12-22T12:17:33.734Z",
   "lastSignalAt": "2026-12-17T20:35:36.527Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Dec 20, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -174,5 +174,5 @@
       }
     }
   ],
-  "evidenceWithheld": 76
+  "evidenceWithheld": 77
 }
