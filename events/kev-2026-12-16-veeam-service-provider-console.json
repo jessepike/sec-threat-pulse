@@ -3,12 +3,12 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-16-veeam-service-provider-console",
   "title": "Veeam Service Provider Console: 2 flaws used in attacks; attackers can read or change files",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 140 days old, so many systems are likely still unpatched. The severity score is critical (9.5).",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 141 days old, so many systems are likely still unpatched. The severity score is critical (9.5).",
   "tier": "now",
   "rankScore": 5,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 6 days old."
+    "The confirmation is 7 days old."
   ],
   "rulesVersion": "v3",
   "ladder": {
@@ -67,8 +67,8 @@
   "kevDateAdded": "2026-12-16",
   "kevDueDate": "2026-12-19",
   "firstSeenAt": "2026-12-16T00:00:00.000Z",
-  "updatedAt": "2026-12-22T16:00:06.745Z",
-  "newestEvidenceAt": "2026-12-22T10:15:06.974Z",
+  "updatedAt": "2026-12-23T16:00:08.369Z",
+  "newestEvidenceAt": "2026-12-23T10:15:07.047Z",
   "lastSignalAt": "2026-12-16T18:36:56.761Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Dec 19, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -188,5 +188,5 @@
       }
     }
   ],
-  "evidenceWithheld": 37
+  "evidenceWithheld": 38
 }

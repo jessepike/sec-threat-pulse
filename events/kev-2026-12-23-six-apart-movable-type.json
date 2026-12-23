@@ -1,0 +1,215 @@
+{
+  "id": "kev-2026-12-23-six-apart-movable-type",
+  "url": "https://securitythreatpulse.com/events/kev-2026-12-23-six-apart-movable-type",
+  "title": "Six Apart Movable Type: 2 flaws used in attacks; attackers can run commands on it",
+  "verdict": "act_now",
+  "verdictReason": "Attacks are confirmed. The vulnerability is new today, so almost nothing is patched yet. Ready-made attack tools are public. The severity score is critical (9.3).",
+  "tier": "today",
+  "rankScore": 7,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "Ready-made attack tools are public.",
+    "The confirmation is from today.",
+    "5 products are affected."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "reported",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2026-125615",
+    "CVE-2026-144980"
+  ],
+  "vendor": "Six Apart",
+  "product": "Movable Type",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "sixapart/movabletype",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "evidence": [
+        "kev",
+        "cpe"
+      ],
+      "vendorKey": "sixapart",
+      "productKey": "movabletype"
+    },
+    {
+      "kind": "direct",
+      "slug": "sixapart/movabletypeadvanced",
+      "vendor": "Six Apart",
+      "product": "Movable Type Advanced",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "sixapart",
+      "productKey": "movabletypeadvanced"
+    },
+    {
+      "kind": "direct",
+      "slug": "sixapart/movabletypepremium",
+      "vendor": "Six Apart",
+      "product": "Movable Type Premium",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "sixapart",
+      "productKey": "movabletypepremium"
+    },
+    {
+      "kind": "direct",
+      "slug": "sixapart/movabletypepremiumadvancededition",
+      "vendor": "Six Apart",
+      "product": "Movable Type Premium Advanced Edition",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "sixapart",
+      "productKey": "movabletypepremiumadvancededition"
+    },
+    {
+      "kind": "direct",
+      "slug": "alfasado/powercms",
+      "vendor": "Alfasado",
+      "product": "Powercms",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "alfasado",
+      "productKey": "powercms"
+    }
+  ],
+  "category": {
+    "id": "other",
+    "label": "Other software",
+    "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
+    "doThis": "Find out if you use it. If you do, apply the vendor's fix."
+  },
+  "summary": "Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request.",
+  "cvss": 9.3,
+  "epss": 0.26413,
+  "exploitMaturity": "weaponized",
+  "kevListed": true,
+  "kevDateAdded": "2026-12-23",
+  "kevDueDate": "2026-12-26",
+  "firstSeenAt": "2026-12-23T00:00:00.000Z",
+  "updatedAt": "2026-12-23T18:31:33.629Z",
+  "newestEvidenceAt": "2026-12-23T19:25:07.659Z",
+  "lastSignalAt": "2026-12-23T18:42:08.349Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 26, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "disclosed": {
+      "date": "2026-12-01",
+      "label": "CVE-2026-125615 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-125615"
+    },
+    "firstReport": {
+      "date": "2026-12-23",
+      "label": "CVE List V5 and CISA Vulnrichment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-144980"
+    },
+    "kevListed": {
+      "date": "2026-12-23",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-144980"
+    },
+    "kevDue": {
+      "date": "2026-12-26",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-144980"
+    },
+    "daysToFirstReport": 22,
+    "daysToKev": 22
+  },
+  "ladderSources": {
+    "talk": 1,
+    "exposure": 0,
+    "attempts": 2,
+    "exploited": 2,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "exploit_available",
+      "strength": "confirmed",
+      "title": "Nuclei scan template: Movable Type - Command Injection",
+      "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-125615.yaml",
+      "publishedAt": null,
+      "source": {
+        "id": "nuclei",
+        "name": "nuclei-templates",
+        "attribution": "nuclei-templates (MIT, ProjectDiscovery)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2026-144980 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-144980",
+      "publishedAt": "2026-12-23T18:42:08.349Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2026-125615 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-125615",
+      "publishedAt": "2026-12-23T18:42:06.655Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "Six Apart Movable Type Observable Discrepancy Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-144980",
+      "publishedAt": "2026-12-23T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "Six Apart Movable Type OS Command Injection Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125615",
+      "publishedAt": "2026-12-23T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    },
+    {
+      "rung": "exploit_available",
+      "strength": "claimed",
+      "title": "2 public GitHub repositories claim a proof of concept for CVE-2026-125615",
+      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-125615.json",
+      "publishedAt": "2026-12-02T04:28:43.000Z",
+      "source": {
+        "id": "poc-github",
+        "name": "PoC-in-GitHub",
+        "attribution": "PoC-in-GitHub (CC0, nomi-sec)"
+      }
+    }
+  ],
+  "evidenceWithheld": 8
+}

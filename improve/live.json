@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-22T19:57:26.875Z",
+  "at": "2026-12-23T19:39:00.278Z",
   "base": "https://securitythreatpulse.com",
   "metrics": {
     "live.sourcesOk": 36,
     "live.actNowRate": 1,
-    "live.kevCalledBeforeShare": 0.0187,
+    "live.kevCalledBeforeShare": 0.0177,
     "live.earlyActNowShare": 0,
     "live.agentTestsPassRate": 1
   },
@@ -159,7 +159,7 @@
         "state": "ok"
       }
     ],
-    "actNowEvents": 146,
+    "actNowEvents": 150,
     "agentTestsFailed": []
   },
   "errors": []

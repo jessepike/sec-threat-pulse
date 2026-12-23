@@ -1,0 +1,167 @@
+{
+  "id": "kev-2026-12-22-servicenow-servicenow-ai-platform",
+  "url": "https://securitythreatpulse.com/events/kev-2026-12-22-servicenow-servicenow-ai-platform",
+  "title": "ServiceNow AI Platform: attackers can run their own code",
+  "verdict": "act_now",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 5 days old, so many systems are likely still unpatched. The severity score is critical (9.3).",
+  "tier": "now",
+  "rankScore": 5,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "The confirmation is 1 day old."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "confirmed",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2026-138442"
+  ],
+  "vendor": "ServiceNow",
+  "product": "ServiceNow AI Platform",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "servicenow/servicenowaiplatform",
+      "vendor": "ServiceNow",
+      "product": "ServiceNow AI Platform",
+      "evidence": [
+        "kev",
+        "cpe"
+      ],
+      "vendorKey": "servicenow",
+      "productKey": "servicenowaiplatform"
+    },
+    {
+      "kind": "direct",
+      "slug": "servicenow/servicenow",
+      "vendor": "Servicenow",
+      "product": "Servicenow",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "servicenow",
+      "productKey": "servicenow"
+    }
+  ],
+  "category": {
+    "id": "other",
+    "label": "Other software",
+    "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
+    "doThis": "Find out if you use it. If you do, apply the vendor's fix."
+  },
+  "summary": "ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.",
+  "cvss": 9.3,
+  "epss": 0.02836,
+  "exploitMaturity": "none",
+  "kevListed": true,
+  "kevDateAdded": "2026-12-22",
+  "kevDueDate": "2026-12-25",
+  "firstSeenAt": "2026-12-22T00:00:00.000Z",
+  "updatedAt": "2026-12-23T18:31:33.629Z",
+  "newestEvidenceAt": "2026-12-23T19:15:22.331Z",
+  "lastSignalAt": "2026-12-22T00:00:00.000Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 25, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "disclosed": {
+      "date": "2026-12-17",
+      "label": "CVE-2026-138442 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-138442"
+    },
+    "firstReport": {
+      "date": "2026-12-22",
+      "label": "CISA Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442"
+    },
+    "kevListed": {
+      "date": "2026-12-22",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442"
+    },
+    "kevDue": {
+      "date": "2026-12-25",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442"
+    },
+    "daysToFirstReport": 5,
+    "daysToKev": 5
+  },
+  "ladderSources": {
+    "talk": 4,
+    "exposure": 0,
+    "attempts": 2,
+    "exploited": 2,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "U.S. CISA adds ServiceNow and Apple flaws to its Known Exploited Vulnerabilities catalog",
+      "url": "https://securityaffairs.com/206230/hacking/u-s-cisa-adds-servicenow-and-apple-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
+      "publishedAt": "2026-12-23T07:59:58.000Z",
+      "source": {
+        "id": "news-securityaffairs",
+        "name": "Security Affairs",
+        "attribution": "Headlines and links from Security Affairs"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442",
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2026-138442 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-138442",
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "advisory",
+      "strength": "reported",
+      "title": "ServiceNow security advisory (AV26-1285)",
+      "url": "https://cyber.gc.ca/en/alerts-advisories/servicenow-security-advisory-av26-1285",
+      "publishedAt": "2026-12-18T13:21:53.000Z",
+      "source": {
+        "id": "advisory-cccs",
+        "name": "Canadian Centre for Cyber Security",
+        "attribution": "Advisory headlines and links from Canadian Centre for Cyber Security"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
+      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+      "publishedAt": "2026-12-18T05:21:43.000Z",
+      "source": {
+        "id": "news-thehackernews",
+        "name": "The Hacker News",
+        "attribution": "Headlines and links from The Hacker News"
+      }
+    }
+  ],
+  "evidenceWithheld": 2
+}
