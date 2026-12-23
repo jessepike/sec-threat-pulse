@@ -125,8 +125,33 @@ describe("sonicwall-psirt", () => {
       "This issue is related to an earlier flaw that was exploited in the wild in 2024.",
       "SonicWall has observed active exploitation of end-of-life devices running older firmware.",
       "SonicWall has not observed any exploitation.",
+      "SonicWall PSIRT has investigated a report indicating potential exploitation of this vulnerability and ruled it out.",
+      "SonicWall PSIRT has investigated a report indicating potential exploitation of this vulnerability and dismissed it.",
+      "SonicWall PSIRT has investigated a report indicating potential exploitation of this vulnerability, which proved to be a misconfiguration.",
+      "SonicWall PSIRT has investigated a case indicating the active exploitation of this vulnerability in a lab environment.",
+      "SonicWall PSIRT has investigated a case indicating the active exploitation of this vulnerability on GitHub.",
+      "SonicWall PSIRT has investigated a case indicating the active exploitation of this vulnerability as alleged by a ransomware group.",
+      "There is currently no evidence that<br>CVE-2026-11111 is being exploited in the wild.",
+      "SonicWall PSIRT is not aware of any evidence that<br>This vulnerability is being exploited in the wild.",
+      "Some researchers state:<br>CVE-2026-11111 is being exploited in the wild.",
+      "The following statements circulating online are inaccurate:</p><ul><li>CVE-2026-11111 is being exploited in the wild.</li></ul><p>",
     ]) {
       expect(classifySonicwall(adv(s)).statements, s).toEqual([]);
+    }
+  });
+
+  it("counts later retractions and other negation forms as denials", () => {
+    const claim = "SonicWall PSIRT has investigated a case indicating the active exploitation of this vulnerability.</p><p>";
+    for (const d of [
+      "SonicWall doesn't have evidence that CVE-2026-11111 was exploited.",
+      "SonicWall didn't observe any exploitation of this vulnerability.",
+      "SonicWall couldn't confirm exploitation of this vulnerability.",
+      "SonicWall has yet to see this vulnerability exploited.",
+      "SonicWall can't confirm any exploitation.",
+      "UPDATE: After further investigation, SonicWall PSIRT has determined the reported activity is not related to this vulnerability.",
+      "No in-the-wild exploits have been confirmed.",
+    ]) {
+      expect(credited(adv(claim + d)), d).toEqual([]);
     }
   });
 
@@ -172,6 +197,12 @@ describe("sonicwall-psirt", () => {
     );
     expect(credited(trailing)).toEqual([]);
     expect(classifySonicwall(trailing).unattributed).toBe(1);
+    // A heading we cannot read, or one naming two CVEs, ends the previous section.
+    const claim = "SonicWall PSIRT has investigated a case indicating the active exploitation of this vulnerability.";
+    expect(credited(adv(`1) CVE-2026-11111 - a</p><p>x</p><p>2) </p><p>CVE-2026-22222 - b</p><p>${claim}`, two))).toEqual([]);
+    expect(credited(adv(`1) CVE-2026-11111 - a</p><p>x</p><p>2. CVE-2026-22222 - b</p><p>${claim}`, two))).toEqual([]);
+    expect(credited(adv(`1) CVE-2026-11111 - a</p><p>x</p><p>2) SSL-VPN flaw (CVE-2026-22222)</p><p>${claim}`, two))).toEqual([]);
+    expect(credited(adv(`1) CVE-2026-11111, CVE-2026-22222 - a</p><p>${claim}`, two))).toEqual([]);
     // A section heading for a CVE the advisory does not list credits nothing.
     expect(credited(adv("1) CVE-2026-99999 - Other</p><p>This vulnerability is being exploited in the wild.", two))).toEqual([]);
   });

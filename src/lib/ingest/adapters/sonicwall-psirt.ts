@@ -36,44 +36,68 @@ export const SONICWALL_LOOKBACK_DAYS = 365;
 export type SonicwallStatus = "exploited" | "attempts";
 
 /** Negations, open questions and findings that turn a sentence away from an attack seen. */
-const NEGATION = /\b(?:not|no|never|none|zero|without|nor|isn't|aren't|hasn't|haven't|wasn't|weren't|cannot|unable|unaware|unconfirmed|unverified|unknown|unclear|whether|investigating|determined|found|unrelated|false|refuted|disproved|improbable|unlikely)\b/i;
+const NEGATION = /\b(?:not|no|never|none|zero|without|nor|isn't|aren't|hasn't|haven't|wasn't|weren't|doesn't|don't|didn't|couldn't|can't|won't|cannot|yet to|ruled out|dismissed|retracted|inaccurate|incorrect|misconfiguration|unable|unaware|unconfirmed|unverified|unknown|unclear|whether|investigating|determined|found|unrelated|false|refuted|disproved|improbable|unlikely)\b/i;
 /** Conditions, capability, code or history, never an attack seen on this flaw. */
-const NOT_ATTACKS = /proof.of.concept|\bpoc\b|exploit code|\b(?:could|may|might|would|can|should|likely|if|unless|when|once|risk|exploitable|requires?|allows?|enables?|research|researchers?|demonstrat\w*|similar|related|earlier|previous(?:ly)?|past|end.of.life|EOL|claims?|claimed|third.party)\b|another vendor/i;
-const EXPLOIT_WORD = /\bexploit(?:ed|ation)\b/i;
+const NOT_ATTACKS = /proof.of.concept|\bpoc\b|exploit code|\b(?:could|may|might|would|can|should|likely|if|unless|when|once|risk|exploitable|requires?|allows?|enables?|research|researchers?|demonstrat\w*|similar|related|earlier|previous(?:ly)?|past|end.of.life|EOL|claims?|claimed|alleged|third.party|lab|honeypots?|statements?)\b|another vendor/i;
+/** Words that make a negation about attacks seen, even next to "can" or "could". */
+const DENIAL_TOPIC = /\b(?:evidence|aware|observed?|see|seen|confirm\w*|in\s+the\s+wild|reports?|active(?:ly)?)\b/i;
+const EXPLOIT_WORD = /\bexploit\w*/i;
+/** A sentence about attacks without the word exploit: a negation of it is still a denial ("the activity is not related to this vulnerability"). */
+const ATTACK_TOPIC = /\b(?:activity|attacks?|incidents?|compromises?)\b/i;
 /** What a statement is about. Anchored right after the verb phrase, so "one or more of" never matches. */
 const OBJECT = String.raw`(this vulnerability|this issue|the (?:referenced |reported )?vulnerability|CVE-\d{4}-\d{4,}|the vulnerabilities (?:described|addressed|referenced|listed) in this advisory)`;
 const LEAD = String.raw`^(?:(?:IMPORTANT|NOTE|UPDATE)\s*:\s*)?`;
 const WHO = String.raw`SonicWall(?:\s+PSIRT)?\s+(?:has|have|is)\s+(?:also\s+)?`;
 const HEDGE_WORDS = String.raw`(?:(?:possible|potential|suspected|limited|active)\s+)*`;
 /** "SonicWall PSIRT has investigated multiple cases indicating the active exploitation of X". */
-const INVESTIGATED = new RegExp(`${LEAD}${WHO}(?:investigated|observed|confirmed|identified)\\s+(?:(?:multiple|several|numerous|a|one|two|three|\\d+)\\s+)?(cases?|instances?|incidents?|reports?)\\s+indicating\\s+(?:the\\s+)?${HEDGE_WORDS}exploitation\\s+of\\s+${OBJECT}(?=[\\s.,;]|$)`, "i");
+const INVESTIGATED = new RegExp(`${LEAD}${WHO}(?:investigated|observed|confirmed|identified)\\s+(?:(?:multiple|several|numerous|a|one|two|three|\\d+)\\s+)?(cases?|instances?|incidents?|reports?)\\s+indicating\\s+(?:the\\s+)?${HEDGE_WORDS}exploitation\\s+of\\s+${OBJECT}(?:\\s+(?:by\\s+(?:threat\\s+actors|attackers)|in\\s+the\\s+wild))?\\s*\\.?$`, "i");
 /** "SonicWall PSIRT has been notified of possible active exploitation of X (by threat actors)". */
-const NOTIFIED = new RegExp(`${LEAD}${WHO}(?:been\\s+)?(?:notified|made aware|aware)\\s+of\\s+${HEDGE_WORDS}exploitation\\s+of\\s+${OBJECT}(?=[\\s.,;]|$)`, "i");
+const NOTIFIED = new RegExp(`${LEAD}${WHO}(?:been\\s+)?(?:notified|made aware|aware)\\s+of\\s+${HEDGE_WORDS}exploitation\\s+of\\s+${OBJECT}(?:\\s+(?:by\\s+(?:threat\\s+actors|attackers)|in\\s+the\\s+wild))?\\s*\\.?$`, "i");
 /** "SonicWall has been made aware of suspected exploitation attempts targeting X". */
-const ATTEMPTS = new RegExp(`${LEAD}${WHO}(?:been\\s+)?(?:notified|made aware|aware|observed)\\s+(?:of\\s+)?${HEDGE_WORDS}exploitation\\s+attempts\\s+(?:targeting|against|on)\\s+${OBJECT}(?=[\\s.,;]|$)`, "i");
+const ATTEMPTS = new RegExp(`${LEAD}${WHO}(?:been\\s+)?(?:notified|made aware|aware|observed)\\s+(?:of\\s+)?${HEDGE_WORDS}exploitation\\s+attempts\\s+(?:targeting|against|on)\\s+${OBJECT}(?:\\s+(?:by\\s+(?:threat\\s+actors|attackers)|in\\s+the\\s+wild))?\\s*\\.?$`, "i");
 /** "This vulnerability is potentially being exploited in the wild". */
 const PASSIVE = new RegExp(`${LEAD}${OBJECT}\\s+(?:is|has been)\\s+(?:(?:potentially|possibly|actively)\\s+)?(?:being\\s+)?exploited\\s+in\\s+the\\s+wild\\.?$`, "i");
 const HEDGE = /\b(?:possible|possibly|potential|potentially|suspected)\b/i;
 /** A numbered section heading: "4) CVE-2026-19868 - SSLVPN Authentication ...". */
 const SECTION = /^\d+\)\s*(CVE-\d{4}-\d{4,})\b/i;
+/** Anything that looks like the start of another heading ends the current section. */
+const HEADING_LIKE = /^(?:\d+\s*[.)]|CVE-\d{4}-\d{4,}\s*[-–:])/i;
 const SECTION_TAIL = /^(?:CWE-\d+|CVSS\b)/i;
 
-/** Summary HTML to plain sentences: paragraphs and line breaks end a sentence even without a full stop. */
+/**
+ * Summary HTML to plain sentences. Paragraphs and list items end a sentence even without a full stop.
+ * A line break ends one only after a full stop, a colon or a heading, CVSS or CWE line; otherwise
+ * it is a break inside a sentence ("no evidence that<br>CVE-X is being exploited") and is joined.
+ */
 export function sonicwallSentences(html: string): string[] {
   const text = html
-    // A line break inside a sentence ("no evidence that<br>this vulnerability") does not end it.
-    .replace(/<br\s*\/?>(?=\s*[a-z])/g, " ")
-    .replace(/<\/(?:p|li|div|h\d)>|<br\s*\/?>/gi, "\n")
+    .replace(/<br\s*\/?>/gi, "\u0001")
+    .replace(/<\/(?:p|li|div|h\d|ul|ol)>/gi, "\n")
     .replace(/<[^>]*>/g, " ")
     .replace(/&nbsp;|\u00a0/g, " ")
-    .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
     .replace(/&#39;|[‘’]/g, "'")
+    // Last, so "&amp;quot;" stays "&quot;".
+    .replace(/&amp;/g, "&")
     // Sentences sometimes run together ("...threat actors.We strongly").
     .replace(/([a-z)\]])\.(?=[A-Z])/g, "$1. ");
-  return text
-    .split(/\n|(?<=[.!?])\s+/)
-    .map((s) => s.replace(/\s+/g, " ").trim())
+  const lines: string[] = [];
+  for (const block of text.split("\n")) {
+    let cur = "";
+    for (const part of block.split("\u0001")) {
+      const p = part.replace(/\s+/g, " ").trim();
+      if (!p) continue;
+      const ends = !cur || /[.!?:]$/.test(cur) || SECTION.test(cur) || SECTION_TAIL.test(cur) || SECTION.test(p) || SECTION_TAIL.test(p);
+      if (ends) {
+        if (cur) lines.push(cur);
+        cur = p;
+      } else cur = `${cur} ${p}`;
+    }
+    if (cur) lines.push(cur);
+  }
+  return lines
+    .flatMap((l) => l.split(/(?<=[.!?])\s+/))
+    .map((x) => x.trim())
     .filter(Boolean);
 }
 
@@ -108,12 +132,16 @@ export function classifySonicwall(a: SonicwallAdvisory): { statements: Sonicwall
   let section: string | undefined;
   let sectioned = false;
   let tail = false;
+  let prevColon = false;
   for (const s of sonicwallSentences(typeof a.summary === "string" ? a.summary : "")) {
     const head = SECTION.exec(s);
-    if (head) {
-      section = head[1].toUpperCase();
+    if (head || HEADING_LIKE.test(s)) {
+      // A heading that names more than one CVE, or is not one we can read, belongs to no single CVE.
+      const ids = extractCves(s).filter(isCveId);
+      section = head && ids.length === 1 ? head[1].toUpperCase() : undefined;
       sectioned = true;
       tail = false;
+      prevColon = false;
       continue;
     }
     // A section ends at the first line after its CVSS and CWE lines.
@@ -122,12 +150,21 @@ export function classifySonicwall(a: SonicwallAdvisory): { statements: Sonicwall
       section = undefined;
       tail = false;
     }
-    if (!EXPLOIT_WORD.test(s)) continue;
+    // A line under "...:" (a quote, a list of claims) is someone else's words.
+    const quoted = prevColon;
+    prevColon = /:$/.test(s);
     const status: SonicwallStatus = /\battempt/i.test(s) ? "attempts" : "exploited";
-    if (NEGATION.test(s)) {
+    if (!EXPLOIT_WORD.test(s)) {
+      if (ATTACK_TOPIC.test(s) && NEGATION.test(s)) denied.add(status);
+      continue;
+    }
+    // A negation about attacks seen is a denial; a negation inside a condition ("an attacker without
+    // credentials could exploit") is neither a denial nor a statement.
+    if (NEGATION.test(s) && (DENIAL_TOPIC.test(s) || !NOT_ATTACKS.test(s))) {
       denied.add(status);
       continue;
     }
+    if (NEGATION.test(s) || quoted) continue;
     if (NOT_ATTACKS.test(s)) continue;
     const inv = INVESTIGATED.exec(s);
     const told = inv ? null : (NOTIFIED.exec(s) ?? ATTEMPTS.exec(s));
