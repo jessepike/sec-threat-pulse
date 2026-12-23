@@ -5,6 +5,7 @@ Reviewers: C = Codex, S = Claude on sonnet, O = Claude on opus (adversarial), G 
 
 | Date | Item | Target metric | Before | After | Result | Reviewers | PR |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-23 | SonicWall PSIRT advisories (SonicWall's own "active exploitation" statements in its advisory list) as a keyless vendor exploitation source (`sonicwall-psirt`), tier 2 | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 30) | 36 | 37 | kept | REVIEWERS | PRNUM |
 | 2026-12-21 | None: nothing in the coverage lane scored above 0.5 (top: GHSA through OSV about 0.4; Mozilla advisories about 0.3, no in-the-wild statement since Oct 2024). Recheck of #137 (`apple-security`): gain holds | live.sourcesOk (recheck) | 35 | 36 | none | not run (no change) | |
 | 2026-12-18 | Android Security Bulletins (Google's "indications ... limited, targeted exploitation" note box) as a keyless vendor exploitation source (`android-bulletin`), tier 2. Recheck of #127 (`chrome-releases`): gain holds | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 25) | 35 | 36 | kept | C a (after a P2 fix: a 45 s run budget, so a slow Google cannot overrun the shared cron), S a x3, O a x3 (edge cases from their approvals fixed along the way: a second list in a note box, hidden comments and scripts, an "Updated" date after another separator or unreadable, an undated page holding newer ones) | #148 |
 | 2026-12-16 | None: stopped at step 1, alert issues #138, #139 and #144 open (Neon free plan quota exceeded since Dec 14, site serving the snapshot) | none | | | stopped | not run (no change) | |
@@ -197,3 +198,18 @@ the last such note is CVE-2024-9680, Oct 2024); Android Pixel bulletins, ENISA E
 `cisa-ics` guard about 0.3 or less. Nothing shipped. Adobe and SonicWall would be the next vendor
 statements with lead time, but neither host has been checked yet (parked in ideas). The Android
 recheck is due Dec 25.
+
+Dec 23, run 15. Gates clear: no PAUSE, no alert or feedback issue, no open improve pull request
+(#149 belongs to the database thread). Live scorecard from the Dec 22 19:57 UTC snapshot:
+`live.sourcesOk` 36, `repo.keylessSources` 36, `live.earlyActNowShare` 0, `live.kevCalledBeforeShare`
+0.0187, `live.agentTestsPassRate` 1; backtest figures unchanged. No kept row is 6 to 8 days old (the
+Android recheck is due Dec 25). Adobe and SonicWall, parked unscored on Dec 21, were tried: both
+hosts were refused by the proxy and added to the environment (the owner's Dec 10 rule). Adobe's
+helpx.adobe.com then answers 403 to the STP User-Agent (the site's own bot block), so it is out.
+SonicWall's advisory site loads one JSON list from psirtapi.global.sonicwall.com (added too) with
+every advisory's CVE list and summary. Pick: SonicWall PSIRT, about 0.6. It is an edge vendor and
+it writes its own statement ("SonicWall PSIRT has investigated multiple cases indicating the active
+exploitation of the vulnerabilities described in this advisory"): four 2026 advisories carry one,
+and SNWLID-2026-0016 came a day before CISA listed both CVEs (Sep 1 against Sep 2). Attribution is
+structural: the advisory's CVE list, its numbered "N) CVE-X" sections, or the one CVE named.
+
