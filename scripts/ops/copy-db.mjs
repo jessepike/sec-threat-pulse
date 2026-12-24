@@ -131,7 +131,7 @@ try {
       if (rows.length === 0) return;
       // json_populate_recordset types every value by the target table's own columns.
       await db.unsafe(
-        `insert into public.${ident(t)} overriding system value select * from json_populate_recordset(null::public.${ident(t)}, $1::json)`,
+        `insert into public.${ident(t)} overriding system value select * from json_populate_recordset(null::public.${ident(t)}, $1::text::json)`,
         [JSON.stringify(rows)],
       );
     };
