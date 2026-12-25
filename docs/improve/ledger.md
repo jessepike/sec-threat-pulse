@@ -6,6 +6,7 @@ Reviewers: C = Codex, S = Claude on sonnet, O = Claude on opus (adversarial), G 
 | Date | Item | Target metric | Before | After | Result | Reviewers | PR |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-25 | None: stopped at step 1, alert issues #165, #166 and #168 open (Neon free plan quota exceeded since Dec 23, site serving the snapshot) and improve pull request #164 (SonicWall PSIRT) still open | none | | | stopped | not run (no change) | |
+| 2026-12-23 | SonicWall PSIRT advisories (SonicWall's own "active exploitation" statements in its advisory list) as a keyless vendor exploitation source (`sonicwall-psirt`), tier 2. Adobe tried and out (its site refuses the STP User-Agent) | repo.keylessSources | 36 | 37 | discarded (owner chose one more panel round, merge only on full approval; round 3 rejected) | C a (65d9c7b, b02783f; usage limit after), S r x3, O r x3 | #164 (closed) |
 | 2026-12-21 | None: nothing in the coverage lane scored above 0.5 (top: GHSA through OSV about 0.4; Mozilla advisories about 0.3, no in-the-wild statement since Oct 2024). Recheck of #137 (`apple-security`): gain holds | live.sourcesOk (recheck) | 35 | 36 | none | not run (no change) | |
 | 2026-12-18 | Android Security Bulletins (Google's "indications ... limited, targeted exploitation" note box) as a keyless vendor exploitation source (`android-bulletin`), tier 2. Recheck of #127 (`chrome-releases`): gain holds | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 25) | 35 | 36 | kept | C a (after a P2 fix: a 45 s run budget, so a slow Google cannot overrun the shared cron), S a x3, O a x3 (edge cases from their approvals fixed along the way: a second list in a note box, hidden comments and scripts, an "Updated" date after another separator or unreadable, an undated page holding newer ones) | #148 |
 | 2026-12-16 | None: stopped at step 1, alert issues #138, #139 and #144 open (Neon free plan quota exceeded since Dec 14, site serving the snapshot) | none | | | stopped | not run (no change) | |
@@ -205,3 +206,13 @@ is still open after its review panel rejected twice. Neon answers HTTP 402 again
 hours used up since about 19:30 UTC Dec 23) and the site serves the Dec 23 snapshot. No scorecard,
 no recheck, no build. The daily routine and the database thread own the outage. The Android recheck
 (due today) waits for the alerts to close.
+
+Dec 23 to 25, run 15 (SonicWall PSIRT, #164). Adobe and SonicWall, parked unscored on Dec 21, were
+tried. Both hosts were added to the environment; helpx.adobe.com then answers 403 to the STP
+User-Agent, so Adobe is out. SonicWall's site loads one JSON list from psirtapi.global.sonicwall.com
+with every advisory's CVE list and summary. Scored about 0.6: four 2026 advisories carry SonicWall's
+own statement, and SNWLID-2026-0016 came a day before CISA KEV (Sep 1 against Sep 2). The build kept
+(keyless sources 36 to 37) and Codex approved, but both Claude reviewers rejected three rounds on
+free-text edge cases. The owner chose one more round with merge only on full approval; it rejected,
+so the pull request was closed. Lessons are in ideas.md.
+
