@@ -5,6 +5,7 @@ Reviewers: C = Codex, S = Claude on sonnet, O = Claude on opus (adversarial), G 
 
 | Date | Item | Target metric | Before | After | Result | Reviewers | PR |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-25 | None: stopped at step 1, alert issues #165, #166 and #168 open (Neon free plan quota exceeded since Dec 23, site serving the snapshot) and improve pull request #164 (SonicWall PSIRT) still open | none | | | stopped | not run (no change) | |
 | 2026-12-23 | SonicWall PSIRT advisories (SonicWall's own "active exploitation" statements in its advisory list) as a keyless vendor exploitation source (`sonicwall-psirt`), tier 2 | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 30) | 36 | 37 | parked for the owner (second panel reject) | C pending, S r x2, O r x2 (round 1: any SonicWall sentence with "exploitation" could count; round 2: line breaks split a denial, retractions after the object, stale sections; all fixed in the PR, not yet re-reviewed) | #164 |
 | 2026-12-21 | None: nothing in the coverage lane scored above 0.5 (top: GHSA through OSV about 0.4; Mozilla advisories about 0.3, no in-the-wild statement since Oct 2024). Recheck of #137 (`apple-security`): gain holds | live.sourcesOk (recheck) | 35 | 36 | none | not run (no change) | |
 | 2026-12-18 | Android Security Bulletins (Google's "indications ... limited, targeted exploitation" note box) as a keyless vendor exploitation source (`android-bulletin`), tier 2. Recheck of #127 (`chrome-releases`): gain holds | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 25) | 35 | 36 | kept | C a (after a P2 fix: a 45 s run budget, so a slow Google cannot overrun the shared cron), S a x3, O a x3 (edge cases from their approvals fixed along the way: a second list in a note box, hidden comments and scripts, an "Updated" date after another separator or unreadable, an undated page holding newer ones) | #148 |
@@ -218,3 +219,9 @@ into a confirmation, text after the object could retract it, and a stale section
 CVE). Each round's findings are fixed with tests in the pull request, and the six credits on real
 data did not change. program.md parks an item after a second reject, so it waits for the owner.
 
+Dec 25, run 16. Stopped at step 1: alert issues #165 (site freshness), #166 (agent test set) and
+#168 (smoke test after a deploy) are open, and improve pull request #164 (SonicWall PSIRT, Dec 23)
+is still open after its review panel rejected twice. Neon answers HTTP 402 again (free plan compute
+hours used up since about 19:30 UTC Dec 23) and the site serves the Dec 23 snapshot. No scorecard,
+no recheck, no build. The daily routine and the database thread own the outage. The Android recheck
+(due today) waits for the alerts to close.
