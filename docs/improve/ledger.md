@@ -5,6 +5,7 @@ Reviewers: C = Codex, S = Claude on sonnet, O = Claude on opus (adversarial), G 
 
 | Date | Item | Target metric | Before | After | Result | Reviewers | PR |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-25 | None: stopped at step 1, alert issues #165, #166 and #168 open (Neon free plan quota exceeded since Dec 23, site serving the snapshot) and improve pull request #164 (SonicWall PSIRT) still open | none | | | stopped | not run (no change) | |
 | 2026-12-21 | None: nothing in the coverage lane scored above 0.5 (top: GHSA through OSV about 0.4; Mozilla advisories about 0.3, no in-the-wild statement since Oct 2024). Recheck of #137 (`apple-security`): gain holds | live.sourcesOk (recheck) | 35 | 36 | none | not run (no change) | |
 | 2026-12-18 | Android Security Bulletins (Google's "indications ... limited, targeted exploitation" note box) as a keyless vendor exploitation source (`android-bulletin`), tier 2. Recheck of #127 (`chrome-releases`): gain holds | repo.keylessSources (live.sourcesOk and live.earlyActNowShare at the 7 day recheck, Dec 25) | 35 | 36 | kept | C a (after a P2 fix: a 45 s run budget, so a slow Google cannot overrun the shared cron), S a x3, O a x3 (edge cases from their approvals fixed along the way: a second list in a note box, hidden comments and scripts, an "Updated" date after another separator or unreadable, an undated page holding newer ones) | #148 |
 | 2026-12-16 | None: stopped at step 1, alert issues #138, #139 and #144 open (Neon free plan quota exceeded since Dec 14, site serving the snapshot) | none | | | stopped | not run (no change) | |
@@ -197,3 +198,10 @@ the last such note is CVE-2024-9680, Oct 2024); Android Pixel bulletins, ENISA E
 `cisa-ics` guard about 0.3 or less. Nothing shipped. Adobe and SonicWall would be the next vendor
 statements with lead time, but neither host has been checked yet (parked in ideas). The Android
 recheck is due Dec 25.
+
+Dec 25, run 16. Stopped at step 1: alert issues #165 (site freshness), #166 (agent test set) and
+#168 (smoke test after a deploy) are open, and improve pull request #164 (SonicWall PSIRT, Dec 23)
+is still open after its review panel rejected twice. Neon answers HTTP 402 again (free plan compute
+hours used up since about 19:30 UTC Dec 23) and the site serves the Dec 23 snapshot. No scorecard,
+no recheck, no build. The daily routine and the database thread own the outage. The Android recheck
+(due today) waits for the alerts to close.
