@@ -1,22 +1,26 @@
 #!/usr/bin/env node
-// Prints one SQL transaction that brings a freshly rebuilt database in line with the public record
-// in the nightly snapshots on the `data` branch. Written for the Dec 2026 move from Neon to Supabase:
-// Neon was locked (quota), so Supabase started empty and the first scheduled run rebuilt every event
-// from the sources. What a fresh rebuild cannot know, and this restores from the snapshots:
+// Prints SQL that rebuilds a fresh database's public record from the nightly snapshots on the `data`
+// branch. Written for the Dec 2026 move from Neon to Supabase: Neon was locked (quota), so Supabase
+// started empty and the scheduled run rebuilt events from the sources. Two parts:
 //
-//   1. Hidden events. An event that is not in the newest snapshot and has no evidence newer than that
-//      snapshot is hidden again (an editor or a merge had hidden it). Each one gets an audit row.
-//   2. Renamed events. Where the newest snapshot shows a different title, it becomes title_override.
-//   3. Verdict history (track record, changes feed). The rebuild wrote one "new" row per event. Those
-//      rows are replaced by a day-by-day history read from every daily snapshot, plus one row now for
-//      any event whose current verdict or ladder differs from its last snapshot state.
+//   --part seed   Run after the empty database is migrated and BEFORE the first scheduled run. Inserts
+//                 every event of the newest snapshot with its CVEs, so the rebuild keeps their ids (an
+//                 early-* event a later KEV listing adopted keeps its id) and their first-seen times,
+//                 and writes history only for real changes since the snapshot. Refuses unless the
+//                 events table is empty.
+//   --part align  Run after the first complete run:
+//                 1. Hides events the newest snapshot did not list and that have no evidence newer
+//                    than it (an editor or a merge had hidden them). Each one gets an audit row.
+//                 2. Adds the verdict history read from every daily snapshot. Each row is dated by the
+//                    first snapshot that showed that state, never earlier, so no call is backdated.
+//                 Refuses if the database already holds history older than the newest snapshot.
 //
-// Overrides cannot be read from a snapshot (none were visible on Dec 23, 2026). The later merge from
-// Neon (scripts/ops/merge-history.mjs) restores the true history, hidden flags, overrides and titles.
+// Overrides and editor renames cannot be told apart from rule output in a snapshot (an automatic
+// title can change with new evidence), so they are left alone here; none were visible on Dec 23, 2026. The later merge from
+// Neon (scripts/ops/merge-history.mjs) replaces this history with the true one and restores hidden
+// flags, overrides and titles.
 //
-// Usage: node scripts/ops/snapshot-align-sql.mjs [--ref origin/data] > align.sql
-// The SQL refuses to run on a database that holds verdict history older than the newest snapshot,
-// so it can only touch a fresh rebuild.
+// Usage: node scripts/ops/snapshot-align-sql.mjs --part seed|align [--ref origin/data] > part.sql
 import { execFileSync } from "node:child_process";
 
 const arg = (name, dflt) => {
@@ -24,6 +28,11 @@ const arg = (name, dflt) => {
   return i > 0 ? process.argv[i + 1] : dflt;
 };
 const ref = arg("--ref", "origin/data");
+const part = arg("--part");
+if (part !== "seed" && part !== "align") {
+  console.error("Usage: node scripts/ops/snapshot-align-sql.mjs --part seed|align [--ref origin/data]");
+  process.exit(2);
+}
 const git = (...a) => execFileSync("git", a, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
 
 const commits = git("log", "--format=%H", "--reverse", ref, "--", "events.json").trim().split("\n").filter(Boolean);
@@ -43,38 +52,58 @@ const latest = snaps[snaps.length - 1];
 const stable = (o) => JSON.stringify(Object.keys(o ?? {}).sort().reduce((m, k) => ((m[k] = o[k]), m), {}));
 const rows = [];
 const last = new Map();
-let prevAt = null;
 for (const s of snaps) {
   for (const e of s.events) {
     const before = last.get(e.id);
     const state = { verdict: e.verdict, ladder: stable(e.ladder) };
     if (before && before.verdict === state.verdict && before.ladder === state.ladder) continue;
-    // First sighting: no earlier than the evidence says it began, and no earlier than the previous
-    // snapshot that did not list it. Later changes: the snapshot that first showed them.
-    let at = s.snapshotAt;
-    if (!before) {
-      const first = e.firstSeenAt ?? s.snapshotAt;
-      at = prevAt && first < prevAt ? prevAt : first < s.snapshotAt ? first : s.snapshotAt;
-    }
-    rows.push({ id: e.id, verdict: e.verdict, ladder: state.ladder, rules: e.rulesVersion ?? "v0", reason: e.verdictReason ?? null, at });
+    // Dated by the snapshot that first showed this state: the site published it no later than that.
+    rows.push({ id: e.id, verdict: e.verdict, ladder: state.ladder, rules: e.rulesVersion ?? "v0", reason: e.verdictReason ?? null, at: s.snapshotAt });
     last.set(e.id, state);
   }
-  prevAt = s.snapshotAt;
 }
 
 const q = (v) => (v === null || v === undefined ? "null" : `'${String(v).replace(/'/g, "''")}'`);
 const cut = q(latest.snapshotAt);
 const listed = latest.events.map((e) => q(e.id)).join(", ");
-const titles = latest.events.map((e) => `(${q(e.id)}, ${q(e.title)})`).join(",\n  ");
 const hist = rows.map((r) => `(${q(r.id)}, ${q(r.verdict)}, ${q(r.ladder)}::jsonb, ${q(r.rules)}, ${q(r.reason)}, ${q(r.at)}::timestamptz)`).join(",\n  ");
 
-const out = `-- Generated by scripts/ops/snapshot-align-sql.mjs from ${snaps.length} snapshots on ${ref}
+const seedEvents = latest.events
+  .map((e) => `(${q(e.id)}, ${q(e.title)}, ${q(e.summary ?? null)}, ${q(e.vendor ?? null)}, ${q(e.product ?? null)}, ${q(stable(e.ladder))}::jsonb, ${q(e.verdict)}, ${q(e.verdictReason ?? null)}, ${q(e.rulesVersion ?? "v0")}, ${q(e.firstSeenAt ?? latest.snapshotAt)}::timestamptz)`)
+  .join(",\n  ");
+const seedCves = latest.events.flatMap((e) => (e.cves ?? []).map((c) => `(${q(e.id)}, ${q(String(c).toUpperCase())})`)).join(",\n  ");
+
+const seedSql = `-- Generated by scripts/ops/snapshot-align-sql.mjs --part seed from the snapshot of ${latest.snapshotAt}:
+-- ${latest.events.length} events. Run after migrating the empty database and before the first scheduled run.
+begin;
+
+do $$ begin
+  if exists (select 1 from events) then
+    raise exception 'events is not empty: seed only runs on a freshly migrated database. Nothing changed.';
+  end if;
+end $$;
+
+insert into events (id, title, summary, vendor, product, ladder, verdict, verdict_reason, rules_version, first_seen_at)
+values
+  ${seedEvents};
+
+insert into event_cves (event_id, cve_id) values
+  ${seedCves}
+on conflict do nothing;
+
+insert into audit_log (actor, action, details)
+values ('migration', 'events.seed', jsonb_build_object('snapshot', ${cut}, 'events', ${latest.events.length}));
+
+commit;
+`;
+
+const alignSql = `-- Generated by scripts/ops/snapshot-align-sql.mjs --part align from ${snaps.length} snapshots on ${ref}
 -- (${snaps[0].snapshotAt} to ${latest.snapshotAt}): ${latest.events.length} listed events, ${rows.length} history rows.
 begin;
 
 do $$ begin
   if exists (select 1 from verdict_history where changed_at < ${cut}::timestamptz) then
-    raise exception 'verdict_history already holds rows older than the newest snapshot: this is not a fresh rebuild. Nothing changed.';
+    raise exception 'verdict_history already holds rows older than the newest snapshot: alignment already ran or this is not a fresh rebuild. Nothing changed.';
   end if;
 end $$;
 
@@ -91,20 +120,7 @@ with hid as (
 insert into audit_log (actor, action, target, details)
 select 'migration', 'event.hide', id, jsonb_build_object('why', 'Not listed in the snapshot of ' || ${cut} || '; restored after the database move') from hid;
 
--- 2) Titles the public record showed.
-with snap(id, title) as (values
-  ${titles}
-), renamed as (
-  update events e set title_override = s.title, updated_at = now()
-  from snap s
-  where e.id = s.id and coalesce(e.title_override, e.title) <> s.title
-  returning e.id, s.title
-)
-insert into audit_log (actor, action, target, details)
-select 'migration', 'event.rename', id, jsonb_build_object('to', title, 'why', 'Title from the snapshot of ' || ${cut}) from renamed;
-
--- 3) Verdict history from the daily snapshots.
-delete from verdict_history;
+-- 2) Verdict history from the daily snapshots, each row dated by the first snapshot that showed it.
 insert into verdict_history (event_id, verdict, ladder, rules_version, reason, actor, changed_at)
 select h.event_id, h.verdict, h.ladder, h.rules_version, h.reason, 'rules', h.changed_at
 from (values
@@ -112,15 +128,8 @@ from (values
 ) as h(event_id, verdict, ladder, rules_version, reason, changed_at)
 join events e on e.id = h.event_id;
 
-insert into verdict_history (event_id, verdict, ladder, rules_version, reason, actor, changed_at)
-select e.id, e.verdict, e.ladder, e.rules_version, e.verdict_reason, 'rules', now()
-from events e
-left join lateral (
-  select verdict, ladder from verdict_history h where h.event_id = e.id order by h.changed_at desc, h.id desc limit 1
-) l on true
-where l.verdict is null or l.verdict <> e.verdict or l.ladder <> e.ladder;
-
 commit;
 `;
+const out = part === "seed" ? seedSql : alignSql;
 process.stdout.write(out);
-console.error(`snapshot-align-sql: ${snaps.length} snapshots, ${latest.events.length} listed events, ${rows.length} history rows, cutoff ${latest.snapshotAt}`);
+console.error(`snapshot-align-sql ${part}: ${snaps.length} snapshots, ${latest.events.length} listed events, ${rows.length} history rows, cutoff ${latest.snapshotAt}`);
