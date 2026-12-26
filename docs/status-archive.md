@@ -1,5 +1,7 @@
 # Status archive
 
+**Dec 19 daily routine.** No feedback or alert issues and no Dependabot pull requests. `/status.json` at 12:24 UTC: ok, 36 of 37 sources ok (VulnCheck unconfigured), 213 events (146 Act now, 67 Watch, 0 Low); `android-bulletin` is reading. The smoke test passed on the deploy of `c052287` (#148). The nightly snapshot wrote to the `data` branch at 18:12 UTC Dec 18 (the 00:44 and 10:53 UTC runs skipped as under 20 hours old, by design), the agent test set passed at 10:49 UTC and the freshness probe ran at 08:33 UTC. Improve loop: last row Dec 18 (Android), not stalled; `improve/live.json` written Dec 18 18:12 UTC. Pull request #149 (Supabase move) belongs to the database thread and was left alone. No code change today. Dec 12 entry moved to the archive.
+
 Older entries moved out of `status.md` on Nov 10, 2026, newest first. Nothing here is current; read `status.md` for that.
 
 **Dec 18 improve loop.** Added `android-bulletin`: Google's note in each monthly Android Security Bulletin that a CVE "may be under limited, targeted exploitation", stored as one exploitation report (rung 4, reported). The newest three bulletins carry no note, so nothing is stored today; read as of June it credits CVE-2025-48595. Keyless sources 35 to 36. Recheck of the Chrome source holds. Recheck on Dec 25.
