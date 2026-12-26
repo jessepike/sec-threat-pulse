@@ -13,9 +13,9 @@
 // db-unreachable.mjs): the cron routes apply any pending migration through ensureMigrated on their
 // first run after the database answers again. A migration that runs and fails still fails the build.
 import path from "node:path";
-import { neon } from "@neondatabase/serverless";
-import { drizzle } from "drizzle-orm/neon-http";
-import { migrate } from "drizzle-orm/neon-http/migrator";
+import { drizzle } from "drizzle-orm/postgres-js";
+import { migrate } from "drizzle-orm/postgres-js/migrator";
+import postgres from "postgres";
 import { errorChain, isUnreachable } from "./db-unreachable.mjs";
 
 const url = process.env.DATABASE_URL;
@@ -29,10 +29,14 @@ if (process.env.VERCEL && process.env.VERCEL_ENV !== "production" && !force) {
   process.exit(0);
 }
 const started = Date.now();
+// Same options as src/lib/db/client.ts: no prepared statements, so a transaction-mode pooler works.
+const client = postgres(url, { prepare: false, max: 1, connect_timeout: 15, onnotice: () => {} });
 try {
-  await migrate(drizzle(neon(url)), { migrationsFolder: path.join(process.cwd(), "drizzle") });
+  await migrate(drizzle(client), { migrationsFolder: path.join(process.cwd(), "drizzle") });
+  await client.end({ timeout: 5 });
   console.log(`db-migrate: migrations up to date (${Date.now() - started} ms)`);
 } catch (e) {
+  await client.end({ timeout: 5 }).catch(() => {});
   const reason = errorChain(e).join(" Cause: ").replace(/postgres(?:ql)?:\/\/\S+/gi, "[connection string]");
   if (isUnreachable(e)) {
     console.warn(`db-migrate: WARNING: the database did not answer, building without migrating: ${reason}`);
