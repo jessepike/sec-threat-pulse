@@ -14,7 +14,9 @@
 //                     cleared, since run ids differ between the databases. Where both have the row
 //                     and the source links it to an editor's event (an id that is not kev- or
 //                     early-), the target row moves to that event if the rebuild left it on an
-//                     automatic event or none, and neither event was edited after the cutover.
+//                     automatic event or none that no editor changed after the cutover. Events an
+//                     editor merged in the target after the cutover pass their evidence to the
+//                     merge destination, for added rows too.
 //   event_cves, vulnerabilities, settings, event_narratives
 //                     Source rows are added where the target has none (the target's own row wins).
 //   corrections, audit_log
@@ -113,19 +115,31 @@ try {
 
     report.eventCvesAdded = await insert("event_cves", srcData.event_cves, { conflict: "on conflict do nothing" });
     report.vulnerabilitiesAdded = await insert("vulnerabilities", srcData.vulnerabilities, { conflict: "on conflict do nothing" });
+    // Events an editor merged away in the target after the cutover: evidence the source still has on
+    // them follows the merge to its destination (chains followed, loops stopped).
+    const mergedInto = new Map(
+      (await db`select target, details->>'into' as into from audit_log
+                 where action = 'event.merge' and actor not in ('migration') and at >= ${cutover}::timestamptz
+                   and target is not null and details->>'into' is not null order by at`).map((r) => [r.target, r.into]),
+    );
+    const follow = (id) => {
+      const seen = new Set();
+      while (id && mergedInto.has(id) && !seen.has(id)) { seen.add(id); id = mergedInto.get(id); }
+      return id;
+    };
     report.observationsAdded = await insert("observations", srcData.observations, {
       withoutId: true,
       conflict: "on conflict (dedupe_key) do nothing",
-      transform: (r) => ({ ...r, run_id: null }),
+      transform: (r) => ({ ...r, run_id: null, event_id: follow(r.event_id) }),
     });
 
     // Evidence an editor moved onto an admin event (event.merge) before the cutover. The rebuild
-    // puts it back on the automatic event; restore the editor's choice unless either event was
-    // edited in the target after the cutover.
+    // puts it back on the automatic event; restore the editor's choice (after any later merge),
+    // unless the row now sits on an event an editor changed in the target after the cutover.
     const isAuto = (id) => AUTO_PREFIXES.some((p) => id.startsWith(p));
     const moves = srcData.observations
-      .filter((o) => o.event_id && !isAuto(o.event_id) && !touched.has(o.event_id))
-      .map((o) => ({ dedupe_key: o.dedupe_key, event_id: o.event_id }));
+      .map((o) => ({ dedupe_key: o.dedupe_key, event_id: follow(o.event_id) }))
+      .filter((o) => o.event_id && !isAuto(o.event_id));
     let reassigned = 0;
     for (let i = 0; i < moves.length; i += CHUNK) {
       const res = await db.unsafe(
