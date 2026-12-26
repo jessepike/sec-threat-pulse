@@ -15,8 +15,8 @@
 //                     and the source links it to an editor's event (an id that is not kev- or
 //                     early-), the target row moves to that event if the rebuild left it on an
 //                     automatic event or none that no editor changed after the cutover. Events an
-//                     editor merged in the target after the cutover pass their evidence to the
-//                     merge destination, for added rows too.
+//                     editor merged in the target after the cutover pass their evidence and CVE
+//                     links to the merge destination, for added rows too.
 //   event_cves, vulnerabilities, settings, event_narratives
 //                     Source rows are added where the target has none (the target's own row wins).
 //   corrections, audit_log
@@ -113,10 +113,8 @@ try {
     report.eventsEditorialRestored = editorial;
     report.eventsKeptForLaterEdits = [...touched].filter((id) => srcData.events.some((e) => e.id === id)).length;
 
-    report.eventCvesAdded = await insert("event_cves", srcData.event_cves, { conflict: "on conflict do nothing" });
-    report.vulnerabilitiesAdded = await insert("vulnerabilities", srcData.vulnerabilities, { conflict: "on conflict do nothing" });
-    // Events an editor merged away in the target after the cutover: evidence the source still has on
-    // them follows the merge to its destination (chains followed, loops stopped).
+    // Events an editor merged away in the target after the cutover: evidence and CVE links the source still
+    // has on them follow the merge to its destination (chains followed, loops stopped).
     const mergedInto = new Map(
       (await db`select target, details->>'into' as into from audit_log
                  where action = 'event.merge' and actor not in ('migration') and at >= ${cutover}::timestamptz
@@ -127,6 +125,11 @@ try {
       while (id && mergedInto.has(id) && !seen.has(id)) { seen.add(id); id = mergedInto.get(id); }
       return id;
     };
+    report.eventCvesAdded = await insert("event_cves", srcData.event_cves, {
+      conflict: "on conflict do nothing",
+      transform: (r) => ({ ...r, event_id: follow(r.event_id) }),
+    });
+    report.vulnerabilitiesAdded = await insert("vulnerabilities", srcData.vulnerabilities, { conflict: "on conflict do nothing" });
     report.observationsAdded = await insert("observations", srcData.observations, {
       withoutId: true,
       conflict: "on conflict (dedupe_key) do nothing",
