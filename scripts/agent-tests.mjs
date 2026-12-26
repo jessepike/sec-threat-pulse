@@ -7,6 +7,8 @@
 // Usage: node scripts/agent-tests.mjs [base-url] [--json]
 // Env: GITHUB_TOKEN (issues: write) and GITHUB_REPOSITORY to sync the alert issue; without them the
 // script only prints and exits non-zero on failure.
+import { trustedAlertIssues } from "./ops/routine-trust.mjs";
+
 const args = process.argv.slice(2);
 const base = (args.find((a) => !a.startsWith("--")) ?? "https://securitythreatpulse.com").replace(/\/$/, "");
 const asJson = args.includes("--json");
@@ -377,7 +379,7 @@ if (token) {
     if (!res.ok) throw new Error(`GitHub ${init.method ?? "GET"} ${path} answered ${res.status}`);
     return res.status === 204 ? null : res.json();
   };
-  const open = (await gh(`/issues?labels=${LABEL}&state=open&per_page=100`)).filter((i) => !i.pull_request && i.title.startsWith(TITLE_PREFIX));
+  const open = trustedAlertIssues(await gh(`/issues?labels=${LABEL}&state=open&per_page=100`)).filter((i) => i.title.startsWith(TITLE_PREFIX));
   const table = failed.map((f) => `| ${f.n} | ${f.question} | ${f.detail.replace(/\|/g, "/")} |`).join("\n");
   if (failed.length) {
     const body = [

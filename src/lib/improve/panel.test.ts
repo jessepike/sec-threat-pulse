@@ -3,7 +3,7 @@ import { panelApproves } from "../../../scripts/improve/panel.mjs";
 
 const SHA = "a".repeat(40);
 const OTHER = "b".repeat(40);
-const c = (body: string, author_association = "OWNER") => ({ body, author_association });
+const c = (body: string, author_association = "OWNER") => ({ body, author_association, user: { login: "jessepike", type: "User" } });
 
 describe("review panel approval", () => {
   it("accepts an owner comment for this commit at this tier or higher", () => {
@@ -24,6 +24,10 @@ describe("review panel approval", () => {
   it("ignores comments from anyone but the owner's account", () => {
     expect(panelApproves([c(`<!-- improve-panel: sha=${SHA} tier=2 -->`, "NONE")], SHA, 1)).toBe(false);
     expect(panelApproves([c(`<!-- improve-panel: sha=${SHA} tier=2 -->`, "CONTRIBUTOR")], SHA, 1)).toBe(false);
+    expect(panelApproves([{ ...c(`<!-- improve-panel: sha=${SHA} tier=2 -->`),
+      user: { login: "outside", type: "User" } }], SHA, 1)).toBe(false);
+    expect(panelApproves([{ body: `<!-- improve-panel: sha=${SHA} tier=2 -->`,
+      author_association: "OWNER" }], SHA, 1)).toBe(false);
   });
 
   it("ignores comments without the marker", () => {

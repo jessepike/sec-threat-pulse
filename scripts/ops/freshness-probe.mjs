@@ -10,6 +10,7 @@
 // Env: GITHUB_TOKEN (issues: write), GITHUB_REPOSITORY (owner/name), SIMULATE=stale|down for a drill.
 import { judgeFreshness } from "./judge-freshness.mjs";
 import { planAlerts } from "./plan-alerts.mjs";
+import { trustedAlertIssues } from "./routine-trust.mjs";
 
 const base = (process.argv[2] ?? "https://securitythreatpulse.com").replace(/\/$/, "");
 const repo = process.env.GITHUB_REPOSITORY ?? "jessepike/sec-threat-pulse";
@@ -58,7 +59,7 @@ if (!token) {
   process.exit(verdict.state === "ok" ? 0 : 1);
 }
 
-const allOpen = (await gh(`/issues?labels=${LABEL}&state=open&per_page=100`)).filter((i) => !i.pull_request);
+const allOpen = trustedAlertIssues(await gh(`/issues?labels=${LABEL}&state=open&per_page=100`));
 const open = allOpen.filter((i) => i.title.startsWith(TITLE_PREFIX));
 
 // Per-source and database alerts, from the same report. Skipped in a drill and when the report could

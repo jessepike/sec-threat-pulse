@@ -14,6 +14,7 @@
 import { existsSync, appendFileSync } from "node:fs";
 import { classify } from "./tier.mjs";
 import { panelApproves } from "./panel.mjs";
+import { isTrustedPullRequest, pullRequestIdentity } from "../ops/routine-trust.mjs";
 
 export const NOTICE_HOURS = 48;
 const head = process.env.HEAD_REF ?? "";
@@ -54,6 +55,10 @@ async function all(path) {
   }
   return out;
 }
+
+// Refuse fork PRs and unknown authors even if the branch is named improve/....
+const identity = pullRequestIdentity(await gh(`/pulls/${pr}`));
+if (!isTrustedPullRequest(identity, "improve")) fail("Untrusted PR author, association or head repository.");
 
 // The off switch is read from main as it is now, so a pause added after this branch was cut still counts.
 const pause = await fetch(`https://api.github.com/repos/${repo}/contents/docs/improve/PAUSE?ref=main`, {
