@@ -100,7 +100,7 @@ not). A site that keeps attempting and never completes is `delayed`, and says so
 | Changes feed and export | `src/lib/api/changes.ts`, `src/lib/api/export.ts`, `/api/v1/changes`, `/events/changes.xml`, `/api/v1/export/events-YYYY-MM-DD.csv|json` | Changes read `verdict_history` with the previous row per event (new, verdict, ladder, admin), default 7 days, at most 90, JSON and RSS. The export serves today's events as CSV or JSON at a dated URL with a license link header; earlier days come from the data branch. `events-latest.*` redirects to today's file |
 | Agent test set | `.github/workflows/agent-tests.yml`, `scripts/agent-tests.mjs` | Nightly from GitHub Actions: 30 questions an agent asks the live site through the API, OpenAPI, MCP, feeds, llms.txt and health, each with a mechanical check (fields, ladder consistency, rank order, filters, 400 and 404 behaviour, API and MCP agreement). Keeps one issue labeled `alert` ("[alert] Agent test set: ...") open while any fail |
 | Nightly snapshot | `.github/workflows/snapshot.yml`, `scripts/ops/snapshot.mjs` | Copies the public API to the `data` branch every night: `events.json`, one file per event, `status.json`, `manifest.json` with SHA-256 per file. STP fields CC BY 4.0; source data keeps its terms; withheld sources stay out |
-| Daily routine | `docs/routine.md`, a scheduled Claude Code session | Feedback issues, alerts, Dependabot, status.md; opens and merges its own pull requests on green |
+| Daily routine | `docs/routine.md`, a scheduled Claude Code session | Trusted feedback and alerts, verified Dependabot, status.md; merges only trusted same-repo pull requests on green, subject to `docs/routine-trust.md` |
 
 ## Agent access (Dec 5, 2026)
 

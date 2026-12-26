@@ -8,6 +8,19 @@ Updated Dec 26, 2026, 12:30 UTC. The Neon free plan quota ran out again at about
 
 **Next.** Watch Neon compute hours before they run out (the read-only snapshot fallback landed Dec 3). A scheduled backup once the owner picks a place for it. Routine-drafted write-ups and the blind scorer review from Wave 3. More keyless sources and the next rules version from Wave 2.
 
+**Dec 26 security repair (pending PR review).** Added per-author filtering for unattended issue
+and comment intake, trusted same-repository merge checks pinned to the checked commit, alert-helper
+author checks and stricter improve-panel identity checks. Verified the exact bot identities through
+GitHub history. `docs/routine-trust.md` governs both scheduled sessions. GitHub still has no main
+protection or active branch rules, no repository interaction limit, and secret scanning/push
+protection disabled; `docs/security-settings-2026-12-26.md` records read-only results and proposed
+commands for owner approval. No settings changed. OrbStack Node 24: `npm test` passed all 608 tests
+in 73 files on its single run; `npm run lint` passed. Typecheck found a missing identity field in
+the panel helper's JSDoc type; after correcting that annotation, `npm run typecheck` passed.
+Read the provisional personal platform standard at commit
+`122603304725722f555b1a5030a04b7db98d0b56`; this is T2 publishing with Public data and Internal
+routine metadata. Existing runtime and hosting remain in place. No new upkeep service or spend.
+
 **Dec 26 daily routine.** Day three of the Neon quota outage: every query still gets HTTP 402 "exceeded the quota". The fallback serves the 19:38 UTC Dec 23 snapshot (217 events: 150 Act now, 67 Watch, 0 Low) and `/status.json` reports `delayed`. Alerts #165 (freshness), #166 (agent tests: data age and the track record API) and #168 (smoke test on the five endpoints the fallback does not cover) are unchanged and close themselves when the database answers. The nightly snapshot refused to copy the fallback, by design, so `improve/live.json` is also from Dec 23. No feedback issues and no Dependabot pull requests. No open improve pull request; the loop ran Dec 25. Pull request #149 (Supabase move) belongs to the database thread. No code change today. Dec 19 entry moved to the archive.
 
 **Dec 25 SonicWall source closed.** The owner chose one more review round for #164 (SonicWall PSIRT), merge only if every reviewer approved. Both Claude reviewers rejected again (line breaks written as `<br>` plus CRLF could split a denial; retraction wording), so it was closed unmerged. Lessons are in `docs/improve/ideas.md`. The next improve run is no longer blocked by an open improve pull request.

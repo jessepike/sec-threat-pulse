@@ -69,8 +69,9 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -eu
+          # Only update alerts created by this workflow's verified bot identity.
           title="[alert] Smoke test: failing after a deploy"
-          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label alert --state open --search "in:title \"[alert] Smoke test\"" --json number --jq '.[0].number // empty')
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label alert --state open --search "in:title \"[alert] Smoke test\"" --author "github-actions[bot]" --json number,author --jq '.[] | select(.author.login == "github-actions[bot]") | .number' | head -1)
           if [ "$OUTCOME" = "success" ]; then
             if [ -n "$open" ]; then
               gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "Recovered: the smoke test passed on $SHA. Closing."
@@ -123,7 +124,7 @@ jobs:
         run: |
           set -eu
           title="[alert] Production deploy failed"
-          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label alert --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label alert --state open --search "in:title \"$title\"" --author "github-actions[bot]" --json number,author --jq '.[] | select(.author.login == "github-actions[bot]") | .number' | head -1)
           if [ "$STATE" = "success" ]; then
             if [ -n "$open" ]; then
               gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "Recovered: production deployed $SHA. Closing."
