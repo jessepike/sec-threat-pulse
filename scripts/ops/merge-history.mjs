@@ -11,7 +11,10 @@
 //   verdict_history   Target rows before the cutover (rebuilt from snapshots) are replaced by every
 //                     source row. Target rows from the cutover on are kept.
 //   observations      Source rows are added unless the target has the same dedupe_key. run_id is
-//                     cleared, since run ids differ between the databases.
+//                     cleared, since run ids differ between the databases. Where both have the row
+//                     and the source links it to an editor's event (an id that is not kev- or
+//                     early-), the target row moves to that event if the rebuild left it on an
+//                     automatic event or none, and neither event was edited after the cutover.
 //   event_cves, vulnerabilities, settings, event_narratives
 //                     Source rows are added where the target has none (the target's own row wins).
 //   corrections, audit_log
@@ -55,6 +58,8 @@ class DryRun extends Error {}
 const src = postgres(from, { ...opts, types: RAW_TIME });
 const dst = postgres(to, opts);
 const report = {};
+// Automatic event id prefixes (src/lib/ladder/events-sync.ts). Anything else is an editor's event.
+const AUTO_PREFIXES = ["kev-", "early-"];
 let failed = false;
 try {
   const srcData = {};
@@ -113,6 +118,29 @@ try {
       conflict: "on conflict (dedupe_key) do nothing",
       transform: (r) => ({ ...r, run_id: null }),
     });
+
+    // Evidence an editor moved onto an admin event (event.merge) before the cutover. The rebuild
+    // puts it back on the automatic event; restore the editor's choice unless either event was
+    // edited in the target after the cutover.
+    const isAuto = (id) => AUTO_PREFIXES.some((p) => id.startsWith(p));
+    const moves = srcData.observations
+      .filter((o) => o.event_id && !isAuto(o.event_id) && !touched.has(o.event_id))
+      .map((o) => ({ dedupe_key: o.dedupe_key, event_id: o.event_id }));
+    let reassigned = 0;
+    for (let i = 0; i < moves.length; i += CHUNK) {
+      const res = await db.unsafe(
+        `update observations o set event_id = m.event_id
+           from json_to_recordset($1::text::json) as m(dedupe_key text, event_id text)
+          where o.dedupe_key = m.dedupe_key
+            and o.event_id is distinct from m.event_id
+            and (o.event_id is null or (${AUTO_PREFIXES.map((p) => `o.event_id like '${p}%'`).join(" or ")}))
+            and (o.event_id is null or o.event_id <> all($2::text[]))
+            and exists (select 1 from events e where e.id = m.event_id)`,
+        [JSON.stringify(moves.slice(i, i + CHUNK)), [...touched]],
+      );
+      reassigned += res.count;
+    }
+    report.observationsMovedToEditorEvents = reassigned;
 
     const del = await db`delete from verdict_history where changed_at < ${cutover}::timestamptz`;
     report.verdictHistoryRebuiltRemoved = del.count;
