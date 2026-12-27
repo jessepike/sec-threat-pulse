@@ -63,8 +63,10 @@ node scripts/ops/routine-merge.mjs <number> routine
 # Use dependabot or improve as the final argument for those lanes.
 ```
 
-It fetches the repository, author and association, refuses unknown metadata or absent/failing/pending
-checks, and squash merges with `--match-head-commit`. Never substitute a bare `gh pr merge`,
+It fetches the repository, author and association over the REST API (cloud sessions refuse
+GraphQL, so `gh pr` commands fail there), refuses unknown metadata or absent/failing/pending
+checks (keeping the newest run of each check, since a workflow that ran twice leaves a cancelled
+job behind), and squash merges with the checked head SHA pinned. Never substitute a bare `gh pr merge`,
 auto-merge, or queue entry. A fork named `routine/...` fails even when its author is Jesse and all
 checks pass. An external PR stays for Jesse; never carry it into today's branch to bypass this gate.
 
