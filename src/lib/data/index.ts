@@ -180,11 +180,23 @@ async function liveHome(): Promise<HomeData> {
 }
 const homeEntry = (after: string) => unstable_cache(() => unlessDown(liveHome), ["stp-home", after], { revalidate: REVALIDATE, tags: ["stp"] })();
 
-/** The cached home content, read again under a new key once its lists have aged. */
+/** Deadlines followed inside one window. The lists hold fewer rows than this, so more means something is wrong. */
+const AGED_STEPS = 20;
+const aged = (home: HomeData) => !!home.freshUntil && Date.now() >= home.freshUntil;
+
+/**
+ * The cached home content. Once its lists have aged, it is read under a key for the current half
+ * hour, so any number of older deadlines costs one read. A deadline that passes inside the half hour
+ * takes one more key each. Every entry is shared, and content that is still aged is never returned:
+ * the caller falls back to the snapshot.
+ */
 async function cachedLiveHome(): Promise<HomeData> {
   let home = await homeEntry("first");
-  // A few steps cover entries that aged in turn over a quiet stretch.
-  for (let i = 0; i < 5 && home.freshUntil && Date.now() >= home.freshUntil; i++) home = await homeEntry(String(home.freshUntil));
+  if (!aged(home)) return home;
+  const window = Math.floor(Date.now() / (STATUS_REVALIDATE * 1000));
+  home = await homeEntry(`aged-${window}`);
+  for (let i = 0; i < AGED_STEPS && aged(home); i++) home = await homeEntry(`aged-${window}-${home.freshUntil}`);
+  if (aged(home)) throw new Error("The home lists are still past their age after being read again.");
   return home;
 }
 
