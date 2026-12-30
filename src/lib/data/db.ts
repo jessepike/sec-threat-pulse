@@ -296,9 +296,9 @@ export async function dbVendor(key: string): Promise<{ vendor: VendorSummary; ro
 }
 
 /** The events the home page shows, in display order. */
-export function homeRecs(recs: Rec[]): Rec[] {
+export function homeRecs(recs: Rec[], now?: number): Rec[] {
   const byId = new Map(recs.map((r) => [r.e.id, r]));
-  return homeSelection(recs.map(listable)).map((x) => byId.get(x.id)!);
+  return homeSelection(recs.map(listable), now).map((x) => byId.get(x.id)!);
 }
 
 export async function dbHomeEvents(): Promise<{ counts: CountsView; items: EventSummary[]; changed: EventSummary[] }> {
