@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compareVisit, parseStored, VISIT_GAP_MS, type PageState, type ShownRecord, type Stored } from "./since";
+import { compareVisit, parseStored, rowsKey, VISIT_GAP_MS, type Clock, type ShownRecord, type Stored } from "./since";
 
 const T0 = Date.parse("2026-12-20T12:00:00Z");
 const LATER = T0 + 24 * 3_600_000;
@@ -13,19 +13,15 @@ const rec = (id: string, over: Partial<ShownRecord> = {}): ShownRecord => ({
   exploited: "reported",
   ...over,
 });
-const page = (now: number, records: ShownRecord[], over: Partial<PageState> = {}): PageState => ({
-  current: true,
-  recordsAt: new Date(now - 60_000).toISOString(),
-  checkedAt: new Date(now - 60_000).toISOString(),
-  records,
-  ...over,
-});
-const first = () => compareVisit(null, page(T0, [rec("a"), rec("b")]), T0).save!;
-const visit = (stored: Stored, now: number, records: ShownRecord[], over: Partial<PageState> = {}) => compareVisit(stored, page(now, records, over), now);
+type Over = Partial<Clock>;
+const run = (stored: Stored | null, now: number, records: ShownRecord[], over: Over = {}) =>
+  compareVisit(stored, records, { now, syncedAt: new Date(now - 60_000).toISOString(), rows: rowsKey(records), ...over });
+const first = () => run(null, T0, [rec("a"), rec("b")]).save!;
+const visit = (stored: Stored, now: number, records: ShownRecord[], over: Over = {}) => run(stored, now, records, over);
 
 describe("compareVisit", () => {
   it("shows nothing on a first visit and saves what was shown", () => {
-    const r = compareVisit(null, page(T0, [rec("a")]), T0);
+    const r = run(null, T0, [rec("a")]);
     expect(r.view.kind).toBe("hidden");
     expect(Object.keys(r.save!.latest.records)).toEqual(["a"]);
   });
@@ -78,38 +74,50 @@ describe("compareVisit", () => {
     expect(updated.view).toMatchObject({ kind: "compared", since: T0 });
   });
 
-  const ago = (hours: number) => new Date(LATER - hours * 3_600_000).toISOString();
-  it.each<[string, Partial<PageState>]>([
-    ["sample or snapshot data", { current: false }],
-    ["no record time", { recordsAt: null }],
-    ["a malformed record time", { recordsAt: "2026" }],
-    ["a record time from the future", { recordsAt: ago(-1) }],
-    ["stale rows under a refreshed status", { recordsAt: ago(8), checkedAt: ago(0.1) }],
-    ["no events sync", { checkedAt: null }],
-    ["a malformed sync time", { checkedAt: "Dec 21, 2026" }],
-    ["a sync time from the future", { checkedAt: ago(-1) }],
-    ["a late events sync", { recordsAt: ago(3), checkedAt: ago(3) }],
-    ["rows newer than the status by more than its cache", { recordsAt: ago(0), checkedAt: ago(1) }],
-    ["an older copy than the saved one", { recordsAt: new Date(T0 - 3_600_000).toISOString() }],
-    ["an empty list", { records: [] }],
+  it.each<[string, Over]>([
+    ["data that is not current", { syncedAt: null }],
+    ["a malformed sync time", { syncedAt: "2026" }],
+    ["a page whose list has since moved", { rows: "[]" }],
+    ["an older sync than the saved one", { syncedAt: new Date(T0 - 3_600_000).toISOString() }],
   ])("pauses and leaves the saved visit alone for %s", (_, over) => {
-    const r = visit(first(), LATER, [rec("a", { exploited: "confirmed" })], over);
-    expect(r).toEqual({ view: { kind: "paused" }, save: null });
+    expect(visit(first(), LATER, [rec("a", { exploited: "confirmed" })], over)).toEqual({ view: { kind: "paused" }, save: null });
+  });
+
+  it("pauses when the clock cannot be read", () => {
+    expect(compareVisit(first(), [rec("a")], null)).toEqual({ view: { kind: "paused" }, save: null });
+  });
+
+  it("matches a cached copy of the page in any row order", () => {
+    expect(rowsKey([rec("a"), rec("b")])).toBe(rowsKey([rec("b"), rec("a")]));
+  });
+
+  it("counts flaws that left, with no changes among the rest", () => {
+    expect(visit(first(), LATER, [rec("a")]).view).toEqual({ kind: "compared", since: T0, gone: 1, changes: [] });
+    expect(visit(first(), LATER, []).view).toMatchObject({ gone: 2, changes: [] });
   });
 
   it("starts over from a saved visit dated in the future", () => {
-    const ahead = compareVisit(null, page(LATER, [rec("a")]), LATER).save!;
-    const r = compareVisit(ahead, page(T0, [rec("a")]), T0);
+    const ahead = run(null, LATER, [rec("a")]).save!;
+    const r = run(ahead, T0, [rec("a")]);
     expect(r.view.kind).toBe("hidden");
     expect(r.save?.latest.seenAt).toBe(T0);
+    const badBase = run({ ...first(), base: ahead.latest }, T0 + 60_000, [rec("a"), rec("b")]);
+    expect(badBase.view.kind).toBe("hidden");
   });
 
   it("stays quiet when there is nothing saved and the data is not current", () => {
-    expect(compareVisit(null, page(T0, [rec("a")], { current: false }), T0)).toEqual({ view: { kind: "hidden" }, save: null });
+    expect(run(null, T0, [rec("a")], { syncedAt: null })).toEqual({ view: { kind: "hidden" }, save: null });
   });
 });
 
 describe("parseStored", () => {
+  it("rejects times no date can hold", () => {
+    for (const seenAt of [-1, 0, 1e300, "1", null]) {
+      const bad = first();
+      expect(parseStored(JSON.stringify({ ...bad, latest: { ...bad.latest, seenAt } }))).toBeNull();
+    }
+  });
+
   it("round trips a saved visit and rejects anything else", () => {
     expect(parseStored(JSON.stringify(first()))).toEqual(first());
     for (const bad of [null, "", "{", "[]", '{"v":2}', JSON.stringify({ v: 1, base: null, latest: { at: "x", seenAt: 1, records: {} } })])

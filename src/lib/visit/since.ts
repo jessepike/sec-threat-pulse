@@ -8,13 +8,10 @@ import type { RungState, Verdict } from "@/lib/ladder/types";
 export const VISIT_KEY = "stp.visit.v1";
 /** A load this long after the previous one starts a new visit. Sooner is a reload of the same one. */
 export const VISIT_GAP_MS = 30 * 60_000;
-/** The last successful events sync must be this recent. */
-export const CHECKED_MAX_MS = 2 * 3_600_000;
-/** The home content cache keeps rows for up to 6 hours, so rows older than this are not current. */
-export const RECORDS_MAX_MS = 7 * 3_600_000;
-/** How far the page's status (cached 30 minutes) may trail the rows it is shown with. */
-const STATUS_LAG_MS = 35 * 60_000;
-const SKEW_MS = 5 * 60_000;
+/** The last successful events sync must be this recent. The server applies it with its own clock. */
+export const SYNC_MAX_MS = 2 * 3_600_000;
+export const SKEW_MS = 5 * 60_000;
+const MAX_TIME = 8.64e15;
 
 export interface SeenRecord {
   verdict: Verdict;
@@ -29,14 +26,19 @@ export interface ShownRecord extends SeenRecord {
   action: string;
 }
 
-export interface PageState {
-  /** Set by the server only for live data that is not a snapshot. */
-  current: boolean;
-  /** The last successful events sync when these rows were read. */
-  recordsAt: string | null;
-  /** The last successful events sync the page's status reports. */
-  checkedAt: string | null;
-  records: ShownRecord[];
+/** What /api/visit-clock answers. Nothing here comes from the browser's own clock. */
+export interface Clock {
+  /** The server's time. */
+  now: number;
+  /** The last successful events sync, or null when the data is not current. */
+  syncedAt: string | null;
+  /** The rows the site lists now, as rowsKey writes them. */
+  rows: string;
+}
+
+/** The compared facts of a list, so a cached copy of the page can be matched against the current one. */
+export function rowsKey(records: ShownRecord[]): string {
+  return JSON.stringify(records.map((r) => [r.id, r.verdict, r.tier, r.exploited]).sort((a, b) => String(a[0]).localeCompare(String(b[0]))));
 }
 
 interface Mark {
@@ -66,7 +68,7 @@ const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "obj
 
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
 /** Milliseconds for a full ISO timestamp, NaN for anything else. */
-const time = (v: unknown) => (typeof v === "string" && ISO.test(v) ? Date.parse(v) : NaN);
+export const time = (v: unknown) => (typeof v === "string" && ISO.test(v) ? Date.parse(v) : NaN);
 
 const isSeen = (r: unknown) =>
   isObject(r) &&
@@ -78,7 +80,8 @@ const isMark = (m: unknown): m is Mark =>
   isObject(m) &&
   Number.isFinite(time(m.at)) &&
   typeof m.seenAt === "number" &&
-  Number.isFinite(m.seenAt) &&
+  m.seenAt > 0 &&
+  m.seenAt <= MAX_TIME &&
   isObject(m.records) &&
   Object.values(m.records).every(isSeen);
 
@@ -108,28 +111,24 @@ export function changesFor(before: SeenRecord | undefined, now: SeenRecord): str
   return what;
 }
 
-function isCurrent(page: PageState, now: number): boolean {
-  const at = time(page.recordsAt);
-  const checked = time(page.checkedAt);
-  const fresh = (t: number, max: number) => now - t <= max && t - now <= SKEW_MS;
-  return page.current && fresh(at, RECORDS_MAX_MS) && fresh(checked, CHECKED_MAX_MS) && at - checked <= STATUS_LAG_MS && page.records.length > 0;
-}
-
 /** What to show, and what to save. `save` is null whenever the saved visit must stay as it is. */
-export function compareVisit(saved: Stored | null, page: PageState, now: number): { view: VisitView; save: Stored | null } {
-  // A saved time from the future cannot be ordered against anything: start over.
-  const future = (m: Mark) => m.seenAt - now > SKEW_MS || time(m.at) - now > SKEW_MS;
-  const stored = saved && !future(saved.latest) ? saved : null;
-  // An older copy of the page (a back button, a lagging cache) must not rewind the saved visit.
-  if (!isCurrent(page, now) || (stored && time(page.recordsAt) < time(stored.latest.at)))
-    return { view: stored ? { kind: "paused" } : { kind: "hidden" }, save: null };
+export function compareVisit(saved: Stored | null, records: ShownRecord[], clock: Clock | null): { view: VisitView; save: Stored | null } {
+  // A saved time from the future cannot be ordered against anything: drop it.
+  const future = (m: Mark) => !!clock && (m.seenAt - clock.now > SKEW_MS || time(m.at) - clock.now > SKEW_MS);
+  const stored = saved && !future(saved.latest) ? { ...saved, base: saved.base && !future(saved.base) ? saved.base : null } : null;
+  // Not current, a copy of the page whose list has since moved, or an older sync than the saved one.
+  if (!clock || !Number.isFinite(time(clock.syncedAt)) || clock.rows !== rowsKey(records) || (stored && time(clock.syncedAt) < time(stored.latest.at)))
+    return { view: saved ? { kind: "paused" } : { kind: "hidden" }, save: null };
 
+  const { now } = clock;
   const base = stored ? (now - stored.latest.seenAt > VISIT_GAP_MS ? stored.latest : stored.base) : null;
-  const records = Object.fromEntries(page.records.map(({ id, verdict, tier, exploited }) => [id, { verdict, tier, exploited }]));
-  const save: Stored = { v: 1, base, latest: { at: page.recordsAt!, seenAt: now, records } };
+  const seen = Object.fromEntries(records.map(({ id, verdict, tier, exploited }) => [id, { verdict, tier, exploited }]));
+  const save: Stored = { v: 1, base, latest: { at: clock.syncedAt!, seenAt: now, records: seen } };
 
   if (!base) return { view: { kind: "hidden" }, save };
-  const changes = page.records.map((record) => ({ record, what: changesFor(base.records[record.id], record) })).filter((c) => c.what.length > 0);
-  const gone = Object.keys(base.records).filter((id) => !(id in records)).length;
+  const changes = records
+    .map((record) => ({ record, what: changesFor(Object.hasOwn(base.records, record.id) ? base.records[record.id] : undefined, record) }))
+    .filter((c) => c.what.length > 0);
+  const gone = Object.keys(base.records).filter((id) => !Object.hasOwn(seen, id)).length;
   return { view: { kind: "compared", since: base.seenAt, gone, changes }, save };
 }

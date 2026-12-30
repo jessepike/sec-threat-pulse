@@ -19,10 +19,17 @@ import { bucketWeeks, chartStart, type WeekCount } from "./weeks";
 
 type Db = NonNullable<ReturnType<typeof getDb>>;
 
-/** The last successful events sync, or null when the latest run failed and rows may be half updated. */
+/**
+ * The last successful events sync, or null when the latest run failed and rows may be half updated.
+ * Only the visit comparison needs it, so a failed read is null and never takes the site to the snapshot.
+ */
 async function eventsSyncAt(db: Db): Promise<string | null> {
-  const r = await loadEventsSyncRecord(db as unknown as Parameters<typeof loadEventsSyncRecord>[0]);
-  return r && !r.failures ? (r.lastSuccessAt ?? null) : null;
+  try {
+    const r = await loadEventsSyncRecord(db as unknown as Parameters<typeof loadEventsSyncRecord>[0]);
+    return r && !r.failures ? (r.lastSuccessAt ?? null) : null;
+  } catch {
+    return null;
+  }
 }
 
 const asTier = (t: string | null | undefined): ActTier | undefined => (t === "today" || t === "now" ? t : undefined);
@@ -308,11 +315,9 @@ export function homeRecs(recs: Rec[], now?: number): Rec[] {
   return homeSelection(recs.map(listable), now).map((x) => byId.get(x.id)!);
 }
 
-export async function dbHomeEvents(): Promise<{ counts: CountsView; items: EventSummary[]; changed: EventSummary[]; syncedAt: string | null }> {
+export async function dbHomeEvents(): Promise<{ counts: CountsView; items: EventSummary[]; changed: EventSummary[] }> {
   const db = getDb();
-  if (!db) return { counts: countVerdicts([]), items: [], changed: [], syncedAt: null };
-  // Read before the rows, so the time is never newer than what they hold.
-  const syncedAt = await eventsSyncAt(db);
+  if (!db) return { counts: countVerdicts([]), items: [], changed: [] };
   const recs = await loadRecords(db);
   const keep = new Set(homeSelection(recs.map(listable)).map((x) => x.id));
   // New or changed events come from every visible event, so the home caps cannot hide a change.
@@ -323,7 +328,7 @@ export async function dbHomeEvents(): Promise<{ counts: CountsView; items: Event
     .filter((r) => marks.has(r.e.id) && !(r.verdict === "watch" && isEarlyEvent(r.e.id) && r.reports < EARLY_HOME_MIN_REPORTS))
     .slice(0, HOME_CHANGED_CAP + TOP_SIZE);
   const [items, changed] = await Promise.all([summarize(db, recs.filter((r) => keep.has(r.e.id))), summarize(db, changedRecs)]);
-  return { counts: countsOf(recs), items, changed, syncedAt };
+  return { counts: countsOf(recs), items, changed };
 }
 
 /** True when the event names this product (slug, vendor, product or label). Older events without the column match on vendor and product. */

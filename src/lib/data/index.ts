@@ -84,7 +84,10 @@ export async function getStatus(): Promise<StatusView> {
   if (getMode() === "sample") return SAMPLE_STATUS;
   return liveStatus();
 }
-const cachedStatus = unstable_cache(() => dbStatus(), ["stp-status"], { revalidate: STATUS_REVALIDATE, tags: ["stp"] });
+// A new cache key every 30 minutes. A timer alone serves the old copy to the first reader after a
+// quiet stretch, which could be hours old; a new key has no old copy. One read per bucket at most.
+const cachedStatus = () =>
+  unstable_cache(() => dbStatus(), ["stp-status", String(Math.floor(Date.now() / (STATUS_REVALIDATE * 1000)))], { revalidate: STATUS_REVALIDATE, tags: ["stp"] })();
 const liveStatus = () => withFallback("status", cachedStatus, async () => snapshotStatus(await loadSnapshot()));
 
 /** The status strip while pages show the snapshot: the snapshot's own last complete run, no next run. */
@@ -145,12 +148,11 @@ function sampleHome(): HomeData {
 }
 
 async function liveHome(): Promise<HomeData> {
-  const [{ counts, items: list, changed, syncedAt }, status, kev, kevWeeks] = await Promise.all([dbHomeEvents(), dbStatus(), dbKevCounts(), dbKevWeeks()]);
+  const [{ counts, items: list, changed }, status, kev, kevWeeks] = await Promise.all([dbHomeEvents(), dbStatus(), dbKevCounts(), dbKevWeeks()]);
   const events = list.map((x) => x.row);
   const top = topFive(events);
   return {
     status,
-    recordsAt: syncedAt,
     weekOf: weekOfLabel(new Date()),
     top,
     weekLine: weekLine(events, top, counts.act_now),

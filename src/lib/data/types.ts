@@ -152,7 +152,7 @@ export interface StatusView {
   sourceCount: number | null;
   /** Set when the database did not answer and the page shows the nightly snapshot taken at this time. */
   snapshotAt?: string;
-  /** Last successful events sync; null or missing when unknown or the latest run failed. */
+  /** Last successful events sync (live only); null when unknown or the latest run failed. */
   eventsSyncAt?: string | null;
 }
 
@@ -216,8 +216,6 @@ export interface StatView {
 
 export interface HomeData {
   status: StatusView;
-  /** The last successful events sync when the listed rows were read (live only). */
-  recordsAt?: string | null;
   weekOf: string;
   /** Up to five Act now events in rank order: the home page's first list. */
   top: { rank: number; row: EventRow }[];

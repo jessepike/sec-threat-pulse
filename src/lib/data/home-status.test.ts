@@ -12,7 +12,7 @@ vi.mock("next/cache", () => ({
 }));
 vi.mock("./db", async (orig) => ({
   ...(await orig<typeof import("./db")>()),
-  dbHomeEvents: async () => ({ counts: { act_now: 0, watch: 0, low: 0, total: 0 }, items: [], changed: [], syncedAt: null }),
+  dbHomeEvents: async () => ({ counts: { act_now: 0, watch: 0, low: 0, total: 0 }, items: [], changed: [] }),
   dbKevCounts: async () => ({ d7: 0, d30: 0 }),
   dbKevWeeks: async () => [],
   dbStatus: async () => {

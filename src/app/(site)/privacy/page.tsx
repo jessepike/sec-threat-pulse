@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/site";
 import { ProsePage } from "@/components/prose";
+import { ForgetVisit } from "@/components/SinceLastVisit";
 
 export const metadata: Metadata = pageMeta({ title: "Privacy", description: "What Security Threat Pulse collects about visitors. Very little.", path: "/privacy" });
 
@@ -26,9 +27,10 @@ export default function Privacy() {
           <li>The vendors you tick, until you press Clear on the vendors page. That list is also part of the page address, so it can appear in server logs.</li>
           <li>
             For the home page comparison: which flaws were listed, their verdict and evidence state, and when you visited. Only your latest visit and the one before are
-            kept, until you choose Forget my visit or clear this site&apos;s data. Opening the home page again saves a new one.
+            kept, until you choose Forget my visit or clear this site&apos;s data.
           </li>
         </ul>
+        <ForgetVisit />
       </section>
       <section>
         <h2>Fonts</h2>

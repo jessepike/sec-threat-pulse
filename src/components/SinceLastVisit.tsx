@@ -3,11 +3,22 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { fmtStamp } from "@/lib/data/format";
-import { compareVisit, parseStored, VISIT_KEY, type Change, type PageState, type VisitView } from "@/lib/visit/since";
+import { compareVisit, parseStored, VISIT_KEY, type Change, type Clock, type ShownRecord, type VisitView } from "@/lib/visit/since";
 
-function load(page: PageState): VisitView {
+async function readClock(): Promise<Clock | null> {
   try {
-    const { view, save } = compareVisit(parseStored(window.localStorage.getItem(VISIT_KEY)), page, Date.now());
+    const res = await fetch("/api/visit-clock", { cache: "no-store", signal: AbortSignal.timeout(8000) });
+    const c = (await res.json()) as Clock;
+    return res.ok && Number.isFinite(c.now) ? c : null;
+  } catch {
+    return null;
+  }
+}
+
+async function load(records: ShownRecord[]): Promise<VisitView> {
+  const clock = await readClock();
+  try {
+    const { view, save } = compareVisit(parseStored(window.localStorage.getItem(VISIT_KEY)), records, clock);
     if (save) window.localStorage.setItem(VISIT_KEY, JSON.stringify(save));
     return view;
   } catch {
@@ -16,32 +27,55 @@ function load(page: PageState): VisitView {
   }
 }
 
+/** False when the browser would not clear it. */
+function forgetVisit(): boolean {
+  try {
+    window.localStorage.removeItem(VISIT_KEY);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const FORGOTTEN = "Saved visit forgotten. The next time you open the home page, it saves a new one.";
+const NOT_CLEARED = "Could not clear it. Clear this site's data in your browser.";
+const LINK_BUTTON = "min-h-11 cursor-pointer border-0 bg-transparent p-0 text-sm underline hover:text-fg";
+
+/** The same control for the privacy page, which works before the home page has anything to show. */
+export function ForgetVisit() {
+  const [said, setSaid] = useState("");
+  return (
+    <p>
+      <button type="button" onClick={() => setSaid(forgetVisit() ? FORGOTTEN : NOT_CLEARED)} className={`${LINK_BUTTON} text-fg`}>
+        Forget my visit
+      </button>{" "}
+      <span role="status">{said}</span>
+    </p>
+  );
+}
+
 type Shown = VisitView | { kind: "forgotten"; ok: boolean };
 
 const BOX = "rounded border border-line bg-surface px-4 py-3 text-[15px] leading-normal text-fg-2 sm:px-5";
 
 /** What moved on this page's list since the previous visit. Saved in the browser only. */
-export function SinceLastVisit({ page }: { page: PageState }) {
+export function SinceLastVisit({ records }: { records: ShownRecord[] }) {
   const [view, setView] = useState<Shown>({ kind: "hidden" });
   const done = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
-    queueMicrotask(() => setView(load(page)));
-  }, [page]);
+    let live = true;
+    void load(records).then((v) => live && setView(v));
+    return () => {
+      live = false;
+    };
+  }, [records]);
   useEffect(() => {
     if (view.kind === "forgotten") done.current?.focus();
   }, [view.kind]);
 
-  const forget = () => {
-    let ok = true;
-    try {
-      window.localStorage.removeItem(VISIT_KEY);
-    } catch {
-      ok = false;
-    }
-    setView({ kind: "forgotten", ok });
-  };
+  const forget = () => setView({ kind: "forgotten", ok: forgetVisit() });
   const button = (
-    <button type="button" onClick={forget} className="min-h-11 cursor-pointer border-0 bg-transparent p-0 text-sm text-muted underline hover:text-fg">
+    <button type="button" onClick={forget} className={`${LINK_BUTTON} text-muted`}>
       Forget my visit
     </button>
   );
@@ -50,7 +84,7 @@ export function SinceLastVisit({ page }: { page: PageState }) {
   if (view.kind === "forgotten")
     return (
       <p ref={done} tabIndex={-1} role="status" className={`m-0 ${BOX}`}>
-        {view.ok ? "Saved visit forgotten." : "Could not clear it. Clear this site's data in your browser."}
+        {view.ok ? FORGOTTEN : NOT_CLEARED}
       </p>
     );
   if (view.kind === "paused")
@@ -67,7 +101,7 @@ export function SinceLastVisit({ page }: { page: PageState }) {
   return (
     <section aria-labelledby="since-h" className={`flex flex-col gap-1 ${BOX}`}>
       <h2 id="since-h" className="m-0 text-[15px] font-semibold text-fg">
-        {n === 0 ? "No changes to listed flaws" : `${n} listed ${n === 1 ? "flaw" : "flaws"} changed`} since your visit on <time dateTime={at}>{fmtStamp(at)}</time>
+        {headline(n, gone)} since your visit on <time dateTime={at}>{fmtStamp(at)}</time>
       </h2>
       {n > 0 && (
         <details>
@@ -76,7 +110,11 @@ export function SinceLastVisit({ page }: { page: PageState }) {
         </details>
       )}
       <div className="flex flex-wrap items-center gap-x-4 text-sm text-muted">
-        {gone > 0 && <span>{gone} no longer listed.</span>}
+        {gone > 0 && (
+          <span>
+            {n > 0 ? `${gone} no longer listed. ` : ""}Leaving this list does not mean a flaw is fixed.
+          </span>
+        )}
         <Link href="/events" className="inline-flex min-h-11 items-center underline">
           All events
         </Link>
@@ -84,6 +122,12 @@ export function SinceLastVisit({ page }: { page: PageState }) {
       </div>
     </section>
   );
+}
+
+function headline(changed: number, gone: number): string {
+  if (changed) return `${changed} listed ${changed === 1 ? "flaw" : "flaws"} changed`;
+  if (gone) return `${gone} ${gone === 1 ? "flaw" : "flaws"} no longer listed`;
+  return "No changes to listed flaws";
 }
 
 /** Flaws that share a first step sit together, and the step is written once. */
