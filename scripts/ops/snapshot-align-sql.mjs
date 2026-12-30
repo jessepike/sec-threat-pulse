@@ -69,8 +69,14 @@ const cut = q(latest.snapshotAt);
 const listed = latest.events.map((e) => q(e.id)).join(", ");
 const hist = rows.map((r) => `(${q(r.id)}, ${q(r.verdict)}, ${q(r.ladder)}::jsonb, ${q(r.rules)}, ${q(r.reason)}, ${q(r.at)}::timestamptz)`).join(",\n  ");
 
+// Every stored field the snapshot carries, so events the rebuild window no longer covers keep their
+// exploit maturity, affected products and ranking.
+const json = (v) => (v === null || v === undefined ? "null" : `${q(JSON.stringify(v))}::jsonb`);
+const eventRow = (e) =>
+  `(${q(e.id)}, ${q(e.title)}, ${q(e.summary ?? null)}, ${q(e.vendor ?? null)}, ${q(e.product ?? null)}, ${q(stable(e.ladder))}::jsonb, ${q(e.verdict)}, ${q(e.verdictReason ?? null)}, ${q(e.rulesVersion ?? "v0")}, ${q(e.firstSeenAt ?? latest.snapshotAt)}::timestamptz, ${q(e.exploitMaturity ?? "none")}, ${json(e.affectedProducts)}, ${q(e.tier ?? null)}, ${Number.isFinite(e.rankScore) ? Math.trunc(e.rankScore) : "null"}::int, ${json(e.rankWhy)})`;
+const EVENT_COLS = "id, title, summary, vendor, product, ladder, verdict, verdict_reason, rules_version, first_seen_at, exploit_maturity, affected_products, tier, rank_score, rank_why";
 const seedEvents = latest.events
-  .map((e) => `(${q(e.id)}, ${q(e.title)}, ${q(e.summary ?? null)}, ${q(e.vendor ?? null)}, ${q(e.product ?? null)}, ${q(stable(e.ladder))}::jsonb, ${q(e.verdict)}, ${q(e.verdictReason ?? null)}, ${q(e.rulesVersion ?? "v0")}, ${q(e.firstSeenAt ?? latest.snapshotAt)}::timestamptz)`)
+  .map(eventRow)
   .join(",\n  ");
 // Events an older snapshot listed but the newest did not (absorbed into a KEV event, or hidden).
 // They go in hidden, with their last listed state and no CVE links (an absorbed early event had lost
@@ -79,7 +85,7 @@ const latestIds = new Set(latest.events.map((e) => e.id));
 const gone = new Map();
 for (const s of snaps) for (const e of s.events) if (!latestIds.has(e.id)) gone.set(e.id, e);
 const goneEvents = [...gone.values()]
-  .map((e) => `(${q(e.id)}, ${q(e.title)}, ${q(e.summary ?? null)}, ${q(e.vendor ?? null)}, ${q(e.product ?? null)}, ${q(stable(e.ladder))}::jsonb, ${q(e.verdict)}, ${q(e.verdictReason ?? null)}, ${q(e.rulesVersion ?? "v0")}, ${q(e.firstSeenAt ?? latest.snapshotAt)}::timestamptz)`)
+  .map(eventRow)
   .join(",\n  ");
 const seedCves = latest.events.flatMap((e) => (e.cves ?? []).map((c) => `(${q(e.id)}, ${q(String(c).toUpperCase())})`)).join(",\n  ");
 
@@ -93,11 +99,11 @@ do $$ begin
   end if;
 end $$;
 
-insert into events (id, title, summary, vendor, product, ladder, verdict, verdict_reason, rules_version, first_seen_at)
+insert into events (${EVENT_COLS})
 values
   ${seedEvents};
 
-${gone.size ? `insert into events (id, title, summary, vendor, product, ladder, verdict, verdict_reason, rules_version, first_seen_at, hidden)
+${gone.size ? `insert into events (${EVENT_COLS}, hidden)
 select v.*, true from (values
   ${goneEvents}
 ) as v;
