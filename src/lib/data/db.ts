@@ -1,5 +1,6 @@
 import { and, desc, eq, gte, inArray, isNotNull, sql } from "drizzle-orm";
 import { getDb, schema } from "@/lib/db/client";
+import { loadEventsSyncRecord } from "@/lib/ingest/health";
 import { RUNGS, type ExploitMaturity, type Ladder, type RungState, type Verdict } from "@/lib/ladder/types";
 import type { ActTier } from "@/lib/ladder/rules";
 import { RUNG_SHORT, topConfirmed } from "./sample";
@@ -17,6 +18,12 @@ import { groupVendors, type VendorItem, type VendorSummary } from "./vendors";
 import { bucketWeeks, chartStart, type WeekCount } from "./weeks";
 
 type Db = NonNullable<ReturnType<typeof getDb>>;
+
+/** The last successful events sync, or null when the latest run failed and rows may be half updated. */
+async function eventsSyncAt(db: Db): Promise<string | null> {
+  const r = await loadEventsSyncRecord(db as unknown as Parameters<typeof loadEventsSyncRecord>[0]);
+  return r && !r.failures ? (r.lastSuccessAt ?? null) : null;
+}
 
 const asTier = (t: string | null | undefined): ActTier | undefined => (t === "today" || t === "now" ? t : undefined);
 /** The stored tier, unless an admin override moved the event out of Act now. */
@@ -301,9 +308,11 @@ export function homeRecs(recs: Rec[], now?: number): Rec[] {
   return homeSelection(recs.map(listable), now).map((x) => byId.get(x.id)!);
 }
 
-export async function dbHomeEvents(): Promise<{ counts: CountsView; items: EventSummary[]; changed: EventSummary[] }> {
+export async function dbHomeEvents(): Promise<{ counts: CountsView; items: EventSummary[]; changed: EventSummary[]; syncedAt: string | null }> {
   const db = getDb();
-  if (!db) return { counts: countVerdicts([]), items: [], changed: [] };
+  if (!db) return { counts: countVerdicts([]), items: [], changed: [], syncedAt: null };
+  // Read before the rows, so the time is never newer than what they hold.
+  const syncedAt = await eventsSyncAt(db);
   const recs = await loadRecords(db);
   const keep = new Set(homeSelection(recs.map(listable)).map((x) => x.id));
   // New or changed events come from every visible event, so the home caps cannot hide a change.
@@ -314,7 +323,7 @@ export async function dbHomeEvents(): Promise<{ counts: CountsView; items: Event
     .filter((r) => marks.has(r.e.id) && !(r.verdict === "watch" && isEarlyEvent(r.e.id) && r.reports < EARLY_HOME_MIN_REPORTS))
     .slice(0, HOME_CHANGED_CAP + TOP_SIZE);
   const [items, changed] = await Promise.all([summarize(db, recs.filter((r) => keep.has(r.e.id))), summarize(db, changedRecs)]);
-  return { counts: countsOf(recs), items, changed };
+  return { counts: countsOf(recs), items, changed, syncedAt };
 }
 
 /** True when the event names this product (slug, vendor, product or label). Older events without the column match on vendor and product. */
@@ -394,6 +403,7 @@ export async function dbStatus(): Promise<StatusView> {
   if (!db) return base;
   const rows = await db.select().from(schema.sources).where(eq(schema.sources.enabled, true));
   if (rows.length === 0) return base;
+  const synced = await eventsSyncAt(db);
   let last: Date | null = null;
   let next: Date | null = null;
   for (const s of rows) {
@@ -408,7 +418,7 @@ export async function dbStatus(): Promise<StatusView> {
   if (last && next && next > last) {
     progress = Math.min(100, Math.max(0, Math.round(((Date.now() - last.getTime()) / (next.getTime() - last.getTime())) * 100)));
   }
-  return { ...base, lastRunAt: isoOrNull(last), nextRunAt: isoOrNull(next), progress, sourceCount: rows.length };
+  return { ...base, lastRunAt: isoOrNull(last), nextRunAt: isoOrNull(next), progress, sourceCount: rows.length, eventsSyncAt: synced };
 }
 
 /** Count of CISA KEV additions in the last 7 and 30 days, from vulnerability facts. */

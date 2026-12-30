@@ -10,7 +10,7 @@ export default function Privacy() {
       <section>
         <h2>What we collect</h2>
         <ul>
-          <li>No accounts, no sign-up and no forms for visitors.</li>
+          <li>No accounts and no sign-up.</li>
           <li>No advertising or tracking cookies, and no third-party analytics at this time.</li>
           <li>Our host keeps standard server logs, such as IP address, page and time. These are used to run and protect the site.</li>
         </ul>
@@ -18,6 +18,17 @@ export default function Privacy() {
       <section>
         <h2>The one cookie</h2>
         <p>If you pick the dark or grey theme in the footer, we store that choice in a cookie named stp-theme for one year. It holds no personal data.</p>
+      </section>
+      <section>
+        <h2>Saved in your browser</h2>
+        <p>Your browser keeps these itself. We have no copy.</p>
+        <ul>
+          <li>The vendors you tick, until you press Clear on the vendors page. That list is also part of the page address, so it can appear in server logs.</li>
+          <li>
+            For the home page comparison: which flaws were listed, their verdict and evidence state, and when you visited. Only your latest visit and the one before are
+            kept, until you choose Forget my visit or clear this site&apos;s data. Opening the home page again saves a new one.
+          </li>
+        </ul>
       </section>
       <section>
         <h2>Fonts</h2>

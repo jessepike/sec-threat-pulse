@@ -145,12 +145,12 @@ function sampleHome(): HomeData {
 }
 
 async function liveHome(): Promise<HomeData> {
-  const [{ counts, items: list, changed }, status, kev, kevWeeks] = await Promise.all([dbHomeEvents(), dbStatus(), dbKevCounts(), dbKevWeeks()]);
+  const [{ counts, items: list, changed, syncedAt }, status, kev, kevWeeks] = await Promise.all([dbHomeEvents(), dbStatus(), dbKevCounts(), dbKevWeeks()]);
   const events = list.map((x) => x.row);
   const top = topFive(events);
   return {
     status,
-    recordsAt: status.lastRunAt,
+    recordsAt: syncedAt,
     weekOf: weekOfLabel(new Date()),
     top,
     weekLine: weekLine(events, top, counts.act_now),

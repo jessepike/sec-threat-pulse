@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Hero, MainShell, Mission, MoreLinks, Steps } from "@/components/home";
 import { SiteHeader } from "@/components/SiteHeader";
-import { HomeStrip, isDelayed } from "@/components/StatusStrip";
+import { HomeStrip } from "@/components/StatusStrip";
 import { SinceLastVisit } from "@/components/SinceLastVisit";
 import { KevWeeks } from "@/components/KevWeeks";
 import { getHomeData, type HomeData } from "@/lib/data";
@@ -20,9 +20,9 @@ export const metadata: Metadata = {
 /** The rows this page shows, for the browser's "since your last visit" line. */
 function visitState({ status, recordsAt, top, changed }: HomeData): PageState {
   return {
-    current: status.mode === "live" && !status.snapshotAt && !isDelayed(status),
+    current: status.mode === "live" && !status.snapshotAt,
     recordsAt: recordsAt ?? null,
-    checkedAt: status.lastRunAt,
+    checkedAt: status.eventsSyncAt ?? null,
     records: [...top.map((t) => t.row), ...changed].map((r) => ({
       id: r.id,
       href: r.href,

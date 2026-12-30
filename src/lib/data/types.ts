@@ -152,6 +152,8 @@ export interface StatusView {
   sourceCount: number | null;
   /** Set when the database did not answer and the page shows the nightly snapshot taken at this time. */
   snapshotAt?: string;
+  /** Last successful events sync; null or missing when unknown or the latest run failed. */
+  eventsSyncAt?: string | null;
 }
 
 export interface KpiView {
@@ -214,7 +216,7 @@ export interface StatView {
 
 export interface HomeData {
   status: StatusView;
-  /** The last run when the listed rows were read (live only). `status` refreshes on its own timer. */
+  /** The last successful events sync when the listed rows were read (live only). */
   recordsAt?: string | null;
   weekOf: string;
   /** Up to five Act now events in rank order: the home page's first list. */

@@ -1,16 +1,20 @@
 import type { ActTier } from "@/lib/ladder/rules";
 import type { RungState, Verdict } from "@/lib/ladder/types";
 
-// "Since your last visit" for the home page. It compares only the flaws the page showed this
-// browser, so a flaw entering the list is never reported as a new event. Pure; the component owns
-// storage.
+// "Since your last visit" for the home page. It compares the list on the page with the list shown at
+// the previous visit and nothing older, so a flaw entering the list is never reported as a new
+// event. Pure; the component owns storage.
 
 export const VISIT_KEY = "stp.visit.v1";
 /** A load this long after the previous one starts a new visit. Sooner is a reload of the same one. */
 export const VISIT_GAP_MS = 30 * 60_000;
-/** A rendered copy whose last run is older than this is not current, whatever it said when built. */
-export const STALE_COPY_MS = 3 * 3_600_000;
-const KEEP = 100;
+/** The last successful events sync must be this recent. */
+export const CHECKED_MAX_MS = 2 * 3_600_000;
+/** The home content cache keeps rows for up to 6 hours, so rows older than this are not current. */
+export const RECORDS_MAX_MS = 7 * 3_600_000;
+/** How far the page's status (cached 30 minutes) may trail the rows it is shown with. */
+const STATUS_LAG_MS = 35 * 60_000;
+const SKEW_MS = 5 * 60_000;
 
 export interface SeenRecord {
   verdict: Verdict;
@@ -26,11 +30,11 @@ export interface ShownRecord extends SeenRecord {
 }
 
 export interface PageState {
-  /** Set by the server only for live data that is neither a snapshot nor delayed. */
+  /** Set by the server only for live data that is not a snapshot. */
   current: boolean;
-  /** The last run when these records were read. Orders one copy of the page against another. */
+  /** The last successful events sync when these rows were read. */
   recordsAt: string | null;
-  /** The last run the status strip reports. */
+  /** The last successful events sync the page's status reports. */
   checkedAt: string | null;
   records: ShownRecord[];
 }
@@ -38,7 +42,7 @@ export interface PageState {
 interface Mark {
   at: string;
   seenAt: number;
-  shown: string[];
+  /** Only the rows shown at that visit. */
   records: Record<string, SeenRecord>;
 }
 
@@ -56,9 +60,13 @@ export interface Change {
 export type VisitView =
   | { kind: "hidden" }
   | { kind: "paused" }
-  | { kind: "compared"; since: number; compared: number; gone: number; changes: Change[] };
+  | { kind: "compared"; since: number; gone: number; changes: Change[] };
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+
+const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
+/** Milliseconds for a full ISO timestamp, NaN for anything else. */
+const time = (v: unknown) => (typeof v === "string" && ISO.test(v) ? Date.parse(v) : NaN);
 
 const isSeen = (r: unknown) =>
   isObject(r) &&
@@ -68,12 +76,9 @@ const isSeen = (r: unknown) =>
 
 const isMark = (m: unknown): m is Mark =>
   isObject(m) &&
-  typeof m.at === "string" &&
-  Number.isFinite(Date.parse(m.at)) &&
+  Number.isFinite(time(m.at)) &&
   typeof m.seenAt === "number" &&
   Number.isFinite(m.seenAt) &&
-  Array.isArray(m.shown) &&
-  m.shown.every((x) => typeof x === "string") &&
   isObject(m.records) &&
   Object.values(m.records).every(isSeen);
 
@@ -93,7 +98,7 @@ const VERDICT_WORD: Record<Verdict, string> = { act_now: "Act now", watch: "Watc
 const EVIDENCE_WORD: Record<RungState, string> = { none: "no evidence", reported: "reported", confirmed: "confirmed" };
 
 export function changesFor(before: SeenRecord | undefined, now: SeenRecord): string[] {
-  if (!before) return ["Not on this page at your earlier visits"];
+  if (!before) return ["New to this list"];
   const what: string[] = [];
   if (before.verdict !== now.verdict) what.push(`Verdict: ${VERDICT_WORD[before.verdict]} to ${VERDICT_WORD[now.verdict]}`);
   if (before.exploited !== now.exploited) what.push(`Exploitation: ${EVIDENCE_WORD[before.exploited]} to ${EVIDENCE_WORD[now.exploited]}`);
@@ -103,31 +108,28 @@ export function changesFor(before: SeenRecord | undefined, now: SeenRecord): str
   return what;
 }
 
+function isCurrent(page: PageState, now: number): boolean {
+  const at = time(page.recordsAt);
+  const checked = time(page.checkedAt);
+  const fresh = (t: number, max: number) => now - t <= max && t - now <= SKEW_MS;
+  return page.current && fresh(at, RECORDS_MAX_MS) && fresh(checked, CHECKED_MAX_MS) && at - checked <= STATUS_LAG_MS && page.records.length > 0;
+}
+
 /** What to show, and what to save. `save` is null whenever the saved visit must stay as it is. */
-export function compareVisit(stored: Stored | null, page: PageState, now: number): { view: VisitView; save: Stored | null } {
-  const at = page.recordsAt ? Date.parse(page.recordsAt) : NaN;
-  const checked = page.checkedAt ? Date.parse(page.checkedAt) : NaN;
-  const usable = page.current && Number.isFinite(at) && now - checked <= STALE_COPY_MS && page.records.length > 0;
+export function compareVisit(saved: Stored | null, page: PageState, now: number): { view: VisitView; save: Stored | null } {
+  // A saved time from the future cannot be ordered against anything: start over.
+  const future = (m: Mark) => m.seenAt - now > SKEW_MS || time(m.at) - now > SKEW_MS;
+  const stored = saved && !future(saved.latest) ? saved : null;
   // An older copy of the page (a back button, a lagging cache) must not rewind the saved visit.
-  if (!usable || (stored && at < Date.parse(stored.latest.at))) return { view: stored ? { kind: "paused" } : { kind: "hidden" }, save: null };
+  if (!isCurrent(page, now) || (stored && time(page.recordsAt) < time(stored.latest.at)))
+    return { view: stored ? { kind: "paused" } : { kind: "hidden" }, save: null };
 
-  let base: Mark | null = null;
-  if (stored) {
-    const newVisit = now - stored.latest.seenAt > VISIT_GAP_MS;
-    const updated = at > Date.parse(stored.latest.at);
-    base = newVisit || (!stored.base && updated) ? stored.latest : stored.base;
-  }
-
-  const shown = page.records.map((r) => r.id);
-  const merged = new Map(Object.entries(stored?.latest.records ?? {}));
-  for (const { id, verdict, tier, exploited } of page.records) {
-    merged.delete(id);
-    merged.set(id, { verdict, tier, exploited });
-  }
-  const save: Stored = { v: 1, base, latest: { at: page.recordsAt!, seenAt: now, shown, records: Object.fromEntries([...merged].slice(-KEEP)) } };
+  const base = stored ? (now - stored.latest.seenAt > VISIT_GAP_MS ? stored.latest : stored.base) : null;
+  const records = Object.fromEntries(page.records.map(({ id, verdict, tier, exploited }) => [id, { verdict, tier, exploited }]));
+  const save: Stored = { v: 1, base, latest: { at: page.recordsAt!, seenAt: now, records } };
 
   if (!base) return { view: { kind: "hidden" }, save };
   const changes = page.records.map((record) => ({ record, what: changesFor(base.records[record.id], record) })).filter((c) => c.what.length > 0);
-  const gone = base.shown.filter((id) => !shown.includes(id)).length;
-  return { view: { kind: "compared", since: base.seenAt, compared: page.records.length, gone, changes }, save };
+  const gone = Object.keys(base.records).filter((id) => !(id in records)).length;
+  return { view: { kind: "compared", since: base.seenAt, gone, changes }, save };
 }
