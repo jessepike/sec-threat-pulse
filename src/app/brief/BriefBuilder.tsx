@@ -2,19 +2,21 @@
 
 import { useState } from "react";
 import { PrintButton } from "@/components/PrintButton";
-import { buildBrief, emptyChoices, NOTES_EXPLAIN, NOTES_HEADING, safeUrl, toMarkdown, type BriefChoices, type BriefDocument, type BriefSource } from "@/lib/brief/custom";
+import { buildBrief, changeLabel, emptyChoices, FILTERED_NOTE, highestConfirmed, NOT_ASSESSED, NOTES_EXPLAIN, NOTES_HEADING, PULSE_LINK, safeUrl, toMarkdown, type BriefChoices, type BriefDocument, type BriefSource } from "@/lib/brief/custom";
 
 const LAB = "font-mono text-xs font-bold tracking-[0.1em] text-[var(--b-muted)]";
+const H2 = `m-0 ${LAB}`;
 const FIELD = "w-full rounded-[3px] border border-[#6b7a89] bg-white px-2.5 py-2 text-base text-[#0a0e13] sm:text-sm";
 const BUTTON = "cursor-pointer rounded-[3px] border border-[#0b5c94] bg-white px-4 py-2.5 font-mono text-[13px] font-bold tracking-[0.06em] text-[#0b5c94] hover:bg-[#eef5fb]";
+const CHECK = "mt-0.5 h-4 w-4 flex-none accent-[#0b5c94]";
 const GLYPH = { confirmed: "■", reported: "▨", none: "□" } as const;
 
-// Only on this page. A customized brief can run past one sheet, so it must not be clipped to one.
+// Only on this page. The default is sized for one sheet; detail or long notes flow onto a second, never clipped.
 const PRINT_CSS = `@media print {
-  @page { size: letter; margin: 0.5in 0.6in; }
+  @page { size: letter; margin: 0.4in 0.5in; }
   :root, :root[data-theme] { color-scheme: light; background: #fff !important; }
   .brief-wrap { min-height: 0 !important; }
-  .brief-wrap .brief-sheet.brief-custom { width: auto !important; max-width: none !important; height: auto !important; overflow: visible !important; padding: 0 !important; break-inside: auto; }
+  .brief-wrap .brief-sheet.brief-custom { width: auto !important; max-width: none !important; height: auto !important; overflow: visible !important; padding: 0 !important; break-inside: auto; gap: 11px !important; }
   .brief-custom article, .brief-custom .brief-keep { break-inside: avoid; }
   .brief-custom h2 { break-after: avoid; }
 }`;
@@ -55,12 +57,16 @@ export function BriefBuilder({ source }: { source: BriefSource }) {
                 <legend className="mb-1 text-sm font-semibold">Priorities to include</legend>
                 {source.priorities.map((p) => (
                   <label key={p.id} className="flex cursor-pointer items-start gap-2.5 py-1 text-sm">
-                    <input type="checkbox" className="mt-0.5 h-4 w-4 flex-none accent-[#0b5c94]" checked={choices.selected.includes(p.id)} onChange={(e) => toggle(p.id, e.target.checked)} />
+                    <input type="checkbox" className={CHECK} checked={choices.selected.includes(p.id)} onChange={(e) => toggle(p.id, e.target.checked)} />
                     <span>{p.title}</span>
                   </label>
                 ))}
               </fieldset>
             )}
+            <label className="flex cursor-pointer items-start gap-2.5 text-sm">
+              <input type="checkbox" className={CHECK} checked={choices.detail} onChange={(e) => set({ detail: e.target.checked })} />
+              <span>Include detail for each priority (the printout may run longer than one page)</span>
+            </label>
             <label className="flex flex-col gap-1 text-sm font-semibold">
               Organization (optional)
               <input className={`${FIELD} font-normal`} maxLength={120} value={choices.organization} onChange={(e) => set({ organization: e.target.value })} />
@@ -87,58 +93,94 @@ export function BriefBuilder({ source }: { source: BriefSource }) {
   );
 }
 
+function SourceLink({ label, url }: { label: string; url: string }) {
+  const href = safeUrl(url);
+  if (!href) return null;
+  return (
+    <span>
+      {label}:{" "}
+      <a href={href} className="break-all text-[#0b5c94] underline">
+        {label === PULSE_LINK ? href.replace(/^https:\/\//, "") : href}
+      </a>
+    </span>
+  );
+}
+
 export function BriefSheet({ doc }: { doc: BriefDocument }) {
   return (
-    <main id="main" className="brief-sheet brief-custom mx-auto box-border flex w-full max-w-[816px] flex-col gap-[22px] break-words px-5 py-8 shadow-[0_2px_16px_rgba(10,14,19,0.18)] sm:min-h-[1056px] sm:px-[60px] sm:py-[52px]">
-      <header className="flex flex-col gap-2 border-b-2 border-[var(--b-ink)] pb-3">
+    <main id="main" className="brief-sheet brief-custom mx-auto box-border flex w-full max-w-[816px] flex-col gap-4 break-words px-5 py-7 shadow-[0_2px_16px_rgba(10,14,19,0.18)] sm:min-h-[1056px] sm:px-[52px] sm:py-10">
+      <header className="flex flex-col gap-1 border-b-2 border-[var(--b-ink)] pb-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h1 className="m-0 font-mono text-[13px] font-bold tracking-[0.12em]">SECURITY_THREAT_PULSE · BOARD BRIEF</h1>
           <div className="font-mono text-xs tracking-[0.06em] text-[var(--b-muted)]">WEEK OF {doc.weekOf.toUpperCase()}</div>
         </div>
         <p className="m-0 text-[13px] font-semibold">{doc.asOfText}</p>
-        {doc.organization && <p className="m-0 text-[13px] text-[var(--b-ink-2)]">Prepared for (entered by the reader): {doc.organization}</p>}
+        {doc.organization && <p className="m-0 text-xs text-[var(--b-ink-2)]">Prepared for (entered by the reader): {doc.organization}</p>}
       </header>
 
       {doc.caveat && (
-        <p role="note" className="brief-keep m-0 border-2 border-[#7a5300] bg-[#fff6e0] px-3.5 py-3 text-sm font-bold leading-snug text-[#5c3e00]">
+        <p role="note" className="brief-keep m-0 border-2 border-[#7a5300] bg-[#fff6e0] px-3 py-2 text-[12.5px] font-bold leading-snug text-[#5c3e00]">
           {doc.caveat}
         </p>
       )}
 
-      <section aria-labelledby="bl" className="brief-keep flex flex-col gap-2 border-l-[6px] border-[#c2352a] pl-[18px]">
-        <h2 id="bl" className={`m-0 ${LAB}`}>BOTTOM LINE</h2>
-        <p className="m-0 font-display text-xl font-bold leading-[1.25] tracking-[-0.02em] sm:text-[22px]">{doc.summary}</p>
+      <section aria-labelledby="bl" className="brief-keep flex flex-wrap items-stretch gap-4">
+        <div className="flex min-w-[220px] flex-[1_1_320px] flex-col gap-1 border-l-[6px] border-[#c2352a] pl-3.5">
+          <h2 id="bl" className={H2}>BOTTOM LINE</h2>
+          <p className="m-0 font-display text-[17px] font-bold leading-[1.25] tracking-[-0.01em]">{doc.summary}</p>
+        </div>
+        <dl className="m-0 flex flex-[0_0_150px] flex-col justify-center gap-0.5 border border-[var(--b-line)] px-3 py-2 font-mono text-xs font-bold">
+          <dt className="sr-only">Tracked events</dt>
+          <dd className="m-0 flex justify-between text-[#9b2a21]"><span>▲ ACT NOW</span><span>{doc.counts.act_now}</span></dd>
+          <dd className="m-0 flex justify-between text-[#7a5300]"><span>◆ WATCH</span><span>{doc.counts.watch}</span></dd>
+          {doc.counts.low > 0 && <dd className="m-0 flex justify-between text-[#2e6b4c]"><span>● LOW</span><span>{doc.counts.low}</span></dd>}
+        </dl>
       </section>
 
-      <section aria-labelledby="pr" className="flex flex-col gap-3">
-        <h2 id="pr" className={`m-0 ${LAB}`}>PRIORITIES</h2>
-        {doc.selection && <p className="m-0 text-xs text-[var(--b-muted)]">{doc.selection}</p>}
-        <ol className="m-0 flex list-none flex-col gap-4 p-0">
+      <section aria-labelledby="wc" className="brief-keep flex flex-col gap-1.5 text-xs leading-snug text-[var(--b-ink-2)]">
+        <h2 id="wc" className={H2}>WHAT CHANGED THIS WEEK</h2>
+        {doc.changesNote && <p className="m-0">{doc.changesNote}</p>}
+        {doc.changes.length > 0 && (
+          <ul className="m-0 flex list-none flex-col gap-1 p-0">
+            {doc.changes.map((c) => (
+              <li key={c.id}>
+                <strong className="text-[var(--b-ink)]">{changeLabel(c.kind)}: {c.title}.</strong>{" "}
+                <span className="text-[11px]"><SourceLink label={PULSE_LINK} url={c.url} /></span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {doc.changesFiltered && <p className="m-0 text-[11px] text-[var(--b-muted)]">{FILTERED_NOTE}</p>}
+      </section>
+
+      <section aria-labelledby="pr" className="flex flex-col gap-2">
+        <h2 id="pr" className={H2}>PRIORITIES</h2>
+        {doc.selection && <p className="m-0 text-[11px] text-[var(--b-muted)]">{doc.selection}</p>}
+        <ol className="m-0 flex list-none flex-col gap-2.5 p-0">
           {doc.priorities.map((p, i) => (
             <li key={p.id}>
-              <article className="flex gap-3 text-[13px] leading-normal text-[var(--b-ink-2)]">
+              <article className="flex gap-2.5 text-xs leading-snug text-[var(--b-ink-2)]">
                 <span className="font-mono font-bold text-[var(--b-accent)]">{String(i + 1).padStart(2, "0")}</span>
-                <div className="flex min-w-0 flex-col gap-1">
-                  <h3 className="m-0 text-[13.5px] font-bold text-[var(--b-ink)]">{p.title}</h3>
-                  <p className="m-0">{[p.status, p.why].filter(Boolean).join(". ")}</p>
+                <div className="flex min-w-0 flex-col gap-0.5">
+                  <h3 className="m-0 text-[13px] font-bold text-[var(--b-ink)]">{p.title}</h3>
                   {p.doThis && <p className="m-0">First step: {p.doThis}</p>}
-                  <p className="m-0 flex flex-wrap gap-x-2.5 font-mono text-[10.5px]">
-                    {p.steps.map((s) => (
-                      <span key={s.label} className={s.state === "none" ? "text-[var(--b-muted)]" : "font-bold"}>
-                        <span aria-hidden="true">{GLYPH[s.state]} </span>
-                        {s.label} {s.state.toUpperCase()}
-                      </span>
-                    ))}
-                  </p>
-                  {p.links.map((l) => {
-                    const url = safeUrl(l.url);
-                    return url && (
-                      <p key={l.url} className="m-0 text-[11px]">
-                        Source: {l.label}{" "}
-                        <a href={url} className="break-all text-[#0b5c94] underline">{url}</a>
+                  <p className="m-0 text-[11px]">{p.status}. {highestConfirmed(p.steps)}.</p>
+                  {doc.detail && (
+                    <>
+                      {p.why && <p className="m-0">{p.why}</p>}
+                      <p className="m-0 flex flex-wrap gap-x-2.5 font-mono text-[10.5px]">
+                        {p.steps.map((s) => (
+                          <span key={s.label} className={s.state === "none" ? "text-[var(--b-muted)]" : "font-bold"}>
+                            <span aria-hidden="true">{GLYPH[s.state]} </span>
+                            {s.label} {s.state.toUpperCase()}
+                          </span>
+                        ))}
                       </p>
-                    );
-                  })}
+                    </>
+                  )}
+                  {p.links.map((l) => (
+                    <p key={l.url} className="m-0 text-[11px]"><SourceLink {...l} /></p>
+                  ))}
                 </div>
               </article>
             </li>
@@ -146,56 +188,53 @@ export function BriefSheet({ doc }: { doc: BriefDocument }) {
         </ol>
       </section>
 
-      <section aria-labelledby="op" className="brief-keep flex flex-col gap-2.5">
-        <h2 id="op" className={`m-0 ${LAB}`}>OUR POSITION</h2>
-        <div className="overflow-x-auto border border-[var(--b-line)]" tabIndex={0} role="region" aria-label="Our position table">
-          <table className="w-full min-w-[460px] border-collapse text-[13px] print:min-w-0">
-            <thead>
-              <tr className="bg-[var(--b-head)] font-mono text-xs tracking-[0.08em] text-[var(--b-ink-2)]">
-                <th scope="col" className="w-[40%] px-3.5 py-2 text-left font-bold">ITEM</th>
-                <th scope="col" className="w-[20%] px-3.5 py-2 text-left font-bold">STATUS</th>
-                <th scope="col" className="w-[40%] px-3.5 py-2 text-left font-bold">NOTE</th>
+      <section aria-labelledby="op" className="brief-keep flex flex-col gap-1.5">
+        <h2 id="op" className={H2}>OUR POSITION</h2>
+        <table className="w-full table-fixed border-collapse border border-[var(--b-line)] text-xs">
+          <thead>
+            <tr className="bg-[var(--b-head)] font-mono text-[11px] text-[var(--b-ink-2)]">
+              <th scope="col" className="w-[46%] px-2 py-1 text-left font-bold">ITEM</th>
+              <th scope="col" className="w-[30%] px-2 py-1 text-left font-bold">ASSESSMENT</th>
+              <th scope="col" className="w-[24%] px-2 py-1 text-left font-bold">NOTE</th>
+            </tr>
+          </thead>
+          <tbody>
+            {doc.position.map((item) => (
+              <tr key={item} className="border-t border-[var(--b-line-soft)]">
+                <th scope="row" className="px-2 py-1 text-left font-normal">{item}</th>
+                <td className="px-2 py-1 text-[var(--b-muted)]">{NOT_ASSESSED}</td>
+                <td className="px-2 py-1" />
               </tr>
-            </thead>
-            <tbody>
-              {doc.position.map((p) => (
-                <tr key={p.item} className="border-t border-[var(--b-line-soft)]">
-                  <th scope="row" className="px-3.5 py-2 text-left font-normal">{p.item}</th>
-                  <td className="px-3.5 py-2 font-mono text-[var(--b-muted)]">{p.status}</td>
-                  <td className="px-3.5 py-2 font-mono text-[var(--b-muted)]">{p.note}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="no-print m-0 font-mono text-xs text-[var(--b-muted)]">Bracketed fields are for management to fill in before the meeting.</p>
+            ))}
+          </tbody>
+        </table>
       </section>
 
-      <div className="brief-keep flex flex-wrap gap-6">
-        <section aria-labelledby="nc" className="flex min-w-[220px] flex-[1_1_0] flex-col gap-2">
-          <h2 id="nc" className={`m-0 ${LAB}`}>✕ NOT A CONCERN</h2>
-          <p className="m-0 text-[13px] leading-[1.55] text-[var(--b-ink-2)]">{doc.notConcern}</p>
+      <div className="brief-keep flex flex-wrap gap-4 text-xs leading-snug text-[var(--b-ink-2)]">
+        <section aria-labelledby="nc" className="flex min-w-[220px] flex-[1_1_0] flex-col gap-1">
+          <h2 id="nc" className={H2}>✕ NOT A CONCERN</h2>
+          <p className="m-0">{doc.notConcern}</p>
         </section>
-        <section aria-labelledby="qm" className="flex min-w-[220px] flex-[1_1_0] flex-col gap-2">
-          <h2 id="qm" className={`m-0 ${LAB}`}>→ QUESTIONS FOR MANAGEMENT</h2>
-          <ol className="m-0 flex list-none flex-col gap-1.5 p-0 text-[13px] leading-normal text-[var(--b-ink-2)]">
+        <section aria-labelledby="qm" className="flex min-w-[220px] flex-[1_1_0] flex-col gap-1">
+          <h2 id="qm" className={H2}>→ QUESTIONS FOR MANAGEMENT</h2>
+          <ol className="m-0 flex list-none flex-col gap-1 p-0">
             {doc.questions.map((q, i) => (
-              <li key={q} className="flex gap-2.5"><span className="font-mono font-bold text-[var(--b-accent)]">Q{i + 1}</span><span>{q}</span></li>
+              <li key={q} className="flex gap-2"><span className="font-mono font-bold text-[var(--b-accent)]">Q{i + 1}</span><span>{q}</span></li>
             ))}
           </ol>
         </section>
       </div>
 
       {doc.notes && (
-        <section aria-labelledby="rn" className="brief-keep flex flex-col gap-2 border-2 border-dashed border-[#6b7a89] bg-[#f6f8fa] p-3.5 text-[13px]">
-          <h2 id="rn" className={`m-0 ${LAB}`}>{NOTES_HEADING.toUpperCase()}</h2>
-          <p className="m-0 text-xs text-[var(--b-muted)]">{NOTES_EXPLAIN}</p>
+        <section aria-labelledby="rn" className="brief-keep flex flex-col gap-1 border-2 border-dashed border-[#6b7a89] bg-[#f6f8fa] p-2.5 text-xs">
+          <h2 id="rn" className={H2}>{NOTES_HEADING.toUpperCase()}</h2>
+          <p className="m-0 text-[11px] text-[var(--b-muted)]">{NOTES_EXPLAIN}</p>
           {doc.notes.decision && <p className="m-0 whitespace-pre-wrap">Decision: {doc.notes.decision}</p>}
           {doc.notes.owner && <p className="m-0">Owner: {doc.notes.owner}</p>}
         </section>
       )}
 
-      <footer className="mt-auto flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-[var(--b-line)] pt-2.5 font-mono text-[10.5px] tracking-[0.04em] text-[var(--b-muted)]">
+      <footer className="mt-auto flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-[var(--b-line)] pt-2 font-mono text-[10.5px] text-[var(--b-muted)]">
         <div>{doc.sourcesLine}</div>
         <div>SECURITYTHREATPULSE.COM · NOT ADVICE · PRE-LAUNCH PREVIEW</div>
       </footer>

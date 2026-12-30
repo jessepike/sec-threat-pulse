@@ -24,13 +24,13 @@ unknown), and the stored "Last error" is dropped from source and events-sync rea
 console still shows it. The outside probe builds its alert issues from this report, so new ones no
 longer carry error text either. Cron responses were not changed.
 
-**Dec 29 customizable board brief (local branch, not pushed or deployed).** `/brief` now lets a
-reader pick from the short list, add an organization name and decision and owner notes, reset, print
-or save a PDF, and download Markdown. Entries stay in the page's memory only. The notes are boxed and
-labeled as not sourced evidence. The page reads the shared brief reader, so during an outage it shows
-the archive copy with its real as-of date and a caveat. "What changed this week", the counts box and
-the single flagship ladder were replaced by the chosen priorities, each with its own ladder and link.
-The printout now runs to two pages with all five chosen. `getBriefData` has no caller left.
+**Dec 29 customizable board brief (local branch, not pushed or deployed).** `/brief` defaults to
+counts, a neutral bottom line, changes from the verdict history, three priorities, position rows
+marked "Not assessed", and questions. A reader can pick up to five priorities, add detail, an
+organization name and labeled notes, reset, print or save a PDF, and download Markdown. Entries stay
+in the page's memory. The page makes its own cached read (6 hours, tag `stp`); during an outage it
+uses the archive copy, with one warning and no change list, because the copy holds no verified
+history. The single flagship ladder is gone. `getBriefData` has no caller left.
 
 **Now.** Rules v3 is live. Waves 0 to 3 are built and Wave 4 prep is merged; the repo is public and indexing is on. One scheduled run every 30 minutes ingests and then rebuilds events. The outside probe owns every alert issue. A smoke test runs after each production deployment. Every source was current at 15:00 UTC on Dec 23; Cisco PSIRT was added Dec 4, Ivanti Dec 7, Fortinet and Chrome Releases Dec 11; Android Security Bulletins Dec 18; VulnCheck KEV has no key and is skipped. 214 events (146 Act now, 68 Watch, 0 Low).
 

@@ -6,49 +6,60 @@ import { buildBrief, emptyChoices, escapeMarkdown, NOTES_HEADING, safeUrl, toMar
 
 vi.mock("@/components/PrintButton", () => ({ PrintButton: () => null }));
 
-const priority = (id: string) => ({ id, title: `Title ${id}`, status: "Act now", why: "Why it matters", doThis: "Patch it", steps: [{ label: "DAMAGE", state: "none" as const }], links: [{ label: "evidence", url: `https://example.test/events/${id}` }] });
+const priority = (id: string) => ({ id, title: `Title ${id}`, status: "Act now", why: `Why ${id}`, doThis: "Patch it", steps: [{ label: "DAMAGE", state: "none" as const }], links: [{ label: "Security Threat Pulse event page", url: `https://example.test/events/${id}` }] });
+const change = (id: string) => ({ id, title: `Title ${id}`, kind: "new" as const, url: `https://example.test/events/${id}` });
 const source: BriefSource = {
   mode: "archive",
   weekOf: "Dec 21, 2026",
   asOf: "2026-12-23T19:30:22.582Z",
   archivedAt: "2026-12-23T19:38:39.870Z",
-  summary: "2 flaws need action now.",
-  priorities: [priority("a"), priority("b")],
-  position: [{ item: "Patched", status: "[STATUS]", note: "[WHICH]" }],
+  stale: false,
+  summary: "2 flaws are rated Act now.",
+  counts: { act_now: 41, watch: 7, low: 0 },
+  changes: null,
+  priorities: ["a", "b", "c", "d"].map(priority),
+  position: ["Patched"],
   notConcern: "Noise.",
   questions: ["Who decides?"],
   sourcesLine: "SRC: CISA KEV",
 };
 const sheet = (doc: ReturnType<typeof buildBrief>) => renderToStaticMarkup(createElement(BriefSheet, { doc }));
+const both = (doc: ReturnType<typeof buildBrief>) => [sheet(doc), toMarkdown(doc)];
 
 describe("customized board brief", () => {
-  it("puts the same selection, caveat, date, sources and notes on the page and in Markdown", () => {
-    const doc = buildBrief(source, { selected: ["b"], organization: "Acme", decision: "Fund it", owner: "Sam" });
-    for (const out of [sheet(doc), toMarkdown(doc)]) {
-      for (const text of ["Title b", "https://example.test/events/b", "ARCHIVE COPY, NOT CURRENT", "Data as of 2026-12-23 19:30 UTC.", "chose 1 of 2", "Acme", "Fund it", "Sam", "not sourced evidence", "SRC: CISA KEV"]) {
+  it("starts, and resets to, three concise priorities with no notes", () => {
+    expect(emptyChoices(source)).toEqual({ selected: ["a", "b", "c"], detail: false, organization: "", decision: "", owner: "" });
+  });
+
+  it("puts the same content on the page and in Markdown, with one archive warning", () => {
+    const doc = buildBrief(source, { selected: ["b"], detail: true, organization: "Acme", decision: "Fund it", owner: "Sam" });
+    for (const out of both(doc)) {
+      for (const text of ["Title b", "Why b", "https://example.test/events/b", "Data as of 2026-12-23 19:30 UTC.", "Showing 1 of 4", "41", "No verified change history", "Not assessed", "Acme", "Fund it", "Sam", "not sourced evidence", "SRC: CISA KEV"]) {
         expect(out.toLowerCase()).toContain(text.toLowerCase());
       }
-      expect(out).not.toContain("Title a");
+      expect(out.match(/archive copy, not current/gi)).toHaveLength(1);
+      expect(out).not.toMatch(/\[STATUS\]|\[DAYS\]/);
     }
+  });
+
+  it("leaves no trace of an unselected priority, including in the change list", () => {
+    const changes = ["a", "d", "x"].map(change);
+    for (const out of both(buildBrief({ ...source, mode: "live", changes }, { ...emptyChoices(source), selected: ["b"] }))) {
+      expect(out).not.toMatch(/Title [acd]|events\/[acd]|Why [acd]/);
+      expect(out).toContain("Title x");
+      expect(out).toContain("left out of the priorities");
+    }
+  });
+
+  it("leaves detail out unless asked", () => {
+    for (const out of both(buildBrief(source, emptyChoices(source)))) expect(out).not.toContain("Why a");
   });
 
   it("keeps the reader's notes after all sourced content, and omits them when empty", () => {
     const md = toMarkdown(buildBrief(source, { ...emptyChoices(source), decision: "Fund it" }));
     expect(md.indexOf("Fund it")).toBeGreaterThan(md.indexOf("Who decides?"));
-    const plain = toMarkdown(buildBrief(source, emptyChoices(source)));
-    expect(plain).not.toContain("Reader's notes");
+    expect(toMarkdown(buildBrief(source, emptyChoices(source)))).not.toContain("Reader's notes");
     expect(sheet(buildBrief(source, emptyChoices(source)))).not.toContain(NOTES_HEADING.toUpperCase());
-  });
-
-  it("starts, and resets to, every priority with no notes", () => {
-    expect(emptyChoices(source)).toEqual({ selected: ["a", "b"], organization: "", decision: "", owner: "" });
-    expect(buildBrief(source, emptyChoices(source)).selection).toBeNull();
-  });
-
-  it("keeps the caveat when nothing is selected", () => {
-    const md = toMarkdown(buildBrief(source, { ...emptyChoices(source), selected: [] }));
-    expect(md).toContain("ARCHIVE COPY");
-    expect(md).toContain("chose 0 of 2");
   });
 
   it("escapes markup typed by the reader", () => {

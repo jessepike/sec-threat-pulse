@@ -16,6 +16,13 @@ export interface BriefPriority {
   links: BriefLink[];
 }
 
+export interface BriefChange {
+  id: string;
+  title: string;
+  kind: "new" | "changed";
+  url: string;
+}
+
 export interface BriefSource {
   mode: "live" | "archive" | "sample";
   weekOf: string;
@@ -23,9 +30,14 @@ export interface BriefSource {
   asOf: string | null;
   /** When an archive copy was made. */
   archivedAt: string | null;
+  /** Live data more than a day old. */
+  stale: boolean;
   summary: string;
+  counts: { act_now: number; watch: number; low: number };
+  /** From the verdict history, in the 7 days before `asOf`. Null when that history cannot be checked. */
+  changes: BriefChange[] | null;
   priorities: BriefPriority[];
-  position: { item: string; status: string; note: string }[];
+  position: string[];
   notConcern: string;
   questions: string[];
   sourcesLine: string;
@@ -33,15 +45,24 @@ export interface BriefSource {
 
 export interface BriefChoices {
   selected: string[];
+  detail: boolean;
   organization: string;
   decision: string;
   owner: string;
 }
 
-export const emptyChoices = (s: BriefSource): BriefChoices => ({ selected: s.priorities.map((p) => p.id), organization: "", decision: "", owner: "" });
+/** The default is meant to fit one page: the first three priorities, without detail. */
+export const DEFAULT_PRIORITIES = 3;
+export const MAX_CHANGES = 3;
+
+export const emptyChoices = (s: BriefSource): BriefChoices => ({ selected: s.priorities.slice(0, DEFAULT_PRIORITIES).map((p) => p.id), detail: false, organization: "", decision: "", owner: "" });
 
 export const NOTES_HEADING = "Reader's notes (not sourced evidence)";
 export const NOTES_EXPLAIN = "Typed by the person who prepared this copy. Security Threat Pulse has not checked it.";
+export const NOT_ASSESSED = "Not assessed";
+export const FILTERED_NOTE = "Events left out of the priorities are not listed here.";
+/** What a link to a Pulse event page is called; other links keep their publisher's label. */
+export const PULSE_LINK = "Security Threat Pulse event page";
 
 export function stamp(iso: string): string {
   return `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
@@ -54,35 +75,53 @@ export function asOfLine(s: BriefSource): string {
 
 export function caveatLine(s: BriefSource): string | null {
   if (s.mode === "sample") return "SAMPLE DATA. Do not use this to make decisions.";
-  if (s.mode !== "archive") return null;
+  if (s.mode === "live") return s.stale ? "NOT CURRENT. This data is more than a day old." : null;
   const made = s.archivedAt ? ` made ${stamp(s.archivedAt)}` : "";
   return `ARCHIVE COPY, NOT CURRENT. The database is not answering, so this uses a copy${made}. Later events and corrections may be missing.`;
 }
 
-/** Said whenever the reader left something out, because the summary counts the whole list. */
 export function selectionLine(shown: number, total: number): string | null {
   if (total === 0) return "No event is on the short list in this data.";
-  if (shown === total) return null;
-  return `The person who prepared this copy chose ${shown} of ${total} listed priorities. The summary above describes the whole list.`;
+  if (shown === 0) return "No priorities selected.";
+  return shown === total ? null : `Showing ${shown} of ${total} short-list priorities.`;
 }
 
 export function buildBrief(source: BriefSource, choices: BriefChoices) {
   const priorities = source.priorities.filter((p) => choices.selected.includes(p.id));
-  const organization = choices.organization.trim();
+  // A priority the reader left out must not come back in through the change list.
+  const left = new Set(source.priorities.filter((p) => !choices.selected.includes(p.id)).map((p) => p.id));
+  const kept = source.changes?.filter((c) => !left.has(c.id)) ?? [];
   const decision = choices.decision.trim();
   const owner = choices.owner.trim();
+  let changesNote: string | null = null;
+  if (source.changes === null) {
+    changesNote = source.mode === "archive" ? "Unavailable. No verified change history was saved with this data." : "Unavailable. The change history could not be checked.";
+  } else if (source.changes.length === 0) changesNote = "No event was added or changed rating in the 7 days before the data date.";
+  else if (kept.length === 0) changesNote = "Nothing to list among the events kept in this copy.";
   return {
     ...source,
     priorities,
+    changes: kept.slice(0, MAX_CHANGES),
+    changesNote,
+    changesFiltered: kept.length < (source.changes?.length ?? 0),
+    detail: choices.detail,
     asOfText: asOfLine(source),
     caveat: caveatLine(source),
     selection: selectionLine(priorities.length, source.priorities.length),
-    organization,
+    organization: choices.organization.trim(),
     notes: decision || owner ? { decision, owner } : null,
   };
 }
 
 export type BriefDocument = ReturnType<typeof buildBrief>;
+
+export const countsLine = (c: BriefSource["counts"]) => `Act now ${c.act_now}. Watch ${c.watch}.${c.low ? ` Low ${c.low}.` : ""}`;
+export const changeLabel = (kind: BriefChange["kind"]) => (kind === "new" ? "New" : "Rating changed");
+
+export function highestConfirmed(steps: BriefPriority["steps"]): string {
+  const top = steps.filter((s) => s.state === "confirmed").at(-1);
+  return top ? `Highest confirmed step: ${top.label.toLowerCase()}` : "No step is confirmed";
+}
 
 /** One line of plain text that Markdown cannot read as markup or HTML. */
 export function escapeMarkdown(text: string): string {
@@ -109,22 +148,36 @@ export function safeUrl(url: string): string | null {
 
 export function toMarkdown(doc: BriefDocument): string {
   const e = escapeMarkdown;
+  const link = (l: BriefLink) => {
+    const url = safeUrl(l.url);
+    return url ? `${e(l.label)}: <${url}>` : null;
+  };
   const out: string[] = ["# Security Threat Pulse: board brief", ""];
   if (doc.caveat) out.push(`> **${e(doc.caveat)}**`, "");
   if (doc.organization) out.push(`Prepared for (entered by the reader): ${e(doc.organization)}`, "");
-  out.push(`Week of ${e(doc.weekOf)}. ${e(doc.asOfText)}`, "", "## Bottom line", "", e(doc.summary), "", "## Priorities", "");
+  out.push(`Week of ${e(doc.weekOf)}. ${e(doc.asOfText)}`, "", "## Bottom line", "", e(doc.summary), "", `Tracked events: ${countsLine(doc.counts)}`, "");
+  out.push("## What changed this week", "");
+  if (doc.changesNote) out.push(e(doc.changesNote), "");
+  for (const c of doc.changes) out.push(`- ${changeLabel(c.kind)}: ${e(c.title)}. ${link({ label: PULSE_LINK, url: c.url }) ?? ""}`);
+  if (doc.changes.length) out.push("");
+  if (doc.changesFiltered) out.push(FILTERED_NOTE, "");
+  out.push("## Priorities", "");
   if (doc.selection) out.push(e(doc.selection), "");
   doc.priorities.forEach((p, i) => {
-    out.push(`### ${i + 1}. ${e(p.title)}`, "", e([p.status, p.why].filter(Boolean).join(". ")), "");
+    out.push(`### ${i + 1}. ${e(p.title)}`, "");
     if (p.doThis) out.push(`First step: ${e(p.doThis)}`, "");
-    out.push(`Evidence: ${p.steps.map((s) => `${s.label.toLowerCase()} ${s.state}`).join(", ")}.`, "");
+    out.push(`${e(p.status)}. ${highestConfirmed(p.steps)}.`, "");
+    if (doc.detail) {
+      if (p.why) out.push(e(p.why), "");
+      out.push(`Evidence: ${p.steps.map((s) => `${s.label.toLowerCase()} ${s.state}`).join(", ")}.`, "");
+    }
     for (const l of p.links) {
-      const url = safeUrl(l.url);
-      if (url) out.push(`Source: ${e(l.label)} <${url}>`, "");
+      const line = link(l);
+      if (line) out.push(line, "");
     }
   });
-  out.push("## Our position", "", "| Item | Status | Note |", "| --- | --- | --- |");
-  out.push(...doc.position.map((p) => `| ${e(p.item)} | ${e(p.status)} | ${e(p.note)} |`), "");
+  out.push("## Our position", "", "| Item | Assessment | Note |", "| --- | --- | --- |");
+  out.push(...doc.position.map((item) => `| ${e(item)} | ${NOT_ASSESSED} |  |`), "");
   out.push("## Not a concern", "", e(doc.notConcern), "", "## Questions for management", "");
   out.push(...doc.questions.map((q, i) => `${i + 1}. ${e(q)}`), "");
   if (doc.notes) {
