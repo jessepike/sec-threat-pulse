@@ -316,9 +316,9 @@ export async function apiBrief(): Promise<LiveBrief | null> {
   const synced = Date.parse(sync?.lastSuccessAt ?? "");
   const asOf = Number.isFinite(synced) ? new Date(synced).toISOString() : null;
   const newest = Math.max(...all.map((r) => r.evidenceAt).filter(Number.isFinite));
-  // Without that time the list is dated by its newest evidence and asOf stays null. With neither there is nothing to date.
-  const at = asOf ? synced : newest;
-  if (!Number.isFinite(at)) return null;
+  // Without that time the list is dated by its newest evidence and asOf stays null. An empty database has
+  // neither, and is still an answer: only a missing database returns null.
+  const at = asOf ? synced : Number.isFinite(newest) ? newest : Date.now();
   const now = new Date(at);
   const shown = homeRecs(all, at);
   const ranked = shown.map((r) => ({ r, verdict: r.verdict, tier: r.verdict === "act_now" && (r.e.tier === "today" || r.e.tier === "now") ? (r.e.tier as ActTier) : null }));
@@ -332,7 +332,9 @@ export async function apiBrief(): Promise<LiveBrief | null> {
     asOf,
     week: weekStartIso(now),
     weekOf: weekOfLabel(now),
-    weekLine: weekLine(ranked, top, all.filter((r) => r.verdict === "act_now").length),
+    weekLine: asOf
+      ? weekLine(ranked, top, all.filter((r) => r.verdict === "act_now").length)
+      : `The time of this data is unknown. ${all.length ? weekLine(ranked, top, all.filter((r) => r.verdict === "act_now").length) : "There are no events to show."}`,
     rulesVersion: CURRENT_RULES_VERSION,
     actNowRecent: ranked.filter((x) => x.verdict === "act_now").length,
     top: items,

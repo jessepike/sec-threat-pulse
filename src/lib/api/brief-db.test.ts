@@ -27,6 +27,7 @@ afterAll(() => vi.useRealTimers());
 beforeEach(async () => {
   current = await createTestDb();
   await current.insert(schema.sources).values({ id: "s1", name: "Source", category: "x", homepage: "https://example.com" });
+  await recordEventsSync(current as never, true, undefined, new Date(NOW));
 });
 
 describe("apiBrief", () => {
@@ -34,7 +35,7 @@ describe("apiBrief", () => {
     for (let i = 0; i < 6; i++) await ev(`a${i}`, "act_now", { tier: i === 3 ? "today" : "now", rankScore: 10 - i, vendor: "Acme", product: `P${i}` });
     await ev("w", "watch");
     const b = (await apiBrief())!;
-    expect(b.asOf).toBeNull();
+    expect(b.asOf).toBe(new Date(NOW).toISOString());
     expect(b.week).toBe("2026-10-05");
     expect(b.top.map((t) => [t.rank, t.id])).toEqual([[1, "a3"], [2, "a0"], [3, "a1"], [4, "a2"], [5, "a4"]]);
     expect(b.top[0].tier).toBe("today");
@@ -57,6 +58,24 @@ describe("apiBrief data age", () => {
     await recordEventsSync(current as never, true, undefined, new Date(Date.UTC(2026, 8, 23, 19, 30)));
     await recordEventsSync(current as never, false, "HTTP 402", new Date(NOW));
     expect(await apiBrief()).toMatchObject({ asOf: "2026-09-23T19:30:00.000Z", week: "2026-09-21" });
+  });
+});
+
+describe("apiBrief without a sync time", () => {
+  beforeEach(async () => {
+    await current.delete(schema.settings);
+  });
+
+  it("never implies the data is current", async () => {
+    await ev("a", "act_now");
+    const b = (await apiBrief())!;
+    expect(b.asOf).toBeNull();
+    expect(b.week).toBe("2026-10-05");
+    expect(b.weekLine).toMatch(/^The time of this data is unknown\. /);
+  });
+
+  it("answers for an empty database, which is not an unavailable one", async () => {
+    expect(await apiBrief()).toMatchObject({ asOf: null, top: [], weekLine: "The time of this data is unknown. There are no events to show." });
   });
 });
 

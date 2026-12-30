@@ -358,7 +358,7 @@ await run(32, "Is the brief at most five Act now events in API rank order, and d
   const m = mcpResult(await mcp("tools/call", { name: "get_brief", arguments: {} }, 7));
   const agree = JSON.stringify((m?.top ?? []).map((t) => t.id)) === JSON.stringify(top.map((t) => t.id));
   return {
-    pass: r.status === 200 && top.length <= 5 && typeof r.json?.weekLine === "string" && DATE_RE.test(r.json?.week ?? "") && ISO_RE.test(r.json?.asOf ?? "") && ranked && agree,
+    pass: r.status === 200 && top.length <= 5 && typeof r.json?.weekLine === "string" && DATE_RE.test(r.json?.week ?? "") && (r.json?.asOf === null || ISO_RE.test(r.json?.asOf ?? "")) && ranked && agree,
     detail: `${top.length} item(s), ${ranked ? "in rank order" : "out of order"}, mcp ${agree ? "agrees" : "differs"}`,
   };
 });

@@ -39,7 +39,8 @@ export function listableOf(s: ApiEventSummary): Listable & { s: ApiEventSummary 
     id: s.id,
     verdict: s.verdict,
     evidenceAt: Number.isFinite(at) ? at : Date.parse(s.updatedAt),
-    ...(s.lastSignalAt !== undefined ? { signalAt: Number.isFinite(signal) ? signal : 0 } : {}),
+    // As live: with no dated attack report the newest evidence decides.
+    ...(Number.isFinite(signal) ? { signalAt: signal } : {}),
     reports: 2,
     tier: asTier(s) ?? null,
     rankScore: s.rankScore,

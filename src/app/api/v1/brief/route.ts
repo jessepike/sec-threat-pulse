@@ -9,9 +9,8 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const data = await cachedBrief();
   if (!data) return v1Error("data_unavailable", "Data is not available right now.", { instance: "/api/v1/brief" });
-  const cacheControl = briefCacheControl(data);
   return Response.json(
     { apiVersion: API_VERSION, notice: API_NOTICE, page: `${SITE_URL}/`, feed: `${SITE_URL}/brief/feed.xml`, ...data },
-    { headers: cacheControl ? { ...API_HEADERS, "Cache-Control": cacheControl } : API_HEADERS },
+    { headers: { ...API_HEADERS, "Cache-Control": briefCacheControl(data) } },
   );
 }

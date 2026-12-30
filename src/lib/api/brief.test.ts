@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Snapshot } from "@/lib/fallback/snapshot";
 import { briefFeed } from "@/lib/feed";
 import list from "@/lib/fallback/__fixtures__/events.json";
-import { briefCacheControl, createBriefReader, DB_COOLDOWN_MS, PUBLICATION_MAX_AGE_MS } from "./brief";
+import { briefCacheControl, createBriefReader, DB_COOLDOWN_MS, LIVE_MAX_AGE_MS, PUBLICATION_MAX_AGE_MS } from "./brief";
 import type { ApiEventSummary, LiveBrief } from "./v1";
 
 const NOW = Date.parse("2026-12-02T12:00:00Z");
@@ -18,6 +18,7 @@ const snapAt = (age: number, over: Partial<Snapshot> = {}): Snapshot => ({
 });
 const liveBrief: LiveBrief = { asOf: iso(NOW), week: "2026-11-30", weekOf: "Nov 30, 2026", weekLine: "live", rulesVersion: "v3", actNowRecent: 0, top: [] };
 const STALE = PUBLICATION_MAX_AGE_MS;
+const down = async () => Promise.reject(new Error("HTTP 402"));
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
@@ -29,20 +30,98 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("brief reader", () => {
-  it("serves a fresh publication without a database call, with its age and coverage", async () => {
-    const live = vi.fn(async () => liveBrief);
-    const b = (await createBriefReader({ live, publication: async () => snapAt(600_000) })())!;
-    expect(live).not.toHaveBeenCalled();
-    expect(b.generatedAt).toBe(iso(NOW - 600_000));
-    expect(b.asOf).toBe(iso(NOW - 600_000));
-    expect(b.snapshotAt).toBe(b.generatedAt);
-    expect(b.publication).toMatchObject({ reason: "fresh", ageSeconds: 600, coverage: { events: 6, sourcesTotal: 37, sourcesOk: 36 } });
-    expect(briefCacheControl(b)).toContain("s-maxage=300,");
+describe("brief reader with a working database", () => {
+  it("serves the database even when a newer publication exists, without fetching it", async () => {
+    const publication = vi.fn(async () => snapAt(0));
+    const frozen = { ...liveBrief, asOf: iso(NOW - 6 * 86_400_000) };
+    for (const answer of [frozen, { ...liveBrief, asOf: null }, liveBrief]) {
+      const b = (await createBriefReader({ live: async () => answer, publication })())!;
+      expect(b).toEqual({ ...answer, generatedAt: iso(NOW) });
+      expect(briefCacheControl(b)).toBe("public, max-age=0, s-maxage=300, must-revalidate");
+    }
+    expect(publication).not.toHaveBeenCalled();
   });
 
-  it("gives HTTP caches only what is left of the 30 minutes", async () => {
-    const b = (await createBriefReader({ live: async () => liveBrief, publication: async () => snapAt(STALE - 40_000) })())!;
+  it("is unavailable, not archived, when no database is configured", async () => {
+    expect(await createBriefReader({ live: async () => null, publication: async () => snapAt(0) })()).toBeNull();
+  });
+
+  it("marks an old cached read stale on a cold instance, without claiming an outage", async () => {
+    const age = LIVE_MAX_AGE_MS + 60_000;
+    const cached = { ...liveBrief, asOf: iso(NOW - age), generatedAt: iso(NOW - age) };
+    const b = (await createBriefReader({ live: async () => liveBrief, cache: () => async () => cached })())!;
+    expect(b).toEqual({ ...cached, stale: { reason: "cached_read", ageSeconds: age / 1000 } });
+    expect(briefCacheControl(b)).toBe("public, max-age=0, s-maxage=60, must-revalidate");
+  });
+
+  it("gives HTTP caches only what is left of a cached read", async () => {
+    const cached = { ...liveBrief, generatedAt: iso(NOW - LIVE_MAX_AGE_MS + 40_000) };
+    const b = (await createBriefReader({ live: async () => liveBrief, cache: () => async () => cached })())!;
+    expect(briefCacheControl(b)).toBe("public, max-age=0, s-maxage=40, must-revalidate");
+  });
+});
+
+describe("brief reader in an outage", () => {
+  it("serves a labeled, dated archive without retrying until the cooldown ends, then recovers", async () => {
+    let up = false;
+    const live = vi.fn(async () => (up ? liveBrief : down()));
+    const read = createBriefReader({ live, publication: async () => snapAt(STALE) });
+    for (let i = 0; i < 3; i++) {
+      const b = (await read())!;
+      expect(b.publication).toMatchObject({ reason: "database_unavailable", dataAsOf: b.asOf, coverage: { events: 6, sourcesTotal: 37, sourcesOk: 36 } });
+      expect(b.weekLine).toMatch(/^Archive copy made 2026-12-02\. Later corrections may be missing\. /);
+      expect(briefCacheControl(b)).toBe("public, max-age=0, s-maxage=60, must-revalidate");
+    }
+    expect(live).toHaveBeenCalledTimes(1);
+    up = true;
+    vi.setSystemTime(NOW + DB_COOLDOWN_MS);
+    expect((await read())?.publication).toBeUndefined();
+    expect(live).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps no answer of its own that could bring back what was since hidden", async () => {
+    let up = true;
+    const read = createBriefReader({ live: async () => (up ? liveBrief : down()), publication: async () => Promise.reject(new Error("GitHub is down")) });
+    expect((await read())?.weekLine).toBe("live");
+    up = false;
+    expect(await read()).toBeNull();
+  });
+
+  it("dates an old answer to the week of its data", async () => {
+    const age = 9 * 86_400_000;
+    const b = (await createBriefReader({ live: down, publication: async () => snapAt(age) })())!;
+    expect(b).toMatchObject({ week: "2026-11-23", weekOf: "Nov 23, 2026", asOf: iso(NOW - age) });
+    expect(briefFeed(b)).toContain(`Data as of ${iso(NOW - age)}.`);
+    expect(briefFeed(b)).toContain("week-2026-11-23");
+  });
+
+  it.each([
+    ["has no status", null],
+    ["says it completed after it was taken", status(-60_000)],
+  ])("never calls data current when the publication %s", async (_why, s) => {
+    const b = (await createBriefReader({ live: down, publication: async () => snapAt(STALE, { status: s }) })())!;
+    expect(b.asOf).toBeNull();
+    expect(b.publication?.dataAsOf).toBeNull();
+    expect(briefFeed(b)).toContain("The time of this data is unknown.");
+  });
+
+  it.each([
+    ["cannot be verified", async () => Promise.reject(new Error("The snapshot list does not match its manifest."))],
+    ["is dated in the future", async () => snapAt(-60_000)],
+    ["cannot be converted", async () => snapAt(0, { events: [null] as unknown as ApiEventSummary[] })],
+  ])("is unavailable when the publication %s", async (_why, publication) => {
+    expect(await createBriefReader({ live: down, publication })()).toBeNull();
+  });
+});
+
+describe("publication first (off by default)", () => {
+  const on = (snap: Snapshot, live = async () => liveBrief) => createBriefReader({ live, publication: async () => snap, preferPublication: true })();
+
+  it("serves a fresh publication without a database call, for what is left of 30 minutes", async () => {
+    const live = vi.fn(async () => liveBrief);
+    const b = (await on(snapAt(STALE - 40_000), live))!;
+    expect(live).not.toHaveBeenCalled();
+    expect(b.publication?.reason).toBe("fresh");
     expect(briefCacheControl(b)).toBe("public, max-age=0, s-maxage=40, must-revalidate");
   });
 
@@ -57,90 +136,10 @@ describe("brief reader", () => {
     ["copied from old data", snapAt(0, { status: status(STALE) })],
     ["said to be complete after it was taken", snapAt(60_000, { status: status(0) })],
     ["dated in the future", snapAt(-60_000)],
-  ])("prefers the database when the publication is %s", async (_why, snap) => {
-    const b = (await createBriefReader({ live: async () => liveBrief, publication: async () => snap })())!;
-    expect(b).toMatchObject({ weekLine: "live", generatedAt: iso(NOW), asOf: iso(NOW) });
+    ["malformed", snapAt(0, { events: [null] as unknown as ApiEventSummary[] })],
+  ])("reads the database when the publication is %s", async (_why, snap) => {
+    const b = (await on(snap))!;
+    expect(b.weekLine).toBe("live");
     expect(b.publication).toBeUndefined();
-    expect(b.snapshotAt).toBeUndefined();
-    expect(briefCacheControl(b)).toBeNull();
-  });
-
-  it("uses the database when the publication cannot be verified, and throws when both fail", async () => {
-    const publication = async () => Promise.reject(new Error("The snapshot list does not match its manifest."));
-    expect((await createBriefReader({ live: async () => liveBrief, publication })())?.weekLine).toBe("live");
-    await expect(createBriefReader({ live: async () => Promise.reject(new Error("db down")), publication })()).rejects.toThrow("db down");
-  });
-
-  it("serves a stale publication through an outage without retrying until the cooldown ends, then recovers", async () => {
-    let up = false;
-    const live = vi.fn(async () => {
-      if (!up) throw new Error("HTTP 402");
-      return liveBrief;
-    });
-    const read = createBriefReader({ live, publication: async () => snapAt(STALE) });
-    for (let i = 0; i < 3; i++) expect((await read())?.publication?.reason).toBe("database_unavailable");
-    expect(live).toHaveBeenCalledTimes(1);
-    up = true;
-    vi.setSystemTime(NOW + DB_COOLDOWN_MS);
-    expect((await read())?.publication).toBeUndefined();
-    expect(live).toHaveBeenCalledTimes(2);
-  });
-
-  it("never replaces a database answer because the publication file is newer", async () => {
-    const cached = { ...liveBrief, generatedAt: iso(NOW - 2 * STALE), asOf: iso(NOW - 2 * STALE) };
-    const publication = async () => snapAt(0, { status: status(3 * STALE) });
-    const b = await createBriefReader({ live: async () => liveBrief, cache: () => async () => cached, publication })();
-    expect(b).toEqual(cached);
-  });
-
-  it("keeps a newer database answer over an older publication in an outage", async () => {
-    let up = true;
-    const live = async () => (up ? liveBrief : Promise.reject(new Error("HTTP 402")));
-    const read = createBriefReader({ live, publication: async () => snapAt(STALE) });
-    const first = await read();
-    expect(briefCacheControl(first!)).toBeNull();
-    up = false;
-    for (let i = 0; i < 2; i++) {
-      const b = (await read())!;
-      expect(b).toEqual({ ...first, held: { reason: "database_unavailable" } });
-      expect(briefCacheControl(b)).toBe("public, max-age=0, s-maxage=60, must-revalidate");
-    }
-  });
-
-  it("holds the last answer when the database fails and there is no publication", async () => {
-    let up = true;
-    const live = async () => (up ? liveBrief : Promise.reject(new Error("HTTP 402")));
-    const read = createBriefReader({ live, publication: async () => Promise.reject(new Error("GitHub is down")) });
-    await read();
-    up = false;
-    expect((await read())?.held).toEqual({ reason: "database_unavailable" });
-  });
-
-  it("serves newer published data over a database that answers but is frozen", async () => {
-    const frozen = { ...liveBrief, asOf: iso(NOW - 6 * 86_400_000) };
-    const b = (await createBriefReader({ live: async () => frozen, publication: async () => snapAt(2 * STALE) })())!;
-    expect(b).toMatchObject({ asOf: iso(NOW - 2 * STALE), publication: { reason: "newer_data" } });
-  });
-
-  it("never calls a missing sync time current", async () => {
-    const live = async () => ({ ...liveBrief, asOf: null });
-    const b = (await createBriefReader({ live, publication: async () => snapAt(STALE) })())!;
-    expect(b.asOf).toBeNull();
-    expect(briefFeed(b)).toContain("The time of this data is unknown.");
-    const p = (await createBriefReader({ live: async () => Promise.reject(new Error("db down")), publication: async () => snapAt(STALE, { status: null }) })())!;
-    expect(p.asOf).toBeNull();
-  });
-
-  it("dates an old outage answer to the week of its data", async () => {
-    const age = 9 * 86_400_000;
-    const b = (await createBriefReader({ live: async () => Promise.reject(new Error("HTTP 402")), publication: async () => snapAt(age) })())!;
-    expect(b).toMatchObject({ week: "2026-11-23", weekOf: "Nov 23, 2026", asOf: iso(NOW - age) });
-    expect(briefFeed(b)).toContain(`Data as of ${iso(NOW - age)}.`);
-    expect(briefFeed(b)).toContain("week-2026-11-23");
-  });
-
-  it("does not serve a publication that cannot be dated", async () => {
-    const read = createBriefReader({ live: async () => Promise.reject(new Error("db down")), publication: async () => snapAt(-60_000) });
-    await expect(read()).rejects.toThrow("db down");
   });
 });
