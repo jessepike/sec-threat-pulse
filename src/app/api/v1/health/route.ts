@@ -19,6 +19,6 @@ export async function GET() {
     // The database did not answer. If the snapshot loads, the site is up with old data: say so with a 200.
     const snap = await loadSnapshot().catch(() => null);
     if (snap) return Response.json(snapshotHealth(snap, reason), { headers: HEALTH_HEADERS });
-    return Response.json({ state: "down", summary: `The health check failed: ${reason}`, generatedAt: new Date().toISOString() }, { status: 503, headers: HEALTH_HEADERS });
+    return Response.json({ state: "down", summary: `The health check failed: ${reason}.`, generatedAt: new Date().toISOString() }, { status: 503, headers: HEALTH_HEADERS });
   }
 }

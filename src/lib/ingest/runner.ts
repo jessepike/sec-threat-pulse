@@ -61,7 +61,8 @@ export function mergeVulnerabilityInputs(list: VulnerabilityInput[]): Vulnerabil
     }
     const keepFirst = new Set(["title", "description", "vendor", "product"]);
     for (const [k, val] of Object.entries(v) as [keyof VulnerabilityInput, unknown][]) {
-      if (val === undefined || val === null) continue;
+      // cveId is already the uppercased key; a later copy must not restore its own casing.
+      if (k === "cveId" || val === undefined || val === null) continue;
       if (k === "exploitMaturity") {
         if ((MATURITY_RANK[val as string] ?? 0) > (MATURITY_RANK[cur.exploitMaturity ?? "none"] ?? 0)) cur.exploitMaturity = val as ExploitMaturity;
       } else if (k === "cpes") {
