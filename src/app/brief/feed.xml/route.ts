@@ -16,7 +16,7 @@ export async function GET() {
     brief = { week: weekStartIso(new Date(`${h.weekOf} 12:00 UTC`)), weekOf: h.weekOf, weekLine: h.weekLine, top: h.top.map(({ rank, row }) => ({ rank, id: row.id, title: row.title, doThis: row.category?.doThis ?? row.question ?? row.exposure, tier: row.tier ?? null })) };
   } else {
     brief = await cachedBrief();
-    if (!brief) return new Response("Data is not available right now.", { status: 503 });
+    if (!brief) return new Response("Data is not available right now.", { status: 503, headers: { "Cache-Control": "no-store" } });
     cacheControl = briefCacheControl(brief);
   }
   const headers: Record<string, string> = {
