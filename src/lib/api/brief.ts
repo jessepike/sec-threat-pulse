@@ -16,7 +16,7 @@ import type { ApiBrief, LiveBrief } from "./v1";
 
 /** How long after its last complete source run a publication may count as fresh: one ingest interval. */
 export const PUBLICATION_MAX_AGE_MS = 30 * 60 * 1000;
-/** A database read older than this is marked stale. Also how long a read is cached before it is refreshed. */
+/** A database read this old is never served. Also the width of the cache's time bucket. */
 export const LIVE_MAX_AGE_MS = 30 * 60 * 1000;
 /** After a failed database read, how long this server instance serves the publication without retrying. */
 export const DB_COOLDOWN_MS = 60 * 1000;
@@ -38,8 +38,6 @@ export interface BriefResult extends ApiBrief {
   generatedAt: string;
   /** When the data was current: the last successful sync behind it. Null when unknown, never the request time. */
   asOf: string | null;
-  /** Set on a cached database read older than the refresh interval. It says nothing about why. */
-  stale?: { reason: "cached_read"; ageSeconds: number };
   /** Set when the brief comes from the nightly publication. */
   publication?: BriefPublication;
 }
@@ -47,8 +45,8 @@ export interface BriefResult extends ApiBrief {
 interface Deps {
   /** Null only when no database is configured. An empty database is a brief with no items. */
   live: () => Promise<LiveBrief | null>;
-  /** Caches successful live reads. A failed read must throw so it is never cached. */
-  cache?: (read: () => Promise<BriefResult | null>) => () => Promise<BriefResult | null>;
+  /** Caches successful live reads, keyed by the bucket. A failed read must throw so it is never cached. */
+  cache?: (read: (bucket: number) => Promise<BriefResult | null>) => (bucket: number) => Promise<BriefResult | null>;
   publication?: () => Promise<Snapshot>;
   preferPublication?: boolean;
 }
@@ -74,15 +72,13 @@ export function isFreshPublication(snap: Snapshot, now: number): boolean {
 }
 
 /** Cache-Control for any brief answer: HTTP caches never hold it past its window or serve it stale. */
-export function briefCacheControl(brief: Pick<BriefResult, "generatedAt" | "publication" | "stale">): string {
+export function briefCacheControl(brief: Pick<BriefResult, "generatedAt" | "publication">): string {
   const p = brief.publication;
   const left = p
     ? p.reason === "fresh"
       ? PUBLICATION_MAX_AGE_MS / 1000 - p.ageSeconds
       : DB_COOLDOWN_MS / 1000
-    : brief.stale
-      ? DB_COOLDOWN_MS / 1000
-      : Math.floor((LIVE_MAX_AGE_MS - (Date.now() - Date.parse(brief.generatedAt))) / 1000);
+    : Math.floor((LIVE_MAX_AGE_MS - (Date.now() - Date.parse(brief.generatedAt))) / 1000);
   return `public, max-age=0, s-maxage=${Math.max(0, Math.min(left, 300))}, must-revalidate`;
 }
 
@@ -122,9 +118,12 @@ function within<T>(ms: number, work: Promise<T>): Promise<T> {
 
 export function createBriefReader({ live, cache = (read) => read, publication = loadSnapshot, preferPublication = false }: Deps) {
   let dbDownUntil = 0;
+  /** A refresh under way, shared by the requests that need it and dropped once it settles. */
+  let refreshing: Promise<BriefResult | null> | null = null;
 
-  // The failure is noted inside the cached read, so a failed background refresh counts too.
-  const readLive = cache(async () => {
+  // The cooldown is checked inside the cached read: a cached answer is still served, the database is not asked.
+  async function read(): Promise<BriefResult | null> {
+    if (Date.now() < dbDownUntil) throw new Error("The database failed a moment ago and is not being asked again yet.");
     const now = new Date();
     try {
       const brief = await live();
@@ -134,7 +133,11 @@ export function createBriefReader({ live, cache = (read) => read, publication = 
       dbDownUntil = Date.now() + DB_COOLDOWN_MS;
       throw e;
     }
-  });
+  }
+  // Each 30 minutes is its own cache entry, so a cache that serves old entries while a refresh fails
+  // has none from an earlier bucket to serve.
+  const readCached = cache(() => read());
+  const refresh = () => (refreshing ??= read().finally(() => (refreshing = null)));
 
   /** The publication as a brief, or null when it cannot be verified, dated or converted. */
   async function published(now: Date, reason: BriefPublication["reason"]): Promise<BriefResult | null> {
@@ -156,16 +159,11 @@ export function createBriefReader({ live, cache = (read) => read, publication = 
       const fresh = await published(now, "fresh");
       if (fresh) return fresh;
     }
-    if (now.getTime() < dbDownUntil) {
-      const archive = await published(now, "database_unavailable");
-      if (archive) return archive;
-    }
     try {
-      const brief = await readLive();
-      if (!brief) return null;
-      // A cache can hand back an old read, whether or not anything is wrong.
-      const age = Date.now() - Date.parse(brief.generatedAt);
-      return age > LIVE_MAX_AGE_MS ? { ...brief, stale: { reason: "cached_read", ageSeconds: Math.floor(age / 1000) } } : brief;
+      let brief = await readCached(Math.floor(now.getTime() / LIVE_MAX_AGE_MS));
+      // Whatever the cache did, an expired answer is not served.
+      if (brief && !(Date.now() - Date.parse(brief.generatedAt) < LIVE_MAX_AGE_MS)) brief = await refresh();
+      return brief;
     } catch (e) {
       console.error("[stp] api brief: the database read failed.", e);
       return published(now, "database_unavailable");

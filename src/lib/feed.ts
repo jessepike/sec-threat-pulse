@@ -83,6 +83,8 @@ export function actNowFeed(events: FeedEvent[], site: string = SITE_URL): string
   ].join("\n");
 }
 
+const UNKNOWN_TIME = "The time of this data is unknown.";
+
 export interface FeedBrief {
   week: string;
   weekOf: string;
@@ -106,7 +108,7 @@ export function briefFeed(b: FeedBrief, site: string = SITE_URL): string {
     `      <link>${site}/</link>`,
     `      <guid isPermaLink="false">${xmlEscape(`${site}/brief#week-${b.week}`)}</guid>`,
     `      <pubDate>${pub}</pubDate>`,
-    `      <description>${xmlEscape([...(b.asOf === undefined ? [] : [b.asOf ? `Data as of ${b.asOf}.` : "The time of this data is unknown."]), b.weekLine, ...lines].join("\n"))}</description>`,
+    `      <description>${xmlEscape([...(b.asOf ? [`Data as of ${b.asOf}.`] : b.asOf === null && !b.weekLine.includes(UNKNOWN_TIME) ? [UNKNOWN_TIME] : []), b.weekLine, ...lines].join("\n"))}</description>`,
     "    </item>",
   ].join("\n");
   return [

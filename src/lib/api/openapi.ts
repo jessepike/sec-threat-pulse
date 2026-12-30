@@ -354,7 +354,6 @@ export function openApiDocument() {
                         },
                       },
                       asOf: { type: ["string", "null"], format: "date-time", description: "The last successful sync behind the data, null when unknown. `week` follows the data, so during an outage it can be an earlier week." },
-                      stale: { type: "object", description: "Set on a cached database answer older than 30 minutes. It does not say the database is down.", properties: { reason: { type: "string", enum: ["cached_read"] }, ageSeconds: { type: "integer", minimum: 0 } } },
                       week: dateOnly,
                       weekOf: { type: "string" },
                       weekLine: { type: "string" },

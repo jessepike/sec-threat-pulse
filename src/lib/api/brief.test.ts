@@ -46,22 +46,76 @@ describe("brief reader with a working database", () => {
     expect(await createBriefReader({ live: async () => null, publication: async () => snapAt(0) })()).toBeNull();
   });
 
-  it("marks an old cached read stale on a cold instance, without claiming an outage", async () => {
-    const age = LIVE_MAX_AGE_MS + 60_000;
-    const cached = { ...liveBrief, asOf: iso(NOW - age), generatedAt: iso(NOW - age) };
-    const b = (await createBriefReader({ live: async () => liveBrief, cache: () => async () => cached })())!;
-    expect(b).toEqual({ ...cached, stale: { reason: "cached_read", ageSeconds: age / 1000 } });
-    expect(briefCacheControl(b)).toBe("public, max-age=0, s-maxage=60, must-revalidate");
-  });
-
   it("gives HTTP caches only what is left of a cached read", async () => {
     const cached = { ...liveBrief, generatedAt: iso(NOW - LIVE_MAX_AGE_MS + 40_000) };
     const b = (await createBriefReader({ live: async () => liveBrief, cache: () => async () => cached })())!;
     expect(briefCacheControl(b)).toBe("public, max-age=0, s-maxage=40, must-revalidate");
   });
+
+  it("keys the cache by 30-minute bucket", async () => {
+    const buckets: number[] = [];
+    const read = createBriefReader({ live: async () => liveBrief, cache: (inner) => (bucket) => (buckets.push(bucket), inner(bucket)) });
+    for (const at of [NOW, NOW + LIVE_MAX_AGE_MS - 1, NOW + LIVE_MAX_AGE_MS]) {
+      vi.setSystemTime(at);
+      await read();
+    }
+    expect(buckets[1]).toBe(buckets[0]);
+    expect(buckets[2]).toBe(buckets[0] + 1);
+  });
+});
+
+/** A cache that ignores the key and keeps serving its first answer, as a stale-while-refresh cache does while refreshes fail. */
+describe("brief reader behind a cache that returns an expired read", () => {
+  const expired = { ...liveBrief, weekLine: "expired, holds a since hidden event", generatedAt: iso(NOW - LIVE_MAX_AGE_MS), asOf: iso(NOW - LIVE_MAX_AGE_MS) };
+  const cache = () => async () => expired;
+
+  it("serves a new read instead, one shared by concurrent requests and not kept", async () => {
+    const live = vi.fn(async () => liveBrief);
+    const read = createBriefReader({ live, cache });
+    const answers = await Promise.all([read(), read(), read()]);
+    expect(answers.map((b) => b?.weekLine)).toEqual(["live", "live", "live"]);
+    expect(live).toHaveBeenCalledTimes(1);
+    await read();
+    expect(live).toHaveBeenCalledTimes(2);
+  });
+
+  it("serves the dated archive when the refresh fails, and leaves the database alone for the cooldown", async () => {
+    const live = vi.fn(down);
+    const read = createBriefReader({ live, cache, publication: async () => snapAt(STALE) });
+    const answers = await Promise.all([read(), read()]);
+    answers.push(await read());
+    expect(answers.map((b) => b?.publication?.reason)).toEqual(Array(3).fill("database_unavailable"));
+    expect(live).toHaveBeenCalledTimes(1);
+    vi.setSystemTime(NOW + DB_COOLDOWN_MS);
+    await read();
+    expect(live).toHaveBeenCalledTimes(2);
+  });
+
+  it("is unavailable when the refresh and the archive both fail, without asking again in the cooldown", async () => {
+    const live = vi.fn(down);
+    const read = createBriefReader({ live, cache, publication: async () => Promise.reject(new Error("GitHub is down")) });
+    expect(await read()).toBeNull();
+    expect(await read()).toBeNull();
+    expect(live).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe("brief reader in an outage", () => {
+  it("still serves a current cached read during the cooldown, without asking the database", async () => {
+    let hit: object | null = null;
+    const live = vi.fn(down);
+    const read = createBriefReader({
+      live,
+      cache: (inner) => async (bucket) => (hit as Awaited<ReturnType<typeof inner>>) ?? inner(bucket),
+      publication: async () => snapAt(STALE),
+    });
+    expect((await read())?.publication?.reason).toBe("database_unavailable");
+    // Another instance has since filled the shared cache.
+    hit = { ...liveBrief, weekLine: "corrected", generatedAt: iso(NOW) };
+    expect((await read())?.weekLine).toBe("corrected");
+    expect(live).toHaveBeenCalledTimes(1);
+  });
+
   it("serves a labeled, dated archive without retrying until the cooldown ends, then recovers", async () => {
     let up = false;
     const live = vi.fn(async () => (up ? liveBrief : down()));
@@ -103,6 +157,8 @@ describe("brief reader in an outage", () => {
     expect(b.asOf).toBeNull();
     expect(b.publication?.dataAsOf).toBeNull();
     expect(briefFeed(b)).toContain("The time of this data is unknown.");
+    const said = briefFeed({ ...b, weekLine: `The time of this data is unknown. ${b.weekLine}` });
+    expect(said.split("The time of this data is unknown.")).toHaveLength(2);
   });
 
   it.each([
