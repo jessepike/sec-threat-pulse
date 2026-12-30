@@ -15,7 +15,7 @@ export function ForgetVisit() {
   const [said, setSaid] = useState("");
   return (
     <p>
-      <button type="button" onClick={() => setSaid(forgetVisit() ? FORGOTTEN : NOT_CLEARED)} className={`${LINK_BUTTON} text-fg`}>
+      <button type="button" onClick={async () => setSaid((await forgetVisit()) ? FORGOTTEN : NOT_CLEARED)} className={`${LINK_BUTTON} text-fg`}>
         Forget my visit
       </button>{" "}
       <span role="status">{said}</span>
@@ -40,7 +40,7 @@ export function SinceLastVisit({ records }: { records: ShownRecord[] }) {
     if (view.kind === "forgotten") done.current?.focus();
   }, [view.kind]);
 
-  const forget = () => setView({ kind: "forgotten", ok: forgetVisit() });
+  const forget = async () => setView({ kind: "forgotten", ok: await forgetVisit() });
   const button = (
     <button type="button" onClick={forget} className={`${LINK_BUTTON} text-muted`}>
       Forget my visit

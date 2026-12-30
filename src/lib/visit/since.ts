@@ -5,7 +5,6 @@ import type { RungState, Verdict } from "@/lib/ladder/types";
 // the previous visit and nothing older, so a flaw entering the list is never reported as a new
 // event. Pure; the component owns storage.
 
-export const VISIT_KEY = "stp.visit.v1";
 /** A load this long after the previous one starts a new visit. Sooner is a reload of the same one. */
 export const VISIT_GAP_MS = 30 * 60_000;
 /** The last successful events sync must be this recent. The server applies it with its own clock. */

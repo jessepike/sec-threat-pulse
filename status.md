@@ -49,8 +49,8 @@ exploitation rung, Today tier, new to the list, and how many dropped off. A visi
 minutes away. On load it asks `/api/visit-clock` for the last successful events sync (at most 2 hours
 old, judged by the server) and the current list; a cached page whose list has moved, a failed or late
 sync, or the snapshot pauses the comparison and keeps the saved visit. The status cache now takes a new
-key every 30 minutes, so a quiet stretch cannot serve an hours-old copy. State is in localStorage
-(`stp.visit.v1`), cleared by "Forget my visit" on the home box or the privacy page. Not tried against a
+key every 30 minutes, so a quiet stretch cannot serve an hours-old copy. State is in IndexedDB
+(`stp-visit`; a reset count in the same transaction stops any tab saving over a forget), cleared by "Forget my visit" on the home box or the privacy page. Not tried against a
 live database. Home lists are read again once a top flaw ages past the Act now window or a mark
 runs out. After a failed status or home read an instance waits a minute before trying again.
 

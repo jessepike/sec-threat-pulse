@@ -1,13 +1,8 @@
-import { compareVisit, inRange, parseStored, VISIT_KEY, type Clock, type ShownRecord, type VisitView } from "./since";
+import { compareVisit, inRange, parseStored, type Clock, type ShownRecord, type VisitView } from "./since";
+import { transact, type Transact } from "./store";
 
 // The browser side of the comparison: ask the server, then read and save. Nothing is written for a
-// load the page has dropped, or one that a "Forget my visit" overtook.
-
-const CHANNEL = "stp-visit";
-/** Counts forgets in this tab. */
-let forgets = 0;
-
-const channel = () => (typeof BroadcastChannel === "undefined" ? null : new BroadcastChannel(CHANNEL));
+// load the page has dropped, or one that a "Forget my visit" in any tab overtook.
 
 export async function readClock(signal: AbortSignal): Promise<Clock | null> {
   try {
@@ -23,39 +18,28 @@ export async function readClock(signal: AbortSignal): Promise<Clock | null> {
 export async function loadVisit(
   records: ShownRecord[],
   signal: AbortSignal,
-  storage: () => Storage = () => window.localStorage,
+  store: Transact = transact,
   clockRead: (signal: AbortSignal) => Promise<Clock | null> = readClock,
 ): Promise<VisitView | null> {
-  const mine = forgets;
-  let elsewhere = false;
-  const other = channel();
-  if (other) other.onmessage = () => (elsewhere = true);
   try {
-    const before = storage().getItem(VISIT_KEY);
+    const before = await store((state) => ({ out: state }));
     const clock = await clockRead(signal);
-    if (signal.aborted || elsewhere || mine !== forgets) return null;
-    const raw = storage().getItem(VISIT_KEY);
-    // Cleared while we waited, here or in another tab.
-    if (before !== null && raw === null) return null;
-    const { view, save } = compareVisit(parseStored(raw), records, clock);
-    if (save) storage().setItem(VISIT_KEY, JSON.stringify(save));
-    return view;
+    return await store<VisitView | null>((state) => {
+      // Forgotten while we waited, here or in another tab, or cleared by the browser.
+      if (signal.aborted || state.resets !== before.resets || (before.visit !== null && state.visit === null)) return { out: null };
+      const { view, save } = compareVisit(parseStored(state.visit), records, clock);
+      return { next: save ? { resets: state.resets, visit: JSON.stringify(save) } : undefined, out: view };
+    });
   } catch {
-    // Storage refused (some private windows): no comparison.
+    // Storage missing or refused: no comparison, and nothing saved.
     return { kind: "hidden" };
-  } finally {
-    other?.close();
   }
 }
 
-/** False when the browser would not clear it. */
-export function forgetVisit(storage: () => Storage = () => window.localStorage): boolean {
-  forgets += 1;
-  const other = channel();
-  other?.postMessage("forget");
-  other?.close();
+/** Removes the saved visit. False when the browser would not. */
+export async function forgetVisit(store: Transact = transact): Promise<boolean> {
   try {
-    storage().removeItem(VISIT_KEY);
+    await store((state) => ({ next: { resets: state.resets + 1, visit: null }, out: null }));
     return true;
   } catch {
     return false;

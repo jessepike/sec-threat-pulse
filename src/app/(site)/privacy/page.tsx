@@ -27,7 +27,8 @@ export default function Privacy() {
           <li>The vendors you tick, until you press Clear on the vendors page. That list is also part of the page address, so it can appear in server logs.</li>
           <li>
             For the home page comparison: which flaws were listed, their verdict and evidence state, and when you visited. Only your latest visit and the one before are
-            kept, until you choose Forget my visit or clear this site&apos;s data.
+            kept, until you choose Forget my visit or clear this site&apos;s data. Forget my visit removes them and keeps only a count of how often it was used, so that a
+            tab still loading cannot save them again. The count does not identify you and is never sent to us.
           </li>
         </ul>
         <ForgetVisit />
