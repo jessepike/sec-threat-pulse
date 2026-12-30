@@ -39,6 +39,10 @@ routine metadata. Existing runtime and hosting remain in place. No new upkeep se
 
 **Dec 28 improve loop.** Stopped at step 1: alerts #165, #166, #168 and #174 are open (Neon quota). No change. The Android recheck waits for the alerts to close.
 
+**Dec 29 duplicate CVE casing (PR open, not merged).** Fixes the problem noted under "Dec 29 no-op
+writes": a later lowercase copy of a CVE ID in one batch no longer replaces the uppercased ID. Other merge
+rules are unchanged. Existing production rows are unverified for lowercase IDs, and none were repaired.
+
 **Dec 26 daily routine.** Day three of the Neon quota outage: every query still gets HTTP 402 "exceeded the quota". The fallback serves the 19:38 UTC Dec 23 snapshot (217 events: 150 Act now, 67 Watch, 0 Low) and `/status.json` reports `delayed`. Alerts #165 (freshness), #166 (agent tests: data age and the track record API) and #168 (smoke test on the five endpoints the fallback does not cover) are unchanged and close themselves when the database answers. The nightly snapshot refused to copy the fallback, by design, so `improve/live.json` is also from Dec 23. No feedback issues and no Dependabot pull requests. No open improve pull request; the loop ran Dec 25. Pull request #149 (Supabase move) belongs to the database thread. No code change today. Dec 19 entry moved to the archive.
 
 **Dec 25 SonicWall source closed.** The owner chose one more review round for #164 (SonicWall PSIRT), merge only if every reviewer approved. Both Claude reviewers rejected again (line breaks written as `<br>` plus CRLF could split a denial; retraction wording), so it was closed unmerged. Lessons are in `docs/improve/ideas.md`. The next improve run is no longer blocked by an open improve pull request.
