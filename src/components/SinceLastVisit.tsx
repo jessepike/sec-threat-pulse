@@ -3,39 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { fmtStamp } from "@/lib/data/format";
-import { compareVisit, parseStored, VISIT_KEY, type Change, type Clock, type ShownRecord, type VisitView } from "@/lib/visit/since";
-
-async function readClock(): Promise<Clock | null> {
-  try {
-    const res = await fetch("/api/visit-clock", { cache: "no-store", signal: AbortSignal.timeout(8000) });
-    const c = (await res.json()) as Clock;
-    return res.ok && Number.isFinite(c.now) ? c : null;
-  } catch {
-    return null;
-  }
-}
-
-async function load(records: ShownRecord[]): Promise<VisitView> {
-  const clock = await readClock();
-  try {
-    const { view, save } = compareVisit(parseStored(window.localStorage.getItem(VISIT_KEY)), records, clock);
-    if (save) window.localStorage.setItem(VISIT_KEY, JSON.stringify(save));
-    return view;
-  } catch {
-    // Storage refused (some private windows): no comparison.
-    return { kind: "hidden" };
-  }
-}
-
-/** False when the browser would not clear it. */
-function forgetVisit(): boolean {
-  try {
-    window.localStorage.removeItem(VISIT_KEY);
-    return true;
-  } catch {
-    return false;
-  }
-}
+import { forgetVisit, loadVisit } from "@/lib/visit/load";
+import type { Change, ShownRecord, VisitView } from "@/lib/visit/since";
 
 const FORGOTTEN = "Saved visit forgotten. The next time you open the home page, it saves a new one.";
 const NOT_CLEARED = "Could not clear it. Clear this site's data in your browser.";
@@ -63,11 +32,9 @@ export function SinceLastVisit({ records }: { records: ShownRecord[] }) {
   const [view, setView] = useState<Shown>({ kind: "hidden" });
   const done = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
-    let live = true;
-    void load(records).then((v) => live && setView(v));
-    return () => {
-      live = false;
-    };
+    const stop = new AbortController();
+    void loadVisit(records, stop.signal).then((v) => v && !stop.signal.aborted && setView((now) => (now.kind === "forgotten" ? now : v)));
+    return () => stop.abort();
   }, [records]);
   useEffect(() => {
     if (view.kind === "forgotten") done.current?.focus();

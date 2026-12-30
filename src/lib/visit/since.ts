@@ -13,6 +13,9 @@ export const SYNC_MAX_MS = 2 * 3_600_000;
 export const SKEW_MS = 5 * 60_000;
 const MAX_TIME = 8.64e15;
 
+/** A time a Date can hold. */
+export const inRange = (ms: unknown): ms is number => typeof ms === "number" && ms > 0 && ms <= MAX_TIME;
+
 export interface SeenRecord {
   verdict: Verdict;
   tier: ActTier | null;
@@ -38,7 +41,7 @@ export interface Clock {
 
 /** The compared facts of a list, so a cached copy of the page can be matched against the current one. */
 export function rowsKey(records: ShownRecord[]): string {
-  return JSON.stringify(records.map((r) => [r.id, r.verdict, r.tier, r.exploited]).sort((a, b) => String(a[0]).localeCompare(String(b[0]))));
+  return JSON.stringify(records.map((r) => [r.id, r.verdict, r.tier, r.exploited] as const).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 }
 
 interface Mark {
@@ -79,9 +82,7 @@ const isSeen = (r: unknown) =>
 const isMark = (m: unknown): m is Mark =>
   isObject(m) &&
   Number.isFinite(time(m.at)) &&
-  typeof m.seenAt === "number" &&
-  m.seenAt > 0 &&
-  m.seenAt <= MAX_TIME &&
+  inRange(m.seenAt) &&
   isObject(m.records) &&
   Object.values(m.records).every(isSeen);
 
@@ -113,11 +114,13 @@ export function changesFor(before: SeenRecord | undefined, now: SeenRecord): str
 
 /** What to show, and what to save. `save` is null whenever the saved visit must stay as it is. */
 export function compareVisit(saved: Stored | null, records: ShownRecord[], clock: Clock | null): { view: VisitView; save: Stored | null } {
+  // A server answer with an impossible time, or a sync out of step with it, is no answer.
+  if (clock && !(inRange(clock.now) && time(clock.syncedAt) - clock.now <= SKEW_MS && clock.now - time(clock.syncedAt) <= SYNC_MAX_MS)) clock = null;
   // A saved time from the future cannot be ordered against anything: drop it.
   const future = (m: Mark) => !!clock && (m.seenAt - clock.now > SKEW_MS || time(m.at) - clock.now > SKEW_MS);
   const stored = saved && !future(saved.latest) ? { ...saved, base: saved.base && !future(saved.base) ? saved.base : null } : null;
   // Not current, a copy of the page whose list has since moved, or an older sync than the saved one.
-  if (!clock || !Number.isFinite(time(clock.syncedAt)) || clock.rows !== rowsKey(records) || (stored && time(clock.syncedAt) < time(stored.latest.at)))
+  if (!clock || clock.rows !== rowsKey(records) || (stored && time(clock.syncedAt) < time(stored.latest.at)))
     return { view: saved ? { kind: "paused" } : { kind: "hidden" }, save: null };
 
   const { now } = clock;

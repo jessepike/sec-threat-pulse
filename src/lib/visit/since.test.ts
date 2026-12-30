@@ -78,9 +78,22 @@ describe("compareVisit", () => {
     ["data that is not current", { syncedAt: null }],
     ["a malformed sync time", { syncedAt: "2026" }],
     ["a page whose list has since moved", { rows: "[]" }],
-    ["an older sync than the saved one", { syncedAt: new Date(T0 - 3_600_000).toISOString() }],
+    ["a late sync", { syncedAt: new Date(LATER - 3 * 3_600_000).toISOString() }],
+    ["a sync ahead of the server time", { syncedAt: new Date(LATER + 3_600_000).toISOString() }],
+    ["an impossible server time", { now: 1e300 }],
+    ["no server time", { now: NaN }],
   ])("pauses and leaves the saved visit alone for %s", (_, over) => {
     expect(visit(first(), LATER, [rec("a", { exploited: "confirmed" })], over)).toEqual({ view: { kind: "paused" }, save: null });
+  });
+
+  it("pauses on an older sync than the saved one", () => {
+    const older = { syncedAt: new Date(T0 - 30 * 60_000).toISOString() };
+    expect(visit(first(), T0 + 10 * 60_000, [rec("a")], older)).toEqual({ view: { kind: "paused" }, save: null });
+  });
+
+  it("orders ids by code unit, the same in every locale", () => {
+    const keys = JSON.parse(rowsKey([rec("a"), rec("Z"), rec("ä")])) as [string][];
+    expect(keys.map((k) => k[0])).toEqual(["Z", "a", "ä"]);
   });
 
   it("pauses when the clock cannot be read", () => {

@@ -5,7 +5,7 @@ import { RUNGS, type ExploitMaturity, type Ladder, type RungState, type Verdict 
 import type { ActTier } from "@/lib/ladder/rules";
 import { RUNG_SHORT, topConfirmed } from "./sample";
 import { firstQuestion, questionLines } from "@/lib/narrative/model";
-import { EARLY_HOME_MIN_REPORTS, HOME_CHANGED_CAP, homeSelection, isEarlyEvent, paginateListed, sortListed, type Listable } from "./listing";
+import { EARLY_HOME_MIN_REPORTS, HOME_ACT_NOW_DAYS, HOME_CHANGED_CAP, homeSelection, isEarlyEvent, paginateListed, sortListed, type Listable } from "./listing";
 import { TOP_SIZE } from "./top";
 import { fmtDay, fmtDayYear, isoDayPT, joinSentences } from "./format";
 import { productName } from "@/lib/ladder/plain-title";
@@ -315,11 +315,12 @@ export function homeRecs(recs: Rec[], now?: number): Rec[] {
   return homeSelection(recs.map(listable), now).map((x) => byId.get(x.id)!);
 }
 
-export async function dbHomeEvents(): Promise<{ counts: CountsView; items: EventSummary[]; changed: EventSummary[] }> {
+export async function dbHomeEvents(): Promise<{ counts: CountsView; items: EventSummary[]; changed: EventSummary[]; freshUntil: number | null }> {
   const db = getDb();
-  if (!db) return { counts: countVerdicts([]), items: [], changed: [] };
+  if (!db) return { counts: countVerdicts([]), items: [], changed: [], freshUntil: null };
   const recs = await loadRecords(db);
-  const keep = new Set(homeSelection(recs.map(listable)).map((x) => x.id));
+  const picked = homeSelection(recs.map(listable));
+  const keep = new Set(picked.map((x) => x.id));
   // New or changed events come from every visible event, so the home caps cannot hide a change.
   // Early Watch events with one report stay off the home page here too. A few extra are read
   // because the caller drops the ones its top list already shows.
@@ -328,7 +329,29 @@ export async function dbHomeEvents(): Promise<{ counts: CountsView; items: Event
     .filter((r) => marks.has(r.e.id) && !(r.verdict === "watch" && isEarlyEvent(r.e.id) && r.reports < EARLY_HOME_MIN_REPORTS))
     .slice(0, HOME_CHANGED_CAP + TOP_SIZE);
   const [items, changed] = await Promise.all([summarize(db, recs.filter((r) => keep.has(r.e.id))), summarize(db, changedRecs)]);
-  return { counts: countsOf(recs), items, changed };
+  const freshUntil = await listedUntil(db, picked, changedRecs.map((r) => r.e.id));
+  return { counts: countsOf(recs), items, changed, freshUntil };
+}
+
+/**
+ * The first moment the home lists change with no new data: a top flaw passes the Act now window, or
+ * a listed NEW or CHANGED mark runs out. Rows cached past it are not the list any more.
+ */
+async function listedUntil(db: Db, picked: Listable[], markedIds: string[]): Promise<number | null> {
+  const DAY = 86_400_000;
+  const ends = picked
+    .filter((x) => x.verdict === "act_now")
+    .slice(0, TOP_SIZE)
+    .map((x) => (x.signalAt ?? x.evidenceAt) + HOME_ACT_NOW_DAYS * DAY + 1);
+  if (markedIds.length) {
+    const rows = await db
+      .select({ last: sql<string>`max(${schema.verdictHistory.changedAt})` })
+      .from(schema.verdictHistory)
+      .where(inArray(schema.verdictHistory.eventId, markedIds))
+      .groupBy(schema.verdictHistory.eventId);
+    ends.push(...rows.map((r) => new Date(r.last).getTime() + MARK_DAYS * DAY + 1));
+  }
+  return ends.length ? Math.min(...ends) : null;
 }
 
 /** True when the event names this product (slug, vendor, product or label). Older events without the column match on vendor and product. */

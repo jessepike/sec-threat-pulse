@@ -216,6 +216,8 @@ export interface StatView {
 
 export interface HomeData {
   status: StatusView;
+  /** Live only: when these lists change by age alone. */
+  freshUntil?: number | null;
   weekOf: string;
   /** Up to five Act now events in rank order: the home page's first list. */
   top: { rank: number; row: EventRow }[];

@@ -32,6 +32,11 @@ describe("GET /api/visit-clock", () => {
     expect(getHomeData).not.toHaveBeenCalled();
   });
 
+  it("says not current when the cached lists have aged", async () => {
+    getHomeData.mockResolvedValue({ status: {}, freshUntil: Date.now() - 1, top: [{ rank: 1, row }], changed: [] });
+    expect((await ask()).syncedAt).toBeNull();
+  });
+
   it("answers not current, never an error, when a read fails", async () => {
     getStatus.mockRejectedValue(new Error("down"));
     expect((await ask()).syncedAt).toBeNull();

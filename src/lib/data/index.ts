@@ -84,10 +84,23 @@ export async function getStatus(): Promise<StatusView> {
   if (getMode() === "sample") return SAMPLE_STATUS;
   return liveStatus();
 }
+// After a failed status or home read, this instance leaves the database alone for a minute, so
+// visitors during an outage do not each retry it. A cached answer is still served meanwhile.
+const DB_COOLDOWN_MS = 60_000;
+let dbDownUntil = 0;
+async function unlessDown<T>(read: () => Promise<T>): Promise<T> {
+  if (Date.now() < dbDownUntil) throw new Error("The database failed a moment ago and is not being asked again yet.");
+  try {
+    return await read();
+  } catch (e) {
+    dbDownUntil = Date.now() + DB_COOLDOWN_MS;
+    throw e;
+  }
+}
 // A new cache key every 30 minutes. A timer alone serves the old copy to the first reader after a
 // quiet stretch, which could be hours old; a new key has no old copy. One read per bucket at most.
 const cachedStatus = () =>
-  unstable_cache(() => dbStatus(), ["stp-status", String(Math.floor(Date.now() / (STATUS_REVALIDATE * 1000)))], { revalidate: STATUS_REVALIDATE, tags: ["stp"] })();
+  unstable_cache(() => unlessDown(dbStatus), ["stp-status", String(Math.floor(Date.now() / (STATUS_REVALIDATE * 1000)))], { revalidate: STATUS_REVALIDATE, tags: ["stp"] })();
 const liveStatus = () => withFallback("status", cachedStatus, async () => snapshotStatus(await loadSnapshot()));
 
 /** The status strip while pages show the snapshot: the snapshot's own last complete run, no next run. */
@@ -148,11 +161,12 @@ function sampleHome(): HomeData {
 }
 
 async function liveHome(): Promise<HomeData> {
-  const [{ counts, items: list, changed }, status, kev, kevWeeks] = await Promise.all([dbHomeEvents(), dbStatus(), dbKevCounts(), dbKevWeeks()]);
+  const [{ counts, items: list, changed, freshUntil }, status, kev, kevWeeks] = await Promise.all([dbHomeEvents(), dbStatus(), dbKevCounts(), dbKevWeeks()]);
   const events = list.map((x) => x.row);
   const top = topFive(events);
   return {
     status,
+    freshUntil,
     weekOf: weekOfLabel(new Date()),
     top,
     weekLine: weekLine(events, top, counts.act_now),
@@ -164,7 +178,15 @@ async function liveHome(): Promise<HomeData> {
     actions: HOME_STEPS,
   };
 }
-const cachedLiveHome = unstable_cache(liveHome, ["stp-home"], { revalidate: REVALIDATE, tags: ["stp"] });
+const homeEntry = (after: string) => unstable_cache(() => unlessDown(liveHome), ["stp-home", after], { revalidate: REVALIDATE, tags: ["stp"] })();
+
+/** The cached home content, read again under a new key once its lists have aged. */
+async function cachedLiveHome(): Promise<HomeData> {
+  let home = await homeEntry("first");
+  // A few steps cover entries that aged in turn over a quiet stretch.
+  for (let i = 0; i < 5 && home.freshUntil && Date.now() >= home.freshUntil; i++) home = await homeEntry(String(home.freshUntil));
+  return home;
+}
 
 /** The home page from the snapshot. KEV counts cover every flaw CISA lists, which the snapshot does not hold, so the chart and tile stay off. */
 async function snapshotHomeData(): Promise<HomeData> {

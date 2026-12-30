@@ -24,16 +24,6 @@ unknown), and the stored "Last error" is dropped from source and events-sync rea
 console still shows it. The outside probe builds its alert issues from this report, so new ones no
 longer carry error text either. Cron responses were not changed.
 
-**Dec 29 since-your-last-visit (local commits, not pushed or deployed).** The home page compares the
-flaws it lists (top list and "new or changed") with the list at the previous visit only: verdict,
-exploitation rung, Today tier, new to the list, and how many dropped off. A visit starts after 30
-minutes away. On load it asks `/api/visit-clock` for the last successful events sync (at most 2 hours
-old, judged by the server) and the current list; a cached page whose list has moved, a failed or late
-sync, or the snapshot pauses the comparison and keeps the saved visit. The status cache now takes a new
-key every 30 minutes, so a quiet stretch cannot serve an hours-old copy. State is in localStorage
-(`stp.visit.v1`), cleared by "Forget my visit" on the home box or the privacy page. Not tried against a
-live database.
-
 **Now.** Rules v3 is live. Waves 0 to 3 are built and Wave 4 prep is merged; the repo is public and indexing is on. One scheduled run every 30 minutes ingests and then rebuilds events. The outside probe owns every alert issue. A smoke test runs after each production deployment. Every source was current at 15:00 UTC on Dec 23; Cisco PSIRT was added Dec 4, Ivanti Dec 7, Fortinet and Chrome Releases Dec 11; Android Security Bulletins Dec 18; VulnCheck KEV has no key and is skipped. 214 events (146 Act now, 68 Watch, 0 Low).
 
 **Waiting on the owner.** The first local backup (`npm run backup:local` needs `DATABASE_URL` in `.env.local`; the address has to come from the Vercel Storage page). Turning off Vercel Agent review. The CIRCL email, and the ransomware.live and Shadowserver forms.
@@ -52,6 +42,17 @@ the panel helper's JSDoc type; after correcting that annotation, `npm run typech
 Read the provisional personal platform standard at commit
 `122603304725722f555b1a5030a04b7db98d0b56`; this is T2 publishing with Public data and Internal
 routine metadata. Existing runtime and hosting remain in place. No new upkeep service or spend.
+
+**Dec 29 since-your-last-visit (local commits, not pushed or deployed).** The home page compares the
+flaws it lists (top list and "new or changed") with the list at the previous visit only: verdict,
+exploitation rung, Today tier, new to the list, and how many dropped off. A visit starts after 30
+minutes away. On load it asks `/api/visit-clock` for the last successful events sync (at most 2 hours
+old, judged by the server) and the current list; a cached page whose list has moved, a failed or late
+sync, or the snapshot pauses the comparison and keeps the saved visit. The status cache now takes a new
+key every 30 minutes, so a quiet stretch cannot serve an hours-old copy. State is in localStorage
+(`stp.visit.v1`), cleared by "Forget my visit" on the home box or the privacy page. Not tried against a
+live database. Home lists are read again once a top flaw ages past the Act now window or a mark
+runs out. After a failed status or home read an instance waits a minute before trying again.
 
 **Dec 28 improve loop.** Stopped at step 1: alerts #165, #166, #168 and #174 are open (Neon quota). No change. The Android recheck waits for the alerts to close.
 
