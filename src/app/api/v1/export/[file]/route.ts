@@ -30,18 +30,18 @@ export async function GET(_req: Request, ctx: { params: Promise<{ file: string }
       extra: { today, snapshot: SNAPSHOT_URL },
     });
   }
-  const events = await cached().catch((e) => {
-    console.error("[stp] export: the database read failed.", e);
+  const events = await cached().catch(() => {
+    console.error("[stp] export: the database read failed.");
     return undefined;
   });
   if (events === undefined) {
     return v1Error("data_unavailable", `Today's export is not available while the database is not answering. The last nightly snapshot is on the data branch: ${SNAPSHOT_URL}`, {
       instance: `/api/v1/export/${file}`,
       extra: { snapshot: SNAPSHOT_URL },
-      headers: { "Retry-After": "1800" },
+      headers: { "Cache-Control": "no-store", "Retry-After": "1800" },
     });
   }
-  if (!events) return v1Error("data_unavailable", "Data is not available right now.", { instance: `/api/v1/export/${file}` });
+  if (!events) return v1Error("data_unavailable", "Data is not available right now.", { instance: `/api/v1/export/${file}`, headers: { "Cache-Control": "no-store" } });
   const common = { "Cache-Control": API_HEADERS["Cache-Control"], "Access-Control-Allow-Origin": "*", "X-Robots-Tag": "noindex", "API-Version": API_HEADERS["API-Version"], "RateLimit-Policy": API_HEADERS["RateLimit-Policy"], "RateLimit-Limit": API_HEADERS["RateLimit-Limit"], Link: LICENSE_LINK_HEADER, "Content-Disposition": `attachment; filename="${file}"` };
   if (name.format === "csv") {
     return new Response(toCsv(events), { headers: { ...common, "Content-Type": "text/csv; charset=utf-8" } });

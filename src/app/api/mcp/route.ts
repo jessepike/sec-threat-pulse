@@ -90,7 +90,7 @@ const handler = createMcpHandler(
       {
         title: "Get this week's short list",
         description:
-          "The week's top five: up to five Act now events in rank order (verdict, Act today tier, ranking score, newest evidence), each with why it ranks there and the first step, plus one sentence for the week from fixed templates. The same list the home page leads with. Start here.",
+          "The week's top five: up to five Act now events in rank order (verdict, Act today tier, ranking score, newest evidence), each with why it ranks there and the first step, plus one sentence for the week from fixed templates. The same list the home page leads with. `asOf` is when the data was current, null when unknown. When the database is down the list comes from a nightly archive, marked by `publication`: it may be days old and miss later corrections. Start here.",
         inputSchema: z.object({}),
         annotations: { readOnlyHint: true, openWorldHint: false },
       },

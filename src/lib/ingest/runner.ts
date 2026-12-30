@@ -61,7 +61,8 @@ export function mergeVulnerabilityInputs(list: VulnerabilityInput[]): Vulnerabil
     }
     const keepFirst = new Set(["title", "description", "vendor", "product"]);
     for (const [k, val] of Object.entries(v) as [keyof VulnerabilityInput, unknown][]) {
-      if (val === undefined || val === null) continue;
+      // cveId is already the uppercased key; a later copy must not restore its own casing.
+      if (k === "cveId" || val === undefined || val === null) continue;
       if (k === "exploitMaturity") {
         if ((MATURITY_RANK[val as string] ?? 0) > (MATURITY_RANK[cur.exploitMaturity ?? "none"] ?? 0)) cur.exploitMaturity = val as ExploitMaturity;
       } else if (k === "cpes") {
@@ -74,6 +75,32 @@ export function mergeVulnerabilityInputs(list: VulnerabilityInput[]): Vulnerabil
 }
 
 const rank = (col: string) => sql.raw(`case ${col} when 'weaponized' then 2 when 'poc' then 1 else 0 end`);
+
+/** What each column becomes when an incoming row meets a stored one. */
+const vulnerabilityMerge = {
+  title: sql`coalesce(${vulnerabilities.title}, excluded.title)`,
+  description: sql`coalesce(${vulnerabilities.description}, excluded.description)`,
+  vendor: sql`coalesce(${vulnerabilities.vendor}, excluded.vendor)`,
+  product: sql`coalesce(${vulnerabilities.product}, excluded.product)`,
+  cvssScore: sql`coalesce(excluded.cvss_score, ${vulnerabilities.cvssScore})`,
+  cwe: sql`coalesce(excluded.cwe, ${vulnerabilities.cwe})`,
+  publishedAt: sql`coalesce(excluded.published_at, ${vulnerabilities.publishedAt})`,
+  epss: sql`coalesce(excluded.epss, ${vulnerabilities.epss})`,
+  epssPercentile: sql`coalesce(excluded.epss_percentile, ${vulnerabilities.epssPercentile})`,
+  epssDate: sql`coalesce(excluded.epss_date, ${vulnerabilities.epssDate})`,
+  kevCisaDateAdded: sql`coalesce(${vulnerabilities.kevCisaDateAdded}, excluded.kev_cisa_date_added)`,
+  kevCisaRansomware: sql`coalesce(excluded.kev_cisa_ransomware, ${vulnerabilities.kevCisaRansomware})`,
+  kevVulncheckDateAdded: sql`coalesce(${vulnerabilities.kevVulncheckDateAdded}, excluded.kev_vulncheck_date_added)`,
+  exploitMaturity: sql`case when ${rank("excluded.exploit_maturity")} > ${rank('"vulnerabilities"."exploit_maturity"')} then excluded.exploit_maturity else "vulnerabilities"."exploit_maturity" end`,
+  // Union of every pair seen, in first-seen order, so a later source adds pairs and never drops one.
+  cpes: sql`case when excluded.cpes is null then ${vulnerabilities.cpes} when ${vulnerabilities.cpes} is null then excluded.cpes else (select coalesce(jsonb_agg(x.v order by x.i), '[]'::jsonb) from (select min(i) as i, v from (select row_number() over () as i, v from jsonb_array_elements(${vulnerabilities.cpes} || excluded.cpes) as t(v)) s group by v) x) end`,
+};
+
+/** True only when the merge would alter the stored row (null-safe). Identical repeats write nothing, so updatedAt marks the last real change. */
+const vulnerabilityChanged = sql`(${sql.join(
+  Object.keys(vulnerabilityMerge).map((k) => sql`${vulnerabilities[k as keyof typeof vulnerabilityMerge]}`),
+  sql`, `,
+)}) is distinct from (${sql.join(Object.values(vulnerabilityMerge), sql`, `)})`;
 
 /** Upsert vulnerabilities, merging non-null fields. */
 export async function upsertVulnerabilities(db: Db, list: VulnerabilityInput[]): Promise<number> {
@@ -103,25 +130,8 @@ export async function upsertVulnerabilities(db: Db, list: VulnerabilityInput[]):
       )
       .onConflictDoUpdate({
         target: vulnerabilities.cveId,
-        set: {
-          title: sql`coalesce(${vulnerabilities.title}, excluded.title)`,
-          description: sql`coalesce(${vulnerabilities.description}, excluded.description)`,
-          vendor: sql`coalesce(${vulnerabilities.vendor}, excluded.vendor)`,
-          product: sql`coalesce(${vulnerabilities.product}, excluded.product)`,
-          cvssScore: sql`coalesce(excluded.cvss_score, ${vulnerabilities.cvssScore})`,
-          cwe: sql`coalesce(excluded.cwe, ${vulnerabilities.cwe})`,
-          publishedAt: sql`coalesce(excluded.published_at, ${vulnerabilities.publishedAt})`,
-          epss: sql`coalesce(excluded.epss, ${vulnerabilities.epss})`,
-          epssPercentile: sql`coalesce(excluded.epss_percentile, ${vulnerabilities.epssPercentile})`,
-          epssDate: sql`coalesce(excluded.epss_date, ${vulnerabilities.epssDate})`,
-          kevCisaDateAdded: sql`coalesce(${vulnerabilities.kevCisaDateAdded}, excluded.kev_cisa_date_added)`,
-          kevCisaRansomware: sql`coalesce(excluded.kev_cisa_ransomware, ${vulnerabilities.kevCisaRansomware})`,
-          kevVulncheckDateAdded: sql`coalesce(${vulnerabilities.kevVulncheckDateAdded}, excluded.kev_vulncheck_date_added)`,
-          exploitMaturity: sql`case when ${rank("excluded.exploit_maturity")} > ${rank('"vulnerabilities"."exploit_maturity"')} then excluded.exploit_maturity else "vulnerabilities"."exploit_maturity" end`,
-          // Union of every pair seen, in first-seen order, so a later source adds pairs and never drops one.
-          cpes: sql`case when excluded.cpes is null then ${vulnerabilities.cpes} when ${vulnerabilities.cpes} is null then excluded.cpes else (select coalesce(jsonb_agg(x.v order by x.i), '[]'::jsonb) from (select min(i) as i, v from (select row_number() over () as i, v from jsonb_array_elements(${vulnerabilities.cpes} || excluded.cpes) as t(v)) s group by v) x) end`,
-          updatedAt: sql`now()`,
-        },
+        set: { ...vulnerabilityMerge, updatedAt: sql`now()` },
+        setWhere: vulnerabilityChanged,
       });
   }
   return merged.length;

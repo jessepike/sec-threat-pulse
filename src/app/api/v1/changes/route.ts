@@ -23,7 +23,10 @@ export async function GET(req: Request) {
   const page = Math.max(1, Number.parseInt(sp.get("page") ?? "1", 10) || 1);
   // Round to the minute so the cache key is stable across a burst of requests.
   const since = new Date(Math.floor(parsed.since.getTime() / 60_000) * 60_000).toISOString();
-  const data = await cached(since, page);
-  if (!data) return v1Error("data_unavailable", "Data is not available right now.", { instance: "/api/v1/changes" });
+  const data = await cached(since, page).catch(() => {
+    console.error("[stp] changes: the database read failed.");
+    return null;
+  });
+  if (!data) return v1Error("data_unavailable", "Data is not available right now.", { instance: "/api/v1/changes", headers: { "Cache-Control": "no-store" } });
   return Response.json({ apiVersion: API_VERSION, notice: API_NOTICE, generatedAt: new Date().toISOString(), since, ...data }, { headers: API_HEADERS });
 }

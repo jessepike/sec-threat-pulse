@@ -99,6 +99,7 @@ export async function overrideVerdictAction(fd: FormData) {
     verdict: v.value.verdict,
     reason: v.value.reason,
   });
+  expirePublicData();
   revalidatePath("/admin", "layout");
   back(path, "ok", "Verdict override saved.");
 }
@@ -116,6 +117,7 @@ export async function clearOverrideAction(fd: FormData) {
     event: { id, ladder: event.ladder, rulesVersion: event.rulesVersion, verdict: event.verdict },
     reason: reason.value,
   });
+  expirePublicData();
   revalidatePath("/admin", "layout");
   back(path, "ok", "Override cleared.");
 }
@@ -130,6 +132,7 @@ export async function setHiddenAction(fd: FormData) {
     db.update(schema.events).set({ hidden, updatedAt: new Date() }).where(eq(schema.events.id, id)),
     auditInsert(db, { actor: admin.login, action: hidden ? "event.hide" : "event.unhide", target: id }),
   ]);
+  expirePublicData();
   revalidatePath("/admin", "layout");
   back(path, "ok", hidden ? "Event hidden from the public site." : "Event is visible again.");
 }
@@ -145,6 +148,7 @@ export async function renameEventAction(fd: FormData) {
     db.update(schema.events).set({ titleOverride: title, updatedAt: new Date() }).where(eq(schema.events.id, id)),
     auditInsert(db, { actor: admin.login, action: "event.rename", target: id, details: { from: event.titleOverride ?? event.title, to: title } }),
   ]);
+  expirePublicData();
   revalidatePath("/admin", "layout");
   back(path, "ok", "Event renamed.");
 }
@@ -178,6 +182,7 @@ export async function mergeEventsAction(fd: FormData) {
     }),
   ] as const;
   await db.batch(ops as unknown as Parameters<typeof db.batch>[0]);
+  expirePublicData();
   revalidatePath("/admin", "layout");
   redirect(`/admin/events/${encodeURIComponent(intoId)}?ok=${encodeURIComponent(`Merged ${fromId} into this event. The event job recomputes its ladder.`)}`);
 }
@@ -270,6 +275,12 @@ export async function addFeedbackAction(fd: FormData) {
 }
 
 // ---- Narratives ----
+
+/** Every cached public read, so a hidden, renamed, merged or overridden event is read again. */
+function expirePublicData() {
+  updateTag("stp");
+  updateTag("stp-snapshot");
+}
 
 function refreshPublic(id: string) {
   updateTag("stp");

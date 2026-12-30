@@ -39,7 +39,8 @@ export function listableOf(s: ApiEventSummary): Listable & { s: ApiEventSummary 
     id: s.id,
     verdict: s.verdict,
     evidenceAt: Number.isFinite(at) ? at : Date.parse(s.updatedAt),
-    ...(s.lastSignalAt !== undefined ? { signalAt: Number.isFinite(signal) ? signal : 0 } : {}),
+    // As live: with no dated attack report the newest evidence decides.
+    ...(Number.isFinite(signal) ? { signalAt: signal } : {}),
     reports: 2,
     tier: asTier(s) ?? null,
     rankScore: s.rankScore,
@@ -197,8 +198,8 @@ export function snapshotApiEvents(events: ApiEventSummary[], opts: ApiListFilter
 }
 
 /** The week's short list from the snapshot: the same selection and ranking as the live brief. */
-export function snapshotApiBrief(events: ApiEventSummary[], base: Pick<ApiBrief, "week" | "weekOf" | "rulesVersion">): ApiBrief {
-  const shown = homeSelection(events.map(listableOf)).map((x) => ({ s: x.s, verdict: x.s.verdict, tier: asTier(x.s) ?? null }));
+export function snapshotApiBrief(events: ApiEventSummary[], base: Pick<ApiBrief, "week" | "weekOf" | "rulesVersion">, now: number = Date.now()): ApiBrief {
+  const shown = homeSelection(events.map(listableOf), now).map((x) => ({ s: x.s, verdict: x.s.verdict, tier: asTier(x.s) ?? null }));
   const top = topFive(shown);
   return {
     ...base,
