@@ -6,6 +6,7 @@ let current: Awaited<ReturnType<typeof createTestDb>>;
 vi.mock("@/lib/db/client", async () => ({ getDb: () => current, schema: await import("@/lib/db/schema") }));
 
 const { apiBrief, apiCheckStack, parseStack } = await import("./v1");
+const { recordEventsSync } = await import("@/lib/ingest/health");
 
 const LADDER = { talk: "confirmed", exposure: "none", attempts: "none", exploited: "confirmed", damage: "none" };
 const day = (n: number) => new Date(Date.UTC(2026, 9, n, 12));
@@ -32,7 +33,8 @@ describe("apiBrief", () => {
   it("returns up to five Act now in rank order, tier first, with the sentence and the week id", async () => {
     for (let i = 0; i < 6; i++) await ev(`a${i}`, "act_now", { tier: i === 3 ? "today" : "now", rankScore: 10 - i, vendor: "Acme", product: `P${i}` });
     await ev("w", "watch");
-    const b = (await apiBrief(new Date(NOW)))!;
+    const b = (await apiBrief())!;
+    expect(b.asOf).toBeNull();
     expect(b.week).toBe("2026-10-05");
     expect(b.top.map((t) => [t.rank, t.id])).toEqual([[1, "a3"], [2, "a0"], [3, "a1"], [4, "a2"], [5, "a4"]]);
     expect(b.top[0].tier).toBe("today");
@@ -43,9 +45,18 @@ describe("apiBrief", () => {
 
   it("never pads with Watch", async () => {
     await ev("w", "watch");
-    const b = (await apiBrief(new Date(NOW)))!;
+    const b = (await apiBrief())!;
     expect(b.top).toEqual([]);
     expect(b.weekLine).toMatch(/^No flaw meets the Act now bar/);
+  });
+});
+
+describe("apiBrief data age", () => {
+  it("dates an old database to its last successful sync, not to the request", async () => {
+    await ev("a", "act_now");
+    await recordEventsSync(current as never, true, undefined, new Date(Date.UTC(2026, 8, 23, 19, 30)));
+    await recordEventsSync(current as never, false, "HTTP 402", new Date(NOW));
+    expect(await apiBrief()).toMatchObject({ asOf: "2026-09-23T19:30:00.000Z", week: "2026-09-21" });
   });
 });
 

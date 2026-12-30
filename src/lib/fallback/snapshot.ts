@@ -18,7 +18,8 @@ const EVENT_ID_RE = /^[a-z0-9][a-z0-9-]{0,127}$/i;
 export interface SnapshotStatus {
   lastCompleteAt?: string | null;
   rulesVersion?: string;
-  sources?: { total?: number };
+  state?: string;
+  sources?: { total?: number; ok?: number; failing?: number; stale?: number };
 }
 
 export interface Snapshot {

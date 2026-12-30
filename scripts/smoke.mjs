@@ -88,12 +88,12 @@ try {
 try {
   const br = await get("/api/v1/brief");
   const d = JSON.parse(br.text);
-  ok(br.res.status === 200 && typeof d.weekLine === "string" && Array.isArray(d.top) && d.top.length <= 5 && d.top.every((t, i) => t.rank === i + 1 && t.verdict === "act_now"), `api brief lists ${d.top?.length} item(s) for week ${d.week}`);
+  ok(br.res.status === 200 && typeof d.weekLine === "string" && Array.isArray(d.top) && d.top.length <= 5 && d.top.every((t, i) => t.rank === i + 1 && t.verdict === "act_now") && !Number.isNaN(Date.parse(d.asOf)) && d.week <= d.asOf.slice(0, 10), `api brief lists ${d.top?.length} item(s) for week ${d.week}`);
   const cs = await get("/api/v1/check-stack?products=Microsoft,Fortinet");
   const c = JSON.parse(cs.text);
   ok(cs.res.status === 200 && c.results?.length === 2, `api check-stack answers for 2 products (${c.actNowTotal} Act now)`);
   const feed = await get("/brief/feed.xml");
-  ok(feed.res.status === 200 && feed.text.includes("<rss") && feed.text.includes(`week-${d.week}`), "brief RSS carries this week's item");
+  ok(feed.res.status === 200 && feed.text.includes("<rss") && feed.text.includes(`week-${d.week}`) && feed.text.includes("Data as of "), "brief RSS carries the same week as the api brief, with its as-of time");
 } catch {
   ok(false, "api brief and check-stack return JSON");
 }

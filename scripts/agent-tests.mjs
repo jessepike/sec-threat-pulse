@@ -21,6 +21,7 @@ const DAY = 86_400_000;
 const ISO_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const CVE_RE = /^CVE-\d{4}-\d{4,}$/;
+const SNAPSHOT_BASE = (process.env.STP_SNAPSHOT_BASE ?? "https://raw.githubusercontent.com/jessepike/sec-threat-pulse/data").replace(/\/$/, "");
 const RUNGS = ["talk", "exposure", "attempts", "exploited", "damage"];
 const STATES = ["confirmed", "reported", "none"];
 
@@ -28,7 +29,7 @@ async function get(path, init = {}) {
   const controller = new AbortController();
   const t = setTimeout(() => controller.abort(), 25_000);
   try {
-    const res = await fetch(base + path, { ...init, headers: { "user-agent": UA, accept: "application/json, text/event-stream, */*", ...(init.headers ?? {}) }, cache: "no-store", signal: controller.signal });
+    const res = await fetch(path.startsWith("https://") ? path : base + path, { ...init, headers: { "user-agent": UA, accept: "application/json, text/event-stream, */*", ...(init.headers ?? {}) }, cache: "no-store", signal: controller.signal });
     const text = await res.text();
     let json = null;
     try {
@@ -344,13 +345,20 @@ await run(31, "Does the track record add up, and does get_track_record over MCP 
 await run(32, "Is the brief at most five Act now events in API rank order, and does get_brief over MCP agree?", async () => {
   const r = await get("/api/v1/brief");
   const top = r.json?.top ?? [];
-  const order = (actNow.json?.events ?? []).map((e) => e.id);
+  // A brief from the nightly publication is ranked against that same publication, the live one against the live list.
+  const publication = r.json?.publication;
+  let evidence = actNow.json?.events ?? [];
+  if (publication) {
+    const published = (await get(`${SNAPSHOT_BASE}/events.json`)).json;
+    evidence = published?.snapshotAt === publication.snapshotAt ? (published.events ?? []).filter((e) => e.verdict === "act_now") : [];
+  }
+  const order = evidence.map((e) => e.id);
   const pos = top.map((t) => order.indexOf(t.id));
   const ranked = top.every((t, i) => t.rank === i + 1 && t.verdict === "act_now" && typeof t.doThis === "string" && t.doThis.length > 0) && pos.every((p, i) => p >= 0 && (i === 0 || p > pos[i - 1]));
   const m = mcpResult(await mcp("tools/call", { name: "get_brief", arguments: {} }, 7));
   const agree = JSON.stringify((m?.top ?? []).map((t) => t.id)) === JSON.stringify(top.map((t) => t.id));
   return {
-    pass: r.status === 200 && top.length <= 5 && typeof r.json?.weekLine === "string" && DATE_RE.test(r.json?.week ?? "") && ranked && agree,
+    pass: r.status === 200 && top.length <= 5 && typeof r.json?.weekLine === "string" && DATE_RE.test(r.json?.week ?? "") && ISO_RE.test(r.json?.asOf ?? "") && ranked && agree,
     detail: `${top.length} item(s), ${ranked ? "in rank order" : "out of order"}, mcp ${agree ? "agrees" : "differs"}`,
   };
 });

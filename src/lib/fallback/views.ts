@@ -197,8 +197,8 @@ export function snapshotApiEvents(events: ApiEventSummary[], opts: ApiListFilter
 }
 
 /** The week's short list from the snapshot: the same selection and ranking as the live brief. */
-export function snapshotApiBrief(events: ApiEventSummary[], base: Pick<ApiBrief, "week" | "weekOf" | "rulesVersion">): ApiBrief {
-  const shown = homeSelection(events.map(listableOf)).map((x) => ({ s: x.s, verdict: x.s.verdict, tier: asTier(x.s) ?? null }));
+export function snapshotApiBrief(events: ApiEventSummary[], base: Pick<ApiBrief, "week" | "weekOf" | "rulesVersion">, now: number = Date.now()): ApiBrief {
+  const shown = homeSelection(events.map(listableOf), now).map((x) => ({ s: x.s, verdict: x.s.verdict, tier: asTier(x.s) ?? null }));
   const top = topFive(shown);
   return {
     ...base,

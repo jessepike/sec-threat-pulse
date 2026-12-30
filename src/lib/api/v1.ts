@@ -13,9 +13,11 @@ import { untrackedRungs } from "@/lib/ladder/coverage";
 import { EMPTY_LADDER, type Ladder } from "@/lib/ladder/types";
 import { computeClock, sourceCounts, type Clock } from "@/lib/ladder/clock";
 import { resolveAffectedProducts, type AffectedProduct } from "@/lib/products";
+import { loadEventsSyncRecord } from "@/lib/ingest/health";
+import type { Db as IngestDb } from "@/lib/ingest/db";
 import { loadSnapshot, loadSnapshotEvent, withFallback } from "@/lib/fallback/snapshot";
 import { apiError, type ApiErrorCode } from "./errors";
-import { snapshotApiBrief, snapshotApiEvents, snapshotCheckStack } from "@/lib/fallback/views";
+import { snapshotApiEvents, snapshotCheckStack } from "@/lib/fallback/views";
 
 export const API_VERSION = "1";
 export const API_PAGE_SIZE = 50;
@@ -231,14 +233,6 @@ export function apiAllEvents(): Promise<ApiEventSummary[] | null> {
   return liveApiAllEvents();
 }
 
-/** The week's short list: the same top five and sentence the home page shows. */
-export function apiBrief(now: Date = new Date()): Promise<ApiBrief | null> {
-  return withFallback("api brief", () => liveApiBrief(now), async () => {
-    const snap = await loadSnapshot();
-    return { ...snapshotApiBrief(snap.events, { week: weekStartIso(now), weekOf: weekOfLabel(now), rulesVersion: snap.rulesVersion ?? CURRENT_RULES_VERSION }), snapshotAt: snap.snapshotAt };
-  });
-}
-
 /** For each vendor or product in a stack, the Act now and Watch events that name it. */
 export function apiCheckStack(products: string[]): Promise<{ results: ApiStackHit[]; actNowTotal: number; snapshotAt?: string } | null> {
   return withFallback("api check stack", () => liveApiCheckStack(products), async () => {
@@ -303,15 +297,30 @@ export interface ApiBrief {
   actNowRecent: number;
   /** Up to five, in rank order (verdict, tier, score, newest evidence). Never padded with Watch. */
   top: ApiBriefItem[];
-  /** Set when the database did not answer and the brief comes from the nightly snapshot taken at this time. */
+  /** Set when the brief comes from the nightly snapshot taken at this time. */
   snapshotAt?: string;
 }
 
-async function liveApiBrief(now: Date): Promise<ApiBrief | null> {
+/** A database read of the brief. `asOf` is null when the database does not say when it last synced. */
+export type LiveBrief = ApiBrief & { asOf: string | null };
+
+/**
+ * The week's short list from the database: the same top five and sentence the home page shows.
+ * Callers go through cachedBrief, which adds the nightly publication (see brief.ts).
+ */
+export async function apiBrief(): Promise<LiveBrief | null> {
   const db = getDb();
   if (!db) return null;
-  const all = await loadRecords(db);
-  const shown = homeRecs(all);
+  const [all, sync] = await Promise.all([loadRecords(db), loadEventsSyncRecord(db as unknown as IngestDb)]);
+  // The age of the data is the last successful events sync, as in /status.json. A frozen database reads fine and is not current.
+  const synced = Date.parse(sync?.lastSuccessAt ?? "");
+  const asOf = Number.isFinite(synced) ? new Date(synced).toISOString() : null;
+  const newest = Math.max(...all.map((r) => r.evidenceAt).filter(Number.isFinite));
+  // Without that time the list is dated by its newest evidence and asOf stays null. With neither there is nothing to date.
+  const at = asOf ? synced : newest;
+  if (!Number.isFinite(at)) return null;
+  const now = new Date(at);
+  const shown = homeRecs(all, at);
   const ranked = shown.map((r) => ({ r, verdict: r.verdict, tier: r.verdict === "act_now" && (r.e.tier === "today" || r.e.tier === "now") ? (r.e.tier as ActTier) : null }));
   const top = topFive(ranked);
   const facts = await loadFacts(db, top.map((t) => t.row.r.e.id));
@@ -320,6 +329,7 @@ async function liveApiBrief(now: Date): Promise<ApiBrief | null> {
     return { rank, ...s, doThis: s.category.doThis };
   });
   return {
+    asOf,
     week: weekStartIso(now),
     weekOf: weekOfLabel(now),
     weekLine: weekLine(ranked, top, all.filter((r) => r.verdict === "act_now").length),

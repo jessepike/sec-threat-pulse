@@ -87,6 +87,8 @@ export interface FeedBrief {
   week: string;
   weekOf: string;
   weekLine: string;
+  /** When the data was current. Shown so an old list is not read as today's. */
+  asOf?: string | null;
   top: { rank: number; id: string; title: string; doThis: string; tier: string | null }[];
 }
 
@@ -104,7 +106,7 @@ export function briefFeed(b: FeedBrief, site: string = SITE_URL): string {
     `      <link>${site}/</link>`,
     `      <guid isPermaLink="false">${xmlEscape(`${site}/brief#week-${b.week}`)}</guid>`,
     `      <pubDate>${pub}</pubDate>`,
-    `      <description>${xmlEscape([b.weekLine, ...lines].join("\n"))}</description>`,
+    `      <description>${xmlEscape([...(b.asOf === undefined ? [] : [b.asOf ? `Data as of ${b.asOf}.` : "The time of this data is unknown."]), b.weekLine, ...lines].join("\n"))}</description>`,
     "    </item>",
   ].join("\n");
   return [
