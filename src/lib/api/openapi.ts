@@ -331,7 +331,7 @@ export function openApiDocument() {
       "/api/v1/brief": {
         get: {
           operationId: "getBrief",
-          summary: "The week's short list: up to five Act now events in rank order (verdict, Act today tier, ranking score, newest evidence) with the first step for each, and one sentence for the week from fixed templates. The same list the home page leads with.",
+          summary: "The week's short list: up to five Act now events in rank order (verdict, Act today tier, ranking score, newest evidence) with the first step for each, and one sentence for the week from fixed templates. The same list the home page leads with, unless `publication` is present: then it comes from the nightly snapshot and may be behind.",
           responses: {
             "200": {
               description: "The brief. `week` (the Monday, Pacific time) is its permanent id.",
@@ -341,6 +341,19 @@ export function openApiDocument() {
                     {
                       page: { type: "string", format: "uri" },
                       feed: { type: "string", format: "uri" },
+                      snapshotAt: { type: "string", format: "date-time", description: "Set when the brief comes from the nightly snapshot." },
+                      publication: {
+                        type: "object",
+                        description: "Set when the brief comes from the nightly snapshot.",
+                        properties: {
+                          snapshotAt: { type: "string", format: "date-time" },
+                          dataAsOf: { type: ["string", "null"], format: "date-time", description: "Last complete source run inside the snapshot." },
+                          ageSeconds: { type: "integer", minimum: 0 },
+                          reason: { type: "string", enum: ["fresh", "database_unavailable"] },
+                          coverage: { type: "object", properties: { events: { type: "integer" }, sourcesTotal: { type: ["integer", "null"] }, sourcesOk: { type: ["integer", "null"] } } },
+                        },
+                      },
+                      asOf: { type: ["string", "null"], format: "date-time", description: "The last successful sync behind the data, null when unknown. `week` follows the data, so during an outage it can be an earlier week." },
                       week: dateOnly,
                       weekOf: { type: "string" },
                       weekLine: { type: "string" },
@@ -352,7 +365,7 @@ export function openApiDocument() {
                         items: { allOf: [{ $ref: "#/components/schemas/Event" }, { type: "object", properties: { rank: { type: "integer", minimum: 1, maximum: 5 }, doThis: { type: "string" } }, required: ["rank", "doThis"] }] },
                       },
                     },
-                    ["week", "weekOf", "weekLine", "rulesVersion", "actNowRecent", "top"],
+                    ["asOf", "week", "weekOf", "weekLine", "rulesVersion", "actNowRecent", "top"],
                   ),
                 },
               },

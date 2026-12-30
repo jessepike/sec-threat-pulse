@@ -53,7 +53,8 @@ describe("snapshot views", () => {
     const recent = { ...events[1], lastSignalAt: "2026-11-30T00:00:00Z" };
     const none = { ...events[2], lastSignalAt: null };
     const ids = snapshotHome([old, recent, none], NOW).top.map((t) => t.row.id);
-    expect(ids).toEqual([recent.id]);
+    // No dated attack report falls back to the newest evidence, as the live list does.
+    expect([...ids].sort()).toEqual([recent.id, none.id].sort());
     // Older snapshots without the field fall back to the newest evidence.
     expect(snapshotHome(events.slice(0, 3), NOW).top).toHaveLength(3);
   });
@@ -147,6 +148,30 @@ describe("snapshot loader", () => {
   it("refuses a list that does not match its manifest", async () => {
     serve({ "events.json": list }, { "events.json": { ...list, snapshotAt: "2026-11-01T00:00:00Z" } });
     await expect(loadSnapshot()).rejects.toThrow(/manifest/);
+  });
+
+  it.each([
+    ["a null event", null],
+    ["no ladder", { ...events[0], ladder: undefined }],
+    ["cves that are not a list", { ...events[0], cves: "CVE-2026-1" }],
+    ["a bad date", { ...events[0], newestEvidenceAt: "soon" }],
+    ["a broken product", { ...events[0], affectedProducts: [null] }],
+    ["no category", { ...events[0], category: undefined }],
+    ["a category without its first step", { ...events[0], category: { ...events[0].category, doThis: undefined } }],
+    ["a bad first-seen date", { ...events[0], firstSeenAt: "soon" }],
+    ["a bad attack-report date", { ...events[0], lastSignalAt: "soon" }],
+    ["a bad deadline", { ...events[0], kevDueDate: "soon" }],
+  ])("refuses a list that matches its manifest but holds %s", async (_why, bad) => {
+    serve({ "events.json": { ...list, events: [bad] } });
+    await expect(loadSnapshot()).rejects.toThrow(/cannot read/);
+  });
+
+  it.each([
+    ["an evidence date", { evidence: [{ ...event.evidence[0], publishedAt: "soon" }] }],
+    ["a clock date", { clock: { disclosed: { date: "soon" } } }],
+  ])("refuses an event file with a bad %s", async (_what, over) => {
+    serve({ "events.json": list, [`events/${event.id}.json`]: { ...event, ...over } });
+    await expect(loadSnapshotEvent(event.id, await loadSnapshot())).rejects.toThrow(/cannot be read/);
   });
 
   it("refuses an empty snapshot", async () => {
