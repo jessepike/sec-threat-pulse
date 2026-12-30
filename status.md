@@ -2,6 +2,12 @@
 
 Updated Dec 26, 2026, 12:30 UTC. The Neon free plan quota ran out again at about 19:30 UTC Dec 23 (HTTP 402 on every query) and is still out on Dec 26. The site is up on the snapshot fallback and `/status.json` reports `delayed`. The owner declined a paid plan; the Supabase move (#149) is the fix, in its own thread.
 
+**Dec 29 outage answers (#187, local commit only).** When the database fails, `/api/v1/changes`,
+`/events/changes.xml` and `/api/v1/track-record` now answer 503 instead of 500. These three, the
+corrections feed and the daily export send `no-store` and `Retry-After` on every 503. Successful
+answers are unchanged. The published snapshot has no history, corrections or today's data, so these
+endpoints stay unavailable until the database answers.
+
 **Dec 29 shared brief reader (PR #184).** `/api/v1/brief`, MCP `get_brief` and the brief feed share one reader (`src/lib/api/brief.ts`). The database is authoritative. The nightly snapshot is served only when the database fails, labeled as a dated archive, and the database is not retried for 60 seconds. Answers carry `asOf` (last successful events sync, null when unknown). The cache is keyed by 30-minute bucket and a read 30 minutes old is never served. The brief API and RSS send `no-store` when unavailable. Snapshot-first serving is built and off (`preferPublication`), so this does not reduce Neon use yet. Admin hide, rename, merge and override now expire cached public reads. Known limit, already true of the fallback before this change: the published files cannot revoke themselves, so an outage can show what was hidden or corrected after the snapshot. Platform standard `14f3f46026a2b9b519abe51ba65d5b1052097a31` (commit as given in the task).
 
 **Dec 29 no-op writes (#183, merged).** `upsertVulnerabilities` now updates a row only when the
