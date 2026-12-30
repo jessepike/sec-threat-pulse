@@ -147,7 +147,7 @@ export function downReport(now: Date = new Date()): HealthReport {
  */
 export function snapshotHealth(
   snap: { snapshotAt: string; events: { verdict: "act_now" | "watch" | "low"; newestEvidenceAt: string }[]; status: { lastCompleteAt?: string | null } | null },
-  reason: string,
+  reason: HealthErrorReason,
   now: Date = new Date(),
 ): HealthReport {
   const base = downReport(now);
@@ -188,22 +188,25 @@ export const HEALTH_ERROR_REASONS = {
   unknown: "the reason is not known",
 } as const;
 
-const QUOTA = /\bexceeded the (?:(?:compute time|data transfer) )?quota\b|\bHTTP status 402\b/i;
-const UNREACHABLE = /\b(?:ECONNREFUSED|ECONNRESET|ENOTFOUND|ETIMEDOUT|EAI_AGAIN)\b|\bfetch failed\b|\bError connecting to database\b|\bendpoint (?:is )?(?:disabled|suspended)\b|\bHTTP status 5\d\d\b/i;
+export type HealthErrorReason = (typeof HEALTH_ERROR_REASONS)[keyof typeof HEALTH_ERROR_REASONS];
+
+const QUOTA = /\bexceeded the (?:(?:compute time|data transfer) )?quota\b/i;
+const UNREACHABLE = /\b(?:ECONNREFUSED|ECONNRESET|ENOTFOUND|ETIMEDOUT|EAI_AGAIN|UND_ERR_CONNECT_TIMEOUT)\b|\bfetch failed\b|\bError connecting to database\b|\bendpoint (?:is )?(?:disabled|suspended)\b/i;
 
 /**
  * Classifies a failed health check. Drizzle wraps the driver error as "Failed query: ...", so walk
  * the cause chain. The wrapper holds our SQL and its parameters and says nothing about the cause,
  * so it is skipped.
  */
-export function describeHealthError(e: unknown): string {
+export function describeHealthError(e: unknown): HealthErrorReason {
   let unreachable = false;
   let cur: unknown = e;
   for (let depth = 0; cur != null && depth < 5; depth++) {
     const msg = cur instanceof Error ? cur.message : typeof cur === "string" ? cur : "";
     if (!msg.startsWith("Failed query:")) {
       if (QUOTA.test(msg)) return HEALTH_ERROR_REASONS.quota;
-      unreachable ||= UNREACHABLE.test(msg);
+      const code = cur instanceof Error ? (cur as Error & { code?: unknown }).code : null;
+      unreachable ||= UNREACHABLE.test(msg) || (typeof code === "string" && UNREACHABLE.test(code));
     }
     cur = cur instanceof Error ? cur.cause : null;
   }

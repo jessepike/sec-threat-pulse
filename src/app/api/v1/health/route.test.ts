@@ -8,7 +8,7 @@ vi.mock("@/lib/api/health-db", () => ({ loadHealth: mocks.loadHealth }));
 vi.mock("@/lib/fallback/snapshot", () => ({ loadSnapshot: mocks.loadSnapshot }));
 
 const failure = new Error("Failed query: select SECRET_SQL\nparams: SECRET_PARAM", {
-  cause: new Error('Server error (HTTP status 402): {"host":"SECRET.neon.tech"}'),
+  cause: new Error('Server error (HTTP status 402): {"message":"exceeded the compute time quota","host":"SECRET.neon.tech"}'),
 });
 
 beforeEach(() => {

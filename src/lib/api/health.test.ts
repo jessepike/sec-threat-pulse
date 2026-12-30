@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { SourceHealth } from "@/lib/ingest/health";
+import { assessEventsSync, assessHealth, type SourceHealth } from "@/lib/ingest/health";
+import { planAlerts } from "../../../scripts/ops/plan-alerts.mjs";
 import { buildHealth, describeHealthError, downReport, HEALTH_ERROR_REASONS, type HealthInput } from "./health";
 
 const now = new Date("2026-11-08T12:00:00Z");
@@ -57,13 +58,20 @@ describe("buildHealth", () => {
 });
 
 describe("stored errors in the public report", () => {
-  it("drops the last error text from sources and the events sync", () => {
-    const reason = "The last 3 runs failed. Last error: Failed query: select SECRET_SQL\nparams: SECRET_PARAM";
-    const failing: SourceHealth = { id: "nvd", name: "NVD", state: "failing", reason, lastSuccessAt: ago(400) };
-    const r = buildHealth(input({ sources: [failing], eventsSync: { ...failing, id: "events-sync" } }), now);
+  // Built with the real health checks, so a change to how they word the stored error fails here.
+  it("never publishes it, in the report or in the probe's alerts", () => {
+    const lastError = "Failed query: select SECRET_SQL\nparams: SECRET_PARAM\n Last error: SECRET_AGAIN";
+    const sources = assessHealth([{ id: "nvd", name: "NVD", intervalMinutes: 60, lastSuccessAt: null, lastError, recent: ["error", "error", "error"] }], now);
+    const eventsSync = assessEventsSync({ failures: 3, lastError }, now);
+    expect(sources[0].reason).toContain("SECRET_SQL");
+    expect(eventsSync.reason).toContain("SECRET_SQL");
+    const r = buildHealth(input({ sources, eventsSync }), now);
     expect(r.sources.list[0].reason).toBe("The last 3 runs failed.");
     expect(r.eventsSync.reason).toBe("The last 3 runs failed.");
     expect(JSON.stringify(r)).not.toContain("SECRET");
+    const alerts = JSON.stringify(planAlerts(r, [], now));
+    expect(alerts).toContain("The last 3 runs failed.");
+    expect(alerts).not.toContain("SECRET");
   });
 });
 
@@ -71,9 +79,23 @@ describe("describeHealthError", () => {
   const wrapped = (cause: unknown) => new Error("Failed query: select SECRET_SQL\nparams: SECRET_PARAM", { cause });
 
   it("finds a spent quota under nested wrappers", () => {
-    const driver = new Error('Server error (HTTP status 402): {"message":"SECRET_PAYLOAD"}');
+    const driver = new Error('Server error (HTTP status 402): {"message":"exceeded the data transfer quota","detail":"SECRET_PAYLOAD"}');
     expect(describeHealthError(wrapped(new Error("SECRET_WRAP", { cause: driver })))).toBe(HEALTH_ERROR_REASONS.quota);
     expect(describeHealthError(wrapped(new Error("Your project has exceeded the compute time quota.")))).toBe(HEALTH_ERROR_REASONS.quota);
+  });
+
+  it("does not infer a cause from a bare HTTP status", () => {
+    for (const status of [402, 500]) {
+      expect(describeHealthError(wrapped(new Error(`Server error (HTTP status ${status})`)))).toBe(HEALTH_ERROR_REASONS.unknown);
+    }
+  });
+
+  it("reads an allowlisted connection error code, and no other", () => {
+    const coded = (code: string) => wrapped(Object.assign(new Error("SECRET"), { code }));
+    for (const code of ["ECONNREFUSED", "ECONNRESET", "ENOTFOUND", "ETIMEDOUT", "EAI_AGAIN", "UND_ERR_CONNECT_TIMEOUT"]) {
+      expect(describeHealthError(coded(code))).toBe(HEALTH_ERROR_REASONS.unreachable);
+    }
+    expect(describeHealthError(coded("SECRET_CODE"))).toBe(HEALTH_ERROR_REASONS.unknown);
   });
 
   it("reports an unreachable database without its host", () => {
