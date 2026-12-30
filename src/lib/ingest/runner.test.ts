@@ -194,6 +194,27 @@ describe("vulnerability merge", () => {
     ]);
     expect(m).toEqual([{ cveId: "CVE-2026-1", vendor: "A", cvssScore: 5, exploitMaturity: "weaponized" }]);
   });
+
+  it.each([
+    ["CVE-2026-9", "cve-2026-9"],
+    ["cve-2026-9", "CVE-2026-9"],
+  ])("stores one uppercase row for %s then %s", async (first, second) => {
+    const list = [
+      { cveId: first, title: "first", epss: 0.1 },
+      { cveId: second, title: "second", epss: 0.2 },
+    ];
+    const merged = { cveId: "CVE-2026-9", title: "first", epss: 0.2 };
+    expect(mergeVulnerabilityInputs(list)).toEqual([merged]);
+    expect(await upsertVulnerabilities(db, list)).toBe(1);
+    const rows = await db.select().from(vulnerabilities);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ cveId: "CVE-2026-9", title: "first", epss: expect.closeTo(0.2) });
+
+    const old = new Date("2020-01-01T00:00:00Z");
+    await db.update(vulnerabilities).set({ updatedAt: old });
+    await upsertVulnerabilities(db, list);
+    expect((await db.select().from(vulnerabilities)).map((r) => [r.cveId, r.updatedAt])).toEqual([["CVE-2026-9", old]]);
+  });
 });
 
 describe("r2", () => {
