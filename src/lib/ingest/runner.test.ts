@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { observations, sourceRuns, sources, vulnerabilities } from "@/lib/db/schema";
 import type { AdapterResult, SourceAdapter } from "@/lib/ladder/types";
 import type { Db } from "./db";
@@ -253,5 +253,129 @@ describe("isConfigured", () => {
     expect(isConfigured("vulncheck-kev", {})).toBe(false);
     expect(isConfigured("vulncheck-kev", { VULNCHECK_API_TOKEN: "x" })).toBe(true);
     expect(isConfigured("cisa-kev", {})).toBe(true);
+  });
+});
+
+describe("upsertVulnerabilities no-op writes", () => {
+  const cveId = "CVE-2026-7001";
+  const full = {
+    cveId,
+    title: "T",
+    description: "D",
+    vendor: "V",
+    product: "P",
+    cvssScore: 9.8,
+    cwe: ["CWE-79"],
+    publishedAt: "2026-10-01T00:00:00.000Z",
+    epss: 0.123456789,
+    epssPercentile: 0.9,
+    epssDate: "2026-10-20",
+    kevCisaDateAdded: "2026-10-20",
+    kevCisaRansomware: true,
+    kevVulncheckDateAdded: "2026-10-19",
+    exploitMaturity: "poc" as const,
+    cpes: ["a:v:p", "a:v:q"],
+  };
+  const old = new Date("2000-01-01T00:00:00Z");
+  /** The stored row, its physical version, and whether updatedAt moved since the last call. */
+  const read = async () => {
+    const [row] = await db.select().from(vulnerabilities).where(eq(vulnerabilities.cveId, cveId));
+    const res = (await db.execute(sql`select ctid::text as ctid, xmin::text as xmin from vulnerabilities where cve_id = ${cveId}`)) as unknown as { rows: { ctid: string; xmin: string }[] };
+    return { row, version: res.rows[0] };
+  };
+  const seed = async (v: Parameters<typeof upsertVulnerabilities>[1][number]) => {
+    await upsertVulnerabilities(db, [v]);
+    await db.update(vulnerabilities).set({ updatedAt: old });
+    return read();
+  };
+  const expectUnchanged = async (input: Parameters<typeof upsertVulnerabilities>[1], before: Awaited<ReturnType<typeof read>>) => {
+    expect(await upsertVulnerabilities(db, input)).toBe(1);
+    expect(await read()).toEqual(before);
+    expect(await db.select().from(vulnerabilities)).toHaveLength(1);
+  };
+
+  it("writes nothing for identical, sparse, subset or losing input", async () => {
+    const before = await seed(full);
+    await expectUnchanged([full], before);
+    await expectUnchanged([full, full], before);
+    await expectUnchanged([{ ...full, cveId: cveId.toLowerCase() }], before);
+    await expectUnchanged([{ cveId }], before);
+    await expectUnchanged([{ cveId, cpes: ["a:v:q"] }], before);
+    await expectUnchanged([{ cveId, cpes: [] }], before);
+    await expectUnchanged([{ cveId, title: "Other", vendor: "other", exploitMaturity: "none", kevCisaDateAdded: "2026-11-01" }], before);
+  });
+
+  it("writes nothing when a row of nulls is repeated", async () => {
+    const before = await seed({ cveId });
+    await expectUnchanged([{ cveId }], before);
+  });
+
+  it.each([
+    ["null to value", { cveId }, { title: "T" }],
+    ["score zero", { cveId }, { cvssScore: 0 }],
+    ["score to zero", { cveId, epss: 0.5 }, { epss: 0 }],
+    ["false", { cveId }, { kevCisaRansomware: false }],
+    ["true to false", { cveId, kevCisaRansomware: true }, { kevCisaRansomware: false }],
+    ["maturity raised", { cveId, exploitMaturity: "poc" as const }, { exploitMaturity: "weaponized" as const }],
+    ["CPE union", { cveId, cpes: ["a:v:p"] }, { cpes: ["a:v:p", "a:v:q"] }],
+    ["publish date", { cveId }, { publishedAt: "2026-10-01T00:00:00.000Z" }],
+  ])("writes a real change once: %s", async (_name, first, change) => {
+    await seed(first);
+    await upsertVulnerabilities(db, [{ cveId, ...change }]);
+    const after = await read();
+    const expected = "publishedAt" in change ? { publishedAt: new Date(change.publishedAt as string) } : change;
+    expect(after.row).toMatchObject(expected);
+    expect(after.row.updatedAt.getTime()).toBeGreaterThan(old.getTime());
+    await expectUnchanged([{ cveId, ...change }], after);
+  });
+
+  it("adds a CPE, then writes nothing for the same set reordered or repeated", async () => {
+    await seed({ cveId, cpes: ["a:v:p"] });
+    await upsertVulnerabilities(db, [{ cveId, cpes: ["a:v:q"] }]);
+    const after = await read();
+    expect(after.row.cpes).toEqual(["a:v:p", "a:v:q"]);
+    expect(after.row.updatedAt.getTime()).toBeGreaterThan(old.getTime());
+    await expectUnchanged([{ cveId, cpes: ["a:v:q", "a:v:p", "a:v:q"] }], after);
+  });
+
+  it.each([
+    ["CPE null to list", { cveId }, { cpes: ["a:v:p"] }],
+    ["CPE null to empty list", { cveId }, { cpes: [] as string[] }],
+    ["cwe changed", { cveId, cwe: ["CWE-79"] }, { cwe: ["CWE-89"] }],
+  ])("writes a list change once: %s", async (_name, first, change) => {
+    const before = await seed(first);
+    await upsertVulnerabilities(db, [{ cveId, ...change }]);
+    const after = await read();
+    expect(after.row).toMatchObject(change);
+    expect(after.version).not.toEqual(before.version);
+    expect(after.row.updatedAt.getTime()).toBeGreaterThan(old.getTime());
+    await expectUnchanged([{ cveId, ...change }], after);
+  });
+
+  it("handles unchanged, changed, new and duplicate rows in one batch", async () => {
+    const [same, changed, added] = ["CVE-2026-7101", "CVE-2026-7102", "CVE-2026-7103"];
+    await upsertVulnerabilities(db, [{ cveId: same, epss: 0.1 }, { cveId: changed, epss: 0.1 }]);
+    await db.update(vulnerabilities).set({ updatedAt: old });
+    const versions = async () => {
+      const res = (await db.execute(sql`select cve_id, ctid::text as ctid, xmin::text as xmin from vulnerabilities order by cve_id`)) as unknown as { rows: { cve_id: string; ctid: string; xmin: string }[] };
+      return res.rows;
+    };
+    const before = await versions();
+    const count = await upsertVulnerabilities(db, [
+      { cveId: same, epss: 0.1 },
+      { cveId: changed, epss: 0.2 },
+      { cveId: added, title: "First" },
+      { cveId: added, title: "Second", epss: 0.3 },
+    ]);
+    expect(count).toBe(3);
+    const after = await versions();
+    expect(after.map((r) => r.cve_id)).toEqual([same, changed, added]);
+    expect(after[0]).toEqual(before[0]);
+    expect(after[1]).not.toEqual(before[1]);
+    const rows = await db.select().from(vulnerabilities).orderBy(vulnerabilities.cveId);
+    expect(rows[0]).toMatchObject({ epss: expect.closeTo(0.1), updatedAt: old });
+    expect(rows[1].epss).toBeCloseTo(0.2);
+    expect(rows[1].updatedAt.getTime()).toBeGreaterThan(old.getTime());
+    expect(rows[2]).toMatchObject({ title: "First", epss: expect.closeTo(0.3) });
   });
 });
