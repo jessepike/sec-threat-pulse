@@ -97,10 +97,24 @@ async function unlessDown<T>(read: () => Promise<T>): Promise<T> {
     throw e;
   }
 }
+// Misses that arrive together share one database read on this instance. Only the pending read of
+// public data is shared, inside the cache callback: each request still makes its own cache call, so
+// Next records the tags for it. A miss just after a tag expiry can join a read that began before it.
+const pending = new Map<string, Promise<unknown>>();
+function together<T>(key: string, read: () => Promise<T>): Promise<T> {
+  let work = pending.get(key) as Promise<T> | undefined;
+  if (!work) {
+    work = read().finally(() => pending.delete(key));
+    pending.set(key, work);
+  }
+  return work;
+}
 // A new cache key every 30 minutes. A timer alone serves the old copy to the first reader after a
 // quiet stretch, which could be hours old; a new key has no old copy. One read per bucket at most.
-const cachedStatus = () =>
-  unstable_cache(() => unlessDown(dbStatus), ["stp-status", String(Math.floor(Date.now() / (STATUS_REVALIDATE * 1000)))], { revalidate: STATUS_REVALIDATE, tags: ["stp"] })();
+const cachedStatus = () => {
+  const bucket = String(Math.floor(Date.now() / (STATUS_REVALIDATE * 1000)));
+  return unstable_cache(() => together(`stp-status:${bucket}`, () => unlessDown(dbStatus)), ["stp-status", bucket], { revalidate: STATUS_REVALIDATE, tags: ["stp"] })();
+};
 const liveStatus = () => withFallback("status", cachedStatus, async () => snapshotStatus(await loadSnapshot()));
 
 /** The status strip while pages show the snapshot: the snapshot's own last complete run, no next run. */
@@ -178,24 +192,33 @@ async function liveHome(): Promise<HomeData> {
     actions: HOME_STEPS,
   };
 }
-const homeEntry = (after: string) => unstable_cache(() => unlessDown(liveHome), ["stp-home", after], { revalidate: REVALIDATE, tags: ["stp"] })();
+const homeEntry = (after: string) =>
+  unstable_cache(() => together(`stp-home:${after}`, () => unlessDown(liveHome)), ["stp-home", after], { revalidate: REVALIDATE, tags: ["stp"] })();
 
-/** Deadlines followed inside one window. The lists hold fewer rows than this, so more means something is wrong. */
+/** Deadlines followed inside one half hour. Rows that enter the lists can bring more; past this the snapshot shows. */
 const AGED_STEPS = 20;
 const aged = (home: HomeData) => !!home.freshUntil && Date.now() >= home.freshUntil;
 
 /**
  * The cached home content. Once its lists have aged, it is read under a key for the current half
- * hour, so any number of older deadlines costs one read. A deadline that passes inside the half hour
- * takes one more key each. Every entry is shared, and content that is still aged is never returned:
- * the caller falls back to the snapshot.
+ * hour, which skips older deadlines. A deadline that has passed since that entry was built takes one
+ * more key. Content still aged after that, or whose deadline does not move on, is never returned:
+ * the caller falls back to the snapshot until a later half hour reads it again.
+ *
+ * Database reads are not limited to one. Each instance or region can read each key once (more if the
+ * cache drops it), an aged first entry adds up to a read per half hour until it is refreshed, and
+ * Next can also refresh an old entry in the background.
  */
 async function cachedLiveHome(): Promise<HomeData> {
   let home = await homeEntry("first");
   if (!aged(home)) return home;
   const window = Math.floor(Date.now() / (STATUS_REVALIDATE * 1000));
   home = await homeEntry(`aged-${window}`);
-  for (let i = 0; i < AGED_STEPS && aged(home); i++) home = await homeEntry(`aged-${window}-${home.freshUntil}`);
+  for (let i = 0; i < AGED_STEPS && aged(home); i++) {
+    const past = home.freshUntil!;
+    home = await homeEntry(`aged-${window}-${past}`);
+    if (home.freshUntil && home.freshUntil <= past) break;
+  }
   if (aged(home)) throw new Error("The home lists are still past their age after being read again.");
   return home;
 }

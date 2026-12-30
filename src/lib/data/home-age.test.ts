@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-// Entries never expire here: the worst case for a quiet stretch.
+// Entries never expire here: the worst case for a quiet stretch. Calls that arrive together all miss.
 const cache = new Map<string, unknown>();
+let cacheCalls = 0;
 vi.mock("next/cache", () => ({
   unstable_cache: (fn: () => Promise<unknown>, key: string[]) => async () => {
+    cacheCalls += 1;
     if (!cache.has(key.join())) cache.set(key.join(), await fn());
     return cache.get(key.join());
   },
@@ -12,6 +14,9 @@ const HOUR = 3_600_000;
 const START = Date.parse("2026-12-20T12:00:00Z");
 let reads = 0;
 let down = false;
+let statusReads = 0;
+/** A read that keeps reporting the same passed deadline. */
+let stuck: number | null = null;
 /** When the lists age out. Each read reports the next one after it. */
 let deadlines: number[] = [];
 vi.mock("./db", async (orig) => ({
@@ -19,11 +24,15 @@ vi.mock("./db", async (orig) => ({
   dbHomeEvents: async () => {
     reads += 1;
     if (down) throw new Error("quota");
-    return { counts: { act_now: 0, watch: 0, low: 0, total: reads }, items: [], changed: [], freshUntil: deadlines.find((d) => d > Date.now()) ?? null };
+    return { counts: { act_now: 0, watch: 0, low: 0, total: reads }, items: [], changed: [], freshUntil: stuck ?? deadlines.find((d) => d > Date.now()) ?? null };
   },
   dbKevCounts: async () => ({ d7: 0, d30: 0 }),
   dbKevWeeks: async () => [],
-  dbStatus: async () => ({ mode: "live", lastRunAt: null, nextRunAt: null, progress: null, runsPerDay: "", sourceCount: 1, eventsSyncAt: new Date().toISOString() }),
+  dbStatus: async () => {
+    statusReads += 1;
+    if (down) throw new Error("quota");
+    return { mode: "live", lastRunAt: null, nextRunAt: null, progress: null, runsPerDay: "", sourceCount: 1, eventsSyncAt: new Date().toISOString() };
+  },
 }));
 vi.mock("@/lib/fallback/snapshot", async (orig) => ({
   ...(await orig<typeof import("@/lib/fallback/snapshot")>()),
@@ -41,15 +50,50 @@ async function setup(ages: number[]) {
   vi.resetModules();
   reads = 0;
   down = false;
+  stuck = null;
+  statusReads = 0;
+  cacheCalls = 0;
   deadlines = ages;
   vi.stubEnv("DATABASE_URL", "postgres://test");
   vi.useFakeTimers({ now: START, toFake: ["Date"] });
-  const { getHomeData } = await import("./index");
+  const { getHomeData, getStatus } = await import("./index");
   const clock = async () => (await (await import("@/app/api/visit-clock/route")).GET()).json();
-  return { getHomeData, clock };
+  return { getHomeData, getStatus, clock };
 }
 const at = (ms: number) => vi.setSystemTime(START + ms);
 const every = (step: number, count: number) => Array.from({ length: count }, (_, i) => START + (i + 1) * step);
+
+const burst = <T,>(n: number, call: () => Promise<T>) => Promise.all(Array.from({ length: n }, call));
+
+describe("misses that arrive together", () => {
+  it("share one read, while each request still makes its own cache call", async () => {
+    const { getStatus, getHomeData } = await setup([START + HOUR]);
+    await burst(10, getStatus);
+    expect(statusReads).toBe(1);
+    expect(cacheCalls).toBe(10);
+    await burst(10, getHomeData);
+    expect(reads).toBe(1);
+    at(HOUR);
+    const aged = await burst(10, getHomeData);
+    expect(reads).toBe(2);
+    expect(aged.every((h) => !h.status.snapshotAt)).toBe(true);
+  });
+
+  it("share one failure, then one recovery", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const { getStatus, getHomeData } = await setup([]);
+    down = true;
+    expect((await burst(10, getStatus)).every((s) => s.snapshotAt)).toBe(true);
+    expect(statusReads).toBe(1);
+    at(61_000);
+    expect((await burst(10, getHomeData)).every((h) => h.status.snapshotAt)).toBe(true);
+    expect(reads).toBe(1);
+    down = false;
+    at(122_000);
+    expect((await burst(10, getHomeData)).every((h) => !h.status.snapshotAt)).toBe(true);
+    expect(reads).toBe(2);
+  });
+});
 
 describe("home lists past their age", () => {
   it("are read again once, then shared", async () => {
@@ -104,6 +148,36 @@ describe("home lists past their age", () => {
     at(HOUR + 61_000);
     expect((await getHomeData()).status.snapshotAt).toBeUndefined();
     expect((await clock()).syncedAt).toBeTruthy();
+    expect(reads).toBe(3);
+  });
+
+  it("show the snapshot past 20 deadlines in one half hour, and read again in the next", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const { getHomeData } = await setup(every(60_000, 40));
+    const shown: boolean[] = [];
+    for (let i = 0; i < 30; i++) {
+      at(i * 60_000);
+      const home = await getHomeData();
+      shown.push(!home.status.snapshotAt);
+      if (!home.status.snapshotAt) expect(home.freshUntil).toBeGreaterThan(Date.now());
+    }
+    expect(shown.slice(0, 21).every(Boolean)).toBe(true);
+    expect(shown.at(-1)).toBe(false);
+    const before = reads;
+    await getHomeData();
+    expect(reads).toBe(before);
+    at(30 * 60_000);
+    const next = await getHomeData();
+    expect(next.status.snapshotAt).toBeUndefined();
+    expect(next.freshUntil).toBeGreaterThan(Date.now());
+  });
+
+  it("stop at a deadline that does not move on", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const { getHomeData } = await setup([]);
+    stuck = START - 1;
+    expect((await getHomeData()).status.snapshotAt).toBeTruthy();
+    // The first entry, the half hour's entry, and one step that shows no progress.
     expect(reads).toBe(3);
   });
 });

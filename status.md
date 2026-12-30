@@ -52,8 +52,12 @@ sync, or the snapshot pauses the comparison and keeps the saved visit. The statu
 key every 30 minutes, so a quiet stretch cannot serve an hours-old copy. State is in IndexedDB
 (`stp-visit`; a reset count in the same transaction stops any tab saving over a forget), cleared by "Forget my visit" on the home box or the privacy page. Not tried against a
 live database. Home lists are read again once a top flaw ages past the Act now window or a mark
-runs out, one read per half hour for any number of past deadlines, and the
-snapshot is shown if they cannot be read fresh. After a failed status or home read an instance waits a minute before trying again.
+runs out, under a shared key for the half hour. Misses that arrive together share one read on an
+instance. This is not one read overall: each instance or region reads for itself, later deadlines and
+an aged first entry add reads each half hour, and Next can refresh in the background. Past 20
+deadlines in a half hour (rows that enter can bring more), or on a deadline that does not move, the
+snapshot shows.
+After a failed status or home read an instance waits a minute before trying again.
 
 **Dec 28 improve loop.** Stopped at step 1: alerts #165, #166, #168 and #174 are open (Neon quota). No change. The Android recheck waits for the alerts to close.
 
