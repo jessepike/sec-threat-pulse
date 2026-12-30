@@ -15,20 +15,27 @@ import type { Db as IngestDb } from "@/lib/ingest/db";
 import { loadEventsSyncRecord } from "@/lib/ingest/health";
 import { categorize } from "@/lib/ladder/category";
 import { CURRENT_RULES_VERSION, type ActTier } from "@/lib/ladder/rules";
-import { RUNGS } from "@/lib/ladder/types";
+import { untrackedNote } from "@/lib/ladder/coverage";
+import { RUNGS, type Rung } from "@/lib/ladder/types";
 import { SITE_URL } from "@/lib/site";
 import { PULSE_LINK, type BriefPriority, type BriefSource } from "./custom";
 
 /** More than the page lists, so leaving priorities out does not empty the change list. */
 const CHANGE_CANDIDATES = 10;
 
-const steps = (ladder: Record<string, string>) =>
-  RUNGS.map((r) => ({ label: RUNG_SHORT[r], state: ladder[r] === "confirmed" || ladder[r] === "reported" ? (ladder[r] as "confirmed" | "reported") : ("none" as const) }));
+/** Evidence always shows. Only an empty step we have no source for reads as untracked. */
+const steps = (ladder: Record<string, string>, untracked: (rung: Rung) => boolean) =>
+  RUNGS.map((r) => ({
+    label: RUNG_SHORT[r],
+    state: ladder[r] === "confirmed" || ladder[r] === "reported" ? (ladder[r] as "confirmed" | "reported") : untracked(r) ? ("untracked" as const) : ("none" as const),
+  }));
+
+const byKind = (kind: string | null | undefined) => (rung: Rung) => untrackedNote(kind, rung) !== null;
 
 const pageUrl = (id: string) => `${SITE_URL}/events/${id}`;
 const dataDate = (asOf: string | null) => (asOf ? asOf.slice(0, 10) : "the data date");
 
-function priority(e: { id: string; title: string; tier: string | null; why: string; doThis: string; ladder: Record<string, string> }, asOf: string | null): BriefPriority {
+function priority(e: { id: string; title: string; tier: string | null; why: string; doThis: string; ladder: Record<string, string>; untracked: (rung: Rung) => boolean }, asOf: string | null): BriefPriority {
   return {
     id: e.id,
     title: e.title,
@@ -36,7 +43,7 @@ function priority(e: { id: string; title: string; tier: string | null; why: stri
     status: e.tier === "today" ? `Act now, most urgent tier as of ${dataDate(asOf)}` : "Act now",
     why: e.why,
     doThis: e.doThis,
-    steps: steps(e.ladder),
+    steps: steps(e.ladder, e.untracked),
     links: [{ label: PULSE_LINK, url: pageUrl(e.id) }],
   };
 }
@@ -54,7 +61,6 @@ const items = (position: { item: string }[]) => position.map((p) => p.item.repla
 const fixed = {
   position: items(LIVE_BRIEF_STATIC.position),
   questions: BRIEF_STATIC.questions,
-  sourcesLine: LIVE_BRIEF_STATIC.sourcesLine,
 };
 
 type LivePage = LiveBrief & { page: BriefSource };
@@ -69,12 +75,15 @@ async function readLive(): Promise<LivePage> {
   const newest = Math.max(...recs.map((r) => r.evidenceAt).filter(Number.isFinite));
   const at = asOf ? synced : Number.isFinite(newest) ? newest : Date.now();
   // Without a data date there is no week to measure changes in.
-  const marks = asOf ? await changeMarks(db, recs.map((r) => r.e.id), at) : null;
+  const marks = asOf ? await changeMarks(db, recs.map((r) => r.e.id), at, at) : null;
   const shown = homeRecs(recs, at).map((r) => ({ r, verdict: r.verdict, tier: r.verdict === "act_now" && (r.e.tier === "today" || r.e.tier === "now") ? (r.e.tier as ActTier) : null }));
   const recent = shown.filter((x) => x.verdict === "act_now");
   const title = (r: Rec) => r.e.titleOverride ?? r.e.title;
   const weekOf = weekOfLabel(new Date(at));
   const summary = summaryLine(recent.length, recent.filter((x) => x.tier === "today").length, asOf);
+  const top = topFive(shown);
+  const topIds = new Set(top.map((t) => t.row.r.e.id));
+  const changed = marks ? recs.filter((r) => marks.has(r.e.id) && !(r.verdict === "watch" && isEarlyEvent(r.e.id) && r.reports < EARLY_HOME_MIN_REPORTS)) : null;
   const page: BriefSource = {
     ...fixed,
     mode: "live",
@@ -84,15 +93,16 @@ async function readLive(): Promise<LivePage> {
     stale: false,
     summary,
     counts: countVerdicts(recs),
+    // The first few, plus any that are also priorities so unchecking one is counted correctly.
     changes:
-      marks &&
-      recs
-        .filter((r) => marks.has(r.e.id) && !(r.verdict === "watch" && isEarlyEvent(r.e.id) && r.reports < EARLY_HOME_MIN_REPORTS))
-        .slice(0, CHANGE_CANDIDATES)
-        .map((r) => ({ id: r.e.id, title: title(r), kind: marks.get(r.e.id)!, url: pageUrl(r.e.id) })),
-    priorities: topFive(shown).map(({ row: { r, tier } }) => {
+      changed &&
+      changed
+        .filter((r, i) => i < CHANGE_CANDIDATES || topIds.has(r.e.id))
+        .map((r) => ({ id: r.e.id, title: title(r), kind: marks!.get(r.e.id)!, url: pageUrl(r.e.id) })),
+    changesTotal: changed?.length ?? 0,
+    priorities: top.map(({ row: { r, tier } }) => {
       const cat = categorize(r.e.vendor, r.e.product);
-      return priority({ id: r.e.id, title: title(r), tier, why: cat.why, doThis: cat.doThis, ladder: r.e.ladder }, asOf);
+      return priority({ id: r.e.id, title: title(r), tier, why: cat.why, doThis: cat.doThis, ladder: r.e.ladder, untracked: byKind(r.e.kind) }, asOf);
     }),
   };
   // The reader's own fields, plus the page built from the same read.
@@ -129,7 +139,11 @@ function fromPublication(brief: BriefResult, snap: Snapshot): BriefSource {
     summary: summaryLine(recent.length, recent.filter((x) => x.s.tier === "today").length, brief.asOf),
     counts: countVerdicts(snap.events),
     changes: null,
-    priorities: brief.top.map((x) => priority({ id: x.id, title: x.title, tier: x.tier, why: x.category.why, doThis: x.doThis, ladder: x.ladder }, brief.asOf)),
+    changesTotal: 0,
+    // The publication carries no kind, only the steps it could not track. An older one without that list is read as a vulnerability.
+    priorities: brief.top.map((x) =>
+      priority({ id: x.id, title: x.title, tier: x.tier, why: x.category.why, doThis: x.doThis, ladder: x.ladder, untracked: x.untrackedRungs ? (r) => x.untrackedRungs.includes(r) : byKind(null) }, brief.asOf),
+    ),
   };
 }
 
@@ -143,6 +157,7 @@ function sampleSource(): BriefSource {
     summary: SAMPLE_BRIEF.bottomLine,
     counts: countVerdicts(SAMPLE_EVENTS),
     changes: null,
+    changesTotal: 0,
     priorities: SAMPLE_EVENTS.filter((x) => x.verdict === "act_now")
       .slice(0, 5)
       .map((x) => ({
@@ -151,12 +166,11 @@ function sampleSource(): BriefSource {
         status: "Act now (sample)",
         why: x.exposure,
         doThis: x.category?.doThis ?? "",
-        steps: steps(x.ladder),
+        steps: steps(x.ladder, byKind(null)),
         links: x.sources.flatMap((s) => (s.url ? [{ label: s.label, url: s.url }] : [])).slice(0, 2),
       })),
     position: items(BRIEF_STATIC.position),
     questions: BRIEF_STATIC.questions,
-    sourcesLine: BRIEF_STATIC.sourcesLine,
   };
 }
 

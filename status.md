@@ -31,7 +31,9 @@ organization name and labeled notes, reset, print or save a PDF, and download Ma
 in the page's memory. The page uses the shared brief reader's 30 minute buckets and expiry with its own
 cache key, and warns after an hour without a sync. During an outage it
 uses the archive copy, with one warning and no change list, because the copy holds no verified
-history. The single flagship ladder is gone. `getBriefData` has no caller left.
+history. The page renders per request. The change list covers all tracked events and hides only what a
+reader unchecks; history is bounded at the data date (`changeMarks` takes an optional `until`). Empty
+exposure and damage steps on vulnerabilities read "not tracked yet". The single flagship ladder is gone. `getBriefData` has no caller left.
 
 **Now.** Rules v3 is live. Waves 0 to 3 are built and Wave 4 prep is merged; the repo is public and indexing is on. One scheduled run every 30 minutes ingests and then rebuilds events. The outside probe owns every alert issue. A smoke test runs after each production deployment. Every source was current at 15:00 UTC on Dec 23; Cisco PSIRT was added Dec 4, Ivanti Dec 7, Fortinet and Chrome Releases Dec 11; Android Security Bulletins Dec 18; VulnCheck KEV has no key and is skipped. 214 events (146 Act now, 68 Watch, 0 Low).
 

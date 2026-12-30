@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import { PrintButton } from "@/components/PrintButton";
-import { buildBrief, changeLabel, COUNTS_HEADING, emptyChoices, FILTERED_NOTE, highestConfirmed, NOT_ASSESSED, NOTES_EXPLAIN, NOTES_HEADING, PULSE_LINK, safeUrl, toMarkdown, type BriefChoices, type BriefDocument, type BriefSource } from "@/lib/brief/custom";
+import { buildBrief, changeLabel, COUNTS_HEADING, emptyChoices, evidenceLine, NOT_ASSESSED, NOTES_EXPLAIN, NOTES_HEADING, PULSE_LINK, safeUrl, stepState, togglePriority, toMarkdown, type BriefChoices, type BriefDocument, type BriefSource } from "@/lib/brief/custom";
 
 const LAB = "font-mono text-xs font-bold tracking-[0.1em] text-[var(--b-muted)]";
 const H2 = `m-0 ${LAB}`;
 const FIELD = "w-full rounded-[3px] border border-[#6b7a89] bg-white px-2.5 py-2 text-base text-[#0a0e13] sm:text-sm";
 const BUTTON = "cursor-pointer rounded-[3px] border border-[#0b5c94] bg-white px-4 py-2.5 font-mono text-[13px] font-bold tracking-[0.06em] text-[#0b5c94] hover:bg-[#eef5fb]";
 const CHECK = "mt-0.5 h-4 w-4 flex-none accent-[#0b5c94]";
-const GLYPH = { confirmed: "■", reported: "▨", none: "□" } as const;
+const GLYPH = { confirmed: "■", reported: "▨", none: "□", untracked: "–" } as const;
 
 // Only on this page. The default is sized for one sheet; detail or long notes flow onto a second, never clipped.
 const PRINT_CSS = `@media print {
@@ -37,7 +37,7 @@ export function BriefBuilder({ source }: { source: BriefSource }) {
   const [choices, setChoices] = useState<BriefChoices>(() => emptyChoices(source));
   const set = (patch: Partial<BriefChoices>) => setChoices((c) => ({ ...c, ...patch }));
   const doc = buildBrief(source, choices);
-  const toggle = (id: string, on: boolean) => setChoices((c) => ({ ...c, selected: on ? [...c.selected, id] : c.selected.filter((x) => x !== id) }));
+  const toggle = (id: string, on: boolean) => setChoices((c) => togglePriority(c, id, on));
 
   return (
     <>
@@ -139,6 +139,7 @@ export function BriefSheet({ doc }: { doc: BriefDocument }) {
 
       <section aria-labelledby="wc" className="brief-keep flex flex-col gap-1.5 text-xs leading-snug text-[var(--b-ink-2)]">
         <h2 id="wc" className={H2}>{doc.changesHeading.toUpperCase()}</h2>
+        {doc.changesScope && <p className="m-0 text-[11px] text-[var(--b-muted)]">{doc.changesScope}</p>}
         {doc.changesNote && <p className="m-0">{doc.changesNote}</p>}
         {doc.changes.length > 0 && (
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
@@ -150,7 +151,6 @@ export function BriefSheet({ doc }: { doc: BriefDocument }) {
             ))}
           </ul>
         )}
-        {doc.changesFiltered && <p className="m-0 text-[11px] text-[var(--b-muted)]">{FILTERED_NOTE}</p>}
       </section>
 
       <section aria-labelledby="pr" className="flex flex-col gap-2">
@@ -164,15 +164,15 @@ export function BriefSheet({ doc }: { doc: BriefDocument }) {
                 <div className="flex min-w-0 flex-col gap-0.5">
                   <h3 className="m-0 text-[13px] font-bold text-[var(--b-ink)]">{p.title}</h3>
                   {p.doThis && <p className="m-0">First step: {p.doThis}</p>}
-                  <p className="m-0 text-[11px]">{p.status}. {highestConfirmed(p.steps)}.</p>
+                  <p className="m-0 text-[11px]">{p.status}. {evidenceLine(p.steps)}</p>
                   {doc.detail && (
                     <>
                       {p.why && <p className="m-0">{p.why}</p>}
                       <p className="m-0 flex flex-wrap gap-x-2.5 font-mono text-[10.5px]">
                         {p.steps.map((s) => (
-                          <span key={s.label} className={s.state === "none" ? "text-[var(--b-muted)]" : "font-bold"}>
+                          <span key={s.label} className={s.state === "none" || s.state === "untracked" ? "text-[var(--b-muted)]" : "font-bold"}>
                             <span aria-hidden="true">{GLYPH[s.state]} </span>
-                            {s.label} {s.state.toUpperCase()}
+                            {s.label} {stepState(s.state).toUpperCase()}
                           </span>
                         ))}
                       </p>
@@ -229,7 +229,9 @@ export function BriefSheet({ doc }: { doc: BriefDocument }) {
       )}
 
       <footer className="mt-auto flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-[var(--b-line)] pt-2 font-mono text-[10.5px] text-[var(--b-muted)]">
-        <div>{doc.sourcesLine}</div>
+        {doc.footerLines.map((line) => (
+          <div key={line}>{line}</div>
+        ))}
         <div>SECURITYTHREATPULSE.COM · NOT ADVICE · PRE-LAUNCH PREVIEW</div>
       </footer>
     </main>

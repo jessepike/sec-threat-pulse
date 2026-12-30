@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { loadBriefSource } from "@/lib/brief/load";
 import { pageMeta } from "@/lib/site";
 import { BriefBuilder } from "./BriefBuilder";
 
-export const revalidate = 1800;
 export const metadata: Metadata = pageMeta({ title: "Board brief", description: "A printable weekly summary for boards and executives.", path: "/brief" });
 
 export default async function BriefPage() {
+  // Rendered for each request, so no stored page can outlive the data. The reads behind it are cached and shared.
+  await connection();
   const source = await loadBriefSource();
   return (
     <div className="brief-wrap min-h-screen bg-[#e6eaee] px-3 py-6 sm:px-6">

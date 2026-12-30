@@ -61,8 +61,29 @@ describe("board brief source", () => {
     db.changeMarks.mockResolvedValue(new Map([["cve-1", "new"]]));
     const source = (await loadBriefSource())!;
     expect(db.loadRecords).toHaveBeenCalledTimes(1);
-    expect(db.changeMarks).toHaveBeenCalledWith({}, ["cve-1"], Date.parse(at));
+    expect(db.changeMarks).toHaveBeenCalledWith({}, ["cve-1"], Date.parse(at), Date.parse(at));
     expect(source).toMatchObject({ mode: "live", asOf: at, stale: false, counts: { act_now: 1 }, changes: [{ id: "cve-1", kind: "new" }], priorities: [{ title: "Live flaw" }] });
+  });
+
+  it("marks steps without a source by kind, and never hides evidence", async () => {
+    const make = (id: string, kind: string, ladder: object) => ({ ...rec, e: { ...rec.e, id, kind, ladder } });
+    db.loadRecords.mockResolvedValue([make("v", "vulnerability", { exploited: "confirmed", damage: "reported" }), make("i", "incident", { exploited: "confirmed" })]);
+    db.changeMarks.mockResolvedValue(new Map());
+    const out = (await loadBriefSource())!.priorities;
+    const [vuln, incident] = ["v", "i"].map((id) => out.find((p) => p.id === id)!);
+    const states = (p: typeof vuln) => p.steps.map((s) => s.state);
+    expect(states(vuln)).toEqual(["none", "untracked", "none", "confirmed", "reported"]);
+    expect(states(incident)).toEqual(["none", "none", "none", "confirmed", "none"]);
+  });
+
+  it("carries the first changes and any changed priority, with the full total", async () => {
+    // Sorted as the records are: eleven changed Watch events ahead of the one priority.
+    const watch = Array.from({ length: 11 }, (_, i) => ({ ...rec, verdict: "watch", e: { ...rec.e, id: `w${i}` } }));
+    db.loadRecords.mockResolvedValue([...watch, rec]);
+    db.changeMarks.mockResolvedValue(new Map([...watch, rec].map((r) => [r.e.id, "changed"])));
+    const source = (await loadBriefSource())!;
+    expect(source.changesTotal).toBe(12);
+    expect(source.changes!.map((c) => c.id)).toEqual([...watch.slice(0, 10).map((r) => r.e.id), "cve-1"]);
   });
 
   it("does not let an expired cached read hide an outage", async () => {
@@ -90,6 +111,7 @@ describe("board brief source", () => {
     serve(list);
     const source = (await loadBriefSource())!;
     expect(source).toMatchObject({ mode: "archive", asOf: at, archivedAt: "2026-12-23T19:38:00.000Z", changes: null, counts: { act_now: 1 } });
+    expect(source.priorities[0].steps.map((s) => s.state)).toEqual(["none", "untracked", "none", "confirmed", "untracked"]);
     expect(source.priorities).toMatchObject([{ title: "Archived flaw", links: [{ label: "Security Threat Pulse event page", url: event.url }] }]);
     expect(source.summary).toBe("Recent: 1 Act now flaw had attack reports in the 30 days to 2026-12-23. 1 of them was in the most urgent tier on that date.");
     expect(JSON.stringify(source)).not.toMatch(/marked today|TODAY/);
