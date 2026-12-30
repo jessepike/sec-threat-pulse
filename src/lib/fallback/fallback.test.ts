@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ApiEventDetail, ApiEventSummary } from "@/lib/api/v1";
-import { snapshotHealth } from "@/lib/api/health";
+import { HEALTH_ERROR_REASONS, snapshotHealth } from "@/lib/api/health";
 import { judgeFreshness } from "../../../scripts/ops/judge-freshness.mjs";
 import { loadSnapshot, loadSnapshotEvent, withFallback } from "./snapshot";
 import { detailToView, snapshotApiBrief, snapshotApiEvents, snapshotCheckStack, snapshotEventsPage, snapshotHome, snapshotVendorItems, summaryToRow } from "./views";
@@ -92,21 +92,21 @@ describe("snapshot health", () => {
   const snap = { snapshotAt: list.snapshotAt, events, status };
 
   it("reports delayed with the reason, and no source list for the probe to act on", () => {
-    const r = snapshotHealth(snap, "Your project has exceeded the compute time quota.", new Date(NOW));
+    const r = snapshotHealth(snap, HEALTH_ERROR_REASONS.quota, new Date(NOW));
     expect(r.state).toBe("delayed");
-    expect(r.summary).toContain("compute time quota");
+    expect(r.summary).toContain(HEALTH_ERROR_REASONS.quota);
     expect(r.summary).toContain(list.snapshotAt);
-    expect(r.fallback).toEqual({ snapshotAt: list.snapshotAt, reason: "Your project has exceeded the compute time quota." });
+    expect(r.fallback).toEqual({ snapshotAt: list.snapshotAt, reason: HEALTH_ERROR_REASONS.quota });
     expect(r.sources.list).toEqual([]);
     expect(r.database).toBeNull();
     expect(r.counts.total).toBe(6);
   });
 
   it("makes the outside probe open a stale alert that names the database", () => {
-    const body = snapshotHealth(snap, "compute time quota", new Date(NOW));
+    const body = snapshotHealth(snap, HEALTH_ERROR_REASONS.quota, new Date(NOW));
     const judged = judgeFreshness({ ok: true, status: 200, body }, new Date(NOW));
     expect(judged.state).toBe("stale");
-    expect(judged.reason).toContain("compute time quota");
+    expect(judged.reason).toContain(HEALTH_ERROR_REASONS.quota);
   });
 });
 

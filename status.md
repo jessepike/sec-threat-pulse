@@ -2,7 +2,7 @@
 
 Updated Dec 26, 2026, 12:30 UTC. The Neon free plan quota ran out again at about 19:30 UTC Dec 23 (HTTP 402 on every query) and is still out on Dec 26. The site is up on the snapshot fallback and `/status.json` reports `delayed`. The owner declined a paid plan; the Supabase move (#149) is the fix, in its own thread.
 
-**Dec 29 outage answers (#187, local commit only).** When the database fails, `/api/v1/changes`,
+**Dec 29 outage answers (#187, #188, merged).** When the database fails, `/api/v1/changes`,
 `/events/changes.xml` and `/api/v1/track-record` now answer 503 instead of 500. These three, the
 corrections feed and the daily export send `no-store` and `Retry-After` on every 503. Successful
 answers are unchanged. The published snapshot has no history, corrections or today's data, so these
@@ -17,6 +17,12 @@ not the statement or all write cost; the saving on the database quota is not mea
 typecheck and lint passed; the runner tests also passed on a disposable Postgres 17.
 Found, not fixed (older than this change): in `mergeVulnerabilityInputs`, a later duplicate with a
 lowercase CVE ID replaces the uppercased ID, so the row is saved under the lowercase one.
+
+**Dec 29 public health errors (pending PR review, not deployed).** `/status.json` and `/api/v1/health`
+no longer publish error text. A failed check gives one of three fixed reasons (quota, unreachable,
+unknown), and the stored "Last error" is dropped from source and events-sync reasons. The admin
+console still shows it. The outside probe builds its alert issues from this report, so new ones no
+longer carry error text either. Cron responses were not changed.
 
 **Now.** Rules v3 is live. Waves 0 to 3 are built and Wave 4 prep is merged; the repo is public and indexing is on. One scheduled run every 30 minutes ingests and then rebuilds events. The outside probe owns every alert issue. A smoke test runs after each production deployment. Every source was current at 15:00 UTC on Dec 23; Cisco PSIRT was added Dec 4, Ivanti Dec 7, Fortinet and Chrome Releases Dec 11; Android Security Bulletins Dec 18; VulnCheck KEV has no key and is skipped. 214 events (146 Act now, 68 Watch, 0 Low).
 
