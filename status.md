@@ -24,6 +24,16 @@ unknown), and the stored "Last error" is dropped from source and events-sync rea
 console still shows it. The outside probe builds its alert issues from this report, so new ones no
 longer carry error text either. Cron responses were not changed.
 
+**Dec 29 since-your-last-visit (local commit, not pushed or deployed).** The home page now compares the
+flaws it shows with what this browser was shown before (verdict, exploitation rung, Today tier, newly on
+the page) and links each change to its evidence and first step. It covers only the top list and the
+"new or changed" list, not every event. A visit starts after 30 minutes away. Nothing shows on a first
+visit. Snapshot, sample, delayed, undated or older copies pause the comparison and leave the saved visit
+alone, so it stays paused for as long as Neon is out. Stored in localStorage (`stp.visit.v1`); the
+privacy page does not mention browser storage yet. Known limit: "last run" is the last source run, not
+proof that events were rebuilt. OrbStack Node 22: lint, typecheck, 707 tests; browser check of the panel
+with fixtures at 1440px and 390px (not against a live database).
+
 **Now.** Rules v3 is live. Waves 0 to 3 are built and Wave 4 prep is merged; the repo is public and indexing is on. One scheduled run every 30 minutes ingests and then rebuilds events. The outside probe owns every alert issue. A smoke test runs after each production deployment. Every source was current at 15:00 UTC on Dec 23; Cisco PSIRT was added Dec 4, Ivanti Dec 7, Fortinet and Chrome Releases Dec 11; Android Security Bulletins Dec 18; VulnCheck KEV has no key and is skipped. 214 events (146 Act now, 68 Watch, 0 Low).
 
 **Waiting on the owner.** The first local backup (`npm run backup:local` needs `DATABASE_URL` in `.env.local`; the address has to come from the Vercel Storage page). Turning off Vercel Agent review. The CIRCL email, and the ransomware.live and Shadowserver forms.

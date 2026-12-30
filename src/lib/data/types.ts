@@ -214,6 +214,8 @@ export interface StatView {
 
 export interface HomeData {
   status: StatusView;
+  /** The last run when the listed rows were read (live only). `status` refreshes on its own timer. */
+  recordsAt?: string | null;
   weekOf: string;
   /** Up to five Act now events in rank order: the home page's first list. */
   top: { rank: number; row: EventRow }[];

@@ -150,6 +150,7 @@ async function liveHome(): Promise<HomeData> {
   const top = topFive(events);
   return {
     status,
+    recordsAt: status.lastRunAt,
     weekOf: weekOfLabel(new Date()),
     top,
     weekLine: weekLine(events, top, counts.act_now),
