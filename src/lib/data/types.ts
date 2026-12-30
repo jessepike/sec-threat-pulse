@@ -152,6 +152,8 @@ export interface StatusView {
   sourceCount: number | null;
   /** Set when the database did not answer and the page shows the nightly snapshot taken at this time. */
   snapshotAt?: string;
+  /** Last successful events sync (live only); null when unknown or the latest run failed. */
+  eventsSyncAt?: string | null;
 }
 
 export interface KpiView {
@@ -214,6 +216,8 @@ export interface StatView {
 
 export interface HomeData {
   status: StatusView;
+  /** Live only: when these lists change by age alone. */
+  freshUntil?: number | null;
   weekOf: string;
   /** Up to five Act now events in rank order: the home page's first list. */
   top: { rank: number; row: EventRow }[];

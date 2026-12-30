@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Hero, MainShell, Mission, MoreLinks, Steps } from "@/components/home";
+import { SinceLastVisit } from "@/components/SinceLastVisit";
+import { visitRecords } from "@/lib/visit/records";
 import { SiteHeader } from "@/components/SiteHeader";
 import { HomeStrip } from "@/components/StatusStrip";
 import { KevWeeks } from "@/components/KevWeeks";
@@ -27,6 +29,7 @@ export default async function HomePage() {
       <SiteHeader active="week" strip={<HomeStrip status={data.status} />} />
       <MainShell>
         <Mission />
+        <SinceLastVisit records={visitRecords(data)} />
         <Hero data={data} />
         <Steps steps={data.actions} />
         <KevWeeks weeks={data.kevWeeks} />

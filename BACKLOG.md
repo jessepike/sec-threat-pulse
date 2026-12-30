@@ -115,4 +115,8 @@ Mirror of the owner's planning doc. Gates decide when a phase is done.
 
 ## Later phases
 
+- [ ] Cache fill race (predates the visit comparison): a database read that began before a tag expiry, on any instance, can store old data afterwards
+
+- [ ] Since your last visit: compare every tracked event, not only the flaws listed on the home page (deferred Dec 30; needs a compact per-event record served without a database read per visitor)
+
 3 News and claims · 4 Machine layer (API v1, Act now RSS, llms.txt and MCP server live Oct 25; agent test set to do) · 5 Audience views · 6 Launch

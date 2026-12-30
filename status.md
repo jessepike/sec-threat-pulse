@@ -43,6 +43,25 @@ Read the provisional personal platform standard at commit
 `122603304725722f555b1a5030a04b7db98d0b56`; this is T2 publishing with Public data and Internal
 routine metadata. Existing runtime and hosting remain in place. No new upkeep service or spend.
 
+**Dec 29 since-your-last-visit (local commits, not pushed or deployed).** The home page compares the
+flaws it lists (top list and "new or changed") with the list at the previous visit only: verdict,
+exploitation rung, Today tier, new to the list, and how many dropped off. A visit starts after 30
+minutes away. On load it asks `/api/visit-clock` for the last successful events sync (at most 2 hours
+old, judged by the server) and the current list; a cached page whose list has moved, a failed or late
+sync, or the snapshot pauses the comparison and keeps the saved visit. The status cache now takes a new
+key every 30 minutes, so a quiet stretch cannot serve an hours-old copy. State is in IndexedDB
+(`stp-visit`; a reset count in the same transaction stops any tab saving over a forget), cleared by "Forget my visit" on the home box or the privacy page. Not tried against a
+live database. Home lists are read again once a top flaw ages past the Act now window or a mark
+runs out, under a shared key for the half hour. Misses that arrive together share one read on an
+instance. This is not one read overall: each instance or region reads for itself, later deadlines and
+an aged first entry add reads each half hour, and Next can refresh in the background. Past 20
+deadlines in a half hour (rows that enter can bring more), or on a deadline that does not move, the
+snapshot shows. A read with no answer in 6 seconds counts as failed: callers get the snapshot, the
+cooldown starts and the late answer is not cached, but the query itself is not cancelled. Known and
+older than this change: a read that began before another instance expired the cache can fill it with
+old data.
+After a failed status or home read an instance waits a minute before trying again.
+
 **Dec 28 improve loop.** Stopped at step 1: alerts #165, #166, #168 and #174 are open (Neon quota). No change. The Android recheck waits for the alerts to close.
 
 **Dec 29 duplicate CVE casing (PR open, not merged).** Fixes the problem noted under "Dec 29 no-op
