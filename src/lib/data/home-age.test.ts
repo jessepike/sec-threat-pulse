@@ -15,6 +15,8 @@ const START = Date.parse("2026-12-20T12:00:00Z");
 let reads = 0;
 let down = false;
 let statusReads = 0;
+/** While set, home reads do not answer until it resolves. */
+let stall: Promise<void> | null = null;
 /** A read that keeps reporting the same passed deadline. */
 let stuck: number | null = null;
 /** When the lists age out. Each read reports the next one after it. */
@@ -23,8 +25,10 @@ vi.mock("./db", async (orig) => ({
   ...(await orig<typeof import("./db")>()),
   dbHomeEvents: async () => {
     reads += 1;
+    const n = reads;
+    if (stall) await stall;
     if (down) throw new Error("quota");
-    return { counts: { act_now: 0, watch: 0, low: 0, total: reads }, items: [], changed: [], freshUntil: stuck ?? deadlines.find((d) => d > Date.now()) ?? null };
+    return { counts: { act_now: 0, watch: 0, low: 0, total: n }, items: [], changed: [], freshUntil: stuck ?? deadlines.find((d) => d > Date.now()) ?? null };
   },
   dbKevCounts: async () => ({ d7: 0, d30: 0 }),
   dbKevWeeks: async () => [],
@@ -51,6 +55,7 @@ async function setup(ages: number[]) {
   reads = 0;
   down = false;
   stuck = null;
+  stall = null;
   statusReads = 0;
   cacheCalls = 0;
   deadlines = ages;
@@ -92,6 +97,42 @@ describe("misses that arrive together", () => {
     at(122_000);
     expect((await burst(10, getHomeData)).every((h) => !h.status.snapshotAt)).toBe(true);
     expect(reads).toBe(2);
+  });
+});
+
+describe("a read that does not answer", () => {
+  const fakeTimers = () => vi.useFakeTimers({ now: START, toFake: ["Date", "setTimeout", "clearTimeout"] });
+
+  it("releases every caller after 6 seconds, drops the late answer and recovers after the cooldown", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const { getHomeData, clock } = await setup([]);
+    fakeTimers();
+    let answer!: () => void;
+    stall = new Promise<void>((resolve) => (answer = resolve));
+    let settled = false;
+    const callers = burst(5, getHomeData).finally(() => (settled = true));
+    await vi.advanceTimersByTimeAsync(5_999);
+    expect(settled).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+    expect((await callers).every((h) => h.status.snapshotAt)).toBe(true);
+    expect(vi.getTimerCount()).toBe(0);
+
+    // The query was not cancelled. Its answer arrives and is not cached.
+    stall = null;
+    answer();
+    await vi.advanceTimersByTimeAsync(0);
+    expect([...cache.keys()].filter((k) => k.startsWith("stp-home"))).toEqual([]);
+
+    // Repeat callers inside the cooldown get the snapshot at once, with no new read.
+    expect((await getHomeData()).status.snapshotAt).toBeTruthy();
+    expect((await clock()).syncedAt).toBeNull();
+    expect(reads).toBe(1);
+
+    await vi.advanceTimersByTimeAsync(60_001);
+    const back = await getHomeData();
+    expect(back.status.snapshotAt).toBeUndefined();
+    expect(back.counts.total).toBe(2);
+    expect(vi.getTimerCount()).toBe(0);
   });
 });
 

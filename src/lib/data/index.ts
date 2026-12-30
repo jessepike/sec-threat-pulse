@@ -87,11 +87,21 @@ export async function getStatus(): Promise<StatusView> {
 // After a failed status or home read, this instance leaves the database alone for a minute, so
 // visitors during an outage do not each retry it. A cached answer is still served meanwhile.
 const DB_COOLDOWN_MS = 60_000;
+// A read that has not answered by now counts as failed, so callers sharing it are not held. Below the
+// 8 seconds the visit comparison waits. The query is not cancelled; its late answer is dropped.
+const DB_TIMEOUT_MS = 6_000;
+function within<T>(ms: number, work: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const late = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`The database did not answer within ${ms} ms.`)), ms);
+  });
+  return Promise.race([work, late]).finally(() => clearTimeout(timer));
+}
 let dbDownUntil = 0;
 async function unlessDown<T>(read: () => Promise<T>): Promise<T> {
   if (Date.now() < dbDownUntil) throw new Error("The database failed a moment ago and is not being asked again yet.");
   try {
-    return await read();
+    return await within(DB_TIMEOUT_MS, read());
   } catch (e) {
     dbDownUntil = Date.now() + DB_COOLDOWN_MS;
     throw e;
@@ -110,7 +120,7 @@ function together<T>(key: string, read: () => Promise<T>): Promise<T> {
   return work;
 }
 // A new cache key every 30 minutes. A timer alone serves the old copy to the first reader after a
-// quiet stretch, which could be hours old; a new key has no old copy. One read per bucket at most.
+// quiet stretch, which could be hours old; a new key has no old copy. Instances read it separately.
 const cachedStatus = () => {
   const bucket = String(Math.floor(Date.now() / (STATUS_REVALIDATE * 1000)));
   return unstable_cache(() => together(`stp-status:${bucket}`, () => unlessDown(dbStatus)), ["stp-status", bucket], { revalidate: STATUS_REVALIDATE, tags: ["stp"] })();

@@ -56,7 +56,10 @@ runs out, under a shared key for the half hour. Misses that arrive together shar
 instance. This is not one read overall: each instance or region reads for itself, later deadlines and
 an aged first entry add reads each half hour, and Next can refresh in the background. Past 20
 deadlines in a half hour (rows that enter can bring more), or on a deadline that does not move, the
-snapshot shows.
+snapshot shows. A read with no answer in 6 seconds counts as failed: callers get the snapshot, the
+cooldown starts and the late answer is not cached, but the query itself is not cancelled. Known and
+older than this change: a read that began before another instance expired the cache can fill it with
+old data.
 After a failed status or home read an instance waits a minute before trying again.
 
 **Dec 28 improve loop.** Stopped at step 1: alerts #165, #166, #168 and #174 are open (Neon quota). No change. The Android recheck waits for the alerts to close.
