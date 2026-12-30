@@ -28,7 +28,8 @@ longer carry error text either. Cron responses were not changed.
 counts, a neutral bottom line, changes from the verdict history, three priorities, position rows
 marked "Not assessed", and questions. A reader can pick up to five priorities, add detail, an
 organization name and labeled notes, reset, print or save a PDF, and download Markdown. Entries stay
-in the page's memory. The page makes its own cached read (6 hours, tag `stp`); during an outage it
+in the page's memory. The page uses the shared brief reader's 30 minute buckets and expiry with its own
+cache key, and warns after an hour without a sync. During an outage it
 uses the archive copy, with one warning and no change list, because the copy holds no verified
 history. The single flagship ladder is gone. `getBriefData` has no caller left.
 

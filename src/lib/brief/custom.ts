@@ -38,7 +38,6 @@ export interface BriefSource {
   changes: BriefChange[] | null;
   priorities: BriefPriority[];
   position: string[];
-  notConcern: string;
   questions: string[];
   sourcesLine: string;
 }
@@ -75,7 +74,10 @@ export function asOfLine(s: BriefSource): string {
 
 export function caveatLine(s: BriefSource): string | null {
   if (s.mode === "sample") return "SAMPLE DATA. Do not use this to make decisions.";
-  if (s.mode === "live") return s.stale ? "NOT CURRENT. This data is more than a day old." : null;
+  if (s.mode === "live") {
+    if (!s.asOf) return "NOT CONFIRMED CURRENT. The time of this data is unknown.";
+    return s.stale ? "NOT CURRENT. There has been no successful data update for over an hour." : null;
+  }
   const made = s.archivedAt ? ` made ${stamp(s.archivedAt)}` : "";
   return `ARCHIVE COPY, NOT CURRENT. The database is not answering, so this uses a copy${made}. Later events and corrections may be missing.`;
 }
@@ -103,6 +105,7 @@ export function buildBrief(source: BriefSource, choices: BriefChoices) {
     priorities,
     changes: kept.slice(0, MAX_CHANGES),
     changesNote,
+    changesHeading: source.mode === "archive" ? "What changed" : "What changed this week",
     changesFiltered: kept.length < (source.changes?.length ?? 0),
     detail: choices.detail,
     asOfText: asOfLine(source),
@@ -115,6 +118,7 @@ export function buildBrief(source: BriefSource, choices: BriefChoices) {
 
 export type BriefDocument = ReturnType<typeof buildBrief>;
 
+export const COUNTS_HEADING = "All tracked events, any age";
 export const countsLine = (c: BriefSource["counts"]) => `Act now ${c.act_now}. Watch ${c.watch}.${c.low ? ` Low ${c.low}.` : ""}`;
 export const changeLabel = (kind: BriefChange["kind"]) => (kind === "new" ? "New" : "Rating changed");
 
@@ -155,8 +159,8 @@ export function toMarkdown(doc: BriefDocument): string {
   const out: string[] = ["# Security Threat Pulse: board brief", ""];
   if (doc.caveat) out.push(`> **${e(doc.caveat)}**`, "");
   if (doc.organization) out.push(`Prepared for (entered by the reader): ${e(doc.organization)}`, "");
-  out.push(`Week of ${e(doc.weekOf)}. ${e(doc.asOfText)}`, "", "## Bottom line", "", e(doc.summary), "", `Tracked events: ${countsLine(doc.counts)}`, "");
-  out.push("## What changed this week", "");
+  out.push(`Week of ${e(doc.weekOf)}. ${e(doc.asOfText)}`, "", "## Bottom line", "", e(doc.summary), "", `${COUNTS_HEADING}: ${countsLine(doc.counts)}`, "");
+  out.push(`## ${doc.changesHeading}`, "");
   if (doc.changesNote) out.push(e(doc.changesNote), "");
   for (const c of doc.changes) out.push(`- ${changeLabel(c.kind)}: ${e(c.title)}. ${link({ label: PULSE_LINK, url: c.url }) ?? ""}`);
   if (doc.changes.length) out.push("");
@@ -178,7 +182,7 @@ export function toMarkdown(doc: BriefDocument): string {
   });
   out.push("## Our position", "", "| Item | Assessment | Note |", "| --- | --- | --- |");
   out.push(...doc.position.map((item) => `| ${e(item)} | ${NOT_ASSESSED} |  |`), "");
-  out.push("## Not a concern", "", e(doc.notConcern), "", "## Questions for management", "");
+  out.push("## Questions for management", "");
   out.push(...doc.questions.map((q, i) => `${i + 1}. ${e(q)}`), "");
   if (doc.notes) {
     out.push("---", "", `## ${e(NOTES_HEADING)}`, "", e(NOTES_EXPLAIN), "");

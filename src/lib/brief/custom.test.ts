@@ -19,7 +19,6 @@ const source: BriefSource = {
   changes: null,
   priorities: ["a", "b", "c", "d"].map(priority),
   position: ["Patched"],
-  notConcern: "Noise.",
   questions: ["Who decides?"],
   sourcesLine: "SRC: CISA KEV",
 };
@@ -34,12 +33,20 @@ describe("customized board brief", () => {
   it("puts the same content on the page and in Markdown, with one archive warning", () => {
     const doc = buildBrief(source, { selected: ["b"], detail: true, organization: "Acme", decision: "Fund it", owner: "Sam" });
     for (const out of both(doc)) {
-      for (const text of ["Title b", "Why b", "https://example.test/events/b", "Data as of 2026-12-23 19:30 UTC.", "Showing 1 of 4", "41", "No verified change history", "Not assessed", "Acme", "Fund it", "Sam", "not sourced evidence", "SRC: CISA KEV"]) {
+      for (const text of ["Title b", "Why b", "https://example.test/events/b", "Data as of 2026-12-23 19:30 UTC.", "Showing 1 of 4", "All tracked events, any age", "41", "No verified change history", "Not assessed", "Acme", "Fund it", "Sam", "not sourced evidence", "SRC: CISA KEV"]) {
         expect(out.toLowerCase()).toContain(text.toLowerCase());
       }
       expect(out.match(/archive copy, not current/gi)).toHaveLength(1);
       expect(out).not.toMatch(/\[STATUS\]|\[DAYS\]/);
+      expect(out).not.toMatch(/not a concern|ransomware|this week/i);
     }
+  });
+
+  it("warns when live data is old or undated", () => {
+    const live = { ...source, mode: "live" as const };
+    expect(toMarkdown(buildBrief({ ...live, stale: true }, emptyChoices(live)))).toContain("NOT CURRENT");
+    expect(sheet(buildBrief({ ...live, asOf: null }, emptyChoices(live)))).toContain("NOT CONFIRMED CURRENT");
+    expect(buildBrief(live, emptyChoices(live)).caveat).toBeNull();
   });
 
   it("leaves no trace of an unselected priority, including in the change list", () => {

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { PrintButton } from "@/components/PrintButton";
-import { buildBrief, changeLabel, emptyChoices, FILTERED_NOTE, highestConfirmed, NOT_ASSESSED, NOTES_EXPLAIN, NOTES_HEADING, PULSE_LINK, safeUrl, toMarkdown, type BriefChoices, type BriefDocument, type BriefSource } from "@/lib/brief/custom";
+import { buildBrief, changeLabel, COUNTS_HEADING, emptyChoices, FILTERED_NOTE, highestConfirmed, NOT_ASSESSED, NOTES_EXPLAIN, NOTES_HEADING, PULSE_LINK, safeUrl, toMarkdown, type BriefChoices, type BriefDocument, type BriefSource } from "@/lib/brief/custom";
 
 const LAB = "font-mono text-xs font-bold tracking-[0.1em] text-[var(--b-muted)]";
 const H2 = `m-0 ${LAB}`;
@@ -129,8 +129,8 @@ export function BriefSheet({ doc }: { doc: BriefDocument }) {
           <h2 id="bl" className={H2}>BOTTOM LINE</h2>
           <p className="m-0 font-display text-[17px] font-bold leading-[1.25] tracking-[-0.01em]">{doc.summary}</p>
         </div>
-        <dl className="m-0 flex flex-[0_0_150px] flex-col justify-center gap-0.5 border border-[var(--b-line)] px-3 py-2 font-mono text-xs font-bold">
-          <dt className="sr-only">Tracked events</dt>
+        <dl className="m-0 flex flex-[0_0_190px] flex-col justify-center gap-0.5 border border-[var(--b-line)] px-3 py-2 font-mono text-xs font-bold">
+          <dt className="mb-0.5 text-[10.5px] text-[var(--b-muted)]">{COUNTS_HEADING.toUpperCase()}</dt>
           <dd className="m-0 flex justify-between text-[#9b2a21]"><span>▲ ACT NOW</span><span>{doc.counts.act_now}</span></dd>
           <dd className="m-0 flex justify-between text-[#7a5300]"><span>◆ WATCH</span><span>{doc.counts.watch}</span></dd>
           {doc.counts.low > 0 && <dd className="m-0 flex justify-between text-[#2e6b4c]"><span>● LOW</span><span>{doc.counts.low}</span></dd>}
@@ -138,7 +138,7 @@ export function BriefSheet({ doc }: { doc: BriefDocument }) {
       </section>
 
       <section aria-labelledby="wc" className="brief-keep flex flex-col gap-1.5 text-xs leading-snug text-[var(--b-ink-2)]">
-        <h2 id="wc" className={H2}>WHAT CHANGED THIS WEEK</h2>
+        <h2 id="wc" className={H2}>{doc.changesHeading.toUpperCase()}</h2>
         {doc.changesNote && <p className="m-0">{doc.changesNote}</p>}
         {doc.changes.length > 0 && (
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
@@ -210,20 +210,14 @@ export function BriefSheet({ doc }: { doc: BriefDocument }) {
         </table>
       </section>
 
-      <div className="brief-keep flex flex-wrap gap-4 text-xs leading-snug text-[var(--b-ink-2)]">
-        <section aria-labelledby="nc" className="flex min-w-[220px] flex-[1_1_0] flex-col gap-1">
-          <h2 id="nc" className={H2}>✕ NOT A CONCERN</h2>
-          <p className="m-0">{doc.notConcern}</p>
-        </section>
-        <section aria-labelledby="qm" className="flex min-w-[220px] flex-[1_1_0] flex-col gap-1">
-          <h2 id="qm" className={H2}>→ QUESTIONS FOR MANAGEMENT</h2>
-          <ol className="m-0 flex list-none flex-col gap-1 p-0">
-            {doc.questions.map((q, i) => (
-              <li key={q} className="flex gap-2"><span className="font-mono font-bold text-[var(--b-accent)]">Q{i + 1}</span><span>{q}</span></li>
-            ))}
-          </ol>
-        </section>
-      </div>
+      <section aria-labelledby="qm" className="brief-keep flex flex-col gap-1 text-xs leading-snug text-[var(--b-ink-2)]">
+        <h2 id="qm" className={H2}>→ QUESTIONS FOR MANAGEMENT</h2>
+        <ol className="m-0 flex list-none flex-col gap-1 p-0">
+          {doc.questions.map((q, i) => (
+            <li key={q} className="flex gap-2"><span className="font-mono font-bold text-[var(--b-accent)]">Q{i + 1}</span><span>{q}</span></li>
+          ))}
+        </ol>
+      </section>
 
       {doc.notes && (
         <section aria-labelledby="rn" className="brief-keep flex flex-col gap-1 border-2 border-dashed border-[#6b7a89] bg-[#f6f8fa] p-2.5 text-xs">
