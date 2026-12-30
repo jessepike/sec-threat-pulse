@@ -2,6 +2,14 @@
 
 Updated Dec 26, 2026, 12:30 UTC. The Neon free plan quota ran out again at about 19:30 UTC Dec 23 (HTTP 402 on every query) and is still out on Dec 26. The site is up on the snapshot fallback and `/status.json` reports `delayed`. The owner declined a paid plan; the Supabase move (#149) is the fix, in its own thread.
 
+**Dec 29 no-op writes (PR open, not merged).** `upsertVulnerabilities` now updates a row only when the
+merged values differ from the stored ones, so repeats leave the row and `updatedAt` alone. Nothing reads
+that column as a heartbeat. Postgres may still lock a conflicting row, so this removes new row versions,
+not the statement or all write cost; the saving on the database quota is not measured. OrbStack: 623 tests,
+typecheck and lint passed; the runner tests also passed on a disposable Postgres 17.
+Found, not fixed (older than this change): in `mergeVulnerabilityInputs`, a later duplicate with a
+lowercase CVE ID replaces the uppercased ID, so the row is saved under the lowercase one.
+
 **Now.** Rules v3 is live. Waves 0 to 3 are built and Wave 4 prep is merged; the repo is public and indexing is on. One scheduled run every 30 minutes ingests and then rebuilds events. The outside probe owns every alert issue. A smoke test runs after each production deployment. Every source was current at 15:00 UTC on Dec 23; Cisco PSIRT was added Dec 4, Ivanti Dec 7, Fortinet and Chrome Releases Dec 11; Android Security Bulletins Dec 18; VulnCheck KEV has no key and is skipped. 214 events (146 Act now, 68 Watch, 0 Low).
 
 **Waiting on the owner.** The first local backup (`npm run backup:local` needs `DATABASE_URL` in `.env.local`; the address has to come from the Vercel Storage page). Turning off Vercel Agent review. The CIRCL email, and the ransomware.live and Shadowserver forms.
