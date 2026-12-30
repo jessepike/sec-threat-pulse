@@ -8,6 +8,9 @@
 //                     editorial fields (hidden, override_verdict, override_reason, title_override) come
 //                     from the source, unless an editor changed that event in the target after the
 //                     cutover (an admin row in the target's audit_log): then the target is kept.
+//                     The rebuild hides automatic events (kev-, early-) it absorbs and writes no
+//                     audit row, so the source never unhides an automatic event, and an added
+//                     automatic event whose CVEs another automatic event now holds comes hidden.
 //   verdict_history   Target rows before the cutover (rebuilt from snapshots) are replaced by every
 //                     source row. Target rows from the cutover on are kept.
 //   observations      Source rows are added unless the target has the same dedupe_key. run_id is
@@ -17,6 +20,8 @@
 //                     automatic event or none that no editor changed after the cutover. Events an
 //                     editor merged in the target after the cutover pass their evidence and CVE
 //                     links to the merge destination, for added rows too.
+//   event_cves        As below, except a CVE the target already gives to another automatic event
+//                     is not linked to a source automatic event again.
 //   event_cves, vulnerabilities, settings, event_narratives
 //                     Source rows are added where the target has none (the target's own row wins).
 //   corrections, audit_log
@@ -62,6 +67,7 @@ const dst = postgres(to, opts);
 const report = {};
 // Automatic event id prefixes (src/lib/ladder/events-sync.ts). Anything else is an editor's event.
 const AUTO_PREFIXES = ["kev-", "early-"];
+const isAuto = (id) => AUTO_PREFIXES.some((p) => id.startsWith(p));
 let failed = false;
 try {
   const srcData = {};
@@ -99,14 +105,29 @@ try {
     // events
     const have = new Set((await db`select id from events`).map((r) => r.id));
     const touched = new Set((await db`select distinct target from audit_log where actor not in ('migration') and at >= ${cutover}::timestamptz and target is not null`).map((r) => r.target));
-    report.eventsAdded = await insert("events", srcData.events.filter((e) => !have.has(e.id)));
+    // A CVE the rebuild already gave to another automatic event stays there: putting it back on the
+    // source's automatic event would revive an event the rebuild absorbed.
+    const autoOwner = new Map(
+      (await db`select cve_id, event_id from event_cves where ${db.unsafe(AUTO_PREFIXES.map((p) => `event_id like '${p}%'`).join(" or "))}`).map((r) => [r.cve_id, r.event_id]),
+    );
+    // An automatic event the target lacks whose CVEs the rebuild gave to another automatic event was
+    // absorbed after the source's last write: it comes across hidden.
+    const srcCves = new Map();
+    for (const r of srcData.event_cves) srcCves.set(r.event_id, [...(srcCves.get(r.event_id) ?? []), r.cve_id]);
+    const absorbed = (e) => isAuto(e.id) && (srcCves.get(e.id) ?? []).some((c) => autoOwner.has(c) && autoOwner.get(c) !== e.id);
+    report.eventsAdded = await insert("events", srcData.events.filter((e) => !have.has(e.id)), {
+      transform: (e) => (absorbed(e) ? { ...e, hidden: true } : e),
+    });
     let editorial = 0;
     for (const e of srcData.events) {
       if (!have.has(e.id) || touched.has(e.id)) continue;
+      // The rebuild hides automatic events it absorbs into another and writes no audit row, so
+      // the source never makes an automatic event visible again; it can only hide one.
+      const auto = isAuto(e.id);
       const res = await db`
-        update events set hidden = ${e.hidden}, override_verdict = ${e.override_verdict}, override_reason = ${e.override_reason},
+        update events set hidden = case when ${auto} then (hidden or ${e.hidden}) else ${e.hidden} end, override_verdict = ${e.override_verdict}, override_reason = ${e.override_reason},
           title_override = ${e.title_override}, updated_at = now()
-        where id = ${e.id} and (hidden is distinct from ${e.hidden} or override_verdict is distinct from ${e.override_verdict}
+        where id = ${e.id} and (hidden is distinct from (case when ${auto} then (hidden or ${e.hidden}) else ${e.hidden} end) or override_verdict is distinct from ${e.override_verdict}
           or override_reason is distinct from ${e.override_reason} or title_override is distinct from ${e.title_override})`;
       editorial += res.count;
     }
@@ -125,7 +146,9 @@ try {
       while (id && mergedInto.has(id) && !seen.has(id)) { seen.add(id); id = mergedInto.get(id); }
       return id;
     };
-    report.eventCvesAdded = await insert("event_cves", srcData.event_cves, {
+    const cveLinks = srcData.event_cves.filter((r) => !(isAuto(r.event_id) && autoOwner.has(r.cve_id) && autoOwner.get(r.cve_id) !== r.event_id));
+    report.eventCvesSkippedRebuildOwns = srcData.event_cves.length - cveLinks.length;
+    report.eventCvesAdded = await insert("event_cves", cveLinks, {
       conflict: "on conflict do nothing",
       transform: (r) => ({ ...r, event_id: follow(r.event_id) }),
     });
@@ -139,7 +162,6 @@ try {
     // Evidence an editor moved onto an admin event (event.merge) before the cutover. The rebuild
     // puts it back on the automatic event; restore the editor's choice (after any later merge),
     // unless the row now sits on an event an editor changed in the target after the cutover.
-    const isAuto = (id) => AUTO_PREFIXES.some((p) => id.startsWith(p));
     const moves = srcData.observations
       .map((o) => ({ dedupe_key: o.dedupe_key, event_id: follow(o.event_id) }))
       .filter((o) => o.event_id && !isAuto(o.event_id));
