@@ -18,7 +18,8 @@ const EVENT_ID_RE = /^[a-z0-9][a-z0-9-]{0,127}$/i;
 export interface SnapshotStatus {
   lastCompleteAt?: string | null;
   rulesVersion?: string;
-  sources?: { total?: number };
+  state?: string;
+  sources?: { total?: number; ok?: number; failing?: number; stale?: number };
 }
 
 export interface Snapshot {
@@ -69,6 +70,36 @@ async function readManifest(fresh: boolean): Promise<Record<string, string>> {
   return out;
 }
 
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+const isText = (v: unknown) => typeof v === "string";
+const isTime = (v: unknown) => typeof v === "string" && Number.isFinite(Date.parse(v));
+const isTextOrNothing = (v: unknown) => v === null || v === undefined || typeof v === "string";
+/** Older snapshots leave some dates out; a date that is there must read as one. */
+const isTimeOrNothing = (v: unknown) => v === null || v === undefined || isTime(v);
+const isCategory = (c: unknown) => isObject(c) && [c.id, c.label, c.why, c.doThis].every(isText);
+
+/** A matching hash only says the file is the one published. This says the pages and the API can read it. */
+function isEvent(e: unknown): boolean {
+  return (
+    isObject(e) &&
+    isText(e.id) &&
+    isText(e.title) &&
+    (e.verdict === "act_now" || e.verdict === "watch" || e.verdict === "low") &&
+    isTime(e.updatedAt) &&
+    isTime(e.newestEvidenceAt) &&
+    isTime(e.firstSeenAt) &&
+    [e.lastSignalAt, e.kevDateAdded, e.kevDueDate].every(isTimeOrNothing) &&
+    isObject(e.ladder) &&
+    Array.isArray(e.cves) &&
+    e.cves.every(isText) &&
+    isTextOrNothing(e.vendor) &&
+    isTextOrNothing(e.product) &&
+    isTextOrNothing(e.summary) &&
+    (e.affectedProducts === undefined || (Array.isArray(e.affectedProducts) && e.affectedProducts.every((p) => isObject(p) && isText(p.product) && isText(p.slug) && isTextOrNothing(p.vendor)))) &&
+    isCategory(e.category)
+  );
+}
+
 /** Every event in the last nightly snapshot, in the API's display order. The list matches its manifest. */
 export async function loadSnapshot(): Promise<Snapshot> {
   let hashes = await readManifest(false);
@@ -80,7 +111,8 @@ export async function loadSnapshot(): Promise<Snapshot> {
   }
   if (listText === null) throw new Error("The snapshot list does not match its manifest.");
   const list = JSON.parse(listText) as { snapshotAt?: string; rulesVersion?: string | null; events?: ApiEventSummary[] };
-  if (!list.snapshotAt || !Array.isArray(list.events) || list.events.length === 0) throw new Error("The snapshot has no events.");
+  if (!list.snapshotAt || !isTime(list.snapshotAt) || !Array.isArray(list.events) || list.events.length === 0) throw new Error("The snapshot has no events.");
+  if (!list.events.every(isEvent)) throw new Error("The snapshot list has an event it cannot read.");
   const statusText = await readChecked("status.json", hashes).catch(() => null);
   const status = statusText ? (JSON.parse(statusText) as SnapshotStatus) : null;
   return { snapshotAt: list.snapshotAt, rulesVersion: list.rulesVersion ?? null, events: list.events, status, hashes };
@@ -90,7 +122,21 @@ export async function loadSnapshot(): Promise<Snapshot> {
 export async function loadSnapshotEvent(id: string, snap: Snapshot): Promise<ApiEventDetail | null> {
   if (!EVENT_ID_RE.test(id)) return null;
   const text = await readChecked(`events/${id}.json`, snap.hashes);
-  return text ? (JSON.parse(text) as ApiEventDetail) : null;
+  if (!text) return null;
+  const detail = JSON.parse(text) as ApiEventDetail;
+  const clock: unknown = detail?.clock;
+  const readable =
+    isEvent(detail) &&
+    (detail.evidence === undefined || (Array.isArray(detail.evidence) && detail.evidence.every((x) => isObject(x) && isText(x.rung) && isText(x.title) && isText(x.url) && isTimeOrNothing(x.publishedAt)))) &&
+    (clock === undefined ||
+      clock === null ||
+      (isObject(clock) &&
+        ["disclosed", "exploitCode", "firstReport", "kevListed", "kevDue"].every((k) => {
+          const point = clock[k];
+          return point === undefined || (isObject(point) && isTime(point.date));
+        })));
+  if (!readable) throw new Error(`The snapshot event ${id} cannot be read.`);
+  return detail;
 }
 
 /**
