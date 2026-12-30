@@ -12,6 +12,12 @@ typecheck and lint passed; the runner tests also passed on a disposable Postgres
 Found, not fixed (older than this change): in `mergeVulnerabilityInputs`, a later duplicate with a
 lowercase CVE ID replaces the uppercased ID, so the row is saved under the lowercase one.
 
+**Dec 29 public health errors (local commit, not deployed).** `/status.json` and `/api/v1/health`
+no longer publish error text. A failed check gives one of three fixed reasons (quota, unreachable,
+unknown), and the stored "Last error" is dropped from source and events-sync reasons. The admin
+console still shows it. The outside probe builds its alert issues from this report, so new ones no
+longer carry error text either. Cron responses were not changed.
+
 **Now.** Rules v3 is live. Waves 0 to 3 are built and Wave 4 prep is merged; the repo is public and indexing is on. One scheduled run every 30 minutes ingests and then rebuilds events. The outside probe owns every alert issue. A smoke test runs after each production deployment. Every source was current at 15:00 UTC on Dec 23; Cisco PSIRT was added Dec 4, Ivanti Dec 7, Fortinet and Chrome Releases Dec 11; Android Security Bulletins Dec 18; VulnCheck KEV has no key and is skipped. 214 events (146 Act now, 68 Watch, 0 Low).
 
 **Waiting on the owner.** The first local backup (`npm run backup:local` needs `DATABASE_URL` in `.env.local`; the address has to come from the Vercel Storage page). Turning off Vercel Agent review. The CIRCL email, and the ransomware.live and Shadowserver forms.

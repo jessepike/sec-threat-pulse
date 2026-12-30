@@ -70,6 +70,11 @@ function later(a: string | null, b: string | null): string | null {
   return Date.parse(a) >= Date.parse(b) ? a : b;
 }
 
+/** The ingest health check appends the stored error for the admin console. The public report drops it. */
+function publicReason(reason: string): string {
+  return reason.split(" Last error:")[0];
+}
+
 export function buildHealth(input: HealthInput, now: Date = new Date()): HealthReport {
   const lastCompleteAt = input.eventsSync.lastSuccessAt ?? null;
   const lastAttemptAt = later(input.eventsSyncAttemptAt, input.sourcesAttemptAt);
@@ -105,10 +110,10 @@ export function buildHealth(input: HealthInput, now: Date = new Date()): HealthR
       stale,
       unconfigured: input.sources.filter((s) => s.state === "unconfigured").length,
       list: input.sources
-        .map((s) => ({ id: s.id, name: s.name, state: s.state, lastSuccessAt: s.lastSuccessAt ?? null, reason: s.reason }))
+        .map((s) => ({ id: s.id, name: s.name, state: s.state, lastSuccessAt: s.lastSuccessAt ?? null, reason: publicReason(s.reason) }))
         .sort((a, b) => a.id.localeCompare(b.id)),
     },
-    eventsSync: { state: input.eventsSync.state, lastSuccessAt: lastCompleteAt, reason: input.eventsSync.reason },
+    eventsSync: { state: input.eventsSync.state, lastSuccessAt: lastCompleteAt, reason: publicReason(input.eventsSync.reason) },
     database: input.database ? { state: input.database.state, reason: input.database.reason } : null,
     links: {
       site: SITE_URL,
@@ -174,21 +179,33 @@ export const HEALTH_HEADERS: Record<string, string> = {
 };
 
 /**
- * One line for a failed health check. Drizzle wraps the driver error as "Failed query: select 1",
- * which hides the reason (a suspended database, a spent compute quota, a refused connection), so
- * walk the cause chain and keep the deepest distinct message. Connection strings and database
- * host names are masked because this text is public.
+ * The only reasons a failed health check may publish. Error text can carry SQL, parameters, host
+ * names and provider payloads, so it picks one of these and is never copied into the report.
  */
-export function describeHealthError(e: unknown, max = 300): string {
-  const parts: string[] = [];
+export const HEALTH_ERROR_REASONS = {
+  quota: "the database usage quota has run out",
+  unreachable: "the database could not be reached",
+  unknown: "the reason is not known",
+} as const;
+
+const QUOTA = /\bexceeded the (?:(?:compute time|data transfer) )?quota\b|\bHTTP status 402\b/i;
+const UNREACHABLE = /\b(?:ECONNREFUSED|ECONNRESET|ENOTFOUND|ETIMEDOUT|EAI_AGAIN)\b|\bfetch failed\b|\bError connecting to database\b|\bendpoint (?:is )?(?:disabled|suspended)\b|\bHTTP status 5\d\d\b/i;
+
+/**
+ * Classifies a failed health check. Drizzle wraps the driver error as "Failed query: ...", so walk
+ * the cause chain. The wrapper holds our SQL and its parameters and says nothing about the cause,
+ * so it is skipped.
+ */
+export function describeHealthError(e: unknown): string {
+  let unreachable = false;
   let cur: unknown = e;
   for (let depth = 0; cur != null && depth < 5; depth++) {
-    const msg = (cur instanceof Error ? cur.message : String(cur)).replace(/\s+/g, " ").replace(/ params: ?$/, "").trim();
-    if (msg && !parts.includes(msg)) parts.push(msg);
-    cur = cur instanceof Error ? (cur as Error & { cause?: unknown }).cause : null;
+    const msg = cur instanceof Error ? cur.message : typeof cur === "string" ? cur : "";
+    if (!msg.startsWith("Failed query:")) {
+      if (QUOTA.test(msg)) return HEALTH_ERROR_REASONS.quota;
+      unreachable ||= UNREACHABLE.test(msg);
+    }
+    cur = cur instanceof Error ? cur.cause : null;
   }
-  const text = parts.join(" Cause: ")
-    .replace(/postgres(?:ql)?:\/\/\S+/gi, "[connection string]")
-    .replace(/\b[\w.-]+\.neon\.tech\b/gi, "[database host]");
-  return text.length > max ? `${text.slice(0, max - 3)}...` : text;
+  return unreachable ? HEALTH_ERROR_REASONS.unreachable : HEALTH_ERROR_REASONS.unknown;
 }

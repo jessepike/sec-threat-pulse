@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SourceHealth } from "@/lib/ingest/health";
-import { buildHealth, describeHealthError, downReport, type HealthInput } from "./health";
+import { buildHealth, describeHealthError, downReport, HEALTH_ERROR_REASONS, type HealthInput } from "./health";
 
 const now = new Date("2026-11-08T12:00:00Z");
 const ago = (min: number) => new Date(now.getTime() - min * 60_000).toISOString();
@@ -56,21 +56,37 @@ describe("buildHealth", () => {
   });
 });
 
+describe("stored errors in the public report", () => {
+  it("drops the last error text from sources and the events sync", () => {
+    const reason = "The last 3 runs failed. Last error: Failed query: select SECRET_SQL\nparams: SECRET_PARAM";
+    const failing: SourceHealth = { id: "nvd", name: "NVD", state: "failing", reason, lastSuccessAt: ago(400) };
+    const r = buildHealth(input({ sources: [failing], eventsSync: { ...failing, id: "events-sync" } }), now);
+    expect(r.sources.list[0].reason).toBe("The last 3 runs failed.");
+    expect(r.eventsSync.reason).toBe("The last 3 runs failed.");
+    expect(JSON.stringify(r)).not.toContain("SECRET");
+  });
+});
+
 describe("describeHealthError", () => {
-  it("keeps the driver's reason under Drizzle's wrapper", () => {
-    const e = new Error("Failed query: select 1\nparams: ", { cause: new Error("Your project has exceeded the compute time quota.") });
-    expect(describeHealthError(e)).toBe("Failed query: select 1 Cause: Your project has exceeded the compute time quota.");
+  const wrapped = (cause: unknown) => new Error("Failed query: select SECRET_SQL\nparams: SECRET_PARAM", { cause });
+
+  it("finds a spent quota under nested wrappers", () => {
+    const driver = new Error('Server error (HTTP status 402): {"message":"SECRET_PAYLOAD"}');
+    expect(describeHealthError(wrapped(new Error("SECRET_WRAP", { cause: driver })))).toBe(HEALTH_ERROR_REASONS.quota);
+    expect(describeHealthError(wrapped(new Error("Your project has exceeded the compute time quota.")))).toBe(HEALTH_ERROR_REASONS.quota);
   });
 
-  it("masks connection strings and database hosts", () => {
-    const e = new Error("connect failed", { cause: new Error("getaddrinfo ENOTFOUND ep-cool-1.us-east-2.aws.neon.tech via postgresql://u:p@x/db") });
-    const out = describeHealthError(e);
-    expect(out).not.toMatch(/neon\.tech|u:p@/);
-    expect(out).toContain("[database host]");
+  it("reports an unreachable database without its host", () => {
+    const e = wrapped(new Error("getaddrinfo ENOTFOUND SECRET_HOST.neon.tech via postgresql://u:SECRET@x/db"));
+    expect(describeHealthError(e)).toBe(HEALTH_ERROR_REASONS.unreachable);
   });
 
-  it("handles a plain string and caps the length", () => {
-    expect(describeHealthError("down")).toBe("down");
-    expect(describeHealthError(new Error("x".repeat(500))).length).toBe(300);
+  it("does not read a cause out of the query, its parameters or other input", () => {
+    const misleading = new Error("Failed query: select 'exceeded the compute time quota'\nparams: ECONNREFUSED");
+    const loop = new Error("SECRET_LOOP");
+    loop.cause = loop;
+    for (const e of [misleading, loop, new Error("SECRET quota 402"), "SECRET", { message: "SECRET" }, null, undefined]) {
+      expect(describeHealthError(e)).toBe(HEALTH_ERROR_REASONS.unknown);
+    }
   });
 });
