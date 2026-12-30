@@ -7,8 +7,11 @@ export const dynamic = "force-dynamic";
 
 /** How the published verdicts held up: the live record since history began, and the backtest per rules version. */
 export async function GET() {
-  const data = await cachedTrackRecord();
-  if (!data) return v1Error("data_unavailable", "Data is not available right now.", { instance: "/api/v1/track-record" });
+  const data = await cachedTrackRecord().catch(() => {
+    console.error("[stp] track record: the database read failed.");
+    return null;
+  });
+  if (!data) return v1Error("data_unavailable", "Data is not available right now.", { instance: "/api/v1/track-record", headers: { "Cache-Control": "no-store" } });
   return Response.json(
     {
       apiVersion: API_VERSION,
