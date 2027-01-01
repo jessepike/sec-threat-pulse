@@ -207,6 +207,9 @@ describe("NEW and CHANGED marks", () => {
     await hist("quiet", day(1));
     const m = await changeMarks(current as never, ["fresh", "moved", "quiet", "none"], NOW);
     expect(Object.fromEntries(m)).toEqual({ fresh: "new", moved: "changed" });
+    // Bounded at a data date, later history is not counted: "moved" was still new two days ago.
+    const then = await changeMarks(current as never, ["fresh", "moved"], day(2).getTime(), day(2).getTime());
+    expect(Object.fromEntries(then)).toEqual({ moved: "new" });
     const home = await dbHomeEvents();
     expect(home.items.find((x) => x.row.id === "fresh")?.row.mark).toBe("new");
     expect(home.items.find((x) => x.row.id === "quiet")?.row.mark).toBeUndefined();

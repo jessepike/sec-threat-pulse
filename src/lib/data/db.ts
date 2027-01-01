@@ -1,4 +1,4 @@
-import { and, desc, eq, gte, inArray, isNotNull, sql } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, isNotNull, lte, sql } from "drizzle-orm";
 import { getDb, schema } from "@/lib/db/client";
 import { RUNGS, type ExploitMaturity, type Ladder, type RungState, type Verdict } from "@/lib/ladder/types";
 import type { ActTier } from "@/lib/ladder/rules";
@@ -218,14 +218,15 @@ export const MARK_DAYS = 7;
  * History rows are written only when an event is created or its verdict or ladder moves, so a
  * routine sync never marks anything.
  */
-export async function changeMarks(db: Db, ids: string[], now: number = Date.now()): Promise<Map<string, "new" | "changed">> {
+/** `until` leaves out history written after that time, for a reader whose data is dated. */
+export async function changeMarks(db: Db, ids: string[], now: number = Date.now(), until?: number): Promise<Map<string, "new" | "changed">> {
   const out = new Map<string, "new" | "changed">();
   if (!ids.length) return out;
   const since = new Date(now - MARK_DAYS * 86_400_000);
   const rows = await db
     .select({ eventId: schema.verdictHistory.eventId, first: sql<string>`min(${schema.verdictHistory.changedAt})`, last: sql<string>`max(${schema.verdictHistory.changedAt})` })
     .from(schema.verdictHistory)
-    .where(inArray(schema.verdictHistory.eventId, ids))
+    .where(and(inArray(schema.verdictHistory.eventId, ids), until === undefined ? undefined : lte(schema.verdictHistory.changedAt, new Date(until))))
     .groupBy(schema.verdictHistory.eventId);
   for (const r of rows) {
     if (new Date(r.first) >= since) out.set(r.eventId, "new");
