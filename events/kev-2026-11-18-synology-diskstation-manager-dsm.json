@@ -83,7 +83,7 @@
   },
   "summary": "Synology DSM contains an improper encoding or escaping of output vulnerability in the system plugin daemon in Synology BeeStation OS (BSM) that could allow a remote attacker to execute arbitrary code via unspecified vectors.",
   "cvss": 9.8,
-  "epss": 0.0309,
+  "epss": 0.0327,
   "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-11-18",

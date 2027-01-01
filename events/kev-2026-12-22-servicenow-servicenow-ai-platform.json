@@ -3,12 +3,12 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-22-servicenow-servicenow-ai-platform",
   "title": "ServiceNow AI Platform: attackers can run their own code",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 5 days old, so many systems are likely still unpatched. The severity score is critical (9.3).",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 14 days old, so many systems are likely still unpatched. The severity score is critical (9.3).",
   "tier": "now",
-  "rankScore": 5,
+  "rankScore": 4,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 1 day old."
+    "The confirmation is 10 days old."
   ],
   "rulesVersion": "v3",
   "ladder": {
@@ -60,16 +60,16 @@
   },
   "summary": "ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.",
   "cvss": 9.3,
-  "epss": 0.02836,
-  "exploitMaturity": "none",
+  "epss": 0.03327,
+  "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-12-22",
   "kevDueDate": "2026-12-25",
   "firstSeenAt": "2026-12-22T00:00:00.000Z",
-  "updatedAt": "2026-12-23T18:31:33.629Z",
-  "newestEvidenceAt": "2026-12-23T19:15:22.331Z",
+  "updatedAt": "2027-01-01T00:03:10.451Z",
+  "newestEvidenceAt": "2026-12-25T04:16:32.000Z",
   "lastSignalAt": "2026-12-22T00:00:00.000Z",
-  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Dec 25, 2026 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Dec 25, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
     "disclosed": {
       "date": "2026-12-17",
@@ -78,8 +78,8 @@
     },
     "firstReport": {
       "date": "2026-12-22",
-      "label": "CISA Known Exploited Vulnerabilities",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442"
+      "label": "CVE List V5 and CISA Vulnrichment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-138442"
     },
     "kevListed": {
       "date": "2026-12-22",
@@ -103,6 +103,18 @@
   },
   "evidence": [
     {
+      "rung": "exploit_available",
+      "strength": "claimed",
+      "title": "2 public GitHub repositories claim a proof of concept for CVE-2026-138442",
+      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-138442.json",
+      "publishedAt": "2026-12-25T04:16:32.000Z",
+      "source": {
+        "id": "poc-github",
+        "name": "PoC-in-GitHub",
+        "attribution": "PoC-in-GitHub (CC0, nomi-sec)"
+      }
+    },
+    {
       "rung": "talk",
       "strength": "reported",
       "title": "U.S. CISA adds ServiceNow and Apple flaws to its Known Exploited Vulnerabilities catalog",
@@ -117,18 +129,6 @@
     {
       "rung": "exploited",
       "strength": "confirmed",
-      "title": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442",
-      "publishedAt": "2026-12-22T00:00:00.000Z",
-      "source": {
-        "id": "cisa-kev",
-        "name": "CISA Known Exploited Vulnerabilities",
-        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
-      }
-    },
-    {
-      "rung": "exploited",
-      "strength": "confirmed",
       "title": "CISA Vulnrichment marks CVE-2026-138442 as actively exploited",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-138442",
       "publishedAt": "2026-12-22T00:00:00.000Z",
@@ -136,6 +136,18 @@
         "id": "cvelist",
         "name": "CVE List V5 and CISA Vulnrichment",
         "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442",
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
       }
     },
     {

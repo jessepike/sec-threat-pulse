@@ -73,7 +73,7 @@
   },
   "summary": "Danfoss AK-SM 800A Series contains a path traversal vulnerability that could allow an attacker to access and read underlying server system files via the XML interface.",
   "cvss": 9.9,
-  "epss": 0.28316,
+  "epss": 0.2908,
   "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-11-25",

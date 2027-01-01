@@ -1,0 +1,131 @@
+{
+  "id": "kev-2026-12-29-pluginsglpi-genericobject",
+  "url": "https://securitythreatpulse.com/events/kev-2026-12-29-pluginsglpi-genericobject",
+  "title": "pluginsGLPI GenericObject: attackers can run their own code",
+  "verdict": "act_now",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 8 days old, so many systems are likely still unpatched.",
+  "tier": "now",
+  "rankScore": 5,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "The confirmation is 4 days old."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "reported",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2026-52728"
+  ],
+  "vendor": "pluginsGLPI",
+  "product": "GenericObject",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "pluginsglpi/genericobject",
+      "vendor": "pluginsGLPI",
+      "product": "GenericObject",
+      "evidence": [
+        "kev",
+        "cpe"
+      ],
+      "vendorKey": "pluginsglpi",
+      "productKey": "genericobject"
+    },
+    {
+      "kind": "direct",
+      "slug": "glpiproject/genericobject",
+      "vendor": "Glpi-project",
+      "product": "Genericobject",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "glpiproject",
+      "productKey": "genericobject"
+    }
+  ],
+  "category": {
+    "id": "other",
+    "label": "Other software",
+    "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
+    "doThis": "Find out if you use it. If you do, apply the vendor's fix."
+  },
+  "summary": "pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling. An authenticated user with permission to update GenericObject object types can inject PHP code into generated locale files, leading to arbitrary code execution in the web-server context.",
+  "cvss": 8.9,
+  "epss": 0.02113,
+  "exploitMaturity": "none",
+  "kevListed": true,
+  "kevDateAdded": "2026-12-29",
+  "kevDueDate": "2027-01-01",
+  "firstSeenAt": "2026-12-29T00:00:00.000Z",
+  "updatedAt": "2027-01-01T00:03:10.451Z",
+  "newestEvidenceAt": "2026-12-29T00:00:00.000Z",
+  "lastSignalAt": "2026-12-29T00:00:00.000Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Jan 1, 2027 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "disclosed": {
+      "date": "2026-12-23",
+      "label": "CVE-2026-52728 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-52728"
+    },
+    "firstReport": {
+      "date": "2026-12-28",
+      "label": "CVE List V5 and CISA Vulnrichment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-52728"
+    },
+    "kevListed": {
+      "date": "2026-12-29",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-52728"
+    },
+    "kevDue": {
+      "date": "2027-01-01",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-52728"
+    },
+    "daysToFirstReport": 5,
+    "daysToKev": 6
+  },
+  "ladderSources": {
+    "talk": 0,
+    "exposure": 0,
+    "attempts": 2,
+    "exploited": 2,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-52728",
+      "publishedAt": "2026-12-29T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2026-52728 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-52728",
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    }
+  ],
+  "evidenceWithheld": 0
+}

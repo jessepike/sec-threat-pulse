@@ -50,7 +50,7 @@
   },
   "summary": "Ivanti Connect Secure contains a missing authentication for critical function vulnerability that could allow a local authenticated attacker to escalate their privileges. This vulnerability can be chained with CVE-2026-104935 and CVE-2026-118527.",
   "cvss": 7,
-  "epss": 0.07772,
+  "epss": 0.10031,
   "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-10-30",

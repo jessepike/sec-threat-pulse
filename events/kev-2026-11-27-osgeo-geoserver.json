@@ -3,7 +3,7 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-11-27-osgeo-geoserver",
   "title": "OSGeo GeoServer: 2 flaws used in attacks; attackers can run their own code",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 23 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The exploit prediction score is 72%.",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 31 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The exploit prediction score is 72%.",
   "tier": "now",
   "rankScore": 5,
   "rankWhy": [
@@ -79,9 +79,9 @@
   "kevDateAdded": "2026-11-27",
   "kevDueDate": "2026-11-30",
   "firstSeenAt": "2026-11-27T00:00:00.000Z",
-  "updatedAt": "2026-12-23T18:00:07.217Z",
-  "newestEvidenceAt": "2026-12-21T12:30:33.737Z",
-  "lastSignalAt": "2026-12-15T00:00:00.000Z",
+  "updatedAt": "2027-01-01T00:03:10.451Z",
+  "newestEvidenceAt": "2026-12-29T00:00:00.000Z",
+  "lastSignalAt": "2026-12-29T00:00:00.000Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Nov 30, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
     "disclosed": {
@@ -118,8 +118,8 @@
     {
       "rung": "exploit_available",
       "strength": "confirmed",
-      "title": "Nuclei scan template: GeoServer - XML External Entity Injection",
-      "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-120705.yaml",
+      "title": "Nuclei scan template: GeoServer Service Security Bypass via Prefixed Service Name (x/WFS)",
+      "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-129243.yaml",
       "publishedAt": null,
       "source": {
         "id": "nuclei",
@@ -130,8 +130,8 @@
     {
       "rung": "exploit_available",
       "strength": "confirmed",
-      "title": "Nuclei scan template: GeoServer Service Security Bypass via Prefixed Service Name (x/WFS)",
-      "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-129243.yaml",
+      "title": "Nuclei scan template: GeoServer - XML External Entity Injection",
+      "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-120705.yaml",
       "publishedAt": null,
       "source": {
         "id": "nuclei",
@@ -248,5 +248,5 @@
       }
     }
   ],
-  "evidenceWithheld": 56
+  "evidenceWithheld": 57
 }

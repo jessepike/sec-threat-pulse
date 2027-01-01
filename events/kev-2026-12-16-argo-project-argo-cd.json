@@ -3,13 +3,13 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-16-argo-project-argo-cd",
   "title": "Argo Project Argo CD: attackers can get in without a password",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. Ready-made attack tools are public.",
-  "tier": "today",
-  "rankScore": 6,
+  "verdictReason": "Attacks are confirmed. Ready-made attack tools are public. The exploit prediction score is 80%.",
+  "tier": "now",
+  "rankScore": 5,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "Ready-made attack tools are public.",
-    "The confirmation is 7 days old."
+    "The confirmation is 16 days old."
   ],
   "rulesVersion": "v3",
   "ladder": {
@@ -60,13 +60,13 @@
   },
   "summary": "Argo CD contains an improper authentication vulnerability that could allow an unauthenticated attacker to access settings through the /api/v1/settings endpoint. The affected response hides other sensitive settings but exposes the passwordPattern setting.",
   "cvss": 5.3,
-  "epss": 0.20011,
+  "epss": 0.80107,
   "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-12-16",
   "kevDueDate": "2026-12-19",
   "firstSeenAt": "2026-12-16T00:00:00.000Z",
-  "updatedAt": "2026-12-23T00:00:06.516Z",
+  "updatedAt": "2027-01-01T00:03:10.451Z",
   "newestEvidenceAt": "2026-12-23T08:23:40.481Z",
   "lastSignalAt": "2026-12-16T18:37:30.382Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Dec 19, 2026, has passed. It is a US government deadline; use it as a guide.",

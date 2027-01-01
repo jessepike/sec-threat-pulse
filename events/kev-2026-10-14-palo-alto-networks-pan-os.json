@@ -83,7 +83,7 @@
   },
   "summary": "Palo Alto Networks PAN-OS contains a code injection vulnerability that could allow an authenticated attacker with network access to execute arbitrary code with root privileges on the firewall.",
   "cvss": 8.6,
-  "epss": 0.02365,
+  "epss": 0.02937,
   "exploitMaturity": "poc",
   "kevListed": true,
   "kevDateAdded": "2026-10-14",

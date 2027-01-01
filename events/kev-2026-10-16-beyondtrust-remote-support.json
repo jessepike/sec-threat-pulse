@@ -50,7 +50,7 @@
   },
   "summary": "BeyondTrust Remote Support contains an authentication bypass by spoofing vulnerability that could allow a remote attacker to perform file operations on the appliance.",
   "cvss": 9.3,
-  "epss": 0.60662,
+  "epss": 0.59409,
   "exploitMaturity": "weaponized",
   "kevListed": true,
   "kevDateAdded": "2026-10-16",

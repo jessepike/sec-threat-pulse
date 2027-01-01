@@ -1,0 +1,166 @@
+{
+  "id": "kev-2026-12-29-glpi-project-teclib-glpi",
+  "url": "https://securitythreatpulse.com/events/kev-2026-12-29-glpi-project-teclib-glpi",
+  "title": "GLPI: security flaw used in attacks",
+  "verdict": "act_now",
+  "verdictReason": "Attacks are confirmed. The exploit prediction score is 70%.",
+  "tier": "now",
+  "rankScore": 5,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "The confirmation is 4 days old."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "confirmed",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2020-15175"
+  ],
+  "vendor": "GLPI Project / Teclib",
+  "product": "GLPI",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "glpiprojectteclib/glpi",
+      "vendor": "GLPI Project / Teclib",
+      "product": "GLPI",
+      "evidence": [
+        "kev"
+      ],
+      "vendorKey": "glpiprojectteclib",
+      "productKey": "glpi"
+    },
+    {
+      "kind": "direct",
+      "slug": "glpiproject/glpi",
+      "vendor": "Glpi-project",
+      "product": "Glpi",
+      "evidence": [
+        "cpe"
+      ],
+      "vendorKey": "glpiproject",
+      "productKey": "glpi"
+    }
+  ],
+  "category": {
+    "id": "other",
+    "label": "Other software",
+    "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
+    "doThis": "Find out if you use it. If you do, apply the vendor's fix."
+  },
+  "summary": "Teclib GLPI contains a files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint. An unauthenticated remote attacker can submit crafted parameters that remove the .htaccess file protecting GLPI's files directory, potentially exposing sensitive files including logs and user sessions and enabling theft of administrator session credentials.",
+  "cvss": 7.4,
+  "epss": 0.69753,
+  "exploitMaturity": "poc",
+  "kevListed": true,
+  "kevDateAdded": "2026-12-29",
+  "kevDueDate": "2027-01-01",
+  "firstSeenAt": "2026-12-29T00:00:00.000Z",
+  "updatedAt": "2027-01-01T00:03:10.451Z",
+  "newestEvidenceAt": "2026-12-30T23:00:00.000Z",
+  "lastSignalAt": "2026-12-29T00:00:00.000Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Jan 1, 2027 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "disclosed": {
+      "date": "2020-10-07",
+      "label": "CVE-2020-15175 published",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2020-15175"
+    },
+    "firstReport": {
+      "date": "2026-12-28",
+      "label": "CVE List V5 and CISA Vulnrichment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2020-15175"
+    },
+    "kevListed": {
+      "date": "2026-12-29",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-15175"
+    },
+    "kevDue": {
+      "date": "2027-01-01",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-15175"
+    },
+    "daysToFirstReport": 2273,
+    "daysToKev": 2274
+  },
+  "ladderSources": {
+    "talk": 2,
+    "exposure": 0,
+    "attempts": 2,
+    "exploited": 2,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "U.S. CISA adds Validator, pluginsGLPI GenericObject, CAREL boss supervisors, and Teclib GLPI flaws to its Known Exploited Vulnerabilities catalog",
+      "url": "https://securityaffairs.com/206939/security/u-s-cisa-adds-validator-pluginsglpi-genericobject-carel-boss-supervisors-and-teclib-glpi-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
+      "publishedAt": "2026-12-30T23:00:00.000Z",
+      "source": {
+        "id": "news-securityaffairs",
+        "name": "Security Affairs",
+        "attribution": "Headlines and links from Security Affairs"
+      }
+    },
+    {
+      "rung": "talk",
+      "strength": "reported",
+      "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+      "publishedAt": "2026-12-30T05:18:45.000Z",
+      "source": {
+        "id": "news-thehackernews",
+        "name": "The Hacker News",
+        "attribution": "Headlines and links from The Hacker News"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-15175",
+      "publishedAt": "2026-12-29T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CISA Vulnrichment marks CVE-2020-15175 as actively exploited",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2020-15175",
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "source": {
+        "id": "cvelist",
+        "name": "CVE List V5 and CISA Vulnrichment",
+        "attribution": "CVE List V5 (CVE Program) and CISA Vulnrichment (CC0)"
+      }
+    },
+    {
+      "rung": "exploit_available",
+      "strength": "claimed",
+      "title": "1 public GitHub repository claims a proof of concept for CVE-2020-15175",
+      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2020/CVE-2020-15175.json",
+      "publishedAt": "2022-03-14T13:51:17.000Z",
+      "source": {
+        "id": "poc-github",
+        "name": "PoC-in-GitHub",
+        "attribution": "PoC-in-GitHub (CC0, nomi-sec)"
+      }
+    }
+  ],
+  "evidenceWithheld": 0
+}

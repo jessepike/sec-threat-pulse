@@ -3,13 +3,13 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-11-vite-vite",
   "title": "Vite: attackers can run their own code",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 22 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.1). The exploit prediction score is 59%.",
-  "tier": "today",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 31 days old, so many systems are likely still unpatched. Ready-made attack tools are public. The severity score is critical (9.1). The exploit prediction score is 59%.",
+  "tier": "now",
   "rankScore": 6,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "Ready-made attack tools are public.",
-    "The confirmation is 12 days old.",
+    "The confirmation is 21 days old.",
     "4 products are affected."
   ],
   "rulesVersion": "v3",
@@ -89,9 +89,9 @@
   "kevDateAdded": "2026-12-11",
   "kevDueDate": "2026-12-14",
   "firstSeenAt": "2026-12-11T00:00:00.000Z",
-  "updatedAt": "2026-12-23T00:00:06.516Z",
-  "newestEvidenceAt": "2026-12-22T14:21:03.418Z",
-  "lastSignalAt": "2026-12-18T05:40:01.457Z",
+  "updatedAt": "2027-01-01T00:03:10.451Z",
+  "newestEvidenceAt": "2026-12-30T00:00:00.000Z",
+  "lastSignalAt": "2026-12-30T00:00:00.000Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Dec 14, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
     "disclosed": {
@@ -238,5 +238,5 @@
       }
     }
   ],
-  "evidenceWithheld": 192
+  "evidenceWithheld": 194
 }

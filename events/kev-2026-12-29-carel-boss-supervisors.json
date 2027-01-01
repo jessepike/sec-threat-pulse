@@ -1,0 +1,112 @@
+{
+  "id": "kev-2026-12-29-carel-boss-supervisors",
+  "url": "https://securitythreatpulse.com/events/kev-2026-12-29-carel-boss-supervisors",
+  "title": "CAREL boss Supervisors: security flaw used in attacks",
+  "verdict": "watch",
+  "verdictReason": "Attacks are confirmed, but the vulnerability is more than a year old and we see no ransomware use, public attack tools, internet-facing product, critical severity or high prediction score. Check whether it applies to you.",
+  "tier": null,
+  "rankScore": 5,
+  "rankWhy": [
+    "Exploitation is confirmed by an authoritative source.",
+    "The confirmation is 3 days old."
+  ],
+  "rulesVersion": "v3",
+  "ladder": {
+    "talk": "reported",
+    "damage": "none",
+    "attempts": "confirmed",
+    "exposure": "none",
+    "exploited": "confirmed"
+  },
+  "untrackedRungs": [
+    "exposure",
+    "damage"
+  ],
+  "cves": [
+    "CVE-2026-149358"
+  ],
+  "vendor": "CAREL",
+  "product": "boss Supervisors",
+  "affectedProducts": [
+    {
+      "kind": "direct",
+      "slug": "carel/bosssupervisors",
+      "vendor": "CAREL",
+      "product": "boss Supervisors",
+      "evidence": [
+        "kev"
+      ],
+      "vendorKey": "carel",
+      "productKey": "bosssupervisors"
+    }
+  ],
+  "category": {
+    "id": "other",
+    "label": "Other software",
+    "why": "Software we have not put in a category yet. Your IT team or provider will know whether you run it.",
+    "doThis": "Find out if you use it. If you do, apply the vendor's fix."
+  },
+  "summary": "CAREL boss supervisors contain a use of weak credentials vulnerability that allows a remote attacker with access to the web management interface to use predictable credentials for a built-in privileged account.",
+  "cvss": null,
+  "epss": null,
+  "exploitMaturity": "poc",
+  "kevListed": true,
+  "kevDateAdded": "2026-12-29",
+  "kevDueDate": "2027-01-01",
+  "firstSeenAt": "2026-12-29T00:00:00.000Z",
+  "updatedAt": "2027-01-01T00:03:10.451Z",
+  "newestEvidenceAt": "2026-12-31T07:38:10.000Z",
+  "lastSignalAt": "2026-12-29T00:00:00.000Z",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Jan 1, 2027 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "clock": {
+    "firstReport": {
+      "date": "2026-12-29",
+      "label": "CISA Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-149358"
+    },
+    "kevListed": {
+      "date": "2026-12-29",
+      "label": "CISA KEV listing",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-149358"
+    },
+    "kevDue": {
+      "date": "2027-01-01",
+      "label": "CISA deadline for US federal agencies",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-149358"
+    }
+  },
+  "ladderSources": {
+    "talk": 0,
+    "exposure": 0,
+    "attempts": 1,
+    "exploited": 1,
+    "damage": 0
+  },
+  "evidence": [
+    {
+      "rung": "exploit_available",
+      "strength": "claimed",
+      "title": "1 public GitHub repository claims a proof of concept for CVE-2026-149358",
+      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-149358.json",
+      "publishedAt": "2026-12-31T07:38:10.000Z",
+      "source": {
+        "id": "poc-github",
+        "name": "PoC-in-GitHub",
+        "attribution": "PoC-in-GitHub (CC0, nomi-sec)"
+      }
+    },
+    {
+      "rung": "exploited",
+      "strength": "confirmed",
+      "title": "CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-149358",
+      "publishedAt": "2026-12-29T00:00:00.000Z",
+      "source": {
+        "id": "cisa-kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "attribution": "CISA Known Exploited Vulnerabilities Catalog (CC0)"
+      }
+    }
+  ],
+  "evidenceWithheld": 0
+}

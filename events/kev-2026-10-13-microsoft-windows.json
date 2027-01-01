@@ -169,7 +169,7 @@
   },
   "summary": "Microsoft Windows Shell contains a command injection vulnerability that allows an unauthorized attacker to bypass a security feature over a network.",
   "cvss": 8.8,
-  "epss": 0.13093,
+  "epss": 0.14472,
   "exploitMaturity": "none",
   "kevListed": true,
   "kevDateAdded": "2026-10-13",
