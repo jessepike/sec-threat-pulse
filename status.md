@@ -43,6 +43,8 @@ Read the provisional personal platform standard at commit
 `122603304725722f555b1a5030a04b7db98d0b56`; this is T2 publishing with Public data and Internal
 routine metadata. Existing runtime and hosting remain in place. No new upkeep service or spend.
 
+**Jan 1 improve loop.** Stopped at step 1: smoke alerts #168 to #195 still open (database back; they close after #196). No change. The Android recheck runs next time.
+
 **Dec 30 improve loop.** Stopped at step 1: alerts #165, #166, #168, #174, #182, #185, #187, #189 and #191 are open (database outage). No change. The Android recheck waits for the alerts to close.
 
 **Dec 28 improve loop.** Stopped at step 1: alerts #165, #166, #168 and #174 are open (Neon quota). No change. The Android recheck waits for the alerts to close.
