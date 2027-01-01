@@ -152,7 +152,9 @@ describe("unattended GitHub trust", () => {
       expect(readFileSync(file, "utf8")).toContain("trustedAlertIssues(await gh(");
     }
     const smoke = readFileSync(".github/workflows/smoke.yml", "utf8");
-    expect(smoke.match(/--author "github-actions\[bot\]"/g)).toHaveLength(2);
-    expect(smoke.match(/select\(.author.login == "github-actions\[bot\]"\)/g)).toHaveLength(2);
+    // REST identity fields: `gh issue list` reports the bot as "app/github-actions", which never matched.
+    expect(smoke).not.toContain("gh issue list");
+    expect(smoke.match(/creator=github-actions%5Bbot%5D/g)).toHaveLength(2);
+    expect(smoke.match(/\.user\.login == "github-actions\[bot\]" and \.user\.type == "Bot"/g)).toHaveLength(2);
   });
 });

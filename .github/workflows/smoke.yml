@@ -71,11 +71,16 @@ jobs:
           set -eu
           # Only update alerts created by this workflow's verified bot identity.
           title="[alert] Smoke test: failing after a deploy"
-          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label alert --state open --search "in:title \"[alert] Smoke test\"" --author "github-actions[bot]" --json number,author --jq '.[] | select(.author.login == "github-actions[bot]") | .number' | head -1)
+          # REST identity fields: the GraphQL issue list names this bot "app/github-actions", so the old filter never
+          # matched and every failing deploy opened a new issue (eight by Jan 1, 2027).
+          export TITLE="$title"
+          all=$(gh api "repos/$GITHUB_REPOSITORY/issues?labels=alert&state=open&creator=github-actions%5Bbot%5D&sort=created&direction=asc&per_page=100" \
+            --jq '.[] | select(.pull_request == null and .user.login == "github-actions[bot]" and .user.type == "Bot" and .title == env.TITLE) | .number')
+          open=$(printf '%s\n' "$all" | head -1)
           if [ "$OUTCOME" = "success" ]; then
-            if [ -n "$open" ]; then
-              gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "Recovered: the smoke test passed on $SHA. Closing."
-            fi
+            for n in $all; do
+              gh issue close "$n" --repo "$GITHUB_REPOSITORY" --comment "Recovered: the smoke test passed on $SHA. Closing."
+            done
             exit 0
           fi
           # A setup step that failed skips the smoke test. That is not a pass: say so.
@@ -124,11 +129,14 @@ jobs:
         run: |
           set -eu
           title="[alert] Production deploy failed"
-          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label alert --state open --search "in:title \"$title\"" --author "github-actions[bot]" --json number,author --jq '.[] | select(.author.login == "github-actions[bot]") | .number' | head -1)
+          export TITLE="$title"
+          all=$(gh api "repos/$GITHUB_REPOSITORY/issues?labels=alert&state=open&creator=github-actions%5Bbot%5D&sort=created&direction=asc&per_page=100" \
+            --jq '.[] | select(.pull_request == null and .user.login == "github-actions[bot]" and .user.type == "Bot" and .title == env.TITLE) | .number')
+          open=$(printf '%s\n' "$all" | head -1)
           if [ "$STATE" = "success" ]; then
-            if [ -n "$open" ]; then
-              gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "Recovered: production deployed $SHA. Closing."
-            fi
+            for n in $all; do
+              gh issue close "$n" --repo "$GITHUB_REPOSITORY" --comment "Recovered: production deployed $SHA. Closing."
+            done
             exit 0
           fi
           {
