@@ -5,6 +5,7 @@ Reviewers: C = Codex, S = Claude on sonnet, O = Claude on opus (adversarial), G 
 
 | Date | Item | Target metric | Before | After | Result | Reviewers | PR |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-30 | None: stopped at step 1, alert issues #165, #166, #168, #174, #182, #185, #187, #189 and #191 open (Neon free plan quota exceeded since Dec 23, site serving the snapshot) | none | | | stopped | not run (no change) | |
 | 2026-12-28 | None: stopped at step 1, alert issues #165, #166, #168 and #174 open (Neon free plan quota exceeded since Dec 23, site serving the snapshot) | none | | | stopped | not run (no change) | |
 | 2026-12-25 | None: stopped at step 1, alert issues #165, #166 and #168 open (Neon free plan quota exceeded since Dec 23, site serving the snapshot) and improve pull request #164 (SonicWall PSIRT) still open | none | | | stopped | not run (no change) | |
 | 2026-12-23 | SonicWall PSIRT advisories (SonicWall's own "active exploitation" statements in its advisory list) as a keyless vendor exploitation source (`sonicwall-psirt`), tier 2. Adobe tried and out (its site refuses the STP User-Agent) | repo.keylessSources | 36 | 37 | discarded (owner chose one more panel round, merge only on full approval; round 3 rejected) | C a (65d9c7b, b02783f; usage limit after), S r x3, O r x3 | #164 (closed) |
@@ -200,6 +201,11 @@ the last such note is CVE-2024-9680, Oct 2024); Android Pixel bulletins, ENISA E
 `cisa-ics` guard about 0.3 or less. Nothing shipped. Adobe and SonicWall would be the next vendor
 statements with lead time, but neither host has been checked yet (parked in ideas). The Android
 recheck is due Dec 25.
+
+Dec 30, run 18. Stopped at step 1: alert issues #165 (site freshness), #166 (agent test set) and
+#168, #174, #182, #185, #187, #189 and #191 (smoke test after a deploy) are open. The database
+outage from Dec 23 continues and the site serves the snapshot. No improve pull request is open.
+No scorecard, no recheck, no build. The Android recheck still waits for the alerts to close.
 
 Dec 28, run 17. Stopped at step 1: alert issues #165 (site freshness), #166 (agent test set),
 #168 and #174 (smoke test after a deploy) are open. Neon still answers HTTP 402 (free plan quota,
