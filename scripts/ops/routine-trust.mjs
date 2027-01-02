@@ -43,7 +43,7 @@ export function pullRequestIdentity(pr) {
   };
 }
 
-// Accepts GitHub GraphQL metadata. A trusted author on a fork still fails.
+// Accepts GraphQL-shaped metadata (use pullRequestIdentity for REST). A trusted author on a fork still fails.
 export function isTrustedPullRequest(pr, lane) {
   if (pr?.headRepository?.nameWithOwner !== REPOSITORY || pr.isCrossRepository !== false ||
       pr.baseRefName !== "main") return false;
@@ -54,4 +54,19 @@ export function isTrustedPullRequest(pr, lane) {
   return lane === "dependabot" && pr.author?.login === "dependabot[bot]" &&
     ["CONTRIBUTOR", "MEMBER", "COLLABORATOR"].includes(pr.authorAssociation) &&
     pr.headRefName?.startsWith("dependabot/") === true;
+}
+
+// REST check runs and commit statuses for one head commit. A workflow that ran twice leaves
+// an older cancelled job beside the newer one, so keep the newest run per app and name.
+// Every remaining run must be completed and green; an empty set is never green.
+export function greenChecks(checkRuns, statuses = []) {
+  const newest = new Map();
+  for (const run of checkRuns ?? []) {
+    const key = `${run?.app?.slug ?? ""}\u0000${run?.name ?? ""}`;
+    if (!newest.has(key) || run.id > newest.get(key).id) newest.set(key, run);
+  }
+  if (newest.size === 0) return false;
+  const runsGreen = [...newest.values()].every((run) => run.status === "completed" &&
+    ["success", "skipped", "neutral"].includes(run.conclusion));
+  return runsGreen && (statuses ?? []).every((s) => s?.state === "success");
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
-import { isOwnerText, isTrustedText, isTrustedPullRequest, pullRequestIdentity,
+import { greenChecks, isOwnerText, isTrustedText, isTrustedPullRequest, pullRequestIdentity,
   routineIssue, trustedAlertIssues } from "../../../scripts/ops/routine-trust.mjs";
 
 const owner = { user: { login: "jessepike", type: "User" }, author_association: "OWNER" };
@@ -63,34 +63,64 @@ describe("unattended GitHub trust", () => {
       base: { ref: "main", repo: { full_name: "jessepike/sec-threat-pulse" } } }), "routine")).toBe(false);
   });
 
+  const restPr = (change: Record<string, unknown> = {}) => ({
+    user: { login: "jessepike", type: "User" }, author_association: "OWNER", state: "open", draft: false,
+    head: { ref: "routine/2026-12-26", sha: "a".repeat(40), repo: { full_name: "jessepike/sec-threat-pulse" } },
+    base: { ref: "main", repo: { full_name: "jessepike/sec-threat-pulse" } }, ...change,
+  });
+  const run = (id: number, name: string, conclusion: string | null, status = "completed") =>
+    ({ id, name, status, conclusion, app: { slug: "github-actions" } });
+  const restExec = (candidate: object, runs: object[], statuses: object[] = []) =>
+    vi.fn((_command: string, args: string[]) => {
+      const path = args[1];
+      if (path.includes("/check-runs")) return JSON.stringify({ check_runs: runs });
+      if (path.endsWith("/status")) return JSON.stringify({ statuses });
+      if (path.includes("/pulls/")) return JSON.stringify(candidate);
+      return "{}";
+    });
+
+  it("keeps the newest run per check and rejects anything not completed and green", () => {
+    expect(greenChecks([run(1, "check", "cancelled"), run(2, "check", "success"),
+      run(3, "improve-gate", "skipped")], [{ state: "success" }])).toBe(true);
+    expect(greenChecks([], [{ state: "success" }])).toBe(false);
+    expect(greenChecks([run(2, "check", "cancelled"), run(1, "check", "success")])).toBe(false);
+    expect(greenChecks([run(1, "check", null, "in_progress")])).toBe(false);
+    expect(greenChecks([run(1, "check", "failure")])).toBe(false);
+    expect(greenChecks([run(1, "check", "success")], [{ state: "pending" }])).toBe(false);
+  });
+
   it("prevents the merge command from running for forks, unknown authors or missing checks", async () => {
-    for (const [candidate, checks] of [
-      [{ ...pr, headRepository: { nameWithOwner: "outside/fork" } }, [{ bucket: "pass" }]],
-      [{ ...pr, author: { login: "outside" } }, [{ bucket: "pass" }]],
-      [pr, []], [pr, [{ bucket: "pending" }]], [pr, [{ bucket: "fail" }]],
+    const ok = [run(1, "check", "success")];
+    for (const [candidate, runs, statuses] of [
+      [restPr({ head: { ...restPr().head, repo: { full_name: "outside/fork" } } }), ok, []],
+      [restPr({ user: { login: "outside", type: "User" } }), ok, []],
+      [restPr({ draft: true }), ok, []], [restPr({ state: "closed" }), ok, []],
+      [restPr(), [], []], [restPr(), [run(1, "check", null, "queued")], []],
+      [restPr(), [run(1, "check", "failure")], []], [restPr(), ok, [{ state: "failure" }]],
     ] as const) {
       vi.resetModules();
-      const exec = vi.fn((_command: string, args: string[]) => args[0] === "api"
-        ? JSON.stringify({ data: { repository: { pullRequest: candidate } } }) : JSON.stringify(checks));
+      const exec = restExec(candidate, [...runs], [...statuses]);
       vi.doMock("node:child_process", () => ({ execFileSync: exec }));
       const argv = process.argv;
       process.argv = ["node", "routine-merge.mjs", "42", "routine"];
       try { await expect(import("../../../scripts/ops/routine-merge.mjs")).rejects.toThrow(/Refusing merge/); }
       finally { process.argv = argv; }
-      expect(exec.mock.calls.some(([, args]) => args[1] === "merge")).toBe(false);
+      expect(exec.mock.calls.some(([, args]) => args.includes("PUT"))).toBe(false);
     }
   });
 
-  it("pins an allowed merge to the checked head SHA without enabling auto-merge", async () => {
-    const exec = vi.fn((_command: string, args: string[]) => args[0] === "api"
-      ? JSON.stringify({ data: { repository: { pullRequest: pr } } }) : JSON.stringify([{ bucket: "pass" }]));
+  it("pins an allowed merge to the checked head SHA over REST without enabling auto-merge", async () => {
+    const exec = restExec(restPr(), [run(1, "check", "cancelled"), run(2, "check", "success")],
+      [{ state: "success" }]);
     vi.doMock("node:child_process", () => ({ execFileSync: exec }));
     const argv = process.argv;
     process.argv = ["node", "routine-merge.mjs", "42", "routine"];
     try { await import("../../../scripts/ops/routine-merge.mjs"); }
     finally { process.argv = argv; }
-    expect(exec).toHaveBeenLastCalledWith("gh", ["pr", "merge", "42", "--repo",
-      "jessepike/sec-threat-pulse", "--squash", "--match-head-commit", pr.headRefOid], { encoding: "utf8" });
+    expect(exec.mock.calls.some(([, args]) => args.includes("graphql") || args[0] === "pr")).toBe(false);
+    expect(exec).toHaveBeenLastCalledWith("gh", ["api", "-X", "PUT",
+      "repos/jessepike/sec-threat-pulse/pulls/42/merge", "-f", "merge_method=squash",
+      "-f", `sha=${"a".repeat(40)}`], { encoding: "utf8" });
   });
 
   it("filters the real intake entry point, including a comment beyond the first page", async () => {
@@ -122,7 +152,9 @@ describe("unattended GitHub trust", () => {
       expect(readFileSync(file, "utf8")).toContain("trustedAlertIssues(await gh(");
     }
     const smoke = readFileSync(".github/workflows/smoke.yml", "utf8");
-    expect(smoke.match(/--author "github-actions\[bot\]"/g)).toHaveLength(2);
-    expect(smoke.match(/select\(.author.login == "github-actions\[bot\]"\)/g)).toHaveLength(2);
+    // REST identity fields: `gh issue list` reports the bot as "app/github-actions", which never matched.
+    expect(smoke).not.toContain("gh issue list");
+    expect(smoke.match(/creator=github-actions%5Bbot%5D/g)).toHaveLength(2);
+    expect(smoke.match(/\.user\.login == "github-actions\[bot\]" and \.user\.type == "Bot"/g)).toHaveLength(2);
   });
 });
