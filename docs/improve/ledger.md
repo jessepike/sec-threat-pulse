@@ -5,6 +5,7 @@ Reviewers: C = Codex, S = Claude on sonnet, O = Claude on opus (adversarial), G 
 
 | Date | Item | Target metric | Before | After | Result | Reviewers | PR |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | None: stopped at step 1, alert issues #168, #174, #182, #185, #187, #189, #191 and #195 open (the database answers again since about 01:50 UTC Jan 1; these smoke alerts wait on #196 to close themselves) | none | | | stopped | not run (no change) | |
 | 2026-12-30 | None: stopped at step 1, alert issues #165, #166, #168, #174, #182, #185, #187, #189 and #191 open (Neon free plan quota exceeded since Dec 23, site serving the snapshot) | none | | | stopped | not run (no change) | |
 | 2026-12-28 | None: stopped at step 1, alert issues #165, #166, #168 and #174 open (Neon free plan quota exceeded since Dec 23, site serving the snapshot) | none | | | stopped | not run (no change) | |
 | 2026-12-25 | None: stopped at step 1, alert issues #165, #166 and #168 open (Neon free plan quota exceeded since Dec 23, site serving the snapshot) and improve pull request #164 (SonicWall PSIRT) still open | none | | | stopped | not run (no change) | |
@@ -201,6 +202,12 @@ the last such note is CVE-2024-9680, Oct 2024); Android Pixel bulletins, ENISA E
 `cisa-ics` guard about 0.3 or less. Nothing shipped. Adobe and SonicWall would be the next vendor
 statements with lead time, but neither host has been checked yet (parked in ideas). The Android
 recheck is due Dec 25.
+
+Jan 1, run 19. Stopped at step 1: alert issues #168, #174, #182, #185, #187, #189, #191 and #195
+(smoke test after a deploy) are open. The database answers again since about 01:50 UTC Jan 1 and a
+hand-run smoke test passed, but the alerts stay open until #196 lets the smoke workflow close them.
+No improve pull request is open. No scorecard, no recheck, no build. The Android recheck runs on
+the first run with no open alert.
 
 Dec 30, run 18. Stopped at step 1: alert issues #165 (site freshness), #166 (agent test set) and
 #168, #174, #182, #185, #187, #189 and #191 (smoke test after a deploy) are open. The database
