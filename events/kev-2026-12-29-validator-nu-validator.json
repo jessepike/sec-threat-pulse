@@ -3,17 +3,17 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-29-validator-nu-validator",
   "title": "Nu.Validator: attackers can run commands on it",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 3 days old, so many systems are likely still unpatched. The severity score is critical (9.8).",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 4 days old, so many systems are likely still unpatched. The severity score is critical (9.8).",
   "tier": "now",
   "rankScore": 5,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 9 days old.",
+    "The confirmation is 10 days old.",
     "5 products are affected."
   ],
   "rulesVersion": "v3",
   "ladder": {
-    "talk": "reported",
+    "talk": "confirmed",
     "damage": "none",
     "attempts": "confirmed",
     "exposure": "none",
@@ -99,10 +99,10 @@
   "kevDateAdded": "2026-12-29",
   "kevDueDate": "2027-01-01",
   "firstSeenAt": "2026-12-29T00:00:00.000Z",
-  "updatedAt": "2027-01-01T00:03:10.451Z",
-  "newestEvidenceAt": "2026-12-29T00:00:00.000Z",
+  "updatedAt": "2027-01-02T00:01:09.968Z",
+  "newestEvidenceAt": "2027-01-01T22:00:17.168Z",
   "lastSignalAt": "2026-12-29T00:00:00.000Z",
-  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Jan 1, 2027 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Jan 1, 2027, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
     "disclosed": {
       "date": "2026-12-28",
@@ -128,7 +128,7 @@
     "daysToKev": 1
   },
   "ladderSources": {
-    "talk": 0,
+    "talk": 1,
     "exposure": 0,
     "attempts": 2,
     "exploited": 2,
@@ -172,5 +172,5 @@
       }
     }
   ],
-  "evidenceWithheld": 0
+  "evidenceWithheld": 3
 }

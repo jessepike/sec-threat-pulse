@@ -3,13 +3,13 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-28-sonicwall-sma1000-appliances",
   "title": "SonicWall SMA1000 Appliances: attackers can get in without a password",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 14 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access. The severity score is critical (9.8).",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 15 days old, so many systems are likely still unpatched. It affects a product that faces the internet or gives remote access. The severity score is critical (9.8).",
   "tier": "now",
   "rankScore": 7,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
     "The product faces the internet or gives remote access.",
-    "The confirmation is 15 days old.",
+    "The confirmation is 16 days old.",
     "5 products are affected."
   ],
   "rulesVersion": "v3",
@@ -100,8 +100,8 @@
   "kevDateAdded": "2026-12-28",
   "kevDueDate": "2026-12-31",
   "firstSeenAt": "2026-12-28T00:00:00.000Z",
-  "updatedAt": "2027-01-01T00:03:10.451Z",
-  "newestEvidenceAt": "2026-12-29T15:05:46.000Z",
+  "updatedAt": "2027-01-02T00:01:09.968Z",
+  "newestEvidenceAt": "2027-01-01T05:32:38.411Z",
   "lastSignalAt": "2026-12-28T00:00:00.000Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Dec 31, 2026, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
@@ -129,7 +129,7 @@
     "daysToKev": 11
   },
   "ladderSources": {
-    "talk": 2,
+    "talk": 3,
     "exposure": 0,
     "attempts": 2,
     "exploited": 2,
@@ -197,5 +197,5 @@
       }
     }
   ],
-  "evidenceWithheld": 0
+  "evidenceWithheld": 1
 }

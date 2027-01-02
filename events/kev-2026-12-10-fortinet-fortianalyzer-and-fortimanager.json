@@ -3,7 +3,7 @@
   "url": "https://securitythreatpulse.com/events/kev-2026-12-10-fortinet-fortianalyzer-and-fortimanager",
   "title": "Fortinet FortiAnalyzer and FortiManager: attackers can get in without a password",
   "verdict": "act_now",
-  "verdictReason": "Attacks are confirmed. The vulnerability is 22 days old, so many systems are likely still unpatched. The severity score is critical (9.6).",
+  "verdictReason": "Attacks are confirmed. The vulnerability is 23 days old, so many systems are likely still unpatched. The severity score is critical (9.6).",
   "tier": "now",
   "rankScore": 6,
   "rankWhy": [
@@ -99,7 +99,7 @@
   "kevDateAdded": "2026-12-10",
   "kevDueDate": "2026-12-13",
   "firstSeenAt": "2026-12-10T00:00:00.000Z",
-  "updatedAt": "2027-01-01T00:03:10.451Z",
+  "updatedAt": "2027-01-01T22:00:24.405Z",
   "newestEvidenceAt": "2026-12-18T02:11:51.664Z",
   "lastSignalAt": "2026-12-11T06:11:46.000Z",
   "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Dec 13, 2026, has passed. It is a US government deadline; use it as a guide.",

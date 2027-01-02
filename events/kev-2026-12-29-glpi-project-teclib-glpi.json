@@ -8,7 +8,7 @@
   "rankScore": 5,
   "rankWhy": [
     "Exploitation is confirmed by an authoritative source.",
-    "The confirmation is 4 days old."
+    "The confirmation is 5 days old."
   ],
   "rulesVersion": "v3",
   "ladder": {
@@ -65,10 +65,10 @@
   "kevDateAdded": "2026-12-29",
   "kevDueDate": "2027-01-01",
   "firstSeenAt": "2026-12-29T00:00:00.000Z",
-  "updatedAt": "2027-01-01T00:03:10.451Z",
-  "newestEvidenceAt": "2026-12-30T23:00:00.000Z",
+  "updatedAt": "2027-01-02T00:01:09.968Z",
+  "newestEvidenceAt": "2027-01-01T12:00:50.994Z",
   "lastSignalAt": "2026-12-29T00:00:00.000Z",
-  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. CISA set Jan 1, 2027 as the deadline for US federal agencies. It is a US government deadline; use it as a guide.",
+  "fix": "CISA's instruction: apply the vendor's fix, or stop using the product if no fix exists. The deadline CISA set for US federal agencies, Jan 1, 2027, has passed. It is a US government deadline; use it as a guide.",
   "clock": {
     "disclosed": {
       "date": "2020-10-07",
@@ -94,7 +94,7 @@
     "daysToKev": 2274
   },
   "ladderSources": {
-    "talk": 2,
+    "talk": 3,
     "exposure": 0,
     "attempts": 2,
     "exploited": 2,
@@ -162,5 +162,5 @@
       }
     }
   ],
-  "evidenceWithheld": 0
+  "evidenceWithheld": 1
 }
