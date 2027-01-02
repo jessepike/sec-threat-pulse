@@ -25,9 +25,11 @@ fallback) read events + observations
 
 GitHub Actions run long jobs Vercel functions should not: historical backfill and the backtest.
 
-One invocation, on purpose. Neon's free plan sleeps the database after 5 idle minutes and allows 100
-compute hours a month. Two crons seven minutes apart (the design until Nov 9, 2026) kept it awake
-about 80% of the time. `/api/cron/events` remains for a rebuild by hand and is not scheduled.
+One invocation, on purpose. Until Dec 2026 the database was Neon's free plan, which sleeps after 5 idle
+minutes and allows 100 compute hours a month; it ran out mid-month twice. The database is now
+Supabase's free plan: always on, no compute-hour cap, 500 MB of storage and 5 GB of egress a month.
+The app connects with postgres.js through Supabase's transaction pooler (port 6543, no prepared
+statements). `scripts/ops/copy-db.mjs` copies a live database or a local backup into an empty one. `/api/cron/events` remains for a rebuild by hand and is not scheduled.
 
 ## Evidence ladder
 

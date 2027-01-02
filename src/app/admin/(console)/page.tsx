@@ -84,7 +84,7 @@ export default async function OverviewPage() {
             <>
               <p className="adm-big">{Math.round((d.dbBytes / DB_LIMIT_BYTES) * 100)}%</p>
               <p className="adm-small adm-muted">
-                {mb(d.dbBytes)} MB of {mb(DB_LIMIT_BYTES)} MB on the Neon free plan. An alert opens at 80%.
+                {mb(d.dbBytes)} MB of {mb(DB_LIMIT_BYTES)} MB on the Supabase free plan. An alert opens at 80%.
               </p>
             </>
           )}

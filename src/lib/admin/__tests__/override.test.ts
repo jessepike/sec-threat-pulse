@@ -33,22 +33,22 @@ function mockDb() {
       return { where: () => ({ __q: calls.length }) };
     },
   });
-  const batch = vi.fn(async (q: unknown[]) => q);
   const db = {
     insert: (t: unknown) => chain("insert", t),
     update: (t: unknown) => chain("update", t),
-    batch,
   } as unknown as Db;
-  return { db, calls, batch };
+  const transaction = vi.fn(async (fn: (tx: Db) => Promise<unknown>) => fn(db));
+  Object.assign(db, { transaction });
+  return { db, calls, transaction };
 }
 
 const event = { id: "e1", ladder: { talk: "confirmed" }, rulesVersion: "v0", verdict: "low" };
 
 describe("applyOverride", () => {
-  it("writes event, verdict_history, corrections and audit in one batch", async () => {
-    const { db, calls, batch } = mockDb();
+  it("writes event, verdict_history, corrections and audit in one transaction", async () => {
+    const { db, calls, transaction } = mockDb();
     await applyOverride(db, { actor: "jessepike", event, verdict: "act_now", reason: "Exploited in the wild" });
-    expect(batch).toHaveBeenCalledOnce();
+    expect(transaction).toHaveBeenCalledOnce();
     expect(calls).toHaveLength(4);
     const byOp = calls.map((c) => c.values as Record<string, unknown>);
     expect(byOp[0]).toMatchObject({ overrideVerdict: "act_now", overrideReason: "Exploited in the wild" });

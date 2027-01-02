@@ -14,6 +14,8 @@ const UNREACHABLE = [
   /endpoint (?:is )?(?:disabled|suspended)/i,
   /\b(?:ECONNREFUSED|ECONNRESET|ENOTFOUND|EAI_AGAIN|ETIMEDOUT|UND_ERR_CONNECT_TIMEOUT)\b/,
   /HTTP status 5\d\d/i,
+  // postgres.js connection errors (Dec 2026 move to Supabase)
+  /\b(?:CONNECT_TIMEOUT|CONNECTION_CLOSED|CONNECTION_ENDED|CONNECTION_DESTROYED)\b/,
 ];
 
 /** Every message on the error's cause chain, outermost first (at most 5 deep). */

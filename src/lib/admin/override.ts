@@ -1,5 +1,6 @@
 import { eq } from "drizzle-orm";
 import { schema } from "@/lib/db/client";
+import { inTransaction } from "@/lib/db/tx";
 import { VERDICTS, type Verdict } from "@/lib/ladder/types";
 import { auditInsert } from "./audit";
 import type { Db } from "./db";
@@ -41,19 +42,19 @@ interface EventRef {
 
 /**
  * Sets an override. Updates the event and appends corrections, verdict_history and audit_log
- * rows in one batch.
+ * rows in one transaction.
  */
 export async function applyOverride(
   db: Db,
   args: { actor: string; event: EventRef; verdict: Verdict; reason: string },
 ) {
   const { actor, event, verdict, reason } = args;
-  await db.batch([
-    db
+  await inTransaction(db, (tx) => [
+    tx
       .update(schema.events)
       .set({ overrideVerdict: verdict, overrideReason: reason, updatedAt: new Date() })
       .where(eq(schema.events.id, event.id)),
-    db.insert(schema.verdictHistory).values({
+    tx.insert(schema.verdictHistory).values({
       eventId: event.id,
       verdict,
       ladder: event.ladder,
@@ -61,12 +62,12 @@ export async function applyOverride(
       reason: `Admin override: ${reason}`,
       actor: `admin:${actor}`,
     }),
-    db.insert(schema.corrections).values({
+    tx.insert(schema.corrections).values({
       eventId: event.id,
       text: `Verdict set to ${verdict} by an editor. Reason: ${reason}`,
       actor: `admin:${actor}`,
     }),
-    auditInsert(db, {
+    auditInsert(tx, {
       actor,
       action: "event.override",
       target: event.id,
@@ -81,12 +82,12 @@ export async function clearOverride(
   args: { actor: string; event: EventRef; reason: string },
 ) {
   const { actor, event, reason } = args;
-  await db.batch([
-    db
+  await inTransaction(db, (tx) => [
+    tx
       .update(schema.events)
       .set({ overrideVerdict: null, overrideReason: null, updatedAt: new Date() })
       .where(eq(schema.events.id, event.id)),
-    db.insert(schema.verdictHistory).values({
+    tx.insert(schema.verdictHistory).values({
       eventId: event.id,
       verdict: event.verdict,
       ladder: event.ladder,
@@ -94,11 +95,11 @@ export async function clearOverride(
       reason: `Admin override cleared: ${reason}`,
       actor: `admin:${actor}`,
     }),
-    db.insert(schema.corrections).values({
+    tx.insert(schema.corrections).values({
       eventId: event.id,
       text: `Verdict override removed by an editor. The rules verdict (${event.verdict}) applies. Reason: ${reason}`,
       actor: `admin:${actor}`,
     }),
-    auditInsert(db, { actor, action: "event.override_clear", target: event.id, details: { reason } }),
+    auditInsert(tx, { actor, action: "event.override_clear", target: event.id, details: { reason } }),
   ]);
 }
